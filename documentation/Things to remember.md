@@ -30,6 +30,11 @@
 - **Cache Repeated Computations:** If a selector expression is used more than once, compute it once in `saveValueInCache` and reference the cached variable everywhere else. Order `saveValueInCache` entries so later entries can reference earlier ones.
 - **Boolean "Update" Flag Pattern:** When updating both a "highest rank" and "highest player" in the same `saveValueInCache` block, compute a single boolean flag first (e.g. `isHighestTrump`), then use it as the `condition` in both updates. Never re-compute the condition inline in each `ifElse` — the first update changes the value and the second comparison will be against the wrong value.
 - **Idiomatic Double Loops:** Nested loops restart at the top unless `isActionLoop` evaluates to false. Wrap the outer loop in `[]` (provides `loopIndex`). Inside, use an `emptyAction` to set `isActionLoop: false` to break. Use `repeat` for the inner loop.
+- **Action loops are a bare `[]`, not a `parallel` block:** a "play many cards in one turn" loop (Fishbowl's "Round N actions") is `gameLoop: [..., [ {name, actions} ], ...]` with an `emptyAction` that recomputes `isActionLoop`. Never add `parallel.type` to it. **The `isActionLoop` write must sit in a group that is never skipped** — if the only group in the loop is skipped outside its phase, `isActionLoop` never resets and the game stalls forever. Keep a trailing unskipped "advance" group (`isActionLoop = AND(phaseOn, timeLeft > 0, …)`) and initialise it to false.
+- **One gameLoop pass = one round.** Transition flags (`turnSpectatorsToPlayers` etc.) fire even when their group is SKIPPED, so a `skipCondition` can't restrict joins to round boundaries. If a pass would otherwise be one turn, wrap the turns in an inner `[ … ]` loop so the outer pass is a whole round (Lucky Letters).
+- **Split big `saveValueInCache` blocks.** A game that freezes with no red error right after a large block is the first suspect: Lucky Letters hung on one 25-entry `emptyAction` in which two entries were written twice and read their own earlier value. One `emptyAction` per entry fixed it. Splitting is cheap and safe; try it before deeper theories.
+- **Hoist a subtree that appears 3+ times in one action** into a preceding `emptyAction` cache var. Giant `ifElse` trees whose branches all start with the same `getCachedObjectValue`/`formatString` lookup are the smell.
+- **Grid movement: intersect, don't scan.** Keep each piece's position in a maintained list, bake the neighbour table at build time, and compute legal squares by `intersect`ing the neighbours with the sets you already keep (empty squares, the capturable enemy bucket). One iteration per piece, not one per direction (Dodgeball, Intransitive). Store each piece's destinations in an object in the same pass so the follow-up click is a lookup.
 
 ## 2. Payloads & Selectors (Strict Syntax)
 
@@ -50,6 +55,16 @@
 - **Any Payload Field Can Be Computed:** For binary outcomes, use a single action with `ifElse` on `sounds.list`, `image`, `header`, `text`, etc. rather than two separate conditional actions.
 - **Prefer `type: "cached"` Over `getCachedValue` in Params:** Always use `{"name": "...", "type": "cached", "value": "varName"}` — never wrap in `getCachedValue` inside `type: "computed"`. `getCachedValue` is valid only as a top-level `computed` field or in `skipCondition`.
 - **Copying a Cached Var Into a New Var Requires `getCachedValue`:** A `saveValueInCache` entry's top-level `value` must be a literal (`preset`) or a selector (`computed`) — it can NOT be a bare `{"type": "cached", "value": "oldVar"}` reference. To seed `newVar` from an existing `oldVar`, compute it: `"value": {"selector": "getCachedValue", "params": [{"name": "name", "type": "preset", "value": "oldVar"}]}`. (This is the exception to the "prefer type:cached in params" rule above — that rule is about selector *params*, not the entry's top-level value. Serializing the copy as the tuple `["cached","oldVar"]` is a silent bug: the var holds the literal strings, not the value.)
+- **`equals` and friends compare scalars only.** Two card OBJECTS never compare equal structurally — compare a unique scalar field instead: `equals(getObjectField(a, "name"), getObjectField(b, "name"))`. Same for `substring`/`formatString`, which need strings.
+- **`toString` only accepts numbers** ("toString argument is not a finite number"). To turn anything into text use `formatString("($1)", x)`.
+- **`lastActionResult.voteResult.0` is a LIST, not a scalar**, even with `answersQuantity: 1`. Most actions tolerate the wrapper, but `listsSubtract` does not. Unwrap with a temp var: `voteResultList = getCachedValue("lastActionResult.voteResult")`, then `voteWinner = selectElement(voteResultList, 0)` — keep the explicit `selectElement` form even though the validator suggests the dot shorthand.
+- **`selectCentralWidgetDeck` result = `{userId: deckId, …}`**, one entry per clicker; there is no `.deck`/`.player`. First clicker: `selectElement(getObjectKeys(lastActionResult), 0)`; a known clicker's deck: `getCachedObjectValue(lastActionResult, cached:clicker)`; count: `listLength(getObjectKeys(lastActionResult))`.
+  - **A timeout with no click does NOT replace `lastActionResult`** — it still holds the previous action's result (a bare player id after a `createCardVote`), and `getObjectKeys` on it throws. You can't reset `lastActionResult` (engine var), so guard the read: `staleResult = contains(allPlayers(), formatString("($1)", lastActionResult))` → `clickResult = ifElse(staleResult, {}, lastActionResult)` → `clickers = intersect(getObjectKeys(clickResult), <actors>)`.
+  - **Every `selectCentralWidgetDeck` needs a `defaultSelect`**, and its result must be made text (`formatString`) and checked against the offered decks before any `equals`: a bot with no default submits `-1`, and `equals(-1, "hs_freeze")` crashes ("equals arguments are not same types").
+- **`getRemainingTimer` timerId depends on the action:** `cached: lastActionId` for `createInput`/`createVote`; the fixed `preset: "select_central_widget_deck"` for `selectCentralWidgetDeck`. Read it in that action's OWN `saveValueInCache` — the timer no longer exists by the next group ("Not found timer with timerId").
+- **`getNonEmptyTeamsIds()`** (no params) returns the ids of every team with players. Use it instead of hand-rolled `concat(ifElse(listLength(getPlayersFromTeam(t)) > 0, [t], []), …)`, and recompute it after roster changes.
+- **Showing players' names:** cached player lists (`host`, etc.) hold IDs. Wrap in `getPlayerNamesByIds` before `listToString` — `listToString(cached:host)` prints raw IDs. *(validator flags it)*
+- **Selector return types:** the Basic and Advanced Selectors docs give each selector a TypeScript signature and are the authority on list vs scalar. `Record<K, V>` means a dict. Polymorphic `=> any` selectors (`ifElse`, `getCachedValue`, `getObjectField`, …) and dict-returning ones (`createDict`, `setCachedObjectFieldValue`, …) are neither. Known doc bug: `toString`'s param is `value`, not `any`. Google Docs are readable as plain HTML at `https://docs.google.com/document/d/<id>/mobilebasic`.
 - **Use `players` Not `allUsers` for Audience Fields:** Spectators automatically receive all notifications, so `allUsers` is redundant. Use `players` in `cached` for `to` (notifications), `labelInspectors` (`setLabelInspectors`), and `playList.0` (sounds). *(enforced by validator for `createNotification` and `setLabelInspectors`)*
 
 ## 3. Cards & Actions
@@ -67,6 +82,20 @@
 - **Avoid Dealing Cards to Hands When Possible:** If you only need card data (not physical card-holding), use `getDeckCards` + `selectElement` + `getObjectField` to read card fields directly — no `dealDeck` or `setImagesRow` needed. Show the card to a player via a private `createNotification` with `cached: {image: "cardImageVar"}`.
 - **`getCardField` vs `getObjectField` (NOT interchangeable):** `getCardField(cardId, field)` works ONLY inside a `playCards` action, on the played card's ID in that action's result (`lastActionResult.cards.0`); called anywhere else it crashes (`Cannot read properties of undefined (reading 'id')`). Everywhere else, read fields off a card OBJECT (from `getDeckCards`, `playerHand`, `fetchHandField`) with `getObjectField(obj, field)`. Crossing them errors (`getObjectField` on a played-card UUID → `argument is not valid`). Rule: **card ID ⇒ `getCardField` (only in `playCards`); card object ⇒ `getObjectField` (anywhere).** Note `fetchHandField(playerId, "cards")` can return undefined → prefer `playerHand(playerId)` for a reliable list of hand card objects.
 - **`getObjectFieldList` Takes `list`, Not `obj`:** `getObjectFieldList`'s first param is `list` (a list of card objects) — it maps over the list returning each element's `field`. Contrast the singular `getObjectField` which takes `obj`. Don't "fix" a `getObjectFieldList` that uses `list`.
+- **Cards JSON shape:** every card needs `name`, `label` and `image`. `sets` is `{setName: {cardName: count}}` — NEVER a list of names (a list loads zero copies and the deck is silently empty). Names stay short and structural (`easy_001`); the `label` carries the words, and should name everything that tells cards apart ("Blue 9", not "9") because smart bots read labels. No `\n` in labels. *(validator checks cards JSONs)*
+- **`createDeck` needs `customName` when the same stored deck is imported twice**, or the local decks collide: `{"name": "<script.name>", "customName": "<local name>", "set": "<set>"}`.
+- **`createCustomDeck` needs `public: true` if it is ever clicked** in a `selectCentralWidgetDeck`. Being a `playCards` target doesn't need it. When the deck name comes from a cache variable the validator can't trace it, so set it defensively.
+- **`enlargeOnHover: true` goes on the deck (`createCustomDeck`) as well as on the card** — card-level alone did not enlarge Ballpark's cards.
+- **`playCards` always carries a `notification`** prompt (usually a computed `formatString`) so the actor knows what to pick. *(validator)*
+- **Enforce playability, never the honour system.** Design `playableInclude`/`playableExclude` (follow suit, unbroken suits, illegal letters) up front. **The filters do nothing unless the action also sets `"playable": "availableCards"`** — the default `allAvailable` makes every card playable (Lucky Letters shipped vowels-after-a-spin this way).
+- **`preHandler`** (top-level on the action, beside `postHandler`) validates a selection BEFORE the cards leave the hand, so a rejected play is recoverable: `{"error": "<message>", "success": <boolean selector>}`. Only inside it: `inputCards` (the selected card OBJECTS) and `fetchCardsField({cards, field})`. Everything evaluates eagerly, so guard an empty selection explicitly (`listLength(inputCards) > 0`) and pad before `minValue` (`minValue(append(ranks, <worst>))`).
+- **Hand visibility — three different actions:** `showHand(from, to)` lets `to` HOVER over `from`'s avatar to inspect their hand (a hidden-info mechanic; it doesn't open anything); `showAllPlayersHands` physically opens every hand strip; `hidePlayersHands(userIds)` closes them. `playCards` opens the actor's hand by itself.
+- **Card-game layout:** any game with `dealDeck` needs `changeLayout` `HIGHLIGHT`/`VERTICAL`. With a board of ≤ 3 rows, also `showAllPlayersHands` after the first deal and `setImagesRow` with the named `"transparent"` image (`maxHeight` 140, or 230 with `increaseHandHeight`). With > 3 rows, omit both — open hands would cover the board. Register `transparent`, `banner` and `wallpaper` in `gameInitOptions.images`. *(validator)*
+- **The `player` role always uses the standard avatar** `https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp`, and `gameInitOptions.roles` (not `rolesPreset`) must exist, with every role's `team` pointing at a real team.
+- **The visible top of a face-up deck is the LAST element of `getDeckCards`** (index N-1), not index 0. Read the top as `selectElement(concat(getDeckCards(d), DUMMIES), maxValue([0, dec(listLength(getDeckCards(d)))]))` — padded and clamped so an empty deck can't crash.
+- **Moving the top card:** `moveCards` with `qnt: 1` and no `cardNames` (`cardNames` matches card NAMES like `sapphire_1`, never ids). `reverseOrder: true` puts moved cards UNDER the existing pile.
+- **Random draws:** `selectElement(shuffleList(getDeckCards(deck)), 0)`, not index 0 of `getDeckCards`.
+- **Never `createCard` during play.** Pre-build every card variant in the deck JSON, keep a hidden pool deck, and MOVE cards. `setCardsPile` groups same-name cards into one counted pile.
 - **`createVideoboxDecks` Supports `preset.facedown: true`:** Makes the per-player videobox decks deal face-DOWN (default is face-up). Use it for games that pass a hidden card through videoboxes (Cockroach-Poker-style, e.g. Not My Problem).
 
 ## 4. Voting, Targeting UX, & Interactions
@@ -81,6 +110,21 @@
 - **Avoid Redundant Pre-Round Notifications:** Don't add a `createNotification` before each `selectCentralWidgetDeck` after the tutorial. Players know the flow — repeated pop-ups are noise.
 - **PostHandlers:** Use `postHandlers` (`randomSelectForOneAnswerTargetVote`, `playOneRandomCard`) strictly on timed actions to prevent AFK stalling. Never on untimed actions.
 - **Conditional Duration for Disconnected Players:** Any timed action with exactly one actor should compute `duration` as `ifElse(contains(allConnectedUsers, <actor>), <normal_secs>, 1)`. Move `duration` from `preset` to `computed`. Copy the pattern from Emeralds.
+  - Include bots: test against `allConnectedUsers ∪ allRobotPlayers`, or bots get the 1 s "disconnected" timer. (`review_patterns.bots_awake` rewrites this automatically in generated games.)
+  - Only inside the gameLoop. Setup choices (host picks teams, a variant, the first player) are **untimed — no `duration` at all**.
+- **postHandlers available:** `createVote` — `randomSelectForOneAnswerTargetVote` (1 pick), `randomSelectNeededVoters` (N picks, needs `neededVotes`). `playCards` — `playOneRandomCard`, `playOneCardByName`, `playMultipleCards`.
+- **`createCardVote`** votes AT players' cameras while the central widget stays visible — use it instead of `removeWidget → createVote → restoreWidget`, and instead of a deck click that maps back to a player. Payload like `createVote` minus `type`/`title`/`showResultInRealTime`: `question`, `terminationCondition`, `duration`, `answersQuantity`, `allowFewerAnswers`, `allowSkipping`, `allowRevoting`, plus `actors` and `targets` (player IDs). Read the result like the createVote it replaces (`lastActionResult.voteResult`, or `lastActionResult` itself with a postHandler). Drop-in conversion from a bracketed `createVote type:target_point`: change the key, drop `type`, add `answersQuantity: 1`, keep everything else, delete the remove/restore pair. Only convert "choose a PLAYER" clicks — leave "click a card" clicks and continue gates alone. Reference: Spycraft, Spy Noir, Rainbow Blackjack.
+- **Hide the widget around `createVote`/`createInput`/`createMixVote` in the gameLoop** (`removeWidget`/`restoreWidget` `GenericCardWidget`) unless the vote is at players (then `createCardVote`). Keeping the widget visible during an input was tried and reverted. When the actor needs to see the board while typing: a timed `selectCentralWidgetDeck` on one deck so they can study it, preceded by `takeWidgetScreenshot` → `cached.image` on the input (Palette).
+- **Cards vs votes:** 2–5 options → a vote is fine. Many options (10 positions on a spectrum) → one deck per option + `selectCentralWidgetDeck`, mapped back through a lookup dict. Choices go as **hand cards** when the board is crowded, as **clickable piles** when it has room — never a `createVote` that switches the view away from the board.
+- **Multi-actor `selectCentralWidgetDeck` ends only when ALL actors click.** For "first click decides", use `terminationCondition: get_needed_votes, neededVotes: 1`.
+- **Engine bug, not ours:** with back-to-back `neededVotes: 1` deck clicks, a fast double-click can land the second click in the next action even on a deck outside its `decks`. Don't add defensive guards to game JSONs for it.
+- **Bots must not take game-ending clicks meant for humans:** intersect the actors with `allHumanPlayers()`, or skip the ACTION — never a parallel group.
+- **`parallel` blocks:**
+  - `{"type": "independent"}` — children run concurrently, each to its own `terminationCondition`.
+  - `{"type": "dependent", "conditions": {<otherStage>: {<voteTarget>: "stopAllVotes"}}}` — ends early when a sibling stage's poll picks that target. `stopAllVotes` is the only termination action. Use it when a role can interrupt a phase (Royal Mafia's Prince/Arsonist).
+  - **No stage-level `skipCondition` on a parallel stage** — put one on every action inside it, reading a skip flag pre-computed OUTSIDE the block. Give each role its own flag (`policeSkip`, `vigilanteSkip`), and make vote-target strings unique across concurrent dependent blocks.
+  - **Inside `parallel: {type: smart}`, don't derive per-iteration values with selectors over `spaIndex`** — every iteration ends up with the same value. Pre-compute a dict keyed by player in a sequential stage before the block, then look up by `actor = activeList[spaIndex]` (Dodgeball's `playerToPossibleMoves`).
+  - **No shared scratch vars in a parallel `saveValueInCache`** — iterations race on them. Inline the computation into `setCachedObjectFieldValue`'s `value` instead of saving it to a temp first.
 
 ## 5. Standard Game Patterns
 
@@ -145,6 +189,16 @@
 - **Spectator Management:** In `turnSpectatorToPlayerActions` and `turnPlayerToSpectatorActions`, recompute `players` and `numPlayers` using `allPlayers` (not arithmetic). Grant late joiners `currentMinScore` to avoid starting at 0. Place `"turnSpectatorsToPlayers": true` / `"turnPlayersToSpectators": true` on a dedicated empty "Change players" group at end of `gameLoop`. Always end both transition sections with `changeLayout`.
   - **Compute `currentMinScore` at round-end, not in the transition:** `getMinCurrentScore` counts the just-joined spectator's default 0, so calling it inside `turnSpectatorToPlayerActions` returns 0. Cache `currentMinScore = getMinCurrentScore()` at round-end (before the transition) and reference the cached value (pattern: Emeralds).
   - **Over-deal smell:** a spectator who joins mid-game missed the first-round deal, so the transition deals them a starting hand. This is safe with **bulk-recall-then-fixed-deal** refill (`recallCards` the whole deck, then `dealDeck` a fixed N — self-correcting). It DOUBLE-DEALS with **deficit/top-up refill** (`deal(target − currentHandCount)`) because the transition's explicit deal is redundant with it; fix by dropping the transition's explicit deal and letting the deficit refill handle it.
+- **Play-again vote details:**
+  - "Reset scores" has no action: compute per-player `updateScore` deltas of `-currentScore`.
+  - **Sticky reset bug:** any game whose play-again vote is skipped in some rounds MUST set `reset = false` inside the "Reset scores" group, or one "Reset" vote wipes the scores at the end of every later round (symptom: everyone at 0 except whoever just scored).
+  - **Interference is the one deliberate exception** to the Emeralds labels: "Reset scores, shuffle teams" / "Keep scores, keep teams" / "I'M SO DONE", because keeping scores also keeps teams. The validator exempts it by filename. Copy it only for a game with the same semantics.
+- **Host-ended games have no score threshold.** When the host decides when to stop (the "I'M SO DONE" option), the winner is simply the highest score (`getPlayersWithMaxScore`); drop the original game's "first to N" target.
+- **Spectator → player checklist.** Before writing `turnSpectatorToPlayerActions`, answer each: scores (starting value + refresh), cards in hand, one-off cards dealt at setup, role and team (prefer the smaller team; the engine injects the joiner as `waitingSpectator`), every cached player/team list (recompute AFTER `setRole`), highlights and layout, and any other per-player state. Decide during design whether the roster can change at all: round-based party games yes; fixed-roster social deduction (Coup-style) and strict-seat games (Hearts, Euchre) no.
+  - **Games that reshuffle teams every round:** put `turnSpectatorsToPlayers: true` on the reshuffle group itself — the first group that reads team membership. On a later group, the joiner is read as a default-role player during the reshuffle and their `setRole` silently skips (Interference).
+- **Strings variants:** `gameInitOptions.strings` is `{variantName: {varName: value}}`. The host picks a variant at game start and every var is written to cache, so actions read them via `cached` (`createCodenames cached.words: "words"`). Per-variant images: put both alias sets in `gameInitOptions.images` and an image-alias var in each variant (`bannerImg: "banner"` / `"banner_li"`), then use `cached.image: "bannerImg"`. A strings key put in `preset` is NOT caught by the validator and errors at runtime. Reference: Pitfall. Recipe: `recipes/variant-refactor.md`.
+- **Summary cards:** per-entity public info (donations per candidate, suits per player) → one custom deck per entity holding a text card, kept in a cached `summaryDecks` list and re-rendered from `summaryString` when the data changes (Super Dark, Roundabout). `cardText` has no line breaks — comma-join ("Ann 🔴 5, Bo 🔵 3"), and move the old card to a trash deck before creating its replacement.
+- **Mafia variants (Royal, Hungarian):** score = money only. Night-kill money splits among all survivors; a day execution's money goes only to the players who voted for it. Win conditions are flags (`townWins`, `mafiaWins`, …) updated as events happen; the win block only reads them. Dictator buyout each day: a number input, the highest bidder pays and gets +0.5 vote. Role night actions sit inline in the shared night stages, gated by per-role `<role>Skip` flags computed before the night.
 - **`orderByTeam` vs `changeLayout`:** Use `changeLayout` (HIGHLIGHT, VERTICAL) for explicit left/right team control. Use `orderByTeam` only in standard grid view (not vertical layout) to group teammates next to each other.
 
 ## 6. UI, Visuals & Audio Quirks
@@ -164,6 +218,18 @@
 - **drawArrows:** `computed` payload is a dict where keys are origin player IDs and values are lists of target player IDs.
 - **gameInitOptions Timing Fields:** Use exactly one of `time`, `timePerPlayer`, or `timePerRound` (integers, in minutes). *(enforced by validator)*
 - **Always Use Spec Assets:** Use wallpaper, banner, and animation URLs verbatim from the spec in `gameInitOptions.images` and `gameInitOptions.animations`.
+- **No HTML and no `\n` in vote/input text.** `\n` renders literally everywhere; `<br/>` works only in `createNotification` text. Vote, mixVote and input questions and titles are single-line — separate with ` — ` or ` · `. *(validator warns on tags in question fields)*
+- **Whose-turn border is the CSS name `"red"`** (as in Emeralds and Piranha), in every game. `#D83232` is the red TEAM colour and stays for team highlights only. Other markers: blue = passed or out, green = out of cards, gold deck outline = the pile of the player on turn. One meaning per colour; clear each when its state ends.
+- **Two-team default colours:** red `#D83232` / blue `#4EC1D0` (Fishbowl), Red left/top, Blue right/bottom. Any team colour must be dark enough for white text.
+- **`showScore`:** call once per mapping — it stays live. A second call only for the second score or a changed from/to mapping. Set `order: "highest"` when higher is better. Primary score has no label; the second score is symbol-only (`"($1)🃏"` cards in hand, `"$($1)"` money). It must show something live that isn't already on screen. Hidden scores (money in High Society): `showScore secondScore` from [p] to [p] once per player, then players→players at the end.
+- **`updateScore` with `secondScore`:** the flag goes INSIDE the score dict (`keys: ["list", "score", "secondScore"]`), never in `payload.preset` — there it silently updates the primary score. (`showScore` is the action where `preset.secondScore` is correct.) *(validator)*
+- **Widget `textColor` colours BOTH the deck labels and the `selectCentralWidgetDeck` prompt**, which sits in a light grey box; a `textColor` on the action itself does nothing. So boards with a widget prompt need black text on a LIGHT board: tint the board art with Cloudinary `e_colorize:90,co_rgb:<light hex>` (its own URL component).
+- **`playList.0` plays EVERY sound in `sounds.list`; `playList.1` plays only the FIRST.** Reminder + music needs `.0`. Sounds tied to a player's action play to everyone; only "your turn" reminders are actor-only. A one-item `sounds.list` with `playList.1` is fine.
+- **Sound + animation (the standard):** the sound goes on its own `emptyAction` just BEFORE the `animateBox`, with `waitForSoundEnd: false`; the hold goes INSIDE the animateBox as `preset.delay` = the sound's length rounded to 1, 2 or 3 s (never more; with several possible sounds, the longest). Never a separate delay action after it, never the sound on the animateBox itself (it starts late). Per-trick/per-turn animations get no delay. `review_patterns.sound_gaps` implements this.
+- **"Sound payload invalid" is a client toast:** the client plays one sound at a time, and a second sound arriving before the first's `play()` resolves aborts it. Fix: wherever another sound can follow within milliseconds for the same player with nothing blocking in between, add a gap of the first sound's length (the sound+animation pattern above does this). Unpaired sounds can use `waitForSoundEnd: true`. A browser autoplay block shows the same toast and can't be fixed from JSON.
+- **Guard `animateBox` on a possibly-empty list** by putting the `listLength > 0` skip on the action BEFORE it and `skipCondition: isPrevActionSkipped` on the animateBox.
+- **`startClip`/`endClip` bracket a recordable clip** — they don't play or stop music. Music is `sounds.list` with `soundboard.music_*`; there's no stop action.
+- **Card shapes:** standard portrait = `0.773` (widget `"0.77"`); landscape text cards = `1.6` (createCard float `1.6`, widget string `"1.6"`, art 800x500). Text cards: at most 3 widget columns (4 only at the max player count).
 
 ## 7. Trick-Taking Games
 
@@ -177,6 +243,10 @@
 - **`nextPlayer` Selector:** Params: `playersList` (type `cached`) and `playerId` (type `cached`). Returns the next player ID in the list, wrapping around. Do not use `players` or `current` as the param names.
 - **Player-Count-Dependent Card Sets:** Name sets by integer count (`"3"`, `"4"`, etc.). Pass `numPlayers` as `set` via `cached` — Ludio converts to string for lookup, eliminating any `ifElse` branching.
 - **`flipOverTopCard`:** Required payload: `deck` (string). Optional: `delay` (seconds). Use `parallel: {qnt: N}` to flip N decks simultaneously. The correct way to animate a face-down deck reveal.
+- **Second score = tricks won this round** (`"($1)🃏"`), main score = the game total. Update it on every trick win and reset it unconditionally at round end, where the cards are recalled.
+- **Trick-winner sound and animation go to all players** (`playList.0: players`), with no notification after each trick — the table and the animation already say who won.
+- **Ask to play again EVERY round** in trick-taking games (Emeralds, Roundabout, Willpower), even when the original is "first to N".
+- **Card faces:** filled in the suit colour, rank once, suit name once, no corner indices.
 
 ## 8. Drawing (Whiteboard Widget)
 
@@ -188,3 +258,102 @@
   - Use IDs, not names: wrapping in `getPlayerNamesByIds` writes display strings that break when a player renames mid-call and can't be joined back to a player — the same trap as `winnersInfo.userIds`.
   - **Ordering matters:** `mediaUrl: lastActionResult.cloudinaryUrl` only resolves while `takeWidgetScreenshot` is the *immediately preceding* action. Anything in between — even an `emptyAction` delay — overwrites `lastActionResult`, and the moment is filed with the wrong image. Put them back to back, or save the URL to a named cache var first.
 - **MonsDRAWcity is implementable** using `createDrawing` for the drawing phase and Cloudinary for prompt images. The main challenge is uploading the prompt images to Cloudinary.
+
+## 9. Design Conventions (Ankit's play-test standards)
+
+These come from Ankit's play-test reviews of the 2026 batch. The game logic was rarely the problem; the feel was. Apply them before a game reaches play-testing. Most are automated in `scripts/review_patterns.py` — reuse it in new generators rather than hand-applying them.
+
+**Every new game ships with**
+- The standard tutorial (`recipes/tutorial-redo.md`).
+- Spectator ↔ player transitions wherever the roster can change (§5).
+- Copy hoisted into `gameInitOptions.strings` and the modal palette in `visualSettings` from day one (`recipes/variant-refactor.md`).
+- A Describe JSON with 2–4 tags taken only from tags already on production (see `Workflow.md`), and its own banner.
+- Content banks (prompts, words, questions) delivered as reviewable JSON before the game JSON is written.
+- Smart bots on multi-card turns (`recipes/smart-bots.md`).
+
+**Feedback is sound + animation, not notifications**
+- Every meaningful event (a card played, an auction won, an attack, a bank, someone out) gets its own sound AND a Lottie on that player's camera (§6 for the timing).
+- Notifications only for: the one critical event of the game, private information (a Peek), and start/end. A notification about a card shows that card's image. Never repeat what is already on screen (a score, the card just drawn, "X passed", "a miss!", "X takes a turn", "teams are set").
+- Secret-info notifications need ~15 s; tutorials 25–32 s per notification, with worked examples (shown as card images via `preset.images`) for anything non-obvious, including a scoring example.
+
+**Pace**
+- Snappy by default: arrows 1 s, per-step highlights 0.5 s; extra hold only on the critical moment.
+- Card-game turns 25–30 s; other timed turns 30–60 s, and a timeout passes the turn rather than costing a row or a point.
+- Untimed = the action has no `duration`. Host set-up is one untimed choice where possible (a grid of option cards), not a chain of timed votes.
+- Kill stray reminder sounds and their auto-gaps.
+
+**Use the board**
+- Everything is a card. No control rows or button decks on the board: turn choices are action cards dealt to the current player (DRAW, DISCARD, …) in the same `playCards`, recalled at turn end. A "continue" click reuses the top-left deck and the prompt says so.
+- Reveals happen ON the board (`flipOverTopCard`, a card moved face-up onto a deck), not in a notification. Show the question and answer as cards when there's room. Keep revealed or matched items on the board, re-coloured, with the deck labelled by owner.
+- What's been played stays visible: one inspectable pile per player (counter, name label) in TURN order, or one shared play pile for Switcheroo-style games. Hide utility piles (spent, discard) and rarely used decks; no videobox decks unless they show something.
+- Collected cards go in the HAND (unplayable) so players can see them, not a face-down videobox pile. Reference cards (a scoring guide) are a card in every hand.
+- Fewer rows → bigger cards; widen the board with `changeLayout.percent` (60–70% for big boards). `enlargeOnHover` on every deck and card. Hand background = the board image (`cardHandBackgroundImage`), never plain white. Board backgrounds can carry meaning (Betterbox's red and blue halves).
+- Deck labels are short and live ("4 green cards left", "Up for auction", owner names); on dense boards a symbol only.
+- A player's state in their video box is ONE summary card, not a stack.
+
+**Flow**
+- Call sub-units "rounds", never "games" — the whole session is the game. Rotate the first player every round.
+- Play-again vote: every round by default (and always for trick-takers); every N rounds (N = players) only for creative games with a rotating role, tracking who has had a turn as a set so joins and leaves work. Long games (15–30 min) are ONE game: no rounds, no vote.
+- Before the play-again vote, an untimed host `selectCentralWidgetDeck` on the top-left deck (`pulse: false`) so people can look at the board. Show everyone's submissions together at round end.
+- Re-sort cameras by score after each scoring beat (`orderByScore desc` + `changeLayout`).
+- Rotating role (cluegiver): a red border for the whole round plus a themed animation on their camera, not a "new X" notification. "Cluegiver" is one word.
+- Say the host's name in host-only prompts ("Ankit, click…"), not "Host, click…".
+- Eliminated players are not killed — give them a blue border so they keep talking.
+- Inputs are public unless secrecy matters (`private: false`). Number inputs default to 0, never -1; no placeholder text. `changeLayout VERTICAL` right before a `createInput`.
+- Votes on a drawing or answer: everyone votes, including the author, and the author's vote is discarded afterwards. Reveal like Caption Contraption: music, arrows from voters to author, highlight the card. Guessing games don't reveal answers mid-round if that narrows the rest.
+
+**Team games**
+- Random teams; joiners go to the smaller team; every team keeps its colour border all game, and whose turn it is shows by POSITION (`changeLayout` top = acting team). `orderByTeam` before layouts. Red stays left, blue right, before every input.
+- A team of 2+ deciding together gets a breakout room for its turn (`createConversationGroup` members = team, then `destroyConversationGroups`) and a `scope: "team"` input.
+- Big-lobby turn games go team-based: cap the number of teams via `rolesPreset`; each team picks a clicker once with Fishbowl's first-press "ME!" vote (untimed, with a reminder sound to that team).
+- Collaborative games never say "team" in their copy.
+
+**Social deduction**
+- Your camera always shows the role you currently hold (`setRole` + `showRole` to self as roles move).
+- Reveals go group by group in resolution order — roles, then that group's arrows with its own sound — plus one `isAnnounceOnly` "who voted for whom" line in the history.
+
+**Content and copy**
+- American spelling everywhere: strings, rulebooks, card labels, text drawn on art (`review_patterns.americanize`; word banks need the per-word map).
+- No flavour without game effect (no decorative roles), no designated reader or knower when the system can hold the secret.
+- Content quality is the game for quiz-style games: varied, fun-to-read items, not one template repeated.
+- Bots bluffing in Balderdash-likes write the real answer unless their goal says the answer must be FALSE.
+- Simplicity wins: ship the simple version first (Letterbox's letter-card input was tried and reverted as clunky).
+
+**Smart bots**
+- Give bots the game state as text in a computed `aiBotContext.goal` (keep `formatString`s to ≤ 5 placeholders).
+- Intelligence on the action itself; a menu choice (spin / buy / solve) stays random.
+- Fast picks use a non-thinking model.
+
+**Launch hygiene**
+- Rulebook summary: 1–2 sentences, about 130 characters at most.
+- The rulebook states end conditions exactly ("the pile is empty AND a hand is empty") and what each odd card is for.
+- Tags only from production, plus "new" at launch; never "filler".
+- A rename touches the name, welcome, tutorial, clip titles, rulebook title AND the banner art.
+
+## 10. Before Calling a Game Done
+
+The validators (`validate_game_json.py` on the game, cards and describe JSONs) catch the structural rules. These are the design-level ones they can't — walk them explicitly, item by item, and fix any miss before saying done (for a small tweak to a shipped game, only the items it touches):
+
+- **Every game:**
+  - Notifications only where nothing on screen says it (§9).
+  - Sound + animation timing (§6), and empty-list guards on `animateBox`.
+  - `showScore` called once, with a live second score.
+  - Host names shown via `getPlayerNamesByIds`.
+  - Win condition = highest score for host-ended games.
+  - Default team colours, turn border `"red"`.
+  - Rethemed name (only Hearts and Euchre keep their original names).
+  - No `startClip` used for music.
+  - Describe JSON valid, with production tags and the right engine `url`.
+- **Card games:**
+  - Layout / image row / open hands for the board height (§3).
+  - `cardHandBackgroundImage` set.
+  - Playability enforced with `playable: availableCards`.
+  - `getCardField` only inside `playCards`.
+  - postHandler result shapes.
+  - Action loops are bare `[]` with an unskipped `isActionLoop` write.
+- **Cards JSON:** required fields, sets as frequency dicts.
+- **Round-based:** the Emeralds play-again vote, with the `reset` clear if it is ever skipped.
+- **Roster can change:** the spectator ↔ player checklist (§5).
+- **Trick-taking:** two-score model, trick sounds to all, play again every round (§7).
+- **Mafia variant:** money / flags / buyout conventions (§5).
+- **Parallel blocks:** per-action skips, precomputed dicts, no shared scratch (§4).
