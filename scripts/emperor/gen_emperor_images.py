@@ -31,8 +31,19 @@ OUT_JSON = os.path.join(HERE, "emperor_images.json")
 SVG_DIR = os.path.join(HERE, "emperor_art")
 
 CLOUD = "liars-club"
-KEY = "721495889677635"
-SECRET = "uRKz0gw-XsGs4VT3CcndOiFZD24"
+def _cloudinary_creds():
+    """Cloudinary API key + secret: $CLOUDINARY_API_KEY / $CLOUDINARY_API_SECRET, else
+    ~/.config/cloudinary/credentials.json ({"api_key": ..., "api_secret": ...}). Never commit them."""
+    import json, os
+    key, secret = os.environ.get("CLOUDINARY_API_KEY"), os.environ.get("CLOUDINARY_API_SECRET")
+    if key and secret:
+        return key, secret
+    with open(os.path.expanduser("~/.config/cloudinary/credentials.json")) as f:
+        c = json.load(f)
+    return c["api_key"], c["api_secret"]
+
+
+KEY, SECRET = _cloudinary_creds()
 FOLDER = "images/emperor"
 BASE = "https://res.cloudinary.com/%s/image/upload" % CLOUD
 

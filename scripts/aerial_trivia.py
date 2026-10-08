@@ -18,8 +18,19 @@ import urllib.request
 from pathlib import Path
 
 # --- Cloudinary creds (same account the trivia images already live on) ---
-API_KEY    = "721495889677635"
-API_SECRET = "uRKz0gw-XsGs4VT3CcndOiFZD24"
+def _cloudinary_creds():
+    """Cloudinary API key + secret: $CLOUDINARY_API_KEY / $CLOUDINARY_API_SECRET, else
+    ~/.config/cloudinary/credentials.json ({"api_key": ..., "api_secret": ...}). Never commit them."""
+    import json, os
+    key, secret = os.environ.get("CLOUDINARY_API_KEY"), os.environ.get("CLOUDINARY_API_SECRET")
+    if key and secret:
+        return key, secret
+    with open(os.path.expanduser("~/.config/cloudinary/credentials.json")) as f:
+        c = json.load(f)
+    return c["api_key"], c["api_secret"]
+
+
+API_KEY, API_SECRET = _cloudinary_creds()
 CLOUD_NAME = "liars-club"
 FOLDER     = "images/zee_trivia/aerial"
 
