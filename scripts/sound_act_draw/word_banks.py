@@ -435,7 +435,7 @@ GENZ = {
         "LOL Surprise Doll", "Bottle Flip", "Hoverboard", "Electric Scooter",
         "Skateboard", "Ring Light", "Selfie Stick", "Phone Tripod", "GoPro",
         "Drone", "Instant Camera", "Disposable Camera", "AirPods",
-        "Noise-Cancelling Headphones", "Apple Watch", "Fitbit",
+        "Noise-Canceling Headphones", "Apple Watch", "Fitbit",
         "Hydro Flask", "Stanley Cup", "Reusable Straw", "Boba Tea",
         "Matcha Latte", "Iced Coffee", "Energy Drink", "Takis",
         "Hot Cheetos", "Mukbang", "Instant Ramen", "Poke Bowl", "Açaí Bowl",

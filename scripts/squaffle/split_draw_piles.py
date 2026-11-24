@@ -183,7 +183,7 @@ def main():
         "PLAY A WORD: spell a real word from your hand — I check every one! You "
         "score the value of its letters (and if that drops you below 5 cards, you "
         "refill back up to 5, split across both piles). Each word lands in your row, "
-        "labelled with its score, so you can see how everyone is doing.")
+        "labeled with its score, so you can see how everyone is doing.")
     st["lookAtYourSix"] = (
         "Look at your six word slots: one is a 2x space and another is a 3x space "
         "— marked with a gold 2x tile and a red 3x tile. They always land in the "
@@ -389,7 +389,7 @@ def update_rules():
         "gibberish! You score the value of the letters you used. If playing the word "
         "drops your hand below 5 cards, you refill back up to 5, split across the two "
         "piles in the same proportion as the deck (otherwise you draw nothing). Each "
-        "word lands in your row of the board, labelled with its score.")
+        "word lands in your row of the board, labeled with its score.")
     by["Advanced Rules"][0]["text"] = (
         "Every player's row of six word slots has one 2x space and one 3x space, marked "
         "\"2x\" and \"3x\". Both always fall in the middle four slots, never on the first "
