@@ -39,6 +39,13 @@ ALLOWED_TAGS = {
     "social deduction", "player elimination", "played in teams", "filler",
     "icebreaker", "creativity", "drawing game", "strategic", "card game",
     "word game", "two player", "memory", "collaborative",
+    # "new" marks a just-launched game in the lobby; it is live on prod (Expired,
+    # Kryptonite, Brain Freeze, Odometer, ...) and is removed again after launch.
+    "new",
+    # "licensed" marks a game used under licence from its creator (Court in Chaos, Intransitive).
+    "licensed",
+    # Every other tag live on production (synced 2026-10-01: any tag prod uses is valid).
+    "push your luck", "trivia", "card shedding", "set collection", "puzzle", "role play", "chance", "nsfw",
 }
 
 # # Players / players: range "3-12", single "2", or lower-bound "1+".

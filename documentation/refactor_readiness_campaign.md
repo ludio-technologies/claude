@@ -79,7 +79,7 @@ If the game is already string-hoisted, keep the tutorial consistent: hoist the m
 | Coalition | `f2d26bc3-0e01-4333-a9a6-a28d9980119b` | ❌ | ❌ | ❌ | convo-group (convert) |  |
 | Coffee Up | `a5eafa62-435b-4f0d-a336-9f3b8a2ce9a0` | ❌ | ❌ | ❌ | partial/legacy |  |
 | Concealment | `8a4d40b0-c44c-4b92-8963-e5f4cf109f74` | ❌ | ❌ | ❌ | convo-group (convert) |  |
-| Contour | `72853e0a-459e-4e45-9952-b52e56851d75` | ❌ | ❌ | ✅ |  |  |
+| Contour | `72853e0a-459e-4e45-9952-b52e56851d75` | ✅ | ✅ | ✅ |  | pushed to prod 2026-09-06; voiceover tutorial → standard 8-card learners group |
 | Cops and Robbers | `3a8cfe13-df7c-4df9-be9e-a1595bbe33c2` | ❌ | ❌ | ✅ |  |  |
 | Court in Chaos | `d5123281-2639-43c6-9c02-aa907eeed825` | ❌ | ❌ | ❌ | partial/legacy |  |
 | Deal or Death | `eec01d9a-eb11-439a-9e97-edc6e890ba0b` | ❌ | ❌ | ❌ | partial/legacy |  |

@@ -1,0 +1,7558 @@
+{
+ "id": "aff31d73-1704-437d-b240-23bcac9a09cd",
+ "createdAt": "2026-09-20T07:46:41.964Z",
+ "updatedAt": "2026-10-02T01:41:40.596Z",
+ "name": "Going Once",
+ "type": "FULL",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/going_once/banner.png",
+ "description": {
+  "summary": "Paint two pictures, then bid on everyone else's in a sealed-bid auction. Your private tips are half true, half lies.",
+  "description_title": "Going Once Overview",
+  "# Players": "3-8",
+  "players": "3-8",
+  "Duration": "8 mins/round"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "allowSpectatorBecomePlayer": true,
+   "allowPlayerBecomeSpectator": true,
+   "useDefaultRoles": true,
+   "roleConfirmation": false,
+   "minPlayers": 3,
+   "maxPlayers": 8,
+   "preferredPlayersQnt": [
+    4,
+    5,
+    6
+   ],
+   "timePerRound": 8,
+   "teams": {
+    "all": {
+     "id": "all",
+     "name": "All",
+     "description": "Everyone paints, everyone bids.",
+     "color": "#C9A227",
+     "roles": [
+      "player"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "player",
+      "name": "Collector",
+      "description": "Paint two pictures, then bid on everyone else's.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "a "
+     },
+     "isDefaultRole": true,
+     "isRequired": false
+    }
+   ],
+   "soundboard": {
+    "default": {
+     "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+     "sold": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
+     "unsold": "https://res.cloudinary.com/liars-club/video/upload/audio/bubbles.mp3",
+     "clap": "https://res.cloudinary.com/liars-club/video/upload/audio/polite_clap.mp3"
+    }
+   },
+   "animations": {
+    "winner": "https://lottie.host/3cba778c-312b-410c-8240-c9fdc0c4f5ef/Iu7CfEX2Va.json"
+   },
+   "images": {
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/going_once/banner.png"
+    },
+    "wallpaper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/going_once/wallpaper.jpg"
+    },
+    "winner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+    }
+   },
+   "strings": {
+    "Default": {
+     "welcomeHeader": "Welcome to Going Once!",
+     "fmtTeachMoment": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play Going Once!",
+     "tutorialModeTitle": "Tutorial mode",
+     "fmtWhoNeedsTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "tut1Header": "Going Once",
+     "tut1Text": "An art auction where the art is <b>terrible</b> and the information is <b>worse</b>. Everyone paints two pictures, then every picture goes under the hammer. Buy low, sell high, and do not trust anyone.",
+     "tut2Header": "Paint",
+     "tut2Text": "You get two titles, about <b>60 seconds</b> each. Only you see your titles - the buyers only see the painting. Draw whatever the title says, as well or as badly as you like.",
+     "tut3Header": "The auction",
+     "tut3Text": "Everyone starts with <b>1000 coins</b>. Lots come up one at a time. Everyone except the artist places a <b>sealed bid</b> (type a number; 0 to pass). The highest bid wins and pays - and the coins go <b>to the artist</b>.",
+     "tut4Header": "Tips",
+     "tut4Text": "Every lot has a <b>secret value</b> between 100 and 900 coins. Before each lot, two players get a private tip - who painted it, what it is worth, or how it ranks. <b>One tip is true and one is a lie</b>, and you are never told which one you got.",
+     "tut5Header": "Winning",
+     "tut5Text": "After every sale the true value is revealed. At the end of the round your <b>net worth</b> is your coins plus the value of everything you bought. Highest net worth wins the round and scores <b>+1</b>. Your coins show as the small score on your camera.",
+     "fmtRoundHeader": "Round ($1)",
+     "roundStartText": "Two paintings each, then the auction. Everyone starts with <b>1000 coins</b>.",
+     "fmtRoundClip": "Going Once round ($1)",
+     "fmtDrawQuestion": "ARTWORK ($1) of 2 - paint: ($2). Only you can see this title.",
+     "artworkSavedHeader": "Artwork saved!",
+     "artworkSavedText": "It goes under the hammer shortly. Hang tight while the others finish.",
+     "auctionHeader": "The auction begins",
+     "fmtAuctionText": "<b>($1) lots</b>, one at a time. Before each lot two players get a private tip - one true, one false. Sealed bids: type a number, 0 to pass. Highest bid wins and pays the artist.",
+     "bidTitle": "Place your bid",
+     "fmtBidQuestion": "Lot ($1) of ($2): ($3). You have ($4) coins. TIP: ($5) - Your bid? Type 0 to pass.",
+     "noTipText": "No inside information on this one, trust your eye.",
+     "yourLotHeader": "Your lot is on the block",
+     "fmtYourLotText": "Lot ($1): <b>($2)</b>. You cannot bid on your own work - whatever it sells for is yours.",
+     "fmtSoldHeader": "SOLD to ($1) for ($2) coins",
+     "unsoldHeader": "No bids - lot withdrawn",
+     "fmtRevealText": "<b>($1)</b> - by <b>($2)</b>. True value: <b>($3) coins</b>. ($4)",
+     "fmtNetLine": "($1) paid ($2) for it: <b>($3)</b>.",
+     "unsoldLine": "Nobody wanted it. The artist keeps a masterpiece nobody understood.",
+     "fmtPlus": "+($1)",
+     "fmtMinus": "-($1)",
+     "fmtResultLine": "<b>($1)</b>: ($2) coins + art worth ($3) = <b>($4)</b><br/>",
+     "fmtRoundWinHeader": "($1) wins the round!",
+     "resultsIntro": "Net worth = coins + the true value of the art you own.<br/>",
+     "secondScoreFormat": "($1) coins",
+     "netWorthFormat": "worth ($1)",
+     "netWorthNote": "Net worth = coins + the true value of the art you own - it's the small number on each camera.",
+     "playAgainTitle": "PLAY AGAIN?",
+     "playAgainQuestion": "Would you like to play another round?",
+     "resetScoresKeepScoresTargets": [
+      "Reset scores",
+      "Keep scores",
+      "I'M SO DONE"
+     ],
+     "keepScoresResetScoresOptions": {
+      "Keep scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Reset scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "blue"
+      },
+      "I'M SO DONE": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "fmtWinnerLine": "($1) ($2)!",
+     "winsWord": "wins",
+     "shareWinWord": "share the win",
+     "bannerImg": "banner",
+     "wallpaperImg": "wallpaper",
+     "drawColors": [
+      "black",
+      "red",
+      "orange",
+      "gold",
+      "green",
+      "aqua",
+      "blue",
+      "purple",
+      "pink",
+      "brown",
+      "grey"
+     ],
+     "fmtLotUrl": "https://res.cloudinary.com/liars-club/image/upload/l_drawings:($1)/c_fit,w_800,h_480/fl_layer_apply,g_center/images/zee_games/going_once/frame.png",
+     "blankCaptureUrl": "https://res.cloudinary.com/liars-club/image/upload/v1789891800/drawings/going_once_blank.png",
+     "valueBank": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700,
+      750,
+      800,
+      850,
+      900
+     ],
+     "kindChoices": [
+      0,
+      1,
+      2
+     ],
+     "dirChoices": [
+      1,
+      -1
+     ],
+     "deltaChoices": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300
+     ],
+     "goingOnceBank": [
+      "a self-portrait, in the dark",
+      "the last thing you ate, as a Renaissance painting",
+      "the Mona Lisa from memory",
+      "a bowl of fruit that has given up",
+      "a horse, drawn with your other hand",
+      "your childhood bedroom, from above",
+      "a sunset, but you have only one color",
+      "a dog wearing a monocle",
+      "the moment the toast falls butter-side down",
+      "a still life of everything in your pockets",
+      "a lighthouse in a thunderstorm",
+      "a very expensive-looking squiggle",
+      "a cat sitting on a priceless vase",
+      "the Eiffel Tower, as a cake",
+      "a portrait of your neighbor, whom you have never met",
+      "your first car, as remembered by the car",
+      "a bouquet of flowers for someone you dislike",
+      "a lion, drawn only in circles",
+      "a cubist sandwich",
+      "a ballet dancer mid-sneeze",
+      "the ocean, at night, with your eyes closed",
+      "a knight who has lost his horse",
+      "an abstract piece titled Monday",
+      "a teapot with a secret",
+      "the view from a submarine window",
+      "a pirate at a job interview",
+      "a swan made entirely of triangles",
+      "the birth of the potato",
+      "a sculpture of a cloud, on a plinth",
+      "a Roman emperor eating cereal",
+      "a portrait of a very tired sun",
+      "your handwriting, framed",
+      "a duck that owns the gallery",
+      "a masterpiece drawn in one continuous line",
+      "an angry teacup",
+      "the moment before a sneeze",
+      "a landscape you have only heard described",
+      "a family portrait of three onions",
+      "a robot learning to paint",
+      "a ship in a bottle in a ship",
+      "a kitten as a Renaissance angel",
+      "a cactus in a formal gown",
+      "a portrait of your phone, sleeping",
+      "your breakfast, in the style of a cave painting",
+      "a dragon knitting a scarf",
+      "a snowman on holiday",
+      "a surrealist alarm clock",
+      "a penguin in a business meeting",
+      "the world's saddest balloon",
+      "an owl judging you",
+      "the invention of the wheel, badly",
+      "a thunderstorm in a teacup",
+      "a dinosaur's wedding photo",
+      "a portrait of your dentist",
+      "a haunted vending machine",
+      "a bicycle made of bananas",
+      "a goldfish dreaming of the sea",
+      "the last slice of pizza, mourned",
+      "a mountain range made of pillows",
+      "a frog on a throne",
+      "an octopus doing eight things at once",
+      "a tree in all four seasons at once",
+      "a mermaid stuck in traffic",
+      "a lamp that thinks it is a lighthouse",
+      "a hedgehog in a hammock",
+      "a spaceship shaped like a shoe",
+      "a still life with an unwelcome guest",
+      "a giraffe attempting to hide",
+      "a bee in a tiny suit of armor",
+      "your umbrella, on its day off",
+      "a bear painting a self-portrait",
+      "a shark at a dinner party",
+      "an award-winning doodle of a spoon",
+      "a rainbow that has run out of colors",
+      "a parrot reciting poetry",
+      "the tallest sandwich in the world",
+      "a cow on a tightrope",
+      "a lonely traffic cone at sunset",
+      "a wizard doing the laundry",
+      "a very grand portrait of a pigeon",
+      "a flamingo in a snowstorm",
+      "a pumpkin's coronation",
+      "a butterfly with stage fright",
+      "a snail late for work",
+      "a castle built by someone in a hurry",
+      "the moon eating a biscuit",
+      "a walrus in a bubble bath",
+      "a rocket powered by tea",
+      "a tiny island with one very tall tree",
+      "a jellyfish at a disco",
+      "an elephant painting a mouse",
+      "a monkey composing a symphony",
+      "a sleeping volcano wearing a nightcap",
+      "a sock that lost its partner",
+      "a chandelier made of spaghetti",
+      "a garden gnome on a quest",
+      "a very serious portrait of a toaster",
+      "a camel at the beach",
+      "a squirrel guarding a treasure chest",
+      "a sailboat in a bathtub",
+      "a goat on a mountaintop, triumphant",
+      "a still life of three socks and a lemon",
+      "a wolf howling at a lamppost",
+      "a ghost trying to hold a paintbrush",
+      "a zebra with the wrong stripes",
+      "a waterfall pouring upwards",
+      "a suitcase full of stars",
+      "a chameleon that cannot decide",
+      "a knight fighting a stapler",
+      "a hamster driving a bus",
+      "a tortoise winning a marathon",
+      "a fox in a very small boat",
+      "a house with too many chimneys",
+      "a starfish making a wish",
+      "a dinosaur at the dentist",
+      "a snowflake under a magnifying glass",
+      "an ant carrying a grand piano",
+      "a swan on rollerskates",
+      "a kettle at the opera",
+      "a lobster playing chess",
+      "a picnic on the moon",
+      "a windmill in a hurricane",
+      "a crocodile knitting",
+      "a pineapple wearing sunglasses",
+      "an iceberg with a face",
+      "a lighthouse keeper's cat",
+      "a duck in the rain, delighted",
+      "a cloud shaped like your worst fear",
+      "a mouse in a suit of armor",
+      "a hot air balloon in a hedge",
+      "a sheep counting people",
+      "a kangaroo at the ballet",
+      "a perfectly ordinary chair, made magnificent",
+      "a cup of tea, from the tea's point of view",
+      "a rhino in a china shop",
+      "a portrait of your handwriting's personality",
+      "a piano falling gracefully",
+      "a badger at a cocktail party",
+      "a toaster in love",
+      "a beaver building a skyscraper",
+      "a peacock hiding its feathers",
+      "a whale in a paddling pool",
+      "a lizard sunbathing on a sandwich",
+      "the wind, if it had a face",
+      "a pear that has seen too much",
+      "a turtle carrying a city",
+      "a raccoon in a tuxedo",
+      "a vase of flowers that is on fire",
+      "an eagle wearing reading glasses",
+      "a snowman in a sauna"
+     ],
+     "artistTips": [
+      "This lot is by ($1)",
+      "($1) painted this one",
+      "The signature on this lot reads ($1)",
+      "Between us, this is one of ($1)'s",
+      "A little bird tells me ($1) made this",
+      "This lot is NOT by ($1)",
+      "($1) has told the auction house this one is theirs",
+      "The brushwork here is unmistakably ($1)",
+      "Whatever you do, do not let ($1) buy their own lot back",
+      "One of the pieces in this round is by ($1), and this is it"
+     ],
+     "artistTipsNeg": [
+      "This lot is NOT by ($1)"
+     ],
+     "valueTips": [
+      "The true value is ($1) coins",
+      "This lot is worth exactly ($1) coins",
+      "Do not pay more than ($1) coins for this",
+      "The appraiser wrote ($1) on the back of this one",
+      "This lot is worth at least ($1) coins",
+      "This lot is worth no more than ($1) coins",
+      "Insurance has this lot down for ($1) coins",
+      "The reserve on this lot is ($1) coins",
+      "Whisper it: ($1) coins",
+      "If you can get this under ($1) coins, you have done well"
+     ],
+     "valueTipsUp": [
+      "Do not pay more than ($1) coins for this",
+      "This lot is worth at least ($1) coins",
+      "If you can get this under ($1) coins, you have done well"
+     ],
+     "valueTipsDown": [
+      "This lot is worth no more than ($1) coins"
+     ],
+     "rankTips": [
+      "This is the most valuable lot of the round",
+      "This is the least valuable lot of the round",
+      "This lot is worth more than the one before it",
+      "This lot is worth less than the one before it",
+      "This is the second most valuable lot of the round",
+      "Nothing left in this round is worth more than this",
+      "Exactly one lot in this round is worth more than this",
+      "This lot is in the top half of the round by value",
+      "This lot is in the bottom half of the round by value",
+      "Everything after this lot is worth less than it"
+     ]
+    }
+   }
+  },
+  "visualSettings": {
+   "backgroundColor": "#FBF3E4",
+   "textColor": "#3B1F2B",
+   "borderColor": "#C9A227"
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "setRole",
+    "payload": {
+     "preset": {
+      "roleId": "player"
+     },
+     "cached": {
+      "playerId": "newPlayer"
+     }
+    }
+   },
+   {
+    "key": "updateScore",
+    "payload": {
+     "computed": {
+      "scores": {
+       "selector": "createList",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "createDict",
+          "params": [
+           {
+            "name": "keys",
+            "type": "preset",
+            "value": [
+             "list",
+             "score"
+            ]
+           },
+           {
+            "name": "values",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "newPlayer"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "currentMinScore"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "secondScore": true,
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players",
+      "format": "secondScoreFormat"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "cached": {
+      "image": "wallpaperImg"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "numLots",
+      "value": {
+       "selector": "multiply",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "numPlayers"
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 2
+        }
+       ]
+      }
+     },
+     {
+      "name": "currentMinScore",
+      "value": 0
+     },
+     {
+      "name": "playAgain",
+      "value": true
+     },
+     {
+      "name": "reset",
+      "value": false
+     },
+     {
+      "name": "roundNumber",
+      "value": 0
+     },
+     {
+      "name": "startCoins",
+      "value": 1000
+     },
+     {
+      "name": "promptPool",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "goingOnceBank"
+        }
+       ]
+      }
+     },
+     {
+      "name": "negArtistTips",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "artistTipsNeg"
+        }
+       ]
+      }
+     },
+     {
+      "name": "upValueTips",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "valueTipsUp"
+        }
+       ]
+      }
+     },
+     {
+      "name": "downValueTips",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "valueTipsDown"
+        }
+       ]
+      }
+     },
+     {
+      "name": "resultsText",
+      "value": ""
+     },
+     {
+      "name": "draw0Urls",
+      "value": {}
+     },
+     {
+      "name": "draw1Urls",
+      "value": {}
+     },
+     {
+      "name": "coins",
+      "value": {}
+     },
+     {
+      "name": "artValue",
+      "value": {}
+     },
+     {
+      "name": "netWorth",
+      "value": {}
+     },
+     {
+      "name": "bids",
+      "value": {}
+     },
+     {
+      "name": "drawQuestions",
+      "value": []
+     },
+     {
+      "name": "drawDurations",
+      "value": []
+     },
+     {
+      "name": "drawActors",
+      "value": []
+     },
+     {
+      "name": "lotPrompts",
+      "value": []
+     },
+     {
+      "name": "lotArtists",
+      "value": []
+     },
+     {
+      "name": "lotIds",
+      "value": []
+     },
+     {
+      "name": "lotUrls",
+      "value": []
+     },
+     {
+      "name": "lotOrder",
+      "value": []
+     },
+     {
+      "name": "orderedValues",
+      "value": []
+     },
+     {
+      "name": "roundWinners",
+      "value": []
+     },
+     {
+      "name": "bidQuestions",
+      "value": []
+     },
+     {
+      "name": "bidActors",
+      "value": []
+     },
+     {
+      "name": "bidDurations",
+      "value": []
+     },
+     {
+      "name": "bidIsArtist",
+      "value": []
+     }
+    ]
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers"
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allPlayers"
+               }
+              },
+              {
+               "name": "index",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "duration": 8
+     },
+     "cached": {
+      "to": "players",
+      "header": "welcomeHeader",
+      "image": "bannerImg"
+     },
+     "computed": {
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtTeachMoment"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createMixVote",
+    "payload": {
+     "preset": {
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResultDelay": 0,
+      "point.allowFewerAnswers": true,
+      "point.terminationCondition": "get_all_votes",
+      "poll.answersQuantity": 1,
+      "oneClick": true,
+      "allowRevoting": true,
+      "poll.terminationCondition": "get_all_votes"
+     },
+     "cached": {
+      "actors": "host",
+      "point.targets": "players",
+      "point.answersQuantity": "numPlayers",
+      "title": "tutorialModeTitle",
+      "poll.targets": "everybodyNobodyTargets",
+      "pollVoteTargetsOptions": "everybodyNobodyOptions"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtWhoNeedsTutorial"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "host.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "voteResult",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "lastActionResult.voteResult"
+        }
+       ]
+      }
+     },
+     {
+      "name": "learners",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "voteResult.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "cached",
+         "value": "voteResult"
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "Everybody!"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": []
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "learners"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "secondScore": true,
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players",
+      "format": "secondScoreFormat"
+     }
+    }
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Tutorial",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 12
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut1Header",
+        "text": "tut1Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 12
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut2Header",
+        "text": "tut2Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut3Header",
+        "text": "tut3Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut4Header",
+        "text": "tut4Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut5Header",
+        "text": "tut5Text"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Vertical layout",
+    "skipCondition": [
+     {
+      "selector": "greaterThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "gameLoopIndex"
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Round setup",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundNumber",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "gameLoopIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "reset",
+        "value": false
+       },
+       {
+        "name": "numLots",
+        "value": {
+         "selector": "multiply",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "numPlayers"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 2
+          }
+         ]
+        }
+       },
+       {
+        "name": "promptPool",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "lessThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "promptPool"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "numLots"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "goingOnceBank"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "promptPool"
+          }
+         ]
+        }
+       },
+       {
+        "name": "resultsText",
+        "value": ""
+       },
+       {
+        "name": "draw0Urls",
+        "value": {}
+       },
+       {
+        "name": "draw1Urls",
+        "value": {}
+       },
+       {
+        "name": "coins",
+        "value": {}
+       },
+       {
+        "name": "artValue",
+        "value": {}
+       },
+       {
+        "name": "netWorth",
+        "value": {}
+       },
+       {
+        "name": "bids",
+        "value": {}
+       },
+       {
+        "name": "drawQuestions",
+        "value": []
+       },
+       {
+        "name": "drawDurations",
+        "value": []
+       },
+       {
+        "name": "drawActors",
+        "value": []
+       },
+       {
+        "name": "lotPrompts",
+        "value": []
+       },
+       {
+        "name": "lotArtists",
+        "value": []
+       },
+       {
+        "name": "lotIds",
+        "value": []
+       },
+       {
+        "name": "lotUrls",
+        "value": []
+       },
+       {
+        "name": "lotOrder",
+        "value": []
+       },
+       {
+        "name": "orderedValues",
+        "value": []
+       },
+       {
+        "name": "roundWinners",
+        "value": []
+       },
+       {
+        "name": "bidQuestions",
+        "value": []
+       },
+       {
+        "name": "bidActors",
+        "value": []
+       },
+       {
+        "name": "bidDurations",
+        "value": []
+       },
+       {
+        "name": "bidIsArtist",
+        "value": []
+       }
+      ]
+     },
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score",
+               "secondScore"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "startCoins"
+                },
+                {
+                 "name": "arg3",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "showScore",
+      "payload": {
+       "preset": {
+        "secondScore": true,
+        "order": "highest"
+       },
+       "cached": {
+        "from": "players",
+        "to": "players",
+        "format": "secondScoreFormat"
+       }
+      }
+     },
+     {
+      "key": "startClip",
+      "payload": {
+       "computed": {
+        "title": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundClip"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 6
+       },
+       "cached": {
+        "to": "players",
+        "text": "roundStartText",
+        "image": "bannerImg"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundHeader"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Prepare artwork 1",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "prepPlayer",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "prepPrompt",
+        "value": {
+         "selector": "randomElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "promptPool"
+          }
+         ]
+        }
+       },
+       {
+        "name": "promptPool",
+        "value": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "promptPool"
+          },
+          {
+           "name": "list2",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "prepPrompt"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "lotPrompts",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "lotPrompts"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "prepPrompt"
+          }
+         ]
+        }
+       },
+       {
+        "name": "lotArtists",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "lotArtists"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "prepPlayer"
+          }
+         ]
+        }
+       },
+       {
+        "name": "drawQuestions",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawQuestions"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "fmtDrawQuestion"
+             },
+             {
+              "name": "arg1",
+              "type": "preset",
+              "value": 1
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "prepPrompt"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "drawDurations",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawDurations"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "computed",
+              "value": {
+               "selector": "contains",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "concat",
+                  "params": [
+                   {
+                    "name": "list1",
+                    "type": "computed",
+                    "value": {
+                     "selector": "allConnectedUsers"
+                    }
+                   },
+                   {
+                    "name": "list2",
+                    "type": "computed",
+                    "value": {
+                     "selector": "allRobotPlayers"
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "element",
+                 "type": "cached",
+                 "value": "prepPlayer"
+                }
+               ]
+              }
+             },
+             {
+              "name": "thenValue",
+              "type": "preset",
+              "value": 60
+             },
+             {
+              "name": "elseValue",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "drawActors",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "prepPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Paint artwork 1",
+    "parallel": {
+     "type": "smart",
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "createDrawing",
+      "payload": {
+       "preset": {
+        "terminationCondition": "get_all",
+        "capture": true,
+        "vertical": false,
+        "private": true,
+        "tools": [
+         "pen",
+         "eraser",
+         "circle",
+         "circleFill",
+         "rect",
+         "rectFill"
+        ],
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.reminder"
+        ]
+       },
+       "cached": {
+        "colors": "drawColors"
+       },
+       "computed": {
+        "actors": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "playList.1": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "question": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawQuestions"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "duration": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawDurations"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "draw0Urls",
+        "value": {
+         "selector": "setCachedObjectFieldValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "draw0Urls"
+          },
+          {
+           "name": "fieldName",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "value",
+              "type": "preset",
+              "value": "url"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "blankCaptureUrl"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "highlightPlayers",
+      "payload": {
+       "preset": {
+        "color": "#2ECC71"
+       },
+       "computed": {
+        "listOfPlayers": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 4
+       },
+       "cached": {
+        "header": "artworkSavedHeader",
+        "text": "artworkSavedText"
+       },
+       "computed": {
+        "to": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "image": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "draw0Urls"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "blankCaptureUrl"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Finish artwork 1",
+    "actions": [
+     {
+      "key": "removeAllHighlights"
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "drawQuestions",
+        "value": []
+       },
+       {
+        "name": "drawDurations",
+        "value": []
+       },
+       {
+        "name": "drawActors",
+        "value": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Prepare artwork 2",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "prepPlayer",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "prepPrompt",
+        "value": {
+         "selector": "randomElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "promptPool"
+          }
+         ]
+        }
+       },
+       {
+        "name": "promptPool",
+        "value": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "promptPool"
+          },
+          {
+           "name": "list2",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "prepPrompt"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "lotPrompts",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "lotPrompts"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "prepPrompt"
+          }
+         ]
+        }
+       },
+       {
+        "name": "lotArtists",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "lotArtists"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "prepPlayer"
+          }
+         ]
+        }
+       },
+       {
+        "name": "drawQuestions",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawQuestions"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "fmtDrawQuestion"
+             },
+             {
+              "name": "arg1",
+              "type": "preset",
+              "value": 2
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "prepPrompt"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "drawDurations",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawDurations"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "computed",
+              "value": {
+               "selector": "contains",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "concat",
+                  "params": [
+                   {
+                    "name": "list1",
+                    "type": "computed",
+                    "value": {
+                     "selector": "allConnectedUsers"
+                    }
+                   },
+                   {
+                    "name": "list2",
+                    "type": "computed",
+                    "value": {
+                     "selector": "allRobotPlayers"
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "element",
+                 "type": "cached",
+                 "value": "prepPlayer"
+                }
+               ]
+              }
+             },
+             {
+              "name": "thenValue",
+              "type": "preset",
+              "value": 60
+             },
+             {
+              "name": "elseValue",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "drawActors",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "prepPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Paint artwork 2",
+    "parallel": {
+     "type": "smart",
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "createDrawing",
+      "payload": {
+       "preset": {
+        "terminationCondition": "get_all",
+        "capture": true,
+        "vertical": false,
+        "private": true,
+        "tools": [
+         "pen",
+         "eraser",
+         "circle",
+         "circleFill",
+         "rect",
+         "rectFill"
+        ],
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.reminder"
+        ]
+       },
+       "cached": {
+        "colors": "drawColors"
+       },
+       "computed": {
+        "actors": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "playList.1": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "question": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawQuestions"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "duration": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawDurations"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "draw1Urls",
+        "value": {
+         "selector": "setCachedObjectFieldValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "draw1Urls"
+          },
+          {
+           "name": "fieldName",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "value",
+              "type": "preset",
+              "value": "url"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "blankCaptureUrl"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "highlightPlayers",
+      "payload": {
+       "preset": {
+        "color": "#2ECC71"
+       },
+       "computed": {
+        "listOfPlayers": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 4
+       },
+       "cached": {
+        "header": "artworkSavedHeader",
+        "text": "artworkSavedText"
+       },
+       "computed": {
+        "to": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "drawActors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "image": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "draw1Urls"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "blankCaptureUrl"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Finish artwork 2",
+    "actions": [
+     {
+      "key": "removeAllHighlights"
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "drawQuestions",
+        "value": []
+       },
+       {
+        "name": "drawDurations",
+        "value": []
+       },
+       {
+        "name": "drawActors",
+        "value": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Build lots",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numLots"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "blArtist",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "lotArtists"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "blSecond",
+        "value": {
+         "selector": "greaterThanOrEqual",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "repeatIndex"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       },
+       {
+        "name": "blRaw",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "blSecond"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "draw1Urls"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "blArtist"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "blankCaptureUrl"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "draw0Urls"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "blArtist"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "blankCaptureUrl"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "blOff",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "substring",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "blRaw"
+                },
+                {
+                 "name": "start",
+                 "type": "preset",
+                 "value": 0
+                },
+                {
+                 "name": "end",
+                 "type": "preset",
+                 "value": 5
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "https"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": 51
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": 50
+          }
+         ]
+        }
+       },
+       {
+        "name": "blPid",
+        "value": {
+         "selector": "substring",
+         "params": [
+          {
+           "name": "text",
+           "type": "cached",
+           "value": "blRaw"
+          },
+          {
+           "name": "start",
+           "type": "computed",
+           "value": {
+            "selector": "add",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "blOff"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 21
+             }
+            ]
+           }
+          },
+          {
+           "name": "end",
+           "type": "computed",
+           "value": {
+            "selector": "subtract",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "stringLength",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "blRaw"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 4
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "lotIds",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "lotIds"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "lotUrls",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "lotUrls"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "fmtLotUrl"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "blPid"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Auction setup",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "lotOrder",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "lotIds"
+          }
+         ]
+        }
+       },
+       {
+        "name": "orderedValues",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "shuffleList",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "valueBank"
+             }
+            ]
+           }
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "numLots"
+          }
+         ]
+        }
+       },
+       {
+        "name": "halfLots",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       },
+       {
+        "name": "valueBankLen",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "valueBank"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 7
+       },
+       "cached": {
+        "to": "players",
+        "header": "auctionHeader",
+        "image": "bannerImg"
+       },
+       "computed": {
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtAuctionText"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "numLots"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   [
+    {
+     "name": "Prepare lot",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "pos",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "loopIndex"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotNo",
+         "value": {
+          "selector": "inc",
+          "params": [
+           {
+            "name": "arg",
+            "type": "cached",
+            "value": "pos"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotId",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "lotOrder"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "pos"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotArtist",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "lotArtists"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "lotId"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotArtistName",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "lotArtist"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotArtistList",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotArtist"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotPrompt",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "lotPrompts"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "lotId"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotUrl",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "lotUrls"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "lotId"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotValue",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "orderedValues"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "pos"
+           }
+          ]
+         }
+        },
+        {
+         "name": "nonArtists",
+         "value": {
+          "selector": "listsSubtract",
+          "params": [
+           {
+            "name": "list1",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "list2",
+            "type": "cached",
+            "value": "lotArtistList"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotBidders",
+         "value": {
+          "selector": "shuffleList",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "nonArtists"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueTo",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "lotBidders.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseTo",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "lotBidders.1"
+           }
+          ]
+         }
+        },
+        {
+         "name": "bids",
+         "value": {}
+        },
+        {
+         "name": "highBid",
+         "value": 0
+        },
+        {
+         "name": "winner",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "lotArtist"
+           }
+          ]
+         }
+        },
+        {
+         "name": "bidQuestions",
+         "value": []
+        },
+        {
+         "name": "bidActors",
+         "value": []
+        },
+        {
+         "name": "bidDurations",
+         "value": []
+        },
+        {
+         "name": "bidIsArtist",
+         "value": []
+        },
+        {
+         "name": "vIdx",
+         "value": {
+          "selector": "indexOf",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "valueBank"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "lotValue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "above",
+         "value": {
+          "selector": "sublist",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "valueBank"
+           },
+           {
+            "name": "start",
+            "type": "computed",
+            "value": {
+             "selector": "inc",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "vIdx"
+              }
+             ]
+            }
+           },
+           {
+            "name": "end",
+            "type": "cached",
+            "value": "valueBankLen"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lotRank",
+         "value": {
+          "selector": "inc",
+          "params": [
+           {
+            "name": "arg",
+            "type": "computed",
+            "value": {
+             "selector": "listLength",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "intersect",
+                "params": [
+                 {
+                  "name": "list1",
+                  "type": "cached",
+                  "value": "orderedValues"
+                 },
+                 {
+                  "name": "list2",
+                  "type": "cached",
+                  "value": "above"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "hasPrev",
+         "value": {
+          "selector": "greaterThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "pos"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 0
+           }
+          ]
+         }
+        },
+        {
+         "name": "prevIdx",
+         "value": {
+          "selector": "maxValue",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "dec",
+                "params": [
+                 {
+                  "name": "arg",
+                  "type": "cached",
+                  "value": "pos"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "prevValue",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "orderedValues"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "prevIdx"
+           }
+          ]
+         }
+        },
+        {
+         "name": "restMax",
+         "value": {
+          "selector": "maxValue",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "sublist",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "orderedValues"
+                 },
+                 {
+                  "name": "start",
+                  "type": "cached",
+                  "value": "lotNo"
+                 },
+                 {
+                  "name": "end",
+                  "type": "cached",
+                  "value": "numLots"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "isTop",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotRank"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        },
+        {
+         "name": "isSecond",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotRank"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 2
+           }
+          ]
+         }
+        },
+        {
+         "name": "isBottom",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotRank"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "numLots"
+           }
+          ]
+         }
+        },
+        {
+         "name": "beatsPrev",
+         "value": {
+          "selector": "greaterThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotValue"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "prevValue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "losesToPrev",
+         "value": {
+          "selector": "lessThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotValue"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "prevValue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "beatsRest",
+         "value": {
+          "selector": "greaterThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotValue"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "restMax"
+           }
+          ]
+         }
+        },
+        {
+         "name": "inTopHalf",
+         "value": {
+          "selector": "lessThanOrEqual",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotRank"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "halfLots"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": []
+        },
+        {
+         "name": "rankFalse",
+         "value": []
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isTop"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.0"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "isTop"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.0"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isBottom"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.1"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "isBottom"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.1"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalAND",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "hasPrev"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "beatsPrev"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.2"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalAND",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "hasPrev"
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "logicalNOT",
+                "params": [
+                 {
+                  "name": "arg",
+                  "type": "cached",
+                  "value": "beatsPrev"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.2"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalAND",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "hasPrev"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "losesToPrev"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.3"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalAND",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "hasPrev"
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "logicalNOT",
+                "params": [
+                 {
+                  "name": "arg",
+                  "type": "cached",
+                  "value": "losesToPrev"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.3"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isSecond"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.4"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "isSecond"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.4"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "beatsRest"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.5"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "beatsRest"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.5"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isSecond"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.6"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "isSecond"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.6"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "inTopHalf"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.7"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "inTopHalf"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.7"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "inTopHalf"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.8"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "inTopHalf"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.8"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankTrue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "beatsRest"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankTrue"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.9"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rankFalse",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "beatsRest"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rankFalse"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "rankTips.9"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueKind",
+         "value": {
+          "selector": "randomElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "kindChoices"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueArtTpl",
+         "value": {
+          "selector": "randomElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "artistTips"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueArtNeg",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "negArtistTips"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "tipTrueArtTpl"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTruePool",
+         "value": {
+          "selector": "listsSubtract",
+          "params": [
+           {
+            "name": "list1",
+            "type": "cached",
+            "value": "nonArtists"
+           },
+           {
+            "name": "list2",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "tipTrueTo"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueArtName",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "tipTrueArtNeg"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNameById",
+             "params": [
+              {
+               "name": "id",
+               "type": "computed",
+               "value": {
+                "selector": "randomElement",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "tipTruePool"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "lotArtistName"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueArtText",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "tipTrueArtTpl"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "tipTrueArtName"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueValTpl",
+         "value": {
+          "selector": "randomElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "valueTips"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueValText",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "tipTrueValTpl"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotValue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueRankText",
+         "value": {
+          "selector": "randomElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "rankTrue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipTrueText",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "tipTrueKind"
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "tipTrueArtText"
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "computed",
+               "value": {
+                "selector": "equals",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "tipTrueKind"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 1
+                 }
+                ]
+               }
+              },
+              {
+               "name": "thenValue",
+               "type": "cached",
+               "value": "tipTrueValText"
+              },
+              {
+               "name": "elseValue",
+               "type": "cached",
+               "value": "tipTrueRankText"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseKind",
+         "value": {
+          "selector": "randomElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "kindChoices"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseArtTpl",
+         "value": {
+          "selector": "randomElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "artistTips"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseArtNeg",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "negArtistTips"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "tipFalseArtTpl"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalsePool",
+         "value": {
+          "selector": "listsSubtract",
+          "params": [
+           {
+            "name": "list1",
+            "type": "cached",
+            "value": "nonArtists"
+           },
+           {
+            "name": "list2",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "tipFalseTo"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseArtName",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "tipFalseArtNeg"
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "lotArtistName"
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNameById",
+             "params": [
+              {
+               "name": "id",
+               "type": "computed",
+               "value": {
+                "selector": "randomElement",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "tipFalsePool"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseArtText",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "tipFalseArtTpl"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "tipFalseArtName"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseValTpl",
+         "value": {
+          "selector": "randomElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "valueTips"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseDir",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "upValueTips"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "tipFalseValTpl"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 1
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "computed",
+               "value": {
+                "selector": "contains",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "downValueTips"
+                 },
+                 {
+                  "name": "element",
+                  "type": "cached",
+                  "value": "tipFalseValTpl"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "thenValue",
+               "type": "preset",
+               "value": -1
+              },
+              {
+               "name": "elseValue",
+               "type": "computed",
+               "value": {
+                "selector": "randomElement",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "dirChoices"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseDelta",
+         "value": {
+          "selector": "randomElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "deltaChoices"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseValue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "tipFalseDir"
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "minValue",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "add",
+                   "params": [
+                    {
+                     "name": "arg1",
+                     "type": "cached",
+                     "value": "lotValue"
+                    },
+                    {
+                     "name": "arg2",
+                     "type": "cached",
+                     "value": "tipFalseDelta"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 1000
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "maxValue",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "subtract",
+                   "params": [
+                    {
+                     "name": "arg1",
+                     "type": "cached",
+                     "value": "lotValue"
+                    },
+                    {
+                     "name": "arg2",
+                     "type": "cached",
+                     "value": "tipFalseDelta"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 50
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseValText",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "tipFalseValTpl"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "tipFalseValue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseRankText",
+         "value": {
+          "selector": "randomElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "rankFalse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tipFalseText",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "tipFalseKind"
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "tipFalseArtText"
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "computed",
+               "value": {
+                "selector": "equals",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "tipFalseKind"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 1
+                 }
+                ]
+               }
+              },
+              {
+               "name": "thenValue",
+               "type": "cached",
+               "value": "tipFalseValText"
+              },
+              {
+               "name": "elseValue",
+               "type": "cached",
+               "value": "tipFalseRankText"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Prepare bids",
+     "repeat": {
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "bp",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "repeatIndex"
+           }
+          ]
+         }
+        },
+        {
+         "name": "bpIsArtist",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "bp"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "lotArtist"
+           }
+          ]
+         }
+        },
+        {
+         "name": "bpCoins",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "coins"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "bp"
+           },
+           {
+            "name": "defaultValue",
+            "type": "cached",
+            "value": "startCoins"
+           }
+          ]
+         }
+        },
+        {
+         "name": "bpTip",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "bp"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "tipTrueTo"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "tipTrueText"
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "computed",
+               "value": {
+                "selector": "equals",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "bp"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "tipFalseTo"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "thenValue",
+               "type": "cached",
+               "value": "tipFalseText"
+              },
+              {
+               "name": "elseValue",
+               "type": "cached",
+               "value": "noTipText"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "bidQuestions",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "bidQuestions"
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "fmtBidQuestion"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "lotNo"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "numLots"
+              },
+              {
+               "name": "arg3",
+               "type": "cached",
+               "value": "lotPrompt"
+              },
+              {
+               "name": "arg4",
+               "type": "cached",
+               "value": "bpCoins"
+              },
+              {
+               "name": "arg5",
+               "type": "cached",
+               "value": "bpTip"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "bidActors",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "bidActors"
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "bp"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "bidDurations",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "bidDurations"
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "computed",
+               "value": {
+                "selector": "contains",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "concat",
+                   "params": [
+                    {
+                     "name": "list1",
+                     "type": "computed",
+                     "value": {
+                      "selector": "allConnectedUsers"
+                     }
+                    },
+                    {
+                     "name": "list2",
+                     "type": "computed",
+                     "value": {
+                      "selector": "allRobotPlayers"
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "element",
+                  "type": "cached",
+                  "value": "bp"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "thenValue",
+               "type": "preset",
+               "value": 20
+              },
+              {
+               "name": "elseValue",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "bidIsArtist",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "bidIsArtist"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "bpIsArtist"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sealed bids",
+     "parallel": {
+      "type": "smart",
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "createInput",
+       "skipCondition": [
+        {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "bidIsArtist"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "number",
+         "terminationCondition": "get_all_values",
+         "scope": "player",
+         "defaultValue": -1,
+         "private": true,
+         "vertical": true,
+         "sounds.waitForSoundEnd": false,
+         "sounds.list": [
+          "soundboard.reminder"
+         ]
+        },
+        "cached": {
+         "title": "bidTitle",
+         "image": "lotUrl"
+        },
+        "computed": {
+         "actors": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "bidActors"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "spaIndex"
+           }
+          ]
+         },
+         "playList.0": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "bidActors"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "spaIndex"
+           }
+          ]
+         },
+         "question": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "bidQuestions"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "spaIndex"
+           }
+          ]
+         },
+         "duration": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "bidDurations"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "spaIndex"
+           }
+          ]
+         }
+        }
+       },
+       "saveValueInCache": [
+        {
+         "name": "bids",
+         "value": {
+          "selector": "setCachedObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "bids"
+           },
+           {
+            "name": "fieldName",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "players"
+              },
+              {
+               "name": "index",
+               "type": "cached",
+               "value": "spaIndex"
+              }
+             ]
+            }
+           },
+           {
+            "name": "value",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "append",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getObjectValues",
+                   "params": [
+                    {
+                     "name": "obj",
+                     "type": "cached",
+                     "value": "lastActionResult"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "element",
+                  "type": "preset",
+                  "value": -1
+                 }
+                ]
+               }
+              },
+              {
+               "name": "index",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "createNotification",
+       "skipCondition": [
+        {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "bidIsArtist"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "duration": 6
+        },
+        "cached": {
+         "header": "yourLotHeader",
+         "image": "lotUrl"
+        },
+        "computed": {
+         "to": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "bidActors"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "spaIndex"
+           }
+          ]
+         },
+         "text": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "fmtYourLotText"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotNo"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "lotPrompt"
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tally bids",
+     "repeat": {
+      "qnt": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "lotBidders"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "tb",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "lotBidders"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "repeatIndex"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tbRaw",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "bids"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "tb"
+           },
+           {
+            "name": "defaultValue",
+            "type": "preset",
+            "value": -1
+           }
+          ]
+         }
+        },
+        {
+         "name": "tbCoins",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "coins"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "tb"
+           },
+           {
+            "name": "defaultValue",
+            "type": "cached",
+            "value": "startCoins"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tbEff",
+         "value": {
+          "selector": "floor",
+          "params": [
+           {
+            "name": "arg",
+            "type": "computed",
+            "value": {
+             "selector": "minValue",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "maxValue",
+                   "params": [
+                    {
+                     "name": "list",
+                     "type": "computed",
+                     "value": {
+                      "selector": "createList",
+                      "params": [
+                       {
+                        "name": "arg1",
+                        "type": "cached",
+                        "value": "tbRaw"
+                       },
+                       {
+                        "name": "arg2",
+                        "type": "preset",
+                        "value": 0
+                       }
+                      ]
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "tbCoins"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "tbNewHigh",
+         "value": {
+          "selector": "greaterThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "tbEff"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "highBid"
+           }
+          ]
+         }
+        },
+        {
+         "name": "winner",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "tbNewHigh"
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "tb"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "winner"
+           }
+          ]
+         }
+        },
+        {
+         "name": "highBid",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "tbNewHigh"
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "tbEff"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "highBid"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Resolve lot",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "sold",
+         "value": {
+          "selector": "greaterThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "highBid"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 0
+           }
+          ]
+         }
+        },
+        {
+         "name": "winnerName",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "winner"
+           }
+          ]
+         }
+        },
+        {
+         "name": "winnerList",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "winner"
+           }
+          ]
+         }
+        },
+        {
+         "name": "winCoins",
+         "value": {
+          "selector": "subtract",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "coins"
+              },
+              {
+               "name": "value",
+               "type": "cached",
+               "value": "winner"
+              },
+              {
+               "name": "defaultValue",
+               "type": "cached",
+               "value": "startCoins"
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "highBid"
+           }
+          ]
+         }
+        },
+        {
+         "name": "artCoins",
+         "value": {
+          "selector": "add",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "coins"
+              },
+              {
+               "name": "value",
+               "type": "cached",
+               "value": "lotArtist"
+              },
+              {
+               "name": "defaultValue",
+               "type": "cached",
+               "value": "startCoins"
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "highBid"
+           }
+          ]
+         }
+        },
+        {
+         "name": "net",
+         "value": {
+          "selector": "subtract",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotValue"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "highBid"
+           }
+          ]
+         }
+        },
+        {
+         "name": "netText",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "lessThan",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "net"
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "fmtMinus"
+              },
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "abs",
+                "params": [
+                 {
+                  "name": "arg",
+                  "type": "cached",
+                  "value": "net"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "fmtPlus"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "net"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "emptyAction",
+       "skipCondition": [
+        {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "sold"
+          }
+         ]
+        }
+       ],
+       "saveValueInCache": [
+        {
+         "name": "coins",
+         "value": {
+          "selector": "setCachedObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "coins"
+           },
+           {
+            "name": "fieldName",
+            "type": "cached",
+            "value": "winner"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "winCoins"
+           }
+          ]
+         }
+        },
+        {
+         "name": "coins",
+         "value": {
+          "selector": "setCachedObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "coins"
+           },
+           {
+            "name": "fieldName",
+            "type": "cached",
+            "value": "lotArtist"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "artCoins"
+           }
+          ]
+         }
+        },
+        {
+         "name": "artValue",
+         "value": {
+          "selector": "setCachedObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "artValue"
+           },
+           {
+            "name": "fieldName",
+            "type": "cached",
+            "value": "winner"
+           },
+           {
+            "name": "value",
+            "type": "computed",
+            "value": {
+             "selector": "add",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "getCachedObjectValue",
+                "params": [
+                 {
+                  "name": "objectName",
+                  "type": "preset",
+                  "value": "artValue"
+                 },
+                 {
+                  "name": "value",
+                  "type": "cached",
+                  "value": "winner"
+                 },
+                 {
+                  "name": "defaultValue",
+                  "type": "preset",
+                  "value": 0
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "lotValue"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "updateScore",
+       "skipCondition": [
+        {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "sold"
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "computed": {
+         "scores": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "createDict",
+             "params": [
+              {
+               "name": "keys",
+               "type": "preset",
+               "value": [
+                "list",
+                "score",
+                "secondScore"
+               ]
+              },
+              {
+               "name": "values",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "winnerList"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "winCoins"
+                 },
+                 {
+                  "name": "arg3",
+                  "type": "preset",
+                  "value": true
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "computed",
+            "value": {
+             "selector": "createDict",
+             "params": [
+              {
+               "name": "keys",
+               "type": "preset",
+               "value": [
+                "list",
+                "score",
+                "secondScore"
+               ]
+              },
+              {
+               "name": "values",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "lotArtistList"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "artCoins"
+                 },
+                 {
+                  "name": "arg3",
+                  "type": "preset",
+                  "value": true
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "createNotification",
+       "payload": {
+        "preset": {
+         "duration": 6,
+         "sounds.waitForSoundEnd": false
+        },
+        "cached": {
+         "to": "players",
+         "playList.0": "players",
+         "image": "lotUrl"
+        },
+        "computed": {
+         "header": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "sold"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "fmtSoldHeader"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "winnerName"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "highBid"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "unsoldHeader"
+           }
+          ]
+         },
+         "text": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "fmtRevealText"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotPrompt"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "lotArtistName"
+           },
+           {
+            "name": "arg3",
+            "type": "cached",
+            "value": "lotValue"
+           },
+           {
+            "name": "arg4",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "cached",
+               "value": "sold"
+              },
+              {
+               "name": "thenValue",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "cached",
+                  "value": "fmtNetLine"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "winnerName"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "highBid"
+                 },
+                 {
+                  "name": "arg3",
+                  "type": "cached",
+                  "value": "netText"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "elseValue",
+               "type": "cached",
+               "value": "unsoldLine"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "sounds.list": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "sold"
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": [
+             "soundboard.sold"
+            ]
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": [
+             "soundboard.unsold"
+            ]
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "animateBox",
+       "skipCondition": [
+        {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "sold"
+          }
+         ]
+        },
+        {
+         "selector": "lessThanOrEqual",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "net"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "animation": "winner"
+        },
+        "cached": {
+         "userIds": "winnerList"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Next lot?",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "isActionLoop",
+         "value": {
+          "selector": "lessThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lotNo"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "numLots"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   {
+    "name": "Net worth",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "rp",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "rpName",
+        "value": {
+         "selector": "getPlayerNameById",
+         "params": [
+          {
+           "name": "id",
+           "type": "cached",
+           "value": "rp"
+          }
+         ]
+        }
+       },
+       {
+        "name": "rpCoins",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "coins"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "rp"
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "startCoins"
+          }
+         ]
+        }
+       },
+       {
+        "name": "rpArt",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "artValue"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "rp"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "rpNet",
+        "value": {
+         "selector": "add",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "rpCoins"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "rpArt"
+          }
+         ]
+        }
+       },
+       {
+        "name": "netWorth",
+        "value": {
+         "selector": "setCachedObjectFieldValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "netWorth"
+          },
+          {
+           "name": "fieldName",
+           "type": "cached",
+           "value": "rp"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "rpNet"
+          }
+         ]
+        }
+       },
+       {
+        "name": "resultsText",
+        "value": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "($1)($2)"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "resultsText"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "fmtResultLine"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "rpName"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "rpCoins"
+             },
+             {
+              "name": "arg3",
+              "type": "cached",
+              "value": "rpArt"
+             },
+             {
+              "name": "arg4",
+              "type": "cached",
+              "value": "rpNet"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score",
+               "secondScore"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "createList",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "rp"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "rpNet"
+                },
+                {
+                 "name": "arg3",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Best net worth",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "maxNet",
+        "value": {
+         "selector": "maxValue",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "getObjectValues",
+            "params": [
+             {
+              "name": "obj",
+              "type": "cached",
+              "value": "netWorth"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "roundWinners",
+        "value": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Round winners",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "rw",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "rwNet",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "netWorth"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "rw"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "roundWinners",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "rwNet"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "maxNet"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "roundWinners"
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "rw"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "roundWinners"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Round results",
+    "actions": [
+     {
+      "key": "showScore",
+      "payload": {
+       "preset": {
+        "secondScore": true,
+        "order": "highest"
+       },
+       "cached": {
+        "from": "players",
+        "to": "players",
+        "format": "netWorthFormat"
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "roundWinners"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 1
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "animateBox",
+      "payload": {
+       "preset": {
+        "animation": "winner",
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.clap"
+        ]
+       },
+       "cached": {
+        "userIds": "roundWinners",
+        "playList.0": "players"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 6
+       },
+       "cached": {
+        "to": "players",
+        "image": "bannerImg",
+        "text": "netWorthNote"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundWinHeader"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "roundWinners"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Round end",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "currentMinScore",
+        "value": {
+         "selector": "getMinCurrentScore"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "End game?",
+    "checkWinCondition": true,
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "duration": 120,
+        "allowRevoting": true
+       },
+       "cached": {
+        "actors": "host",
+        "title": "playAgainTitle",
+        "question": "playAgainQuestion",
+        "targets": "resetScoresKeepScoresTargets",
+        "pollVoteTargetsOptions": "keepScoresResetScoresOptions"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "computed",
+           "value": {
+            "selector": "isTargetGotMajority",
+            "params": [
+             {
+              "name": "voteResult",
+              "type": "cached",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "target",
+              "type": "preset",
+              "value": "I'M SO DONE"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "reset",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "Reset scores"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reset scores",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "reset"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 0
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "End clip",
+    "actions": [
+     {
+      "key": "endClip"
+     }
+    ]
+   },
+   {
+    "name": "Change players",
+    "turnPlayersToSpectators": true,
+    "turnSpectatorsToPlayers": true,
+    "actions": []
+   }
+  ],
+  "playersWinCondition": {
+   "gameOverCondition": {
+    "selector": "logicalNOT",
+    "params": [
+     {
+      "name": "arg",
+      "type": "cached",
+      "value": "playAgain"
+     }
+    ]
+   },
+   "winners": {
+    "selector": "getPlayerNamesByIds",
+    "params": [
+     {
+      "name": "ids",
+      "type": "computed",
+      "value": {
+       "selector": "getPlayersWithMaxScore"
+      }
+     }
+    ]
+   }
+  },
+  "winnersInfo": {
+   "userIds": {
+    "selector": "getPlayersWithMaxScore",
+    "params": []
+   }
+  },
+  "postGameActions": [
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "image": "winner",
+      "duration": 10
+     },
+     "cached": {
+      "to": "players"
+     },
+     "computed": {
+      "header": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtWinnerLine"
+        },
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "winner"
+        },
+        {
+         "name": "arg2",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getPlayersWithMaxScore"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "winsWord"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "shareWinWord"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "endClip"
+   }
+  ]
+ },
+ "settings": [],
+ "tags": [
+  "drawing game",
+  "creativity"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Paint",
+     "text": "Everyone paints two artworks, about 60 seconds each, from a title only the artist can see. Every artwork becomes a lot in the auction."
+    },
+    {
+     "title": "Coins and values",
+     "text": "Everyone starts the round with 1000 coins. Every lot has a secret value between 100 and 900 coins, different for every lot, that is revealed only after it is sold."
+    },
+    {
+     "title": "The auction",
+     "text": "Lots come up one at a time in a random order. Everyone except the artist places a sealed bid: type a number, or 0 to pass. You cannot bid more than you have. The highest bid wins and pays, and the coins go to the artist. Ties are broken at random. A lot nobody bids on is withdrawn."
+    },
+    {
+     "title": "Tips",
+     "text": "Before each lot, two players (never the artist) receive a private tip: who painted it, what it is worth, or how it ranks against the other lots of the round. One tip is true and the other is false, and you are never told which kind you received."
+    },
+    {
+     "title": "Scoring",
+     "text": "After every sale the true value is revealed with the buyer's profit or loss. At the end of the round your net worth is your coins plus the true value of every lot you bought. The highest net worth wins the round and scores 1 point; ties all score. Coins are shown as the small score on each camera. After every round the host chooses to play on, reset the scores, or end the game."
+    }
+   ]
+  },
+  {
+   "name": "Win Conditions",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Most rounds won",
+     "text": "When the host ends the game, the player with the most round wins takes it. Ties share the win."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "2f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "4f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 0,
+   "autoGame": false
+  },
+  "setupSettings": {
+   "roles": [
+    [
+     {
+      "id": "red_player",
+      "name": "red player",
+      "description": "",
+      "avatar": "",
+      "team": "red",
+      "prefix": "a "
+     },
+     1
+    ],
+    [
+     {
+      "id": "red_codemaster",
+      "name": "red codemaster",
+      "description": "",
+      "avatar": "",
+      "team": "red",
+      "prefix": "a "
+     },
+     1
+    ],
+    [
+     {
+      "id": "blue_player",
+      "name": "blue player",
+      "description": "",
+      "avatar": "",
+      "team": "blue",
+      "prefix": "a "
+     },
+     1
+    ],
+    [
+     {
+      "id": "blue_codemaster",
+      "name": "blue codemaster",
+      "description": "",
+      "avatar": "",
+      "team": "blue",
+      "prefix": "a "
+     },
+     1
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

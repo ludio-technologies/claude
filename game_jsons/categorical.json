@@ -565,7 +565,7 @@
     "strings": {
       "Default": {
         "welcomeToCategorical": "Welcome to Categorical!",
-        "tutorialMode": "Tutorial Mode",
+        "tutorialMode": "Tutorial mode",
         "pickOneCategory": "Pick one category",
         "submitYourAnswer": "Submit your answer",
         "clickADeckTo": "Click a deck to modify its score, or click the top-left deck to finalize the scores.",
@@ -687,7 +687,43 @@
         "categoricalRound": "Categorical, Round ($1)",
         "fmtLine2": "<b>($1)</b>!",
         "bannerImg": "banner",
-        "bgImg": "background"
+        "bgImg": "background",
+        "everybodyNobodyTargets": [
+          "Everybody!",
+          "Nobody!"
+        ],
+        "everybodyNobodyOptions": {
+          "Everybody!": {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+            "backgroundColor": "#D3D3D3",
+            "boxIconColor": "#D3D3D3",
+            "textColor": "black",
+            "widgetIconColor": "green"
+          },
+          "Nobody!": {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+            "backgroundColor": "#D3D3D3",
+            "boxIconColor": "#D3D3D3",
+            "textColor": "black",
+            "widgetIconColor": "red"
+          }
+        },
+        "whoNeedsTheTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+        "tutScore10Img": "tut_score10",
+        "tutScore20Img": "tut_score20",
+        "winnerImg": "winner",
+        "categorical16": "Categorical (1/6)",
+        "categoricalIsATeam": "<b>Categorical</b> is a team word race. Every round gets one letter and five categories, and your team has to come up with something in each category that starts with that letter.",
+        "teams26": "Teams (2/6)",
+        "youReSplitInto": "You're split into up to six <b>colored teams</b> - the color around your video is your team. Bigger teams get a breakout room to talk in, and everyone on a team shares its answers and its score.",
+        "theClock36": "The clock (3/6)",
+        "eachTeamHasOne": "Each team has one <b>time bank</b> of 100 seconds for the whole round. Pick a category, type an answer that starts with the letter, and repeat. You get up to ten submissions, so you can replace an answer you don't love.",
+        "theBoard46": "The board (4/6)",
+        "whenTheClocksRun": "When the clocks run out, every team's answers go up on the <b>board</b>: one row per category, one column per team, with the score written under each answer. Every answer starts at 10 points.",
+        "scoring56": "Scoring (5/6)",
+        "theHostClicksAn": "The <b>host</b> clicks an answer and picks its new score: 0 if it misses the category, half if another team wrote the same thing, and 10 points per word starting with the letter - Trinidad and Tobago on a T is worth 20.",
+        "winning66": "Winning (6/6)",
+        "whenTheHostClicks": "When the host clicks the top-left deck, the round's points go to every player on each team. Then the host chooses: same teams and keep scores, new teams and reset scores, or call it a night. <b>Most points wins</b>."
       }
     },
     "images": {
@@ -765,6 +801,12 @@
       },
       "transparent": {
         "url": "https://res.cloudinary.com/liars-club/image/upload/transparent_sbx4wv.png"
+      },
+      "tut_score10": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/categorical/10.png"
+      },
+      "tut_score20": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/categorical/20.png"
       }
     },
     "animations": {
@@ -1441,39 +1483,29 @@
       }
     },
     {
-      "key": "createVote",
+      "key": "createMixVote",
       "payload": {
         "preset": {
-          "type": "target_poll",
           "terminationCondition": "get_all_votes",
           "showResultInRealTime": true,
-          "showResultDuration": 1,
-          "showResult": true,
-          "allowRevoting": false,
-          "targets": [
-            "Yes Please!",
-            "No Thanks"
-          ],
-          "pollVoteTargetsOptions": {
-            "Yes Please!": {
-              "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
-              "backgroundColor": "#D3D3D3",
-              "boxIconColor": "#D3D3D3",
-              "textColor": "black",
-              "widgetIconColor": "green"
-            },
-            "No Thanks": {
-              "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
-              "backgroundColor": "#D3D3D3",
-              "boxIconColor": "#D3D3D3",
-              "textColor": "black",
-              "widgetIconColor": "red"
-            }
-          }
+          "showResultDuration": 2,
+          "showResultDelay": 0,
+          "point.allowFewerAnswers": true,
+          "point.terminationCondition": "get_all_votes",
+          "poll.answersQuantity": 1,
+          "oneClick": true,
+          "allowRevoting": true,
+          "poll.terminationCondition": "get_all_votes",
+          "backgroundColor": "#ADD8E6",
+          "borderColor": "black"
         },
         "cached": {
           "actors": "host",
-          "title": "tutorialMode"
+          "point.targets": "players",
+          "point.answersQuantity": "numPlayers",
+          "title": "tutorialMode",
+          "poll.targets": "everybodyNobodyTargets",
+          "pollVoteTargetsOptions": "everybodyNobodyOptions"
         },
         "computed": {
           "question": {
@@ -1482,27 +1514,18 @@
               {
                 "name": "format",
                 "type": "cached",
-                "value": "doYouWantLudio"
+                "value": "whoNeedsTheTutorial"
               },
               {
                 "name": "arg1",
                 "type": "computed",
                 "value": {
-                  "selector": "listToString",
+                  "selector": "getPlayerNameById",
                   "params": [
                     {
-                      "name": "list",
-                      "type": "computed",
-                      "value": {
-                        "selector": "getPlayerNamesByIds",
-                        "params": [
-                          {
-                            "name": "ids",
-                            "type": "cached",
-                            "value": "host"
-                          }
-                        ]
-                      }
+                      "name": "id",
+                      "type": "cached",
+                      "value": "host.0"
                     }
                   ]
                 }
@@ -1513,19 +1536,111 @@
       },
       "saveValueInCache": [
         {
-          "name": "tutorial",
+          "name": "voteResult",
           "value": {
-            "selector": "isTargetGotMajority",
+            "selector": "getCachedValue",
             "params": [
               {
-                "name": "voteResult",
-                "type": "cached",
-                "value": "lastActionResult"
+                "name": "name",
+                "type": "preset",
+                "value": "lastActionResult.voteResult"
+              }
+            ]
+          }
+        },
+        {
+          "name": "learners",
+          "value": {
+            "selector": "ifElse",
+            "params": [
+              {
+                "name": "condition",
+                "type": "computed",
+                "value": {
+                  "selector": "contains",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "players"
+                    },
+                    {
+                      "name": "element",
+                      "type": "cached",
+                      "value": "voteResult.0"
+                    }
+                  ]
+                }
               },
               {
-                "name": "target",
+                "name": "thenValue",
+                "type": "cached",
+                "value": "voteResult"
+              },
+              {
+                "name": "elseValue",
+                "type": "computed",
+                "value": {
+                  "selector": "ifElse",
+                  "params": [
+                    {
+                      "name": "condition",
+                      "type": "computed",
+                      "value": {
+                        "selector": "contains",
+                        "params": [
+                          {
+                            "name": "list",
+                            "type": "cached",
+                            "value": "voteResult"
+                          },
+                          {
+                            "name": "element",
+                            "type": "preset",
+                            "value": "Everybody!"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "thenValue",
+                      "type": "cached",
+                      "value": "players"
+                    },
+                    {
+                      "name": "elseValue",
+                      "type": "preset",
+                      "value": []
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "tutorial",
+          "value": {
+            "selector": "greaterThan",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                  "selector": "listLength",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "learners"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "arg2",
                 "type": "preset",
-                "value": "Yes Please!"
+                "value": 0
               }
             ]
           }
@@ -1964,6 +2079,134 @@
               }
             }
           }
+        }
+      ]
+    },
+    {
+      "name": "Tutorial",
+      "skipCondition": [
+        {
+          "selector": "logicalNOT",
+          "params": [
+            {
+              "name": "arg",
+              "type": "cached",
+              "value": "tutorial"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "duration": 13,
+              "backgroundColor": "#ADD8E6",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners",
+              "header": "categorical16",
+              "text": "categoricalIsATeam",
+              "image": "bannerImg"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "duration": 14,
+              "backgroundColor": "#ADD8E6",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners",
+              "header": "teams26",
+              "text": "youReSplitInto",
+              "image": "bgImg"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "duration": 15,
+              "backgroundColor": "#ADD8E6",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners",
+              "header": "theClock36",
+              "text": "eachTeamHasOne",
+              "image": "bannerImg"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "duration": 14,
+              "backgroundColor": "#ADD8E6",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners",
+              "header": "theBoard46",
+              "text": "whenTheClocksRun",
+              "image": "tutScore10Img"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "duration": 15,
+              "backgroundColor": "#ADD8E6",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners",
+              "header": "scoring56",
+              "text": "theHostClicksAn",
+              "image": "tutScore20Img"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "duration": 14,
+              "backgroundColor": "#ADD8E6",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners",
+              "header": "winning66",
+              "text": "whenTheHostClicks",
+              "image": "winnerImg"
+            }
+          }
+        },
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "tutorial",
+              "value": false
+            }
+          ]
         }
       ]
     },

@@ -1,0 +1,7416 @@
+{
+ "id": "81f316ae-af8d-4ceb-9849-2dcb4aa7de85",
+ "createdAt": "2026-09-20T07:02:14.663Z",
+ "updatedAt": "2026-10-01T02:21:23.477Z",
+ "name": "Water Fight",
+ "type": "FULL",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/banner.png",
+ "description": {
+  "summary": "Summer camp, secret roles, one shootout. Roles get scrambled between neighbors, everyone talks for three minutes, then everyone fires at once. Keep the Counsellor dry - or soak them.",
+  "description_title": "Water Fight Overview",
+  "# Players": "5-10",
+  "players": "5-10",
+  "Duration": "5 mins/round"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "roleConfirmation": false,
+   "useDefaultRoles": true,
+   "allowPlayerBecomeSpectator": true,
+   "allowSpectatorBecomePlayer": true,
+   "minPlayers": 5,
+   "maxPlayers": 10,
+   "preferredPlayersQnt": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "minExtraRoles": 0,
+   "maxExtraRoles": 0,
+   "timePerRound": 5,
+   "teams": {
+    "camp": {
+     "id": "camp",
+     "name": "Camp staff",
+     "description": "Keep the Counsellor dry!",
+     "color": "#4EC1D0",
+     "roles": [
+      "counsellor",
+      "lifeguard"
+     ]
+    },
+    "pranksters": {
+     "id": "pranksters",
+     "name": "Pranksters",
+     "description": "Soak the Counsellor!",
+     "color": "#D83232",
+     "roles": [
+      "prankster"
+     ]
+    },
+    "bystanders": {
+     "id": "bystanders",
+     "name": "Bystanders",
+     "description": "Everyone with their own agenda.",
+     "color": "#9AA5B1",
+     "roles": [
+      "camper",
+      "wet_blanket"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "camper",
+      "name": "Camper",
+      "description": "Unarmed. You win a point if you stay dry.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/camper.png",
+      "team": "bystanders",
+      "prefix": "a "
+     },
+     "isDefaultRole": true,
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "counsellor",
+      "name": "Counsellor",
+      "description": "The camp VIP. Armed. You and the Lifeguards win if you stay dry.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/counsellor.png",
+      "team": "camp",
+      "prefix": "the "
+     },
+     "isDefaultRole": false,
+     "isRequired": true
+    },
+    {
+     "roleInfo": {
+      "id": "lifeguard",
+      "name": "Lifeguard",
+      "description": "Armed, and your shots land first. You win if the Counsellor stays dry.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/lifeguard.png",
+      "team": "camp",
+      "prefix": "a "
+     },
+     "isDefaultRole": false,
+     "isRequired": true
+    },
+    {
+     "roleInfo": {
+      "id": "prankster",
+      "name": "Prankster",
+      "description": "Armed. You win if the Counsellor gets soaked.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/prankster.png",
+      "team": "pranksters",
+      "prefix": "a "
+     },
+     "isDefaultRole": false,
+     "isRequired": true
+    },
+    {
+     "roleInfo": {
+      "id": "wet_blanket",
+      "name": "Wet Blanket",
+      "description": "Unarmed decoy. If anyone soaks you, you win alone.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/wet_blanket.png",
+      "team": "bystanders",
+      "prefix": "the "
+     },
+     "isDefaultRole": false,
+     "isRequired": false
+    }
+   ],
+   "rolesPreset": {
+    "five": {
+     "qnt": 5,
+     "presets": [
+      {
+       "counsellor": 1
+      },
+      {
+       "lifeguard": 1
+      },
+      {
+       "prankster": 1
+      },
+      {
+       "camper": 1
+      },
+      {
+       "wet_blanket": 1
+      }
+     ]
+    },
+    "six": {
+     "qnt": 6,
+     "presets": [
+      {
+       "counsellor": 1
+      },
+      {
+       "lifeguard": 1
+      },
+      {
+       "prankster": 2
+      },
+      {
+       "camper": 1
+      },
+      {
+       "wet_blanket": 1
+      }
+     ]
+    },
+    "seven": {
+     "qnt": 7,
+     "presets": [
+      {
+       "counsellor": 1
+      },
+      {
+       "lifeguard": 2
+      },
+      {
+       "prankster": 2
+      },
+      {
+       "camper": 1
+      },
+      {
+       "wet_blanket": 1
+      }
+     ]
+    },
+    "eight": {
+     "qnt": 8,
+     "presets": [
+      {
+       "counsellor": 1
+      },
+      {
+       "lifeguard": 2
+      },
+      {
+       "prankster": 2
+      },
+      {
+       "camper": 2
+      },
+      {
+       "wet_blanket": 1
+      }
+     ]
+    },
+    "nine": {
+     "qnt": 9,
+     "presets": [
+      {
+       "counsellor": 1
+      },
+      {
+       "lifeguard": 3
+      },
+      {
+       "prankster": 3
+      },
+      {
+       "camper": 1
+      },
+      {
+       "wet_blanket": 1
+      }
+     ]
+    },
+    "ten": {
+     "qnt": 10,
+     "presets": [
+      {
+       "counsellor": 1
+      },
+      {
+       "lifeguard": 3
+      },
+      {
+       "prankster": 3
+      },
+      {
+       "camper": 2
+      },
+      {
+       "wet_blanket": 1
+      }
+     ]
+    }
+   },
+   "images": {
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/banner.png"
+    },
+    "wallpaper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/wallpaper.png"
+    },
+    "squirt": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/squirt.png"
+    },
+    "counsellor": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/counsellor.png"
+    },
+    "lifeguard": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/lifeguard.png"
+    },
+    "prankster": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/prankster.png"
+    },
+    "camper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/camper.png"
+    },
+    "wet_blanket": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/wet_blanket.png"
+    },
+    "winner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+    }
+   },
+   "strings": {
+    "Default": {
+     "bannerImg": "banner",
+     "wallpaperImg": "wallpaper",
+     "squirtImg": "squirt",
+     "roleNames": {
+      "counsellor": "Counsellor",
+      "lifeguard": "Lifeguard",
+      "prankster": "Prankster",
+      "camper": "Camper",
+      "wet_blanket": "Wet Blanket"
+     },
+     "roleBlurbs": {
+      "counsellor": "the camp VIP. Armed. You win if you stay dry.",
+      "lifeguard": "armed, and your shots land first. You win if the Counsellor stays dry.",
+      "prankster": "armed. You win if the Counsellor gets soaked.",
+      "camper": "unarmed. You just want to stay dry.",
+      "wet_blanket": "unarmed. You WANT to get soaked - if anyone hits you, you win alone."
+     },
+     "roleImgs": {
+      "counsellor": "counsellor",
+      "lifeguard": "lifeguard",
+      "prankster": "prankster",
+      "camper": "camper",
+      "wet_blanket": "wet_blanket"
+     },
+     "nobodyWord": "nobody",
+     "welcomeHeader": "Welcome to Water Fight!",
+     "welcomeText": "<b>($1)</b> - in a moment, choose which players would like Ludio to teach them how to play this game!",
+     "tutorialTitle": "Tutorial mode",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "whoNeedsTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "tut1Header": "How to play: Water Fight",
+     "tut1Text": "Summer camp, water guns, one round of chaos. Everyone gets a secret role: the <b>Counsellor</b> (the camp VIP) and the <b>Lifeguards</b> want the Counsellor to stay dry; the <b>Pranksters</b> want to soak the Counsellor. <b>Campers</b> just want to stay dry. The one <b>Wet Blanket</b> wants to get soaked - by anyone.",
+     "tut2Header": "The scramble",
+     "tut2Text": "Roles get mixed up on purpose. You see your card, then <b>pass it to the player on your left</b> and look at the one you receive. Then a few players <b>shuffle their card with both neighbors</b> and draw again - some cards get shuffled twice. Remember everything you saw: it is stale, but it is evidence.",
+     "tut3Header": "3 minutes of talk",
+     "tut3Text": "Talk it out on voice. Use the board to <b>claim</b> a role (Counsellor, Lifeguard, Camper or No comment) - you can change your claim at any time, and you can lie. Who saw what during the scramble? If too many people claim the same role, someone is fibbing.",
+     "tut4Header": "3... 2... 1... SQUIRT!",
+     "tut4Text": "Time's up: everyone secretly picks one player to shoot. Campers and the Wet Blanket are unarmed - their shots do nothing. <b>Lifeguards' shots land first</b>: a Prankster soaked by a Lifeguard never gets to fire. Then the surviving Pranksters and the Counsellor fire.",
+     "tut5Header": "Who wins?",
+     "tut5Text": "Wet Blanket soaked by anyone: <b>Wet Blanket +2, nobody else scores</b>. Otherwise: Counsellor soaked - <b>every Prankster +2</b>; Counsellor dry - <b>Counsellor and Lifeguards +2</b>. Every Camper who stayed dry <b>+1</b>. Roles are revealed at the end of every round.",
+     "tut6Header": "Rounds",
+     "tut6Text": "Each round is a fresh deal and a fresh scramble. Every 3 rounds the host decides whether to keep going; the highest total wins. Rounds are short - play lots.",
+     "clipTitle": "Water Fight",
+     "dealHeader": "Your first card",
+     "dealText": "You were dealt: <b>($1)</b> - ($2)<br/><br/>Memorize it. In a moment you pass this card to <b>($3)</b>.",
+     "passHeader": "Pass to the left!",
+     "passText": "<b>($1)</b> passed you their card. You now hold: <b>($2)</b> - ($3)<br/><br/>(Your first card went to <b>($4)</b>.)",
+     "shuffleHeader": "Shuffle with your neighbors",
+     "shuffleText": "Your card was shuffled together with <b>($1)</b> and dealt back out. You drew: <b>($2)</b> - ($3)",
+     "finalHeader": "Cards are set",
+     "finalText": "The scramble is over - the role on your camera is the one you hold. Talk starts now: work out who is who, and remember what you saw.",
+     "talkTitle": "Camp talk - 3 minutes",
+     "talkQuestion": "Talk it out! Click a role to CLAIM it - you may lie and change your claim. Nobody can prove a role.",
+     "claimTargets": [
+      "Counsellor",
+      "Lifeguard",
+      "Camper",
+      "No comment"
+     ],
+     "claimOptions": {
+      "Counsellor": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/counsellor.png",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "gold"
+      },
+      "Lifeguard": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/lifeguard.png",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      },
+      "Camper": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/water_fight/camper.png",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "No comment": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "grey"
+      }
+     },
+     "talkIndicator": "\ud83d\udca6",
+     "countdownHeader": "3... 2... 1...",
+     "countdownText": "Time's up! Pick your target. Lifeguards fire first.",
+     "shotTitle": "SQUIRT!",
+     "shotQuestion": "Point your water gun at one other player. Everyone shoots at once.",
+     "splashHeader": "The shootout",
+     "splashText": "Lifeguards fired first and soaked: <b>($1)</b>.<br/>Pranksters taken out before they could fire: <b>($2)</b>.<br/>Then everyone still armed fired. Soaked in total: <b>($3)</b>.",
+     "wetWinHeader": "The Wet Blanket wins!",
+     "wetWinText": "<b>($1)</b> was the Wet Blanket and got soaked - exactly what they wanted.<br/>Wet Blanket +2. Nobody else scores this round.",
+     "redWinHeader": "The Counsellor is soaked!",
+     "redWinText": "<b>($1)</b> was the Counsellor and took a hit. The Pranksters (<b>($2)</b>) win the round: +2 each.",
+     "blueWinHeader": "The Counsellor stayed dry!",
+     "blueWinText": "<b>($1)</b> was the Counsellor and never got hit. The Counsellor and the Lifeguards (<b>($2)</b>) win the round: +2 each.",
+     "campersText": "<br/>Dry Campers (<b>($1)</b>): +1 each.",
+     "playAgainTitle": "PLAY AGAIN?",
+     "wouldYouLikeTo": "Would you like to play 3 more rounds?",
+     "resetScoresKeepScoresTargets": [
+      "Reset scores",
+      "Keep scores",
+      "I'M SO DONE"
+     ],
+     "keepScoresResetScoresOptions": {
+      "Keep scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Reset scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "blue"
+      },
+      "I'M SO DONE": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "winnerHeaderFmt": "($1) ($2)!",
+     "winsWord": "wins",
+     "shareWinWord": "share the win"
+    }
+   },
+   "animations": {
+    "winner": "https://lottie.host/3cba778c-312b-410c-8240-c9fdc0c4f5ef/Iu7CfEX2Va.json"
+   },
+   "soundboard": {
+    "default": {
+     "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+     "success": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
+     "failure": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/failure.mp3",
+     "reveal": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/evil_reveal.mp3",
+     "secret": "https://res.cloudinary.com/liars-club/video/upload/audio/forsee.mp3",
+     "clap": "https://res.cloudinary.com/liars-club/video/upload/audio/polite_clap.mp3"
+    }
+   }
+  },
+  "visualSettings": {
+   "isCardAnimationsOff": true,
+   "backgroundColor": "#E6F5FF",
+   "textColor": "#0B3D5C",
+   "borderColor": "#FFB300"
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "ANNULUS"
+     }
+    }
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "setRole",
+    "payload": {
+     "preset": {
+      "roleId": "camper"
+     },
+     "computed": {
+      "playerId": {
+       "selector": "createList",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "newPlayer"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "updateScore",
+    "payload": {
+     "computed": {
+      "scores": {
+       "selector": "createList",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "createDict",
+          "params": [
+           {
+            "name": "keys",
+            "type": "preset",
+            "value": [
+             "list",
+             "score"
+            ]
+           },
+           {
+            "name": "values",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "newPlayer"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "currentMinScore"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "ANNULUS"
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "cached": {
+      "image": "wallpaperImg"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "currentMinScore",
+      "value": 0
+     },
+     {
+      "name": "playAgain",
+      "value": true
+     },
+     {
+      "name": "reset",
+      "value": false
+     },
+     {
+      "name": "roleTable",
+      "value": {
+       "3": [
+        "counsellor",
+        "lifeguard",
+        "prankster"
+       ],
+       "4": [
+        "counsellor",
+        "lifeguard",
+        "prankster",
+        "wet_blanket"
+       ],
+       "5": [
+        "counsellor",
+        "lifeguard",
+        "prankster",
+        "wet_blanket",
+        "camper"
+       ],
+       "6": [
+        "counsellor",
+        "lifeguard",
+        "prankster",
+        "prankster",
+        "wet_blanket",
+        "camper"
+       ],
+       "7": [
+        "counsellor",
+        "lifeguard",
+        "lifeguard",
+        "prankster",
+        "prankster",
+        "wet_blanket",
+        "camper"
+       ],
+       "8": [
+        "counsellor",
+        "lifeguard",
+        "lifeguard",
+        "prankster",
+        "prankster",
+        "wet_blanket",
+        "camper",
+        "camper"
+       ],
+       "9": [
+        "counsellor",
+        "lifeguard",
+        "lifeguard",
+        "lifeguard",
+        "prankster",
+        "prankster",
+        "prankster",
+        "wet_blanket",
+        "camper"
+       ],
+       "10": [
+        "counsellor",
+        "lifeguard",
+        "lifeguard",
+        "lifeguard",
+        "prankster",
+        "prankster",
+        "prankster",
+        "wet_blanket",
+        "camper",
+        "camper"
+       ],
+       "11": [
+        "counsellor",
+        "lifeguard",
+        "lifeguard",
+        "lifeguard",
+        "prankster",
+        "prankster",
+        "prankster",
+        "wet_blanket",
+        "camper",
+        "camper",
+        "camper"
+       ],
+       "12": [
+        "counsellor",
+        "lifeguard",
+        "lifeguard",
+        "lifeguard",
+        "lifeguard",
+        "prankster",
+        "prankster",
+        "prankster",
+        "prankster",
+        "wet_blanket",
+        "camper",
+        "camper"
+       ]
+      }
+     },
+     {
+      "name": "roleList",
+      "value": []
+     },
+     {
+      "name": "rotated",
+      "value": []
+     },
+     {
+      "name": "roleOf",
+      "value": {}
+     },
+     {
+      "name": "dealTexts",
+      "value": {}
+     },
+     {
+      "name": "dealImgs",
+      "value": {}
+     },
+     {
+      "name": "passTexts",
+      "value": {}
+     },
+     {
+      "name": "passImgs",
+      "value": {}
+     },
+     {
+      "name": "trio",
+      "value": []
+     },
+     {
+      "name": "trioRoles",
+      "value": []
+     },
+     {
+      "name": "shufTexts",
+      "value": []
+     },
+     {
+      "name": "shufImgs",
+      "value": []
+     },
+     {
+      "name": "counsellor",
+      "value": []
+     },
+     {
+      "name": "lifeguards",
+      "value": []
+     },
+     {
+      "name": "pranksters",
+      "value": []
+     },
+     {
+      "name": "campers",
+      "value": []
+     },
+     {
+      "name": "wetBlanket",
+      "value": []
+     },
+     {
+      "name": "blueTeam",
+      "value": []
+     },
+     {
+      "name": "shotVote",
+      "value": {}
+     },
+     {
+      "name": "lifeguardHits",
+      "value": []
+     },
+     {
+      "name": "shotList",
+      "value": []
+     },
+     {
+      "name": "arrows",
+      "value": {}
+     }
+    ]
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers"
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "players.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "duration": 8
+     },
+     "cached": {
+      "to": "players",
+      "header": "welcomeHeader",
+      "image": "bannerImg"
+     },
+     "computed": {
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "welcomeText"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createMixVote",
+    "payload": {
+     "preset": {
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResultDelay": 0,
+      "point.allowFewerAnswers": true,
+      "point.terminationCondition": "get_all_votes",
+      "poll.answersQuantity": 1,
+      "oneClick": true,
+      "allowRevoting": true,
+      "poll.terminationCondition": "get_all_votes"
+     },
+     "cached": {
+      "actors": "host",
+      "point.targets": "players",
+      "point.answersQuantity": "numPlayers",
+      "title": "tutorialTitle",
+      "poll.targets": "everybodyNobodyTargets",
+      "pollVoteTargetsOptions": "everybodyNobodyOptions"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "whoNeedsTutorial"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "host.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "voteResult",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "lastActionResult.voteResult"
+        }
+       ]
+      }
+     },
+     {
+      "name": "learners",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "voteResult.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "cached",
+         "value": "voteResult"
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "Everybody!"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": []
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "learners"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "ANNULUS"
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "roundsSinceVote",
+      "value": 0
+     }
+    ]
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Count rounds",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundsSinceVote",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "roundsSinceVote"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Tutorial",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut1Header",
+        "text": "tut1Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut2Header",
+        "text": "tut2Text",
+        "image": "roleImgs.camper"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut3Header",
+        "text": "tut3Text",
+        "image": "roleImgs.lifeguard"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut4Header",
+        "text": "tut4Text",
+        "image": "squirtImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut5Header",
+        "text": "tut5Text",
+        "image": "roleImgs.wet_blanket"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 10
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut6Header",
+        "text": "tut6Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "First round",
+    "skipCondition": [
+     {
+      "selector": "greaterThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "gameLoopIndex"
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "startClip",
+      "payload": {
+       "cached": {
+        "title": "clipTitle"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Round setup",
+    "actions": [
+     {
+      "key": "hideRole",
+      "payload": {
+       "cached": {
+        "to": "players",
+        "from": "players"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roleList",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleTable"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "numPlayers"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleTable.10"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "rotated",
+        "value": {
+         "selector": "concat",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "sublist",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "roleList"
+             },
+             {
+              "name": "start",
+              "type": "computed",
+              "value": {
+               "selector": "dec",
+               "params": [
+                {
+                 "name": "arg",
+                 "type": "cached",
+                 "value": "numPlayers"
+                }
+               ]
+              }
+             },
+             {
+              "name": "end",
+              "type": "cached",
+              "value": "numPlayers"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "sublist",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "roleList"
+             },
+             {
+              "name": "start",
+              "type": "preset",
+              "value": 0
+             },
+             {
+              "name": "end",
+              "type": "computed",
+              "value": {
+               "selector": "dec",
+               "params": [
+                {
+                 "name": "arg",
+                 "type": "cached",
+                 "value": "numPlayers"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "roleOf",
+        "value": {
+         "selector": "createDict",
+         "params": [
+          {
+           "name": "keys",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "values",
+           "type": "cached",
+           "value": "rotated"
+          }
+         ]
+        }
+       },
+       {
+        "name": "dealTexts",
+        "value": []
+       },
+       {
+        "name": "dealImgs",
+        "value": []
+       },
+       {
+        "name": "passTexts",
+        "value": []
+       },
+       {
+        "name": "passImgs",
+        "value": []
+       },
+       {
+        "name": "lifeguardHits",
+        "value": []
+       },
+       {
+        "name": "shotList",
+        "value": []
+       },
+       {
+        "name": "arrows",
+        "value": {
+         "selector": "createDict",
+         "params": [
+          {
+           "name": "keys",
+           "type": "preset",
+           "value": []
+          },
+          {
+           "name": "values",
+           "type": "preset",
+           "value": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Prepare deal and pass cards",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "p",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pRole",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "roleList"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pPassRole",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "rotated"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pLeft",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "computed",
+           "value": {
+            "selector": "remainder",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "inc",
+               "params": [
+                {
+                 "name": "arg",
+                 "type": "cached",
+                 "value": "repeatIndex"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "numPlayers"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "pRight",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "computed",
+           "value": {
+            "selector": "remainder",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "add",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "dec",
+                  "params": [
+                   {
+                    "name": "arg",
+                    "type": "cached",
+                    "value": "repeatIndex"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "numPlayers"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "numPlayers"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "dealTexts",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "dealTexts"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "dealText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "pRole"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "pRole"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNameById",
+               "params": [
+                {
+                 "name": "id",
+                 "type": "cached",
+                 "value": "pLeft"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "dealImgs",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "dealImgs"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "pRole"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "passTexts",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "passTexts"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "passText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNameById",
+               "params": [
+                {
+                 "name": "id",
+                 "type": "cached",
+                 "value": "pRight"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "pPassRole"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "pPassRole"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg4",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNameById",
+               "params": [
+                {
+                 "name": "id",
+                 "type": "cached",
+                 "value": "pLeft"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "passImgs",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "passImgs"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "pPassRole"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Deal",
+    "parallel": {
+     "type": "smart",
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 9,
+        "sounds.list": [
+         "soundboard.secret"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "header": "dealHeader",
+        "playList.0": "players"
+       },
+       "computed": {
+        "to": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "text": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "dealTexts"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "image": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "dealImgs"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Pass left",
+    "parallel": {
+     "type": "smart",
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 8
+       },
+       "cached": {
+        "header": "passHeader"
+       },
+       "computed": {
+        "to": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "text": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "passTexts"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "image": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "passImgs"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Shuffle seat 0 with neighbors",
+    "skipCondition": [
+     {
+      "selector": "greaterThanOrEqual",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "preset",
+        "value": 0
+       },
+       {
+        "name": "arg2",
+        "type": "cached",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "trio",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "computed",
+              "value": {
+               "selector": "dec",
+               "params": [
+                {
+                 "name": "arg",
+                 "type": "cached",
+                 "value": "numPlayers"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "trioRoles",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "listByDictionary",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "trio"
+             },
+             {
+              "name": "dict",
+              "type": "cached",
+              "value": "roleOf"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "roleOf",
+        "value": {
+         "selector": "setCachedObjectFieldsValues",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "roleOf"
+          },
+          {
+           "name": "fieldsNames",
+           "type": "cached",
+           "value": "trio"
+          },
+          {
+           "name": "values",
+           "type": "cached",
+           "value": "trioRoles"
+          }
+         ]
+        }
+       },
+       {
+        "name": "shufTexts",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.0"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.0"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.0"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.1"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.1"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.1"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.2"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.2"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.2"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "shufImgs",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.0"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.1"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.2"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Show shuffle seat 0",
+    "parallel": {
+     "type": "smart",
+     "qnt": 3
+    },
+    "actions": [
+     {
+      "key": "createNotification",
+      "skipCondition": [
+       {
+        "selector": "greaterThanOrEqual",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "preset",
+          "value": 0
+         },
+         {
+          "name": "arg2",
+          "type": "cached",
+          "value": "numPlayers"
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "preset": {
+        "duration": 8
+       },
+       "cached": {
+        "header": "shuffleHeader"
+       },
+       "computed": {
+        "to": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "trio"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "text": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shufTexts"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "image": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shufImgs"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Shuffle seat 3 with neighbors",
+    "skipCondition": [
+     {
+      "selector": "greaterThanOrEqual",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "preset",
+        "value": 3
+       },
+       {
+        "name": "arg2",
+        "type": "cached",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "trio",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 2
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 3
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "computed",
+              "value": {
+               "selector": "remainder",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "preset",
+                 "value": 4
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "numPlayers"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "trioRoles",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "listByDictionary",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "trio"
+             },
+             {
+              "name": "dict",
+              "type": "cached",
+              "value": "roleOf"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "roleOf",
+        "value": {
+         "selector": "setCachedObjectFieldsValues",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "roleOf"
+          },
+          {
+           "name": "fieldsNames",
+           "type": "cached",
+           "value": "trio"
+          },
+          {
+           "name": "values",
+           "type": "cached",
+           "value": "trioRoles"
+          }
+         ]
+        }
+       },
+       {
+        "name": "shufTexts",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.0"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.0"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.0"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.1"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.1"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.1"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.2"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.2"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.2"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "shufImgs",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.0"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.1"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.2"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Show shuffle seat 3",
+    "parallel": {
+     "type": "smart",
+     "qnt": 3
+    },
+    "actions": [
+     {
+      "key": "createNotification",
+      "skipCondition": [
+       {
+        "selector": "greaterThanOrEqual",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "preset",
+          "value": 3
+         },
+         {
+          "name": "arg2",
+          "type": "cached",
+          "value": "numPlayers"
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "preset": {
+        "duration": 8
+       },
+       "cached": {
+        "header": "shuffleHeader"
+       },
+       "computed": {
+        "to": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "trio"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "text": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shufTexts"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "image": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shufImgs"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Shuffle seat 6 with neighbors",
+    "skipCondition": [
+     {
+      "selector": "greaterThanOrEqual",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "preset",
+        "value": 6
+       },
+       {
+        "name": "arg2",
+        "type": "cached",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "trio",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 5
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 6
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "computed",
+              "value": {
+               "selector": "remainder",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "preset",
+                 "value": 7
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "numPlayers"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "trioRoles",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "listByDictionary",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "trio"
+             },
+             {
+              "name": "dict",
+              "type": "cached",
+              "value": "roleOf"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "roleOf",
+        "value": {
+         "selector": "setCachedObjectFieldsValues",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "roleOf"
+          },
+          {
+           "name": "fieldsNames",
+           "type": "cached",
+           "value": "trio"
+          },
+          {
+           "name": "values",
+           "type": "cached",
+           "value": "trioRoles"
+          }
+         ]
+        }
+       },
+       {
+        "name": "shufTexts",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.0"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.0"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.0"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.1"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.1"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.1"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.2"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.2"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.2"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "shufImgs",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.0"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.1"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.2"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Show shuffle seat 6",
+    "parallel": {
+     "type": "smart",
+     "qnt": 3
+    },
+    "actions": [
+     {
+      "key": "createNotification",
+      "skipCondition": [
+       {
+        "selector": "greaterThanOrEqual",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "preset",
+          "value": 6
+         },
+         {
+          "name": "arg2",
+          "type": "cached",
+          "value": "numPlayers"
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "preset": {
+        "duration": 8
+       },
+       "cached": {
+        "header": "shuffleHeader"
+       },
+       "computed": {
+        "to": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "trio"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "text": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shufTexts"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "image": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shufImgs"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Shuffle seat 9 with neighbors",
+    "skipCondition": [
+     {
+      "selector": "greaterThanOrEqual",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "preset",
+        "value": 9
+       },
+       {
+        "name": "arg2",
+        "type": "cached",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "trio",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 8
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 9
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "computed",
+              "value": {
+               "selector": "remainder",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "preset",
+                 "value": 10
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "numPlayers"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "trioRoles",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "listByDictionary",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "trio"
+             },
+             {
+              "name": "dict",
+              "type": "cached",
+              "value": "roleOf"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "roleOf",
+        "value": {
+         "selector": "setCachedObjectFieldsValues",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "roleOf"
+          },
+          {
+           "name": "fieldsNames",
+           "type": "cached",
+           "value": "trio"
+          },
+          {
+           "name": "values",
+           "type": "cached",
+           "value": "trioRoles"
+          }
+         ]
+        }
+       },
+       {
+        "name": "shufTexts",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.0"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.0"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.0"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.1"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.1"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.1"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "shuffleText"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listsSubtract",
+                     "params": [
+                      {
+                       "name": "list1",
+                       "type": "cached",
+                       "value": "trio"
+                      },
+                      {
+                       "name": "list2",
+                       "type": "computed",
+                       "value": {
+                        "selector": "createList",
+                        "params": [
+                         {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "trio.2"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "readable",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleNames"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.2"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleNames.camper"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "roleBlurbs"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "trioRoles.2"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "cached",
+                 "value": "roleBlurbs.camper"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "shufImgs",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.0"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.1"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "roleImgs"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "trioRoles.2"
+             },
+             {
+              "name": "defaultValue",
+              "type": "cached",
+              "value": "roleImgs.camper"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Show shuffle seat 9",
+    "parallel": {
+     "type": "smart",
+     "qnt": 3
+    },
+    "actions": [
+     {
+      "key": "createNotification",
+      "skipCondition": [
+       {
+        "selector": "greaterThanOrEqual",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "preset",
+          "value": 9
+         },
+         {
+          "name": "arg2",
+          "type": "cached",
+          "value": "numPlayers"
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "preset": {
+        "duration": 8
+       },
+       "cached": {
+        "header": "shuffleHeader"
+       },
+       "computed": {
+        "to": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "trio"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "text": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shufTexts"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        },
+        "image": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shufImgs"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Assign roles",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "p",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pList",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "p"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pRole",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "roleOf"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "p"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": "camper"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "setRole",
+      "payload": {
+       "cached": {
+        "roleId": "pRole",
+        "playerId": "pList"
+       }
+      }
+     },
+     {
+      "key": "showRole",
+      "payload": {
+       "cached": {
+        "from": "pList",
+        "to": "pList"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Role lists",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "counsellor",
+        "value": {
+         "selector": "getPlayersByRole",
+         "params": [
+          {
+           "name": "role",
+           "type": "preset",
+           "value": "counsellor"
+          }
+         ]
+        }
+       },
+       {
+        "name": "lifeguards",
+        "value": {
+         "selector": "getPlayersByRole",
+         "params": [
+          {
+           "name": "role",
+           "type": "preset",
+           "value": "lifeguard"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pranksters",
+        "value": {
+         "selector": "getPlayersByRole",
+         "params": [
+          {
+           "name": "role",
+           "type": "preset",
+           "value": "prankster"
+          }
+         ]
+        }
+       },
+       {
+        "name": "campers",
+        "value": {
+         "selector": "getPlayersByRole",
+         "params": [
+          {
+           "name": "role",
+           "type": "preset",
+           "value": "camper"
+          }
+         ]
+        }
+       },
+       {
+        "name": "wetBlanket",
+        "value": {
+         "selector": "getPlayersByRole",
+         "params": [
+          {
+           "name": "role",
+           "type": "preset",
+           "value": "wet_blanket"
+          }
+         ]
+        }
+       },
+       {
+        "name": "blueTeam",
+        "value": {
+         "selector": "concat",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "counsellor"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "lifeguards"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 5
+       },
+       "cached": {
+        "to": "players",
+        "header": "finalHeader",
+        "text": "finalText",
+        "image": "bannerImg"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Camp talk",
+    "actions": [
+     {
+      "key": "createConversationGroup",
+      "payload": {
+       "preset": {
+        "video": true,
+        "audio": true,
+        "private": false,
+        "isVideoForAll": false
+       },
+       "cached": {
+        "members": "players",
+        "indicator": "talkIndicator"
+       }
+      }
+     },
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "time",
+        "duration": 180,
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "allowRevoting": true,
+        "oneClick": true,
+        "allowFewerAnswers": true,
+        "sounds.list": [
+         "soundboard.reminder"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "actors": "players",
+        "targets": "claimTargets",
+        "pollVoteTargetsOptions": "claimOptions",
+        "title": "talkTitle",
+        "question": "talkQuestion",
+        "playList.1": "players"
+       }
+      }
+     },
+     {
+      "key": "destroyConversationGroups"
+     }
+    ]
+   },
+   {
+    "name": "Countdown",
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 4,
+        "sounds.list": [
+         "soundboard.reminder"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "to": "players",
+        "playList.0": "players",
+        "header": "countdownHeader",
+        "text": "countdownText",
+        "image": "squirtImg"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Squirt",
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_point",
+        "terminationCondition": "get_all_votes",
+        "duration": 20,
+        "showResultInRealTime": false,
+        "showResultDuration": 0,
+        "showResultDelay": 0,
+        "private": true,
+        "oneClick": true,
+        "answersQuantity": 1,
+        "allowFewerAnswers": false
+       },
+       "cached": {
+        "actors": "players",
+        "targets": "players",
+        "title": "shotTitle",
+        "question": "shotQuestion"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "shotVote",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Lifeguards fire first",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "p",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "lgHit",
+        "value": {
+         "selector": "greaterThan",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "intersect",
+               "params": [
+                {
+                 "name": "list1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getVotersByAnswer",
+                  "params": [
+                   {
+                    "name": "voteResult",
+                    "type": "cached",
+                    "value": "shotVote"
+                   },
+                   {
+                    "name": "answer",
+                    "type": "cached",
+                    "value": "p"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "list2",
+                 "type": "cached",
+                 "value": "lifeguards"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "lifeguardHits",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "lgHit"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "lifeguardHits"
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "p"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "lifeguardHits"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Who is still armed",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "survivingPranksters",
+        "value": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "pranksters"
+          },
+          {
+           "name": "list2",
+           "type": "cached",
+           "value": "lifeguardHits"
+          }
+         ]
+        }
+       },
+       {
+        "name": "shooters",
+        "value": {
+         "selector": "concat",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "lifeguards"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "listsSubtract",
+            "params": [
+             {
+              "name": "list1",
+              "type": "computed",
+              "value": {
+               "selector": "concat",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "pranksters"
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "counsellor"
+                }
+               ]
+              }
+             },
+             {
+              "name": "list2",
+              "type": "cached",
+              "value": "lifeguardHits"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Shots land",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "p",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "shootersOfP",
+        "value": {
+         "selector": "intersect",
+         "params": [
+          {
+           "name": "list1",
+           "type": "computed",
+           "value": {
+            "selector": "getVotersByAnswer",
+            "params": [
+             {
+              "name": "voteResult",
+              "type": "cached",
+              "value": "shotVote"
+             },
+             {
+              "name": "answer",
+              "type": "cached",
+              "value": "p"
+             }
+            ]
+           }
+          },
+          {
+           "name": "list2",
+           "type": "cached",
+           "value": "shooters"
+          }
+         ]
+        }
+       },
+       {
+        "name": "isShot",
+        "value": {
+         "selector": "greaterThan",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "shootersOfP"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "shotList",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "isShot"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "shotList"
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "p"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "shotList"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": [
+       {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "isShot"
+         }
+        ]
+       }
+      ],
+      "saveValueInCache": [
+       {
+        "name": "arrows",
+        "value": {
+         "selector": "setCachedObjectFieldsValues",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "arrows"
+          },
+          {
+           "name": "fieldsNames",
+           "type": "cached",
+           "value": "shootersOfP"
+          },
+          {
+           "name": "values",
+           "type": "computed",
+           "value": {
+            "selector": "createItemList",
+            "params": [
+             {
+              "name": "length",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "shootersOfP"
+                }
+               ]
+              }
+             },
+             {
+              "name": "item",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "p"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Outcome",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "wetWin",
+        "value": {
+         "selector": "greaterThan",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "intersect",
+               "params": [
+                {
+                 "name": "list1",
+                 "type": "cached",
+                 "value": "wetBlanket"
+                },
+                {
+                 "name": "list2",
+                 "type": "cached",
+                 "value": "shotList"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "counsellorShot",
+        "value": {
+         "selector": "greaterThan",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "intersect",
+               "params": [
+                {
+                 "name": "list1",
+                 "type": "cached",
+                 "value": "counsellor"
+                },
+                {
+                 "name": "list2",
+                 "type": "cached",
+                 "value": "shotList"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "notWet",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "wetWin"
+          }
+         ]
+        }
+       },
+       {
+        "name": "redWin",
+        "value": {
+         "selector": "logicalAND",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "notWet"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "counsellorShot"
+          }
+         ]
+        }
+       },
+       {
+        "name": "blueWin",
+        "value": {
+         "selector": "logicalAND",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "notWet"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "logicalNOT",
+            "params": [
+             {
+              "name": "arg",
+              "type": "cached",
+              "value": "counsellorShot"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "safeCampers",
+        "value": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "campers"
+          },
+          {
+           "name": "list2",
+           "type": "cached",
+           "value": "shotList"
+          }
+         ]
+        }
+       },
+       {
+        "name": "campersScore",
+        "value": {
+         "selector": "logicalAND",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "notWet"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "safeCampers"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "winners",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "wetWin"
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "wetBlanket"
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "cached",
+              "value": "redWin"
+             },
+             {
+              "name": "thenValue",
+              "type": "cached",
+              "value": "pranksters"
+             },
+             {
+              "name": "elseValue",
+              "type": "cached",
+              "value": "blueTeam"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "lgHitNames",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "lifeguardHits"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "lifeguardHits"
+                }
+               ]
+              }
+             },
+             {
+              "name": "readable",
+              "type": "preset",
+              "value": true
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "nobodyWord"
+          }
+         ]
+        }
+       },
+       {
+        "name": "knockedOut",
+        "value": {
+         "selector": "intersect",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "pranksters"
+          },
+          {
+           "name": "list2",
+           "type": "cached",
+           "value": "lifeguardHits"
+          }
+         ]
+        }
+       },
+       {
+        "name": "knockedOutNames",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "knockedOut"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "knockedOut"
+                }
+               ]
+              }
+             },
+             {
+              "name": "readable",
+              "type": "preset",
+              "value": true
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "nobodyWord"
+          }
+         ]
+        }
+       },
+       {
+        "name": "shotNames",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "shotList"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "shotList"
+                }
+               ]
+              }
+             },
+             {
+              "name": "readable",
+              "type": "preset",
+              "value": true
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "nobodyWord"
+          }
+         ]
+        }
+       },
+       {
+        "name": "counsellorNames",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "counsellor"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "counsellor"
+                }
+               ]
+              }
+             },
+             {
+              "name": "readable",
+              "type": "preset",
+              "value": true
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "nobodyWord"
+          }
+         ]
+        }
+       },
+       {
+        "name": "prankNames",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "pranksters"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "pranksters"
+                }
+               ]
+              }
+             },
+             {
+              "name": "readable",
+              "type": "preset",
+              "value": true
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "nobodyWord"
+          }
+         ]
+        }
+       },
+       {
+        "name": "blueNames",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "blueTeam"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "blueTeam"
+                }
+               ]
+              }
+             },
+             {
+              "name": "readable",
+              "type": "preset",
+              "value": true
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "nobodyWord"
+          }
+         ]
+        }
+       },
+       {
+        "name": "wetNames",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "wetBlanket"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "wetBlanket"
+                }
+               ]
+              }
+             },
+             {
+              "name": "readable",
+              "type": "preset",
+              "value": true
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "nobodyWord"
+          }
+         ]
+        }
+       },
+       {
+        "name": "safeCamperNames",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "safeCampers"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "safeCampers"
+                }
+               ]
+              }
+             },
+             {
+              "name": "readable",
+              "type": "preset",
+              "value": true
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "nobodyWord"
+          }
+         ]
+        }
+       },
+       {
+        "name": "campersLine",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "campersScore"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "campersText"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "safeCamperNames"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": ""
+          }
+         ]
+        }
+       },
+       {
+        "name": "outcomeHeader",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "wetWin"
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "wetWinHeader"
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "cached",
+              "value": "redWin"
+             },
+             {
+              "name": "thenValue",
+              "type": "cached",
+              "value": "redWinHeader"
+             },
+             {
+              "name": "elseValue",
+              "type": "cached",
+              "value": "blueWinHeader"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "outcomeBody",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "wetWin"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "wetWinText"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "wetNames"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "cached",
+              "value": "redWin"
+             },
+             {
+              "name": "thenValue",
+              "type": "computed",
+              "value": {
+               "selector": "formatString",
+               "params": [
+                {
+                 "name": "format",
+                 "type": "cached",
+                 "value": "redWinText"
+                },
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "counsellorNames"
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "prankNames"
+                }
+               ]
+              }
+             },
+             {
+              "name": "elseValue",
+              "type": "computed",
+              "value": {
+               "selector": "formatString",
+               "params": [
+                {
+                 "name": "format",
+                 "type": "cached",
+                 "value": "blueWinText"
+                },
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "counsellorNames"
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "blueNames"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "outcomeImg",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "wetWin"
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "roleImgs.wet_blanket"
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "cached",
+              "value": "redWin"
+             },
+             {
+              "name": "thenValue",
+              "type": "cached",
+              "value": "roleImgs.prankster"
+             },
+             {
+              "name": "elseValue",
+              "type": "cached",
+              "value": "roleImgs.counsellor"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reveal",
+    "actions": [
+     {
+      "key": "showRole",
+      "payload": {
+       "cached": {
+        "to": "players",
+        "from": "players"
+       }
+      }
+     },
+     {
+      "key": "drawArrows",
+      "skipCondition": [
+       {
+        "selector": "equals",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "listLength",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "getObjectKeys",
+              "params": [
+               {
+                "name": "obj",
+                "type": "cached",
+                "value": "arrows"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg2",
+          "type": "preset",
+          "value": 0
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "preset": {
+        "duration": 6
+       },
+       "cached": {
+        "arrows": "arrows"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 9,
+        "sounds.list": [
+         "soundboard.reveal"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "to": "players",
+        "playList.0": "players",
+        "header": "splashHeader",
+        "image": "squirtImg"
+       },
+       "computed": {
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "splashText"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "lgHitNames"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "knockedOutNames"
+          },
+          {
+           "name": "arg3",
+           "type": "cached",
+           "value": "shotNames"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 9,
+        "sounds.list": [
+         "soundboard.success"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "to": "players",
+        "playList.0": "players",
+        "header": "outcomeHeader",
+        "image": "outcomeImg"
+       },
+       "computed": {
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "($1)($2)"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "outcomeBody"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "campersLine"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "skipCondition": [
+       {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "wetWin"
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "wetBlanket"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 2
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "skipCondition": [
+       {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "redWin"
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "pranksters"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 2
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "skipCondition": [
+       {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "blueWin"
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "blueTeam"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 2
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "skipCondition": [
+       {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "campersScore"
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "safeCampers"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 1
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "animateBox",
+      "payload": {
+       "preset": {
+        "animation": "winner",
+        "sounds.list": [
+         "soundboard.clap"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "userIds": "winners",
+        "playList.0": "players"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "delay": 3
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "currentMinScore",
+        "value": {
+         "selector": "getMinCurrentScore"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Play again?",
+    "skipCondition": [
+     {
+      "selector": "lessThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "roundsSinceVote"
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 3
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "duration": 120,
+        "allowRevoting": true
+       },
+       "cached": {
+        "actors": "host",
+        "title": "playAgainTitle",
+        "question": "wouldYouLikeTo",
+        "targets": "resetScoresKeepScoresTargets",
+        "pollVoteTargetsOptions": "keepScoresResetScoresOptions"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "computed",
+           "value": {
+            "selector": "isTargetGotMajority",
+            "params": [
+             {
+              "name": "voteResult",
+              "type": "cached",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "target",
+              "type": "preset",
+              "value": "I'M SO DONE"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "reset",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "Reset scores"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundsSinceVote",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reset scores",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "reset"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 0
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "reset",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "End round",
+    "checkWinCondition": true,
+    "actions": [
+     {
+      "key": "hideRole",
+      "payload": {
+       "cached": {
+        "to": "players",
+        "from": "players"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Change players",
+    "turnPlayersToSpectators": true,
+    "turnSpectatorsToPlayers": true,
+    "actions": []
+   }
+  ],
+  "winCondition": {},
+  "playersWinCondition": {
+   "gameOverCondition": {
+    "selector": "logicalNOT",
+    "params": [
+     {
+      "name": "arg",
+      "type": "cached",
+      "value": "playAgain"
+     }
+    ]
+   },
+   "winners": {
+    "selector": "getPlayerNamesByIds",
+    "params": [
+     {
+      "name": "ids",
+      "type": "computed",
+      "value": {
+       "selector": "getPlayersWithMaxScore"
+      }
+     }
+    ]
+   }
+  },
+  "winnersInfo": {
+   "userIds": {
+    "selector": "getPlayersWithMaxScore"
+   }
+  },
+  "postGameActions": [
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "image": "winner",
+      "duration": 10
+     },
+     "cached": {
+      "to": "players"
+     },
+     "computed": {
+      "header": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "winnerHeaderFmt"
+        },
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "winner"
+        },
+        {
+         "name": "arg2",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getPlayersWithMaxScore"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "winsWord"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "shareWinWord"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "endClip"
+   }
+  ]
+ },
+ "settings": [],
+ "tags": [
+  "social deduction",
+  "icebreaker"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Overview",
+     "text": "Every round everyone gets a secret camp role. The Counsellor is the camp VIP; the Lifeguards protect them. The Pranksters want to soak the Counsellor. Campers just want to stay dry, and the one Wet Blanket wants to get soaked by anyone at all.<br><br>A round is short: a scramble of the roles, three minutes of talk, one simultaneous shootout, then the reveal and the scores."
+    },
+    {
+     "title": "The roles",
+     "text": "Counsellor - armed. Wins if they stay dry.<br>Lifeguard - armed, and their shots land first. Wins if the Counsellor stays dry.<br>Prankster - armed. Wins if the Counsellor gets soaked.<br>Camper - unarmed. Scores if they stay dry.<br>Wet Blanket - unarmed. Wins alone if anyone soaks them.<br><br>Roles by player count: 5 players - 1 Counsellor, 1 Lifeguard, 1 Prankster, 1 Wet Blanket, 1 Camper. 6 - 2 Pranksters. 7 - 2 Lifeguards, 2 Pranksters. 8 - as 7 plus a second Camper. 9 - 3 Lifeguards, 3 Pranksters. 10 - as 9 plus a second Camper. There is always exactly one Counsellor and one Wet Blanket."
+    },
+    {
+     "title": "The scramble",
+     "text": "Roles are mixed up on purpose so that everyone knows a little and nobody knows everything.<br><br>1. Each player is shown the role they were dealt.<br>2. Everyone passes their role to the player on their left and is shown the role they received. Your card tells you who you passed to and who passed to you.<br>3. The dealer shuffles their role together with both neighbors' roles and the three are dealt back out at random; then every third player around the circle does the same with their neighbors. Some roles are shuffled twice. After each shuffle the three players involved are shown their new role.<br><br>The role on your camera at the end is the one you hold. Everything you saw along the way is stale, but it is evidence - what your neighbors claim to have seen either matches your memory or it doesn't."
+    },
+    {
+     "title": "Camp talk",
+     "text": "You have three minutes on voice. Use the claim board to say what you are - Counsellor, Lifeguard, Camper or No comment. You can change your claim at any time and you are free to lie. Nobody may prove their role. If too many people claim the same role, someone is fibbing."
+    },
+    {
+     "title": "The shootout",
+     "text": "When time is up: 3, 2, 1, SQUIRT! Everyone secretly picks one other player to shoot. Then the shots are resolved in order:<br>1. Campers and the Wet Blanket are unarmed - their shots do nothing.<br>2. The Lifeguards' shots land first. Anyone soaked by a Lifeguard drops their gun: a Prankster hit by a Lifeguard never gets to fire.<br>3. The surviving Pranksters and the Counsellor fire.<br>4. Is the Counsellor soaked?<br><br>Everyone's role is then revealed, with arrows showing who shot whom."
+    },
+    {
+     "title": "Scoring",
+     "text": "If the Wet Blanket was soaked by anyone: Wet Blanket +2, and nobody else scores this round.<br>Otherwise, if the Counsellor was soaked: every Prankster +2.<br>Otherwise: the Counsellor and every Lifeguard +2.<br>Every Camper who stayed dry: +1 (not when the Wet Blanket wins).<br><br>Every 3 rounds the host chooses whether to keep playing. The highest total wins."
+    }
+   ]
+  },
+  {
+   "name": "Win Conditions",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Camp staff (Counsellor and Lifeguards)",
+     "text": "Win the round if the Counsellor is not soaked - by anyone, including a Lifeguard's stray shot."
+    },
+    {
+     "title": "Pranksters",
+     "text": "Win the round if the Counsellor is soaked. A Prankster soaked by a Lifeguard still wins with their team, but their own shot does not land."
+    },
+    {
+     "title": "Wet Blanket",
+     "text": "Wins the round alone if anyone soaks them, whichever team fired the shot. When the Wet Blanket wins, nobody else scores."
+    },
+    {
+     "title": "Campers",
+     "text": "Score a point for staying dry, as long as the Wet Blanket did not win the round."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "2f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "4f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "5f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "6f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "7f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "8f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "9f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "0f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 4,
+   "autoGame": true,
+   "muteSpectators": false
+  },
+  "setupSettings": {
+   "roles": [
+    [
+     {
+      "id": "player",
+      "name": "Player",
+      "description": "You just LOVE hot chocolate.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1665649195/solver_w81lj1.jpg",
+      "team": "all"
+     },
+     4
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

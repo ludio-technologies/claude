@@ -49,7 +49,8 @@
         "pop_0": "https://res.cloudinary.com/liars-club/video/upload/audio/pop_0.mp3",
         "pop_1": "https://res.cloudinary.com/liars-club/video/upload/audio/pop_1.mp3",
         "pop_2": "https://res.cloudinary.com/liars-club/video/upload/audio/pop_2.mp3",
-        "pop_3": "https://res.cloudinary.com/liars-club/video/upload/audio/pop_3.mp3"
+        "pop_3": "https://res.cloudinary.com/liars-club/video/upload/audio/pop_3.mp3",
+        "place": "https://res.cloudinary.com/liars-club/video/upload/audio/other/swap.mp3"
       }
     },
     "voices": {
@@ -180,6 +181,9 @@
       },
       "winner": {
         "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+      },
+      "wood_background": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/wood_qbegm0.jpg"
       }
     },
     "strings": {
@@ -755,7 +759,12 @@
         "tut4Header": "Only unique clues survive",
         "tut4Text": "The remaining <b>unique</b> clues are shown to the guesser, who uses them to guess the secret word. The host confirms whether they got it right.",
         "tut5Header": "Scoring",
-        "tut5Text": "If the guesser gets the word right, <b>everyone</b> earns 10 points. There's one round per player, so everyone gets a turn to guess!"
+        "tut5Text": "If the guesser gets the word right, <b>everyone</b> earns 10 points. There's one round per player, so everyone gets a turn to guess!",
+        "judgeQuestion": "($1), did ($2) guess the word?",
+        "advanceQuestion": "($1), click \"Guessed!\" to continue.",
+        "guessedLabel": "Guessed!",
+        "notGuessedLabel": "Not Guessed",
+        "dupeEmoji": "❌"
       }
     }
   },
@@ -1039,6 +1048,80 @@
                 "type": "preset",
                 "value": "players.0"
               }
+            ]
+          }
+        },
+        {
+          "name": "allClueDecks",
+          "value": [
+            "clue_0",
+            "clue_1",
+            "clue_2",
+            "clue_3",
+            "clue_4",
+            "clue_5",
+            "clue_6",
+            "clue_7",
+            "clue_8",
+            "clue_9",
+            "clue_10",
+            "clue_11"
+          ]
+        },
+        {
+          "name": "finalWords",
+          "value": []
+        },
+        {
+          "name": "centralWidgetDimensions",
+          "value": {
+            "3": [
+              3,
+              1
+            ],
+            "4": [
+              2,
+              2
+            ],
+            "5": [
+              3,
+              2
+            ],
+            "6": [
+              3,
+              2
+            ],
+            "7": [
+              4,
+              2
+            ],
+            "8": [
+              4,
+              2
+            ],
+            "9": [
+              3,
+              3
+            ],
+            "10": [
+              4,
+              3
+            ],
+            "11": [
+              4,
+              3
+            ],
+            "12": [
+              4,
+              3
+            ],
+            "13": [
+              5,
+              3
+            ],
+            "14": [
+              5,
+              3
             ]
           }
         }
@@ -1713,6 +1796,16 @@
                     }
                   }
                 ]
+              },
+              "options.restrictedWords": {
+                "selector": "createList",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "currentWord"
+                  }
+                ]
               }
             }
           },
@@ -1825,65 +1918,7 @@
       ]
     },
     {
-      "name": "Create conversation groups",
-      "actions": [
-        {
-          "key": "createConversationGroup",
-          "payload": {
-            "preset": {
-              "video": true,
-              "audio": true,
-              "private": true,
-              "indicator": "💬"
-            },
-            "cached": {
-              "members": "remainingPlayers"
-            }
-          }
-        },
-        {
-          "key": "createConversationGroup",
-          "payload": {
-            "preset": {
-              "video": true,
-              "audio": true,
-              "private": true,
-              "indicator": "🤔"
-            },
-            "computed": {
-              "members": {
-                "selector": "createList",
-                "params": [
-                  {
-                    "name": "arg1",
-                    "type": "cached",
-                    "value": "currentPlayer"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        {
-          "key": "hideInvisiblePlayers",
-          "payload": {
-            "preset": {
-              "hide": true
-            }
-          }
-        },
-        {
-          "key": "emptyAction",
-          "payload": {
-            "preset": {
-              "delay": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Reveal answers (input)",
+      "name": "Tally answers",
       "repeat": {
         "qnt": {
           "selector": "listLength",
@@ -1899,100 +1934,6 @@
       "actions": [
         {
           "key": "emptyAction",
-          "payload": {
-            "preset": {
-              "sounds.waitForSoundEnd": false
-            },
-            "cached": {
-              "playList.1": "remainingPlayers"
-            },
-            "computed": {
-              "sounds.list": {
-                "selector": "randomElementsList",
-                "params": [
-                  {
-                    "name": "list",
-                    "type": "preset",
-                    "value": [
-                      "soundboard.pop_0",
-                      "soundboard.pop_1",
-                      "soundboard.pop_2",
-                      "soundboard.pop_3"
-                    ]
-                  },
-                  {
-                    "name": "length",
-                    "type": "preset",
-                    "value": 1
-                  }
-                ]
-              }
-            }
-          }
-        },
-        {
-          "key": "createMessage",
-          "payload": {
-            "computed": {
-              "text": {
-                "selector": "getCachedObjectValue",
-                "params": [
-                  {
-                    "name": "objectName",
-                    "type": "preset",
-                    "value": "answers"
-                  },
-                  {
-                    "name": "value",
-                    "type": "computed",
-                    "value": {
-                      "selector": "selectElement",
-                      "params": [
-                        {
-                          "name": "list",
-                          "type": "cached",
-                          "value": "remainingPlayers"
-                        },
-                        {
-                          "name": "index",
-                          "type": "cached",
-                          "value": "repeatIndex"
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "name": "defaultValue",
-                    "type": "cached",
-                    "value": "didNotSubmitText"
-                  }
-                ]
-              },
-              "sender": {
-                "selector": "selectElement",
-                "params": [
-                  {
-                    "name": "list",
-                    "type": "cached",
-                    "value": "remainingPlayers"
-                  },
-                  {
-                    "name": "index",
-                    "type": "cached",
-                    "value": "repeatIndex"
-                  }
-                ]
-              }
-            }
-          }
-        },
-        {
-          "key": "emptyAction",
-          "payload": {
-            "preset": {
-              "delay": 1
-            }
-          },
           "saveValueInCache": [
             {
               "name": "unduplicatedAnswers",
@@ -2283,24 +2224,285 @@
       ]
     },
     {
+      "name": "Create clue decks",
+      "skipCondition": [
+        {
+          "selector": "greaterThan",
+          "params": [
+            {
+              "name": "arg1",
+              "type": "cached",
+              "value": "gameLoopIndex"
+            },
+            {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "repeat": {
+        "qnt": 12
+      },
+      "actions": [
+        {
+          "key": "createCustomDeck",
+          "payload": {
+            "preset": {
+              "public": true,
+              "enlargeOnHover": true
+            },
+            "computed": {
+              "name": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "clue_($1)"
+                  },
+                  {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "repeatIndex"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create result decks",
+      "skipCondition": [
+        {
+          "selector": "greaterThan",
+          "params": [
+            {
+              "name": "arg1",
+              "type": "cached",
+              "value": "gameLoopIndex"
+            },
+            {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "createCustomDeck",
+          "payload": {
+            "preset": {
+              "public": true,
+              "enlargeOnHover": true,
+              "name": "guessed",
+              "emptyImage": "https://res.cloudinary.com/liars-club/image/upload/images/duplicate/guessed.png"
+            }
+          }
+        },
+        {
+          "key": "createCustomDeck",
+          "payload": {
+            "preset": {
+              "public": true,
+              "enlargeOnHover": true,
+              "name": "not_guessed",
+              "emptyImage": "https://res.cloudinary.com/liars-club/image/upload/images/duplicate/not_guessed.png"
+            }
+          }
+        },
+        {
+          "key": "createCustomDeck",
+          "payload": {
+            "preset": {
+              "public": true,
+              "name": "trash_clues"
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "Current player guesses word",
       "actions": [
         {
           "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "clueDecks",
+              "value": {
+                "selector": "sublist",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "allClueDecks"
+                  },
+                  {
+                    "name": "end",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listLength",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "remainingPlayers"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "widgetDecks",
+              "value": {
+                "selector": "concat",
+                "params": [
+                  {
+                    "name": "list1",
+                    "type": "cached",
+                    "value": "clueDecks"
+                  },
+                  {
+                    "name": "list2",
+                    "type": "computed",
+                    "value": {
+                      "selector": "createList",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "preset",
+                          "value": "guessed"
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "preset",
+                          "value": "not_guessed"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "dupedDecks",
+              "value": []
+            },
+            {
+              "name": "dupedClues",
+              "value": []
+            },
+            {
+              "name": "hostName",
+              "value": {
+                "selector": "getPlayerNameById",
+                "params": [
+                  {
+                    "name": "id",
+                    "type": "cached",
+                    "value": "host.0"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Show clue grid",
+      "actions": [
+        {
+          "key": "createGenericCardWidget",
           "payload": {
             "preset": {
-              "delay": 0.3
+              "ratio": "1.6",
+              "backgroundImage": "wood_background"
+            },
+            "cached": {
+              "decks": "widgetDecks"
+            },
+            "computed": {
+              "dimensions": {
+                "selector": "getObjectField",
+                "params": [
+                  {
+                    "name": "obj",
+                    "type": "cached",
+                    "value": "centralWidgetDimensions"
+                  },
+                  {
+                    "name": "field",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listLength",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "widgetDecks"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
             }
           }
         },
         {
-          "key": "destroyConversationGroups"
+          "key": "setDeckLabels",
+          "payload": {
+            "cached": {
+              "decks": "clueDecks"
+            },
+            "computed": {
+              "labels": {
+                "selector": "getPlayerNamesByIds",
+                "params": [
+                  {
+                    "name": "ids",
+                    "type": "cached",
+                    "value": "remainingPlayers"
+                  }
+                ]
+              }
+            }
+          }
         },
         {
-          "key": "hideInvisiblePlayers",
+          "key": "setDeckLabels",
           "payload": {
             "preset": {
-              "hide": false
+              "decks": [
+                "guessed",
+                "not_guessed"
+              ]
+            },
+            "computed": {
+              "labels": {
+                "selector": "createList",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "guessedLabel"
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "cached",
+                    "value": "notGuessedLabel"
+                  }
+                ]
+              }
             }
           }
         },
@@ -2308,55 +2510,343 @@
           "key": "emptyAction",
           "payload": {
             "preset": {
-              "delay": 1
-            }
-          }
-        },
-        {
-          "key": "createVote",
-          "payload": {
-            "preset": {
-              "type": "target_poll",
-              "terminationCondition": "get_all_votes",
-              "showResultInRealTime": true,
-              "showResultDuration": 0,
-              "duration": 50,
-              "answersQuantity": 1,
-              "allowFewerAnswers": false,
-              "allowRevoting": false,
-              "vertical": true
+              "sounds.waitForSoundEnd": true,
+              "sounds.list": [
+                "soundboard.bubbles"
+              ]
             },
             "cached": {
-              "actors": "host",
-              "title": "finalWordsTitle",
-              "pollVoteTargetsOptions": "finalWordsOptions"
-            },
-            "computed": {
-              "targets": {
-                "selector": "append",
+              "playList.1": "players"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deal clue cards",
+      "repeat": {
+        "qnt": {
+          "selector": "listLength",
+          "params": [
+            {
+              "name": "list",
+              "type": "cached",
+              "value": "remainingPlayers"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "thisClueGiver",
+              "value": {
+                "selector": "selectElement",
                 "params": [
                   {
                     "name": "list",
                     "type": "cached",
-                    "value": "finalWords"
+                    "value": "remainingPlayers"
                   },
                   {
-                    "name": "element",
+                    "name": "index",
                     "type": "cached",
-                    "value": "correctTarget"
+                    "value": "repeatIndex"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "thisClueDeck",
+              "value": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "clue_($1)"
+                  },
+                  {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "repeatIndex"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "thisClue",
+              "value": {
+                "selector": "getCachedObjectValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "answers"
+                  },
+                  {
+                    "name": "value",
+                    "type": "cached",
+                    "value": "thisClueGiver"
+                  },
+                  {
+                    "name": "defaultValue",
+                    "type": "cached",
+                    "value": "didNotSubmitText"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "thisClueDuped",
+              "value": {
+                "selector": "logicalAND",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "logicalNOT",
+                      "params": [
+                        {
+                          "name": "arg",
+                          "type": "computed",
+                          "value": {
+                            "selector": "contains",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "cached",
+                                "value": "finalWords"
+                              },
+                              {
+                                "name": "element",
+                                "type": "cached",
+                                "value": "thisClue"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "computed",
+                    "value": {
+                      "selector": "notEqual",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "thisClue"
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "cached",
+                          "value": "didNotSubmitText"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "dupedDecks",
+              "value": {
+                "selector": "ifElse",
+                "params": [
+                  {
+                    "name": "condition",
+                    "type": "cached",
+                    "value": "thisClueDuped"
+                  },
+                  {
+                    "name": "thenValue",
+                    "type": "computed",
+                    "value": {
+                      "selector": "append",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "dupedDecks"
+                        },
+                        {
+                          "name": "element",
+                          "type": "cached",
+                          "value": "thisClueDeck"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "elseValue",
+                    "type": "cached",
+                    "value": "dupedDecks"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "dupedClues",
+              "value": {
+                "selector": "ifElse",
+                "params": [
+                  {
+                    "name": "condition",
+                    "type": "cached",
+                    "value": "thisClueDuped"
+                  },
+                  {
+                    "name": "thenValue",
+                    "type": "computed",
+                    "value": {
+                      "selector": "append",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "dupedClues"
+                        },
+                        {
+                          "name": "element",
+                          "type": "cached",
+                          "value": "thisClue"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "elseValue",
+                    "type": "cached",
+                    "value": "dupedClues"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "emptyAction",
+          "payload": {
+            "preset": {
+              "sounds.waitForSoundEnd": false,
+              "sounds.list": [
+                "soundboard.place"
+              ]
+            },
+            "cached": {
+              "playList.1": "players"
+            }
+          }
+        },
+        {
+          "key": "createCard",
+          "payload": {
+            "preset": {
+              "ratio": 1.6,
+              "fontHeightPercentage": 20,
+              "textColor": "white"
+            },
+            "cached": {
+              "deck": "thisClueDeck"
+            },
+            "computed": {
+              "cardText": {
+                "selector": "ifElse",
+                "params": [
+                  {
+                    "name": "condition",
+                    "type": "cached",
+                    "value": "thisClueDuped"
+                  },
+                  {
+                    "name": "thenValue",
+                    "type": "cached",
+                    "value": "dupeEmoji"
+                  },
+                  {
+                    "name": "elseValue",
+                    "type": "cached",
+                    "value": "thisClue"
                   }
                 ]
               },
+              "background": {
+                "selector": "ifElse",
+                "params": [
+                  {
+                    "name": "condition",
+                    "type": "cached",
+                    "value": "thisClueDuped"
+                  },
+                  {
+                    "name": "thenValue",
+                    "type": "preset",
+                    "value": "#8b1a1a"
+                  },
+                  {
+                    "name": "elseValue",
+                    "type": "preset",
+                    "value": "#0e2545"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "key": "emptyAction",
+          "payload": {
+            "preset": {
+              "delay": 0.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Host judges the guess",
+      "actions": [
+        {
+          "key": "selectCentralWidgetDeck",
+          "payload": {
+            "preset": {
+              "duration": 45,
+              "defaultSelect": "not_guessed",
+              "decks": [
+                "guessed",
+                "not_guessed"
+              ],
+              "sounds.waitForSoundEnd": false,
+              "sounds.list": [
+                "soundboard.reminder"
+              ]
+            },
+            "cached": {
+              "actors": "host",
+              "playList.1": "players"
+            },
+            "computed": {
               "question": {
                 "selector": "formatString",
                 "params": [
                   {
                     "name": "format",
                     "type": "cached",
-                    "value": "hereAreYourCluesQuestion"
+                    "value": "judgeQuestion"
                   },
                   {
                     "name": "arg1",
+                    "type": "cached",
+                    "value": "hostName"
+                  },
+                  {
+                    "name": "arg2",
                     "type": "computed",
                     "value": {
                       "selector": "getPlayerNameById",
@@ -2375,24 +2865,205 @@
           },
           "saveValueInCache": [
             {
-              "name": "correct",
+              "name": "clickedDeck",
               "value": {
-                "selector": "isTargetGotMajority",
+                "selector": "getCachedObjectValue",
                 "params": [
                   {
-                    "name": "voteResult",
-                    "type": "cached",
+                    "name": "objectName",
+                    "type": "preset",
                     "value": "lastActionResult"
                   },
                   {
-                    "name": "target",
+                    "name": "value",
                     "type": "cached",
-                    "value": "correctTarget"
+                    "value": "host.0"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "correct",
+              "value": {
+                "selector": "equals",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "clickedDeck"
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "preset",
+                    "value": "guessed"
                   }
                 ]
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Reveal duplicated clues",
+      "repeat": {
+        "qnt": {
+          "selector": "listLength",
+          "params": [
+            {
+              "name": "list",
+              "type": "cached",
+              "value": "dupedDecks"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "key": "emptyAction",
+          "payload": {
+            "preset": {
+              "sounds.waitForSoundEnd": false,
+              "sounds.list": [
+                "soundboard.place"
+              ]
+            },
+            "cached": {
+              "playList.1": "players"
+            }
+          }
+        },
+        {
+          "key": "createCard",
+          "payload": {
+            "preset": {
+              "ratio": 1.6,
+              "fontHeightPercentage": 20,
+              "background": "#b8860b",
+              "textColor": "white"
+            },
+            "computed": {
+              "deck": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "dupedDecks"
+                  },
+                  {
+                    "name": "index",
+                    "type": "cached",
+                    "value": "repeatIndex"
+                  }
+                ]
+              },
+              "cardText": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "dupedClues"
+                  },
+                  {
+                    "name": "index",
+                    "type": "cached",
+                    "value": "repeatIndex"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "key": "emptyAction",
+          "payload": {
+            "preset": {
+              "delay": 0.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reveal the word",
+      "actions": [
+        {
+          "key": "emptyAction",
+          "payload": {
+            "preset": {
+              "sounds.waitForSoundEnd": false,
+              "sounds.list": [
+                "soundboard.place"
+              ]
+            },
+            "cached": {
+              "playList.1": "players"
+            }
+          }
+        },
+        {
+          "key": "createCard",
+          "payload": {
+            "preset": {
+              "ratio": 1.6,
+              "fontHeightPercentage": 20,
+              "textColor": "white"
+            },
+            "computed": {
+              "deck": {
+                "selector": "ifElse",
+                "params": [
+                  {
+                    "name": "condition",
+                    "type": "cached",
+                    "value": "correct"
+                  },
+                  {
+                    "name": "thenValue",
+                    "type": "preset",
+                    "value": "guessed"
+                  },
+                  {
+                    "name": "elseValue",
+                    "type": "preset",
+                    "value": "not_guessed"
+                  }
+                ]
+              },
+              "background": {
+                "selector": "ifElse",
+                "params": [
+                  {
+                    "name": "condition",
+                    "type": "cached",
+                    "value": "correct"
+                  },
+                  {
+                    "name": "thenValue",
+                    "type": "preset",
+                    "value": "#1b7a3d"
+                  },
+                  {
+                    "name": "elseValue",
+                    "type": "preset",
+                    "value": "#8b1a1a"
+                  }
+                ]
+              },
+              "cardText": {
+                "selector": "toUpperCase",
+                "params": [
+                  {
+                    "name": "text",
+                    "type": "cached",
+                    "value": "currentWord"
+                  }
+                ]
+              }
+            }
+          }
         },
         {
           "key": "animateBox",
@@ -2446,7 +3117,8 @@
           "key": "createNotification",
           "payload": {
             "preset": {
-              "duration": 12
+              "duration": 1,
+              "isAnnounceOnly": true
             },
             "cached": {
               "to": "players"
@@ -2500,6 +3172,71 @@
                   }
                 ]
               }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Review the board",
+      "actions": [
+        {
+          "key": "selectCentralWidgetDeck",
+          "payload": {
+            "preset": {
+              "decks": [
+                "guessed"
+              ],
+              "sounds.waitForSoundEnd": true,
+              "sounds.list": [
+                "soundboard.reminder"
+              ]
+            },
+            "cached": {
+              "actors": "host",
+              "playList.1": "host"
+            },
+            "computed": {
+              "question": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "cached",
+                    "value": "advanceQuestion"
+                  },
+                  {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "hostName"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clean up the grid",
+      "actions": [
+        {
+          "key": "moveCards",
+          "payload": {
+            "preset": {
+              "type": "deck",
+              "to": "trash_clues"
+            },
+            "cached": {
+              "from": "widgetDecks"
+            }
+          }
+        },
+        {
+          "key": "removeWidget",
+          "payload": {
+            "preset": {
+              "id": "GenericCardWidget"
             }
           }
         }

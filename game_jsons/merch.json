@@ -1,0 +1,7816 @@
+{
+ "gameInitOptions": {
+  "allowRecorder": true,
+  "allowSpectatorBecomePlayer": true,
+  "allowPlayerBecomeSpectator": true,
+  "useDefaultRoles": true,
+  "roleConfirmation": false,
+  "minPlayers": 3,
+  "maxPlayers": 10,
+  "preferredPlayersQnt": [
+   5,
+   6,
+   8
+  ],
+  "timePerRound": 8,
+  "teams": {
+   "all": {
+    "id": "all",
+    "name": "All",
+    "description": "Everyone designs.",
+    "color": "#4EC1D0",
+    "roles": [
+     "player"
+    ]
+   }
+  },
+  "roles": [
+   {
+    "roleInfo": {
+     "id": "player",
+     "name": "Designer",
+     "description": "Draw designs, write slogans, build a shirt, vote.",
+     "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+     "team": "all",
+     "prefix": "a "
+    },
+    "isDefaultRole": true,
+    "isRequired": false
+   }
+  ],
+  "soundboard": {
+   "default": {
+    "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+    "success": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
+    "reveal": "https://res.cloudinary.com/liars-club/video/upload/audio/forsee.mp3"
+   }
+  },
+  "animations": {
+   "winner": "https://res.cloudinary.com/liars-club/raw/upload/animations/merch/winner.json"
+  },
+  "images": {
+   "banner": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/merch/banner.png"
+   },
+   "wallpaper": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/merch/wallpaper.jpg"
+   },
+   "winner": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+   }
+  },
+  "strings": {
+   "Default": {
+    "welcomeHeader": "Welcome to Merch!",
+    "fmtTeachMoment": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play Merch!",
+    "tutorialModeTitle": "Tutorial mode",
+    "fmtWhoNeedsTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+    "everybodyNobodyTargets": [
+     "Everybody!",
+     "Nobody!"
+    ],
+    "everybodyNobodyOptions": {
+     "Everybody!": {
+      "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+      "backgroundColor": "#D3D3D3",
+      "boxIconColor": "#D3D3D3",
+      "textColor": "black",
+      "widgetIconColor": "green"
+     },
+     "Nobody!": {
+      "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+      "backgroundColor": "#D3D3D3",
+      "boxIconColor": "#D3D3D3",
+      "textColor": "black",
+      "widgetIconColor": "red"
+     }
+    },
+    "tut1Header": "Merch",
+    "tut1Text": "Everyone draws <b>two designs</b> and writes <b>three slogans</b>. Then the designs and slogans get shuffled out to <b>other</b> players, who pair one of each into a T-shirt. The shirts battle it out and the crowd picks a champion.",
+    "tut2Header": "Draw",
+    "tut2Text": "Two designs, about <b>60 seconds</b> each. Draw anything - a character, an object, a mood. Only your lines are printed on the tee, so no need to fill the background. Stuck? Each canvas comes with a nudge.",
+    "tut3Header": "Write",
+    "tut3Text": "Three slogans, about <b>30 seconds</b> each. Short and punchy prints best - the first <b>40 characters</b> go on the shirt. Each box gives you a fill-in-the-blank starter if you want one.",
+    "tut4Header": "Make a shirt",
+    "tut4Text": "You are dealt <b>three designs</b> and <b>three slogans</b> by other players. Pick one design (A, B or C), then pick the words - and that shirt is yours to root for.",
+    "tut5Header": "The bracket",
+    "tut5Text": "Shirts face off two at a time: <b>LEFT or RIGHT</b>, everyone votes (yes, for your own too). Each win is <b>+1</b> for the shirt's maker. The last shirt standing scores its maker <b>+3</b>, plus <b>+1</b> for whoever drew the design and <b>+1</b> for whoever wrote the words.",
+    "fmtRoundHeader": "Round ($1)",
+    "roundStartText": "First, two designs each - draw anything you'd wear. Then three slogans. Then you build a shirt from other people's parts.",
+    "fmtRoundClip": "Merch round ($1)",
+    "fmtDrawQuestion": "DESIGN ($1) of 2 - draw ANYTHING for a T-shirt. Stuck? Try: ($2).",
+    "designSubmittedHeader": "Design saved!",
+    "designSubmittedText": "This is what goes on someone's shirt. Hang tight while the others finish.",
+    "sloganTitle": "Slogan time",
+    "fmtSloganQuestion": "SLOGAN ($1) of 3 - short and printable. Need a start? ($2)",
+    "fallbackSlogans": [
+     "THIS SPACE FOR RENT",
+     "NO COMMENT",
+     "I FORGOT TO WRITE A SLOGAN"
+    ],
+    "assembleHeader": "Build your shirt",
+    "assembleText": "You've been dealt three designs and three slogans by other players. Pick one of each!",
+    "pickDesignTitle": "Pick a design",
+    "pickDesignQuestion": "Which design goes on your shirt? A, B or C.",
+    "abcTargets": [
+     "A",
+     "B",
+     "C"
+    ],
+    "abcOptions": {
+     "A": {
+      "backgroundColor": "#FFD166",
+      "boxIconColor": "#FFD166",
+      "textColor": "black",
+      "widgetIconColor": "black"
+     },
+     "B": {
+      "backgroundColor": "#A8E6CF",
+      "boxIconColor": "#A8E6CF",
+      "textColor": "black",
+      "widgetIconColor": "black"
+     },
+     "C": {
+      "backgroundColor": "#FFB3C6",
+      "boxIconColor": "#FFB3C6",
+      "textColor": "black",
+      "widgetIconColor": "black"
+     }
+    },
+    "pickWordsTitle": "Pick the words",
+    "pickWordsQuestion": "Now the slogan - which one goes under your design?",
+    "shirtSubmittedHeader": "Shirt submitted!",
+    "fmtShirtSubmittedText": "Your words: <b>($1)</b>. Hang tight while the others finish theirs.",
+    "fmtShirtLabel": "Shirt ($1) - made by ($2)",
+    "fmtRevealText": "Design by <b>($1)</b>, words by <b>($2)</b>: ($3)",
+    "revealHeader": "The shirts",
+    "revealText": "Here come this round's shirts. Then they battle.",
+    "bracketTitle": "Which shirt?",
+    "fmtBracketQuestion": "LEFT: ($1)   vs   RIGHT: ($2)",
+    "leftRightTargets": [
+     "LEFT",
+     "RIGHT"
+    ],
+    "leftRightOptions": {
+     "LEFT": {
+      "backgroundColor": "#FFD166",
+      "boxIconColor": "#FFD166",
+      "textColor": "black",
+      "widgetIconColor": "black"
+     },
+     "RIGHT": {
+      "backgroundColor": "#A8E6CF",
+      "boxIconColor": "#A8E6CF",
+      "textColor": "black",
+      "widgetIconColor": "black"
+     }
+    },
+    "championHeader": "CHAMPION SHIRT",
+    "fmtGalleryQuestion": "All the shirts! ($1), click any shirt to continue.",
+    "fmtChampionText": "Made by <b>($1)</b> (+3). Design by <b>($2)</b> (+1), words by <b>($3)</b> (+1).",
+    "fmtMoment": "($1)'s champion shirt: ($2)",
+    "playAgainTitle": "PLAY AGAIN?",
+    "playAgainQuestion": "Would you like to play another round?",
+    "resetScoresKeepScoresTargets": [
+     "Reset scores",
+     "Keep scores",
+     "I'M SO DONE"
+    ],
+    "keepScoresResetScoresOptions": {
+     "Keep scores": {
+      "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+      "backgroundColor": "#D3D3D3",
+      "boxIconColor": "#D3D3D3",
+      "textColor": "black",
+      "widgetIconColor": "green"
+     },
+     "Reset scores": {
+      "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+      "backgroundColor": "#D3D3D3",
+      "boxIconColor": "#D3D3D3",
+      "textColor": "black",
+      "widgetIconColor": "blue"
+     },
+     "I'M SO DONE": {
+      "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+      "backgroundColor": "#D3D3D3",
+      "boxIconColor": "#D3D3D3",
+      "textColor": "black",
+      "widgetIconColor": "red"
+     }
+    },
+    "fmtWinnerLine": "($1) ($2)!",
+    "winsWord": "wins",
+    "shareWinWord": "share the win",
+    "bannerImg": "banner",
+    "wallpaperImg": "wallpaper",
+    "drawColors": [
+     "black",
+     "red",
+     "orange",
+     "gold",
+     "green",
+     "aqua",
+     "blue",
+     "purple",
+     "pink",
+     "brown",
+     "white"
+    ],
+    "fmtShirtLayers": "l_drawings:($1)/c_fit,w_360,h_216/fl_layer_apply,g_north,y_232/l_text:Arial_38_bold_center:($2),co_rgb:1F2937,w_370,c_fit/fl_layer_apply,g_north,y_475/",
+    "fmtShirtUrl": "https://res.cloudinary.com/liars-club/image/upload/($1)images/zee_games/merch/shirt.png",
+    "fmtShirtNoTextUrl": "https://res.cloudinary.com/liars-club/image/upload/l_drawings:($1)/c_fit,w_360,h_216/fl_layer_apply,g_north,y_232/images/zee_games/merch/shirt.png",
+    "fmtTriptychUrl": "https://res.cloudinary.com/liars-club/image/upload/l_drawings:($1)/c_fit,w_340,h_204/fl_layer_apply,g_north,x_-380,y_150/l_drawings:($2)/c_fit,w_340,h_204/fl_layer_apply,g_north,y_150/l_drawings:($3)/c_fit,w_340,h_204/fl_layer_apply,g_north,x_380,y_150/images/zee_games/merch/triptych.png",
+    "fmtPairUrl": "https://res.cloudinary.com/liars-club/image/upload/l_images:zee_games:merch:shirt/($1)fl_layer_apply,g_north,x_-450,y_80/l_images:zee_games:merch:shirt/($2)fl_layer_apply,g_north,x_450,y_80/images/zee_games/merch/versus.png",
+    "blankCaptureUrl": "https://res.cloudinary.com/liars-club/image/upload/v1789886023/drawings/merch_blank.png",
+    "urlEncodeMap": {
+     " ": "%20",
+     ",": "%252C",
+     "/": "%252F",
+     "%": "%25",
+     "?": "%3F",
+     "#": "%23",
+     "&": "%26",
+     "+": "%2B",
+     ":": "%3A",
+     "$": "%24",
+     "\\": "%5C",
+     "\"": "%22",
+     "'": "%27",
+     "(": "%28",
+     ")": "%29",
+     "<": "%3C",
+     ">": "%3E",
+     "|": "%7C",
+     ";": "%3B",
+     "=": "%3D",
+     "@": "%40",
+     "[": "%5B",
+     "]": "%5D",
+     "{": "%7B",
+     "}": "%7D",
+     "^": "%5E",
+     "`": "%60",
+     "~": "%7E"
+    },
+    "promptBank": [
+     "a very tired sun",
+     "a cat wearing sunglasses",
+     "a smug avocado",
+     "a skateboarding tortoise",
+     "a coffee cup with legs",
+     "a shy volcano",
+     "a disco pineapple",
+     "a ghost on holiday",
+     "the moon eating cereal",
+     "a dinosaur in a raincoat",
+     "a cactus giving a hug",
+     "a duck in a suit",
+     "a cloud lifting weights",
+     "a slice of toast winking",
+     "a snail with a jetpack",
+     "a llama at the gym",
+     "a burger with a mohawk",
+     "a shark at a tea party",
+     "a sloth on a rollercoaster",
+     "a penguin doing yoga",
+     "a corgi in a canoe",
+     "a robot watering flowers",
+     "a mermaid checking her phone",
+     "a frog wearing a crown",
+     "a taco with a moustache",
+     "a dragon toasting marshmallows",
+     "a bear on a tricycle",
+     "a strawberry lifting a barbell",
+     "an octopus juggling",
+     "a raccoon stealing pizza",
+     "a lightning bolt on holiday",
+     "a nervous banana",
+     "a unicorn with a mullet",
+     "a whale in a bathtub",
+     "a snowman sunbathing",
+     "an alien walking a dog",
+     "a goat surfing",
+     "a doughnut with a black eye",
+     "a lemon crying",
+     "a cow on the moon",
+     "a hedgehog in a hammock",
+     "a broccoli superhero",
+     "a pigeon wearing headphones",
+     "a fox reading the newspaper",
+     "a mushroom holding an umbrella",
+     "a bee on a scooter",
+     "a hamster in a monster truck",
+     "a pizza slice meditating",
+     "a walrus playing saxophone",
+     "a sad ice lolly",
+     "a giraffe in a hoodie",
+     "a teapot breathing fire",
+     "a hot dog running a marathon",
+     "a sleepy koala",
+     "a cowboy egg",
+     "a squirrel with a treasure map",
+     "a parrot on a laptop",
+     "a jellyfish DJ",
+     "a very proud potato",
+     "a rabbit driving a tractor",
+     "a heart wearing a helmet",
+     "a ninja goldfish",
+     "a shrimp on a pogo stick",
+     "a flamingo on roller skates",
+     "a bored sunflower",
+     "a kitten in a teacup",
+     "a dinosaur eating noodles",
+     "an onion telling a sad story",
+     "a grumpy planet",
+     "a snake tying a bow",
+     "a pear in a beanie",
+     "a pineapple in a tuxedo",
+     "a monkey painting a portrait",
+     "a chilli pepper on fire",
+     "a tiny elephant in a pocket",
+     "a crab doing karate",
+     "a peach with sunglasses",
+     "a hippo in a ballet skirt",
+     "a cat astronaut",
+     "a croissant sleeping in",
+     "a wizard hamster",
+     "a mountain wearing a hat",
+     "a lobster on the phone",
+     "a frog on a motorbike",
+     "a glass of milk flexing",
+     "a pug in a raincoat",
+     "a fried egg looking smug",
+     "a beaver with a chainsaw",
+     "a very small dragon",
+     "a sock puppet king",
+     "a watermelon on the beach",
+     "a bat with a lantern",
+     "a tree hugging itself",
+     "a seal playing trumpet",
+     "a piece of cheese in love",
+     "a T-rex trying to clap",
+     "a snail commuting",
+     "a duck with an umbrella",
+     "a robot eating spaghetti",
+     "a star that's over it"
+    ],
+    "seedBank": [
+     "I survived ___",
+     "Powered by ___",
+     "World's okayest ___",
+     "Ask me about my ___",
+     "___ is my cardio",
+     "Professional ___",
+     "I'd rather be ___",
+     "Keep calm and ___",
+     "Warning: may spontaneously ___",
+     "Sorry I'm late, I was ___",
+     "Fuelled by ___ and spite",
+     "Certified ___ enthusiast",
+     "Proud member of the ___ club",
+     "My other shirt is ___",
+     "Born to ___, forced to work",
+     "In a committed relationship with ___",
+     "Will work for ___",
+     "Don't talk to me before ___",
+     "___ happens",
+     "Life is short, ___",
+     "Team ___",
+     "Officially too old for ___",
+     "I paused my game to ___",
+     "Kiss me, I'm ___",
+     "Trust me, I'm a ___",
+     "Eat, sleep, ___, repeat",
+     "Property of ___",
+     "Made in the ___",
+     "There's no place like ___",
+     "Here for the ___",
+     "___ mode: activated",
+     "Straight outta ___",
+     "Save the ___",
+     "Home is where the ___ is",
+     "I heart ___",
+     "Nobody knows I'm ___",
+     "If lost, return to ___",
+     "Established ___",
+     "Running on ___",
+     "Future ___"
+    ]
+   }
+  },
+  "aiBotModel": "deepseek/deepseek-v4-pro-0813",
+  "aiBotVisionModel": "xiaomi/mimo-v2.6-pro"
+ },
+ "visualSettings": {
+  "backgroundColor": "#FDF6E3",
+  "textColor": "#1F2937",
+  "borderColor": "#E63976"
+ },
+ "turnPlayerToSpectatorActions": [
+  {
+   "key": "emptyAction",
+   "saveValueInCache": [
+    {
+     "name": "players",
+     "value": {
+      "selector": "allPlayers"
+     }
+    },
+    {
+     "name": "numPlayers",
+     "value": {
+      "selector": "listLength",
+      "params": [
+       {
+        "name": "list",
+        "type": "cached",
+        "value": "players"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "changeLayout",
+   "payload": {
+    "preset": {
+     "type": "HIGHLIGHT",
+     "direction": "VERTICAL",
+     "percent": 50
+    }
+   }
+  }
+ ],
+ "turnSpectatorToPlayerActions": [
+  {
+   "key": "emptyAction",
+   "saveValueInCache": [
+    {
+     "name": "newPlayer",
+     "value": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "waitingSpectator"
+       }
+      ]
+     }
+    },
+    {
+     "name": "players",
+     "value": {
+      "selector": "allPlayers"
+     }
+    },
+    {
+     "name": "numPlayers",
+     "value": {
+      "selector": "listLength",
+      "params": [
+       {
+        "name": "list",
+        "type": "cached",
+        "value": "players"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "setRole",
+   "payload": {
+    "preset": {
+     "roleId": "player"
+    },
+    "cached": {
+     "playerId": "newPlayer"
+    }
+   }
+  },
+  {
+   "key": "updateScore",
+   "payload": {
+    "computed": {
+     "scores": {
+      "selector": "createList",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "createDict",
+         "params": [
+          {
+           "name": "keys",
+           "type": "preset",
+           "value": [
+            "list",
+            "score"
+           ]
+          },
+          {
+           "name": "values",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "newPlayer"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "currentMinScore"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "showScore",
+   "payload": {
+    "preset": {
+     "order": "highest"
+    },
+    "cached": {
+     "from": "players",
+     "to": "players"
+    }
+   }
+  },
+  {
+   "key": "changeLayout",
+   "payload": {
+    "preset": {
+     "type": "HIGHLIGHT",
+     "direction": "VERTICAL",
+     "percent": 50
+    }
+   }
+  }
+ ],
+ "beforeLoopActions": [
+  {
+   "key": "changeBackground",
+   "payload": {
+    "cached": {
+     "image": "wallpaperImg"
+    }
+   }
+  },
+  {
+   "key": "emptyAction",
+   "saveValueInCache": [
+    {
+     "name": "players",
+     "value": {
+      "selector": "allPlayers"
+     }
+    },
+    {
+     "name": "numPlayers",
+     "value": {
+      "selector": "listLength",
+      "params": [
+       {
+        "name": "list",
+        "type": "cached",
+        "value": "players"
+       }
+      ]
+     }
+    },
+    {
+     "name": "currentMinScore",
+     "value": 0
+    },
+    {
+     "name": "playAgain",
+     "value": true
+    },
+    {
+     "name": "reset",
+     "value": false
+    },
+    {
+     "name": "roundNumber",
+     "value": 0
+    },
+    {
+     "name": "allGalleryDecks",
+     "value": [
+      "gallery_0",
+      "gallery_1",
+      "gallery_2",
+      "gallery_3",
+      "gallery_4",
+      "gallery_5",
+      "gallery_6",
+      "gallery_7",
+      "gallery_8",
+      "gallery_9",
+      "gallery_10",
+      "gallery_11"
+     ]
+    },
+    {
+     "name": "galleryDims",
+     "value": {
+      "1": [
+       1,
+       1
+      ],
+      "2": [
+       1,
+       2
+      ],
+      "3": [
+       1,
+       3
+      ],
+      "4": [
+       1,
+       4
+      ],
+      "5": [
+       2,
+       3
+      ],
+      "6": [
+       2,
+       3
+      ],
+      "7": [
+       2,
+       4
+      ],
+      "8": [
+       2,
+       4
+      ],
+      "9": [
+       3,
+       4
+      ],
+      "10": [
+       3,
+       4
+      ],
+      "11": [
+       3,
+       4
+      ],
+      "12": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "name": "k3",
+     "value": 3
+    },
+    {
+     "name": "draw0Urls",
+     "value": {}
+    },
+    {
+     "name": "draw1Urls",
+     "value": {}
+    },
+    {
+     "name": "slogans0",
+     "value": {}
+    },
+    {
+     "name": "slogans1",
+     "value": {}
+    },
+    {
+     "name": "slogans2",
+     "value": {}
+    },
+    {
+     "name": "pickDraw",
+     "value": {}
+    },
+    {
+     "name": "pickSlogan",
+     "value": {}
+    },
+    {
+     "name": "encSlogans",
+     "value": {}
+    },
+    {
+     "name": "drawQuestions",
+     "value": []
+    },
+    {
+     "name": "drawDurations",
+     "value": []
+    },
+    {
+     "name": "drawActors",
+     "value": []
+    },
+    {
+     "name": "asmPidA",
+     "value": []
+    },
+    {
+     "name": "asmPidB",
+     "value": []
+    },
+    {
+     "name": "asmPidC",
+     "value": []
+    },
+    {
+     "name": "asmDrawerA",
+     "value": []
+    },
+    {
+     "name": "asmDrawerB",
+     "value": []
+    },
+    {
+     "name": "asmDrawerC",
+     "value": []
+    },
+    {
+     "name": "asmSloganA",
+     "value": []
+    },
+    {
+     "name": "asmSloganB",
+     "value": []
+    },
+    {
+     "name": "asmSloganC",
+     "value": []
+    },
+    {
+     "name": "asmWriterA",
+     "value": []
+    },
+    {
+     "name": "asmWriterB",
+     "value": []
+    },
+    {
+     "name": "asmWriterC",
+     "value": []
+    },
+    {
+     "name": "asmTriptych",
+     "value": []
+    },
+    {
+     "name": "asmDurations",
+     "value": []
+    },
+    {
+     "name": "asmActors",
+     "value": []
+    },
+    {
+     "name": "shirtIdx",
+     "value": []
+    },
+    {
+     "name": "shirtMakers",
+     "value": []
+    },
+    {
+     "name": "shirtPids",
+     "value": []
+    },
+    {
+     "name": "shirtDrawers",
+     "value": []
+    },
+    {
+     "name": "shirtSlogans",
+     "value": []
+    },
+    {
+     "name": "shirtWriters",
+     "value": []
+    },
+    {
+     "name": "shirtLayers",
+     "value": []
+    },
+    {
+     "name": "shirtUrls",
+     "value": []
+    },
+    {
+     "name": "shirtLabels",
+     "value": []
+    },
+    {
+     "name": "alive",
+     "value": []
+    }
+   ]
+  },
+  {
+   "key": "emptyAction",
+   "saveValueInCache": [
+    {
+     "name": "host",
+     "value": {
+      "selector": "ifElse",
+      "params": [
+       {
+        "name": "condition",
+        "type": "computed",
+        "value": {
+         "selector": "contains",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "allPlayers"
+           }
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "getHostPlayerId"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "thenValue",
+        "type": "computed",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getHostPlayerId"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "elseValue",
+        "type": "computed",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "allPlayers"
+              }
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "createNotification",
+   "payload": {
+    "preset": {
+     "duration": 8
+    },
+    "cached": {
+     "to": "players",
+     "header": "welcomeHeader",
+     "image": "bannerImg"
+    },
+    "computed": {
+     "text": {
+      "selector": "formatString",
+      "params": [
+       {
+        "name": "format",
+        "type": "cached",
+        "value": "fmtTeachMoment"
+       },
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "listToString",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNamesByIds",
+            "params": [
+             {
+              "name": "ids",
+              "type": "cached",
+              "value": "host"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "createMixVote",
+   "payload": {
+    "preset": {
+     "terminationCondition": "get_all_votes",
+     "showResultInRealTime": true,
+     "showResultDuration": 2,
+     "showResultDelay": 0,
+     "point.allowFewerAnswers": true,
+     "point.terminationCondition": "get_all_votes",
+     "poll.answersQuantity": 1,
+     "oneClick": true,
+     "allowRevoting": true,
+     "poll.terminationCondition": "get_all_votes"
+    },
+    "cached": {
+     "actors": "host",
+     "point.targets": "players",
+     "point.answersQuantity": "numPlayers",
+     "title": "tutorialModeTitle",
+     "poll.targets": "everybodyNobodyTargets",
+     "pollVoteTargetsOptions": "everybodyNobodyOptions"
+    },
+    "computed": {
+     "question": {
+      "selector": "formatString",
+      "params": [
+       {
+        "name": "format",
+        "type": "cached",
+        "value": "fmtWhoNeedsTutorial"
+       },
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "getPlayerNameById",
+         "params": [
+          {
+           "name": "id",
+           "type": "cached",
+           "value": "host.0"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   },
+   "saveValueInCache": [
+    {
+     "name": "voteResult",
+     "value": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "lastActionResult.voteResult"
+       }
+      ]
+     }
+    },
+    {
+     "name": "learners",
+     "value": {
+      "selector": "ifElse",
+      "params": [
+       {
+        "name": "condition",
+        "type": "computed",
+        "value": {
+         "selector": "contains",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "voteResult.0"
+          }
+         ]
+        }
+       },
+       {
+        "name": "thenValue",
+        "type": "cached",
+        "value": "voteResult"
+       },
+       {
+        "name": "elseValue",
+        "type": "computed",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "contains",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "voteResult"
+             },
+             {
+              "name": "element",
+              "type": "preset",
+              "value": "Everybody!"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "tutorial",
+     "value": {
+      "selector": "greaterThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "learners"
+          }
+         ]
+        }
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_0",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_1",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_2",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_3",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_4",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_5",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_6",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_7",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_8",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_9",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_10",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "gallery_11",
+     "public": true,
+     "facedown": false,
+     "counter": false,
+     "enlargeOnHover": true
+    }
+   }
+  },
+  {
+   "key": "createCustomDeck",
+   "payload": {
+    "preset": {
+     "name": "galleryDiscard",
+     "public": true,
+     "counter": false
+    }
+   }
+  },
+  {
+   "key": "showScore",
+   "payload": {
+    "preset": {
+     "order": "highest"
+    },
+    "cached": {
+     "from": "players",
+     "to": "players"
+    }
+   }
+  }
+ ],
+ "gameLoop": [
+  {
+   "name": "Tutorial",
+   "skipCondition": [
+    {
+     "selector": "logicalNOT",
+     "params": [
+      {
+       "name": "arg",
+       "type": "cached",
+       "value": "tutorial"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 12
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tut1Header",
+       "text": "tut1Text",
+       "image": "bannerImg"
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 12
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tut2Header",
+       "text": "tut2Text"
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 12
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tut3Header",
+       "text": "tut3Text"
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 12
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tut4Header",
+       "text": "tut4Text"
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 14
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tut5Header",
+       "text": "tut5Text"
+      }
+     }
+    },
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "tutorial",
+       "value": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Vertical layout",
+   "skipCondition": [
+    {
+     "selector": "greaterThan",
+     "params": [
+      {
+       "name": "arg1",
+       "type": "cached",
+       "value": "gameLoopIndex"
+      },
+      {
+       "name": "arg2",
+       "type": "preset",
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "key": "changeLayout",
+     "payload": {
+      "preset": {
+       "type": "HIGHLIGHT",
+       "direction": "VERTICAL",
+       "percent": 50
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Round setup",
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "roundNumber",
+       "value": {
+        "selector": "inc",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "gameLoopIndex"
+         }
+        ]
+       }
+      },
+      {
+       "name": "reset",
+       "value": false
+      },
+      {
+       "name": "draw0Urls",
+       "value": {}
+      },
+      {
+       "name": "draw1Urls",
+       "value": {}
+      },
+      {
+       "name": "slogans0",
+       "value": {}
+      },
+      {
+       "name": "slogans1",
+       "value": {}
+      },
+      {
+       "name": "slogans2",
+       "value": {}
+      },
+      {
+       "name": "drawQuestions",
+       "value": []
+      },
+      {
+       "name": "drawDurations",
+       "value": []
+      },
+      {
+       "name": "drawActors",
+       "value": []
+      }
+     ]
+    },
+    {
+     "key": "startClip",
+     "payload": {
+      "computed": {
+       "title": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtRoundClip"
+         },
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "roundNumber"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 6
+      },
+      "cached": {
+       "to": "players",
+       "text": "roundStartText"
+      },
+      "computed": {
+       "header": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtRoundHeader"
+         },
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "roundNumber"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Prepare design 1",
+   "repeat": {
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "prepPlayer",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "players"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       }
+      },
+      {
+       "name": "drawQuestions",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawQuestions"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "formatString",
+           "params": [
+            {
+             "name": "format",
+             "type": "cached",
+             "value": "fmtDrawQuestion"
+            },
+            {
+             "name": "arg1",
+             "type": "preset",
+             "value": 1
+            },
+            {
+             "name": "arg2",
+             "type": "computed",
+             "value": {
+              "selector": "randomElement",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "promptBank"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "drawDurations",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawDurations"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "ifElse",
+           "params": [
+            {
+             "name": "condition",
+             "type": "computed",
+             "value": {
+              "selector": "contains",
+              "params": [
+               {
+                "name": "list",
+                "type": "computed",
+                "value": {
+                 "selector": "concat",
+                 "params": [
+                  {
+                   "name": "list1",
+                   "type": "computed",
+                   "value": {
+                    "selector": "allConnectedUsers"
+                   }
+                  },
+                  {
+                   "name": "list2",
+                   "type": "computed",
+                   "value": {
+                    "selector": "allRobotPlayers"
+                   }
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "element",
+                "type": "cached",
+                "value": "prepPlayer"
+               }
+              ]
+             }
+            },
+            {
+             "name": "thenValue",
+             "type": "preset",
+             "value": 60
+            },
+            {
+             "name": "elseValue",
+             "type": "preset",
+             "value": 1
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "drawActors",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "createList",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "prepPlayer"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Draw design 1",
+   "parallel": {
+    "type": "smart",
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "createDrawing",
+     "payload": {
+      "preset": {
+       "terminationCondition": "get_all",
+       "capture": true,
+       "vertical": false,
+       "private": true,
+       "tools": [
+        "pen",
+        "eraser",
+        "circle",
+        "circleFill",
+        "rect",
+        "rectFill"
+       ],
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.reminder"
+       ]
+      },
+      "cached": {
+       "colors": "drawColors"
+      },
+      "computed": {
+       "actors": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "playList.1": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "question": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawQuestions"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "duration": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawDurations"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       }
+      }
+     },
+     "saveValueInCache": [
+      {
+       "name": "draw0Urls",
+       "value": {
+        "selector": "setCachedObjectFieldValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "draw0Urls"
+         },
+         {
+          "name": "fieldName",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "players"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "spaIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "value",
+          "type": "computed",
+          "value": {
+           "selector": "getCachedObjectValue",
+           "params": [
+            {
+             "name": "objectName",
+             "type": "preset",
+             "value": "lastActionResult"
+            },
+            {
+             "name": "value",
+             "type": "preset",
+             "value": "url"
+            },
+            {
+             "name": "defaultValue",
+             "type": "cached",
+             "value": "blankCaptureUrl"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "highlightPlayers",
+     "payload": {
+      "preset": {
+       "color": "#2ECC71"
+      },
+      "computed": {
+       "listOfPlayers": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 4
+      },
+      "cached": {
+       "header": "designSubmittedHeader",
+       "text": "designSubmittedText"
+      },
+      "computed": {
+       "to": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "image": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "draw0Urls"
+         },
+         {
+          "name": "value",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "players"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "spaIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "defaultValue",
+          "type": "cached",
+          "value": "blankCaptureUrl"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Finish design 1",
+   "actions": [
+    {
+     "key": "removeAllHighlights"
+    },
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "drawQuestions",
+       "value": []
+      },
+      {
+       "name": "drawDurations",
+       "value": []
+      },
+      {
+       "name": "drawActors",
+       "value": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Prepare design 2",
+   "repeat": {
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "prepPlayer",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "players"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       }
+      },
+      {
+       "name": "drawQuestions",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawQuestions"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "formatString",
+           "params": [
+            {
+             "name": "format",
+             "type": "cached",
+             "value": "fmtDrawQuestion"
+            },
+            {
+             "name": "arg1",
+             "type": "preset",
+             "value": 2
+            },
+            {
+             "name": "arg2",
+             "type": "computed",
+             "value": {
+              "selector": "randomElement",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "promptBank"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "drawDurations",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawDurations"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "ifElse",
+           "params": [
+            {
+             "name": "condition",
+             "type": "computed",
+             "value": {
+              "selector": "contains",
+              "params": [
+               {
+                "name": "list",
+                "type": "computed",
+                "value": {
+                 "selector": "concat",
+                 "params": [
+                  {
+                   "name": "list1",
+                   "type": "computed",
+                   "value": {
+                    "selector": "allConnectedUsers"
+                   }
+                  },
+                  {
+                   "name": "list2",
+                   "type": "computed",
+                   "value": {
+                    "selector": "allRobotPlayers"
+                   }
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "element",
+                "type": "cached",
+                "value": "prepPlayer"
+               }
+              ]
+             }
+            },
+            {
+             "name": "thenValue",
+             "type": "preset",
+             "value": 60
+            },
+            {
+             "name": "elseValue",
+             "type": "preset",
+             "value": 1
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "drawActors",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "createList",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "prepPlayer"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Draw design 2",
+   "parallel": {
+    "type": "smart",
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "createDrawing",
+     "payload": {
+      "preset": {
+       "terminationCondition": "get_all",
+       "capture": true,
+       "vertical": false,
+       "private": true,
+       "tools": [
+        "pen",
+        "eraser",
+        "circle",
+        "circleFill",
+        "rect",
+        "rectFill"
+       ],
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.reminder"
+       ]
+      },
+      "cached": {
+       "colors": "drawColors"
+      },
+      "computed": {
+       "actors": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "playList.1": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "question": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawQuestions"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "duration": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawDurations"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       }
+      }
+     },
+     "saveValueInCache": [
+      {
+       "name": "draw1Urls",
+       "value": {
+        "selector": "setCachedObjectFieldValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "draw1Urls"
+         },
+         {
+          "name": "fieldName",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "players"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "spaIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "value",
+          "type": "computed",
+          "value": {
+           "selector": "getCachedObjectValue",
+           "params": [
+            {
+             "name": "objectName",
+             "type": "preset",
+             "value": "lastActionResult"
+            },
+            {
+             "name": "value",
+             "type": "preset",
+             "value": "url"
+            },
+            {
+             "name": "defaultValue",
+             "type": "cached",
+             "value": "blankCaptureUrl"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "highlightPlayers",
+     "payload": {
+      "preset": {
+       "color": "#2ECC71"
+      },
+      "computed": {
+       "listOfPlayers": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 4
+      },
+      "cached": {
+       "header": "designSubmittedHeader",
+       "text": "designSubmittedText"
+      },
+      "computed": {
+       "to": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "drawActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "image": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "draw1Urls"
+         },
+         {
+          "name": "value",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "players"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "spaIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "defaultValue",
+          "type": "cached",
+          "value": "blankCaptureUrl"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Finish design 2",
+   "actions": [
+    {
+     "key": "removeAllHighlights"
+    },
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "drawQuestions",
+       "value": []
+      },
+      {
+       "name": "drawDurations",
+       "value": []
+      },
+      {
+       "name": "drawActors",
+       "value": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Write slogans",
+   "actions": [
+    {
+     "key": "createInput",
+     "payload": {
+      "preset": {
+       "type": "text",
+       "terminationCondition": "get_all_values",
+       "scope": "player",
+       "duration": 30,
+       "private": true,
+       "vertical": true,
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.reminder"
+       ],
+       "aiBotContext.enabled": true,
+       "aiBotContext.summary": "Merch: everyone writes three short slogans; they are printed on T-shirts next to other players' drawings, and the table votes the best shirt through a bracket.",
+       "aiBotContext.goal": "Write one short, funny, printable T-shirt slogan (2 to 8 words). Use the suggested start if it helps. Family-friendly, and different from your other slogans this round. Do not use em-dashes."
+      },
+      "cached": {
+       "actors": "players",
+       "playList.0": "players",
+       "title": "sloganTitle",
+       "defaultValue": "fallbackSlogans.0"
+      },
+      "computed": {
+       "question": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtSloganQuestion"
+         },
+         {
+          "name": "arg1",
+          "type": "preset",
+          "value": 1
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "randomElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "seedBank"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     },
+     "saveValueInCache": [
+      {
+       "name": "slogans0",
+       "value": {
+        "selector": "getCachedValue",
+        "params": [
+         {
+          "name": "name",
+          "type": "preset",
+          "value": "lastActionResult"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "createInput",
+     "payload": {
+      "preset": {
+       "type": "text",
+       "terminationCondition": "get_all_values",
+       "scope": "player",
+       "duration": 30,
+       "private": true,
+       "vertical": true,
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.reminder"
+       ],
+       "aiBotContext.enabled": true,
+       "aiBotContext.summary": "Merch: everyone writes three short slogans; they are printed on T-shirts next to other players' drawings, and the table votes the best shirt through a bracket.",
+       "aiBotContext.goal": "Write one short, funny, printable T-shirt slogan (2 to 8 words). Use the suggested start if it helps. Family-friendly, and different from your other slogans this round. Do not use em-dashes."
+      },
+      "cached": {
+       "actors": "players",
+       "playList.0": "players",
+       "title": "sloganTitle",
+       "defaultValue": "fallbackSlogans.1"
+      },
+      "computed": {
+       "question": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtSloganQuestion"
+         },
+         {
+          "name": "arg1",
+          "type": "preset",
+          "value": 2
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "randomElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "seedBank"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     },
+     "saveValueInCache": [
+      {
+       "name": "slogans1",
+       "value": {
+        "selector": "getCachedValue",
+        "params": [
+         {
+          "name": "name",
+          "type": "preset",
+          "value": "lastActionResult"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "createInput",
+     "payload": {
+      "preset": {
+       "type": "text",
+       "terminationCondition": "get_all_values",
+       "scope": "player",
+       "duration": 30,
+       "private": true,
+       "vertical": true,
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.reminder"
+       ],
+       "aiBotContext.enabled": true,
+       "aiBotContext.summary": "Merch: everyone writes three short slogans; they are printed on T-shirts next to other players' drawings, and the table votes the best shirt through a bracket.",
+       "aiBotContext.goal": "Write one short, funny, printable T-shirt slogan (2 to 8 words). Use the suggested start if it helps. Family-friendly, and different from your other slogans this round. Do not use em-dashes."
+      },
+      "cached": {
+       "actors": "players",
+       "playList.0": "players",
+       "title": "sloganTitle",
+       "defaultValue": "fallbackSlogans.2"
+      },
+      "computed": {
+       "question": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtSloganQuestion"
+         },
+         {
+          "name": "arg1",
+          "type": "preset",
+          "value": 3
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "randomElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "seedBank"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     },
+     "saveValueInCache": [
+      {
+       "name": "slogans2",
+       "value": {
+        "selector": "getCachedValue",
+        "params": [
+         {
+          "name": "name",
+          "type": "preset",
+          "value": "lastActionResult"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Deal",
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "dealOrder",
+       "value": {
+        "selector": "shuffleList",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "players"
+         }
+        ]
+       }
+      },
+      {
+       "name": "sloganOrder",
+       "value": {
+        "selector": "shuffleList",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "players"
+         }
+        ]
+       }
+      },
+      {
+       "name": "k3",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "greaterThan",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "numPlayers"
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 3
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "preset",
+          "value": 3
+         },
+         {
+          "name": "elseValue",
+          "type": "preset",
+          "value": 1
+         }
+        ]
+       }
+      },
+      {
+       "name": "pickDraw",
+       "value": {}
+      },
+      {
+       "name": "pickSlogan",
+       "value": {}
+      },
+      {
+       "name": "encSlogans",
+       "value": {}
+      },
+      {
+       "name": "asmPidA",
+       "value": []
+      },
+      {
+       "name": "asmPidB",
+       "value": []
+      },
+      {
+       "name": "asmPidC",
+       "value": []
+      },
+      {
+       "name": "asmDrawerA",
+       "value": []
+      },
+      {
+       "name": "asmDrawerB",
+       "value": []
+      },
+      {
+       "name": "asmDrawerC",
+       "value": []
+      },
+      {
+       "name": "asmSloganA",
+       "value": []
+      },
+      {
+       "name": "asmSloganB",
+       "value": []
+      },
+      {
+       "name": "asmSloganC",
+       "value": []
+      },
+      {
+       "name": "asmWriterA",
+       "value": []
+      },
+      {
+       "name": "asmWriterB",
+       "value": []
+      },
+      {
+       "name": "asmWriterC",
+       "value": []
+      },
+      {
+       "name": "asmTriptych",
+       "value": []
+      },
+      {
+       "name": "asmDurations",
+       "value": []
+      },
+      {
+       "name": "asmActors",
+       "value": []
+      },
+      {
+       "name": "shirtIdx",
+       "value": []
+      },
+      {
+       "name": "shirtMakers",
+       "value": []
+      },
+      {
+       "name": "shirtPids",
+       "value": []
+      },
+      {
+       "name": "shirtDrawers",
+       "value": []
+      },
+      {
+       "name": "shirtSlogans",
+       "value": []
+      },
+      {
+       "name": "shirtWriters",
+       "value": []
+      },
+      {
+       "name": "shirtLayers",
+       "value": []
+      },
+      {
+       "name": "shirtUrls",
+       "value": []
+      },
+      {
+       "name": "shirtLabels",
+       "value": []
+      },
+      {
+       "name": "alive",
+       "value": []
+      }
+     ]
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 5
+      },
+      "cached": {
+       "to": "players",
+       "header": "assembleHeader",
+       "text": "assembleText"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Prepare assembly",
+   "repeat": {
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "aPlayer",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "players"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       }
+      },
+      {
+       "name": "aQ",
+       "value": {
+        "selector": "indexOf",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "dealOrder"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aPlayer"
+         }
+        ]
+       }
+      },
+      {
+       "name": "aD1",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "dealOrder"
+         },
+         {
+          "name": "index",
+          "type": "computed",
+          "value": {
+           "selector": "remainder",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "inc",
+              "params": [
+               {
+                "name": "arg",
+                "type": "cached",
+                "value": "aQ"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "numPlayers"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aD2",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "dealOrder"
+         },
+         {
+          "name": "index",
+          "type": "computed",
+          "value": {
+           "selector": "remainder",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "add",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "aQ"
+               },
+               {
+                "name": "arg2",
+                "type": "preset",
+                "value": 2
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "numPlayers"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aD3",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "dealOrder"
+         },
+         {
+          "name": "index",
+          "type": "computed",
+          "value": {
+           "selector": "remainder",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "add",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "aQ"
+               },
+               {
+                "name": "arg2",
+                "type": "cached",
+                "value": "k3"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "numPlayers"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aJ",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "greaterThan",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "numPlayers"
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 3
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "computed",
+          "value": {
+           "selector": "remainder",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "aQ"
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 2
+            }
+           ]
+          }
+         },
+         {
+          "name": "elseValue",
+          "type": "preset",
+          "value": 1
+         }
+        ]
+       }
+      },
+      {
+       "name": "aUrlA",
+       "value": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "draw0Urls"
+         },
+         {
+          "name": "value",
+          "type": "cached",
+          "value": "aD1"
+         },
+         {
+          "name": "defaultValue",
+          "type": "cached",
+          "value": "blankCaptureUrl"
+         }
+        ]
+       }
+      },
+      {
+       "name": "aUrlB",
+       "value": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "draw1Urls"
+         },
+         {
+          "name": "value",
+          "type": "cached",
+          "value": "aD2"
+         },
+         {
+          "name": "defaultValue",
+          "type": "cached",
+          "value": "blankCaptureUrl"
+         }
+        ]
+       }
+      },
+      {
+       "name": "aUrlC",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "aJ"
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 0
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "computed",
+          "value": {
+           "selector": "getCachedObjectValue",
+           "params": [
+            {
+             "name": "objectName",
+             "type": "preset",
+             "value": "draw0Urls"
+            },
+            {
+             "name": "value",
+             "type": "cached",
+             "value": "aD3"
+            },
+            {
+             "name": "defaultValue",
+             "type": "cached",
+             "value": "blankCaptureUrl"
+            }
+           ]
+          }
+         },
+         {
+          "name": "elseValue",
+          "type": "computed",
+          "value": {
+           "selector": "getCachedObjectValue",
+           "params": [
+            {
+             "name": "objectName",
+             "type": "preset",
+             "value": "draw1Urls"
+            },
+            {
+             "name": "value",
+             "type": "cached",
+             "value": "aD3"
+            },
+            {
+             "name": "defaultValue",
+             "type": "cached",
+             "value": "blankCaptureUrl"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aOffA",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "substring",
+              "params": [
+               {
+                "name": "text",
+                "type": "cached",
+                "value": "aUrlA"
+               },
+               {
+                "name": "start",
+                "type": "preset",
+                "value": 0
+               },
+               {
+                "name": "end",
+                "type": "preset",
+                "value": 5
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": "https"
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "preset",
+          "value": 51
+         },
+         {
+          "name": "elseValue",
+          "type": "preset",
+          "value": 50
+         }
+        ]
+       }
+      },
+      {
+       "name": "aOffB",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "substring",
+              "params": [
+               {
+                "name": "text",
+                "type": "cached",
+                "value": "aUrlB"
+               },
+               {
+                "name": "start",
+                "type": "preset",
+                "value": 0
+               },
+               {
+                "name": "end",
+                "type": "preset",
+                "value": 5
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": "https"
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "preset",
+          "value": 51
+         },
+         {
+          "name": "elseValue",
+          "type": "preset",
+          "value": 50
+         }
+        ]
+       }
+      },
+      {
+       "name": "aOffC",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "substring",
+              "params": [
+               {
+                "name": "text",
+                "type": "cached",
+                "value": "aUrlC"
+               },
+               {
+                "name": "start",
+                "type": "preset",
+                "value": 0
+               },
+               {
+                "name": "end",
+                "type": "preset",
+                "value": 5
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": "https"
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "preset",
+          "value": 51
+         },
+         {
+          "name": "elseValue",
+          "type": "preset",
+          "value": 50
+         }
+        ]
+       }
+      },
+      {
+       "name": "aPidA",
+       "value": {
+        "selector": "substring",
+        "params": [
+         {
+          "name": "text",
+          "type": "cached",
+          "value": "aUrlA"
+         },
+         {
+          "name": "start",
+          "type": "computed",
+          "value": {
+           "selector": "add",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "aOffA"
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 21
+            }
+           ]
+          }
+         },
+         {
+          "name": "end",
+          "type": "computed",
+          "value": {
+           "selector": "subtract",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "stringLength",
+              "params": [
+               {
+                "name": "text",
+                "type": "cached",
+                "value": "aUrlA"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 4
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aPidB",
+       "value": {
+        "selector": "substring",
+        "params": [
+         {
+          "name": "text",
+          "type": "cached",
+          "value": "aUrlB"
+         },
+         {
+          "name": "start",
+          "type": "computed",
+          "value": {
+           "selector": "add",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "aOffB"
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 21
+            }
+           ]
+          }
+         },
+         {
+          "name": "end",
+          "type": "computed",
+          "value": {
+           "selector": "subtract",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "stringLength",
+              "params": [
+               {
+                "name": "text",
+                "type": "cached",
+                "value": "aUrlB"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 4
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aPidC",
+       "value": {
+        "selector": "substring",
+        "params": [
+         {
+          "name": "text",
+          "type": "cached",
+          "value": "aUrlC"
+         },
+         {
+          "name": "start",
+          "type": "computed",
+          "value": {
+           "selector": "add",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "aOffC"
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 21
+            }
+           ]
+          }
+         },
+         {
+          "name": "end",
+          "type": "computed",
+          "value": {
+           "selector": "subtract",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "stringLength",
+              "params": [
+               {
+                "name": "text",
+                "type": "cached",
+                "value": "aUrlC"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 4
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aQs",
+       "value": {
+        "selector": "indexOf",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "sloganOrder"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aPlayer"
+         }
+        ]
+       }
+      },
+      {
+       "name": "aS1",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "sloganOrder"
+         },
+         {
+          "name": "index",
+          "type": "computed",
+          "value": {
+           "selector": "remainder",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "inc",
+              "params": [
+               {
+                "name": "arg",
+                "type": "cached",
+                "value": "aQs"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "numPlayers"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aS2",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "sloganOrder"
+         },
+         {
+          "name": "index",
+          "type": "computed",
+          "value": {
+           "selector": "remainder",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "add",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "aQs"
+               },
+               {
+                "name": "arg2",
+                "type": "preset",
+                "value": 2
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "numPlayers"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aS3",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "sloganOrder"
+         },
+         {
+          "name": "index",
+          "type": "computed",
+          "value": {
+           "selector": "remainder",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "add",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "aQs"
+               },
+               {
+                "name": "arg2",
+                "type": "cached",
+                "value": "k3"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "numPlayers"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aRawA",
+       "value": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "slogans0"
+         },
+         {
+          "name": "value",
+          "type": "cached",
+          "value": "aS1"
+         },
+         {
+          "name": "defaultValue",
+          "type": "cached",
+          "value": "fallbackSlogans.0"
+         }
+        ]
+       }
+      },
+      {
+       "name": "aRawB",
+       "value": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "slogans1"
+         },
+         {
+          "name": "value",
+          "type": "cached",
+          "value": "aS2"
+         },
+         {
+          "name": "defaultValue",
+          "type": "cached",
+          "value": "fallbackSlogans.1"
+         }
+        ]
+       }
+      },
+      {
+       "name": "aRawC",
+       "value": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "slogans2"
+         },
+         {
+          "name": "value",
+          "type": "cached",
+          "value": "aS3"
+         },
+         {
+          "name": "defaultValue",
+          "type": "cached",
+          "value": "fallbackSlogans.2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "aTextA",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "stringLength",
+              "params": [
+               {
+                "name": "text",
+                "type": "cached",
+                "value": "aRawA"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 0
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "cached",
+          "value": "fallbackSlogans.0"
+         },
+         {
+          "name": "elseValue",
+          "type": "computed",
+          "value": {
+           "selector": "substring",
+           "params": [
+            {
+             "name": "text",
+             "type": "cached",
+             "value": "aRawA"
+            },
+            {
+             "name": "start",
+             "type": "preset",
+             "value": 0
+            },
+            {
+             "name": "end",
+             "type": "preset",
+             "value": 40
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aTextB",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "stringLength",
+              "params": [
+               {
+                "name": "text",
+                "type": "cached",
+                "value": "aRawB"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 0
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "cached",
+          "value": "fallbackSlogans.1"
+         },
+         {
+          "name": "elseValue",
+          "type": "computed",
+          "value": {
+           "selector": "substring",
+           "params": [
+            {
+             "name": "text",
+             "type": "cached",
+             "value": "aRawB"
+            },
+            {
+             "name": "start",
+             "type": "preset",
+             "value": 0
+            },
+            {
+             "name": "end",
+             "type": "preset",
+             "value": 40
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "aTextC",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "stringLength",
+              "params": [
+               {
+                "name": "text",
+                "type": "cached",
+                "value": "aRawC"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 0
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "cached",
+          "value": "fallbackSlogans.2"
+         },
+         {
+          "name": "elseValue",
+          "type": "computed",
+          "value": {
+           "selector": "substring",
+           "params": [
+            {
+             "name": "text",
+             "type": "cached",
+             "value": "aRawC"
+            },
+            {
+             "name": "start",
+             "type": "preset",
+             "value": 0
+            },
+            {
+             "name": "end",
+             "type": "preset",
+             "value": 40
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmPidA",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmPidA"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aPidA"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmPidB",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmPidB"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aPidB"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmPidC",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmPidC"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aPidC"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmDrawerA",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmDrawerA"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aD1"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmDrawerB",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmDrawerB"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aD2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmDrawerC",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmDrawerC"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aD3"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmSloganA",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmSloganA"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aTextA"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmSloganB",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmSloganB"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aTextB"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmSloganC",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmSloganC"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aTextC"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmWriterA",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmWriterA"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aS1"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmWriterB",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmWriterB"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aS2"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmWriterC",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmWriterC"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "aS3"
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmTriptych",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmTriptych"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "formatString",
+           "params": [
+            {
+             "name": "format",
+             "type": "cached",
+             "value": "fmtTriptychUrl"
+            },
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "aPidA"
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "aPidB"
+            },
+            {
+             "name": "arg3",
+             "type": "cached",
+             "value": "aPidC"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmDurations",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmDurations"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "ifElse",
+           "params": [
+            {
+             "name": "condition",
+             "type": "computed",
+             "value": {
+              "selector": "contains",
+              "params": [
+               {
+                "name": "list",
+                "type": "computed",
+                "value": {
+                 "selector": "concat",
+                 "params": [
+                  {
+                   "name": "list1",
+                   "type": "computed",
+                   "value": {
+                    "selector": "allConnectedUsers"
+                   }
+                  },
+                  {
+                   "name": "list2",
+                   "type": "computed",
+                   "value": {
+                    "selector": "allRobotPlayers"
+                   }
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "element",
+                "type": "cached",
+                "value": "aPlayer"
+               }
+              ]
+             }
+            },
+            {
+             "name": "thenValue",
+             "type": "preset",
+             "value": 30
+            },
+            {
+             "name": "elseValue",
+             "type": "preset",
+             "value": 1
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "asmActors",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmActors"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "createList",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "aPlayer"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Assemble",
+   "parallel": {
+    "type": "smart",
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "createVote",
+     "payload": {
+      "preset": {
+       "type": "target_poll",
+       "terminationCondition": "get_all_votes",
+       "showResultInRealTime": false,
+       "showResultDuration": 0,
+       "private": true,
+       "vertical": true,
+       "oneClick": true,
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.reminder"
+       ]
+      },
+      "cached": {
+       "title": "pickDesignTitle",
+       "question": "pickDesignQuestion",
+       "targets": "abcTargets",
+       "pollVoteTargetsOptions": "abcOptions"
+      },
+      "computed": {
+       "actors": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "playList.1": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "image": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmTriptych"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "duration": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmDurations"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       }
+      }
+     },
+     "postHandler": "randomSelectForOneAnswerTargetVote",
+     "saveValueInCache": [
+      {
+       "name": "pickDraw",
+       "value": {
+        "selector": "setCachedObjectFieldValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "pickDraw"
+         },
+         {
+          "name": "fieldName",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "players"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "spaIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "value",
+          "type": "computed",
+          "value": {
+           "selector": "indexOf",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "abcTargets"
+            },
+            {
+             "name": "element",
+             "type": "computed",
+             "value": {
+              "selector": "selectElement",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "lastActionResult"
+               },
+               {
+                "name": "index",
+                "type": "preset",
+                "value": 0
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "createVote",
+     "payload": {
+      "preset": {
+       "type": "target_poll",
+       "terminationCondition": "get_all_votes",
+       "showResultInRealTime": false,
+       "showResultDuration": 0,
+       "private": true,
+       "vertical": true,
+       "oneClick": true,
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.reminder"
+       ]
+      },
+      "cached": {
+       "title": "pickWordsTitle",
+       "question": "pickWordsQuestion"
+      },
+      "computed": {
+       "actors": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "playList.1": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "targets": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "asmSloganA"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "spaIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "asmSloganB"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "spaIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg3",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "asmSloganC"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "spaIndex"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "image": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtShirtNoTextUrl"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmPidA"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmPidB"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg3",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmPidC"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "name": "index",
+             "type": "computed",
+             "value": {
+              "selector": "getCachedObjectValue",
+              "params": [
+               {
+                "name": "objectName",
+                "type": "preset",
+                "value": "pickDraw"
+               },
+               {
+                "name": "value",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "players"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "defaultValue",
+                "type": "preset",
+                "value": 0
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "duration": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmDurations"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       }
+      }
+     },
+     "postHandler": "randomSelectForOneAnswerTargetVote",
+     "saveValueInCache": [
+      {
+       "name": "pickSlogan",
+       "value": {
+        "selector": "setCachedObjectFieldValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "pickSlogan"
+         },
+         {
+          "name": "fieldName",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "players"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "spaIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "value",
+          "type": "computed",
+          "value": {
+           "selector": "indexOf",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmSloganA"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmSloganB"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg3",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmSloganC"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "name": "element",
+             "type": "computed",
+             "value": {
+              "selector": "selectElement",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "lastActionResult"
+               },
+               {
+                "name": "index",
+                "type": "preset",
+                "value": 0
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "highlightPlayers",
+     "payload": {
+      "preset": {
+       "color": "#2ECC71"
+      },
+      "computed": {
+       "listOfPlayers": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 4
+      },
+      "cached": {
+       "header": "shirtSubmittedHeader"
+      },
+      "computed": {
+       "to": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "asmActors"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "spaIndex"
+         }
+        ]
+       },
+       "text": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtShirtSubmittedText"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmSloganA"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmSloganB"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg3",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmSloganC"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "name": "index",
+             "type": "computed",
+             "value": {
+              "selector": "getCachedObjectValue",
+              "params": [
+               {
+                "name": "objectName",
+                "type": "preset",
+                "value": "pickSlogan"
+               },
+               {
+                "name": "value",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "players"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "defaultValue",
+                "type": "preset",
+                "value": 0
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "image": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtShirtNoTextUrl"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmPidA"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmPidB"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg3",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmPidC"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "name": "index",
+             "type": "computed",
+             "value": {
+              "selector": "getCachedObjectValue",
+              "params": [
+               {
+                "name": "objectName",
+                "type": "preset",
+                "value": "pickDraw"
+               },
+               {
+                "name": "value",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "players"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "spaIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "defaultValue",
+                "type": "preset",
+                "value": 0
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Finish assembly",
+   "actions": [
+    {
+     "key": "removeAllHighlights"
+    }
+   ]
+  },
+  {
+   "name": "Build shirts",
+   "repeat": {
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "bMaker",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "players"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       }
+      },
+      {
+       "name": "bDrawIdx",
+       "value": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "pickDraw"
+         },
+         {
+          "name": "value",
+          "type": "cached",
+          "value": "bMaker"
+         },
+         {
+          "name": "defaultValue",
+          "type": "preset",
+          "value": 0
+         }
+        ]
+       }
+      },
+      {
+       "name": "bSlIdx",
+       "value": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "pickSlogan"
+         },
+         {
+          "name": "value",
+          "type": "cached",
+          "value": "bMaker"
+         },
+         {
+          "name": "defaultValue",
+          "type": "preset",
+          "value": 0
+         }
+        ]
+       }
+      },
+      {
+       "name": "shirtIdx",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtIdx"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       }
+      },
+      {
+       "name": "shirtMakers",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtMakers"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "bMaker"
+         }
+        ]
+       }
+      },
+      {
+       "name": "shirtPids",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtPids"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmPidA"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmPidB"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg3",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmPidC"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "bDrawIdx"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "shirtDrawers",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtDrawers"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmDrawerA"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmDrawerB"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg3",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmDrawerC"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "bDrawIdx"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "shirtSlogans",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtSlogans"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmSloganA"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmSloganB"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg3",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmSloganC"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "bSlIdx"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "shirtWriters",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtWriters"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmWriterA"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmWriterB"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "arg3",
+                "type": "computed",
+                "value": {
+                 "selector": "selectElement",
+                 "params": [
+                  {
+                   "name": "list",
+                   "type": "cached",
+                   "value": "asmWriterC"
+                  },
+                  {
+                   "name": "index",
+                   "type": "cached",
+                   "value": "repeatIndex"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "bSlIdx"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Encode slogans",
+   "repeat": {
+    "qnt": {
+     "selector": "multiply",
+     "params": [
+      {
+       "name": "arg1",
+       "type": "cached",
+       "value": "numPlayers"
+      },
+      {
+       "name": "arg2",
+       "type": "preset",
+       "value": 40
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "eShirt",
+       "value": {
+        "selector": "integerDivide",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "repeatIndex"
+         },
+         {
+          "name": "arg2",
+          "type": "preset",
+          "value": 40
+         }
+        ]
+       }
+      },
+      {
+       "name": "eI",
+       "value": {
+        "selector": "remainder",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "repeatIndex"
+         },
+         {
+          "name": "arg2",
+          "type": "preset",
+          "value": 40
+         }
+        ]
+       }
+      },
+      {
+       "name": "eMaker",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtMakers"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "eShirt"
+         }
+        ]
+       }
+      },
+      {
+       "name": "eText",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtSlogans"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "eShirt"
+         }
+        ]
+       }
+      },
+      {
+       "name": "eChar",
+       "value": {
+        "selector": "substring",
+        "params": [
+         {
+          "name": "text",
+          "type": "cached",
+          "value": "eText"
+         },
+         {
+          "name": "start",
+          "type": "cached",
+          "value": "eI"
+         },
+         {
+          "name": "end",
+          "type": "computed",
+          "value": {
+           "selector": "inc",
+           "params": [
+            {
+             "name": "arg",
+             "type": "cached",
+             "value": "eI"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "eEnc",
+       "value": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "urlEncodeMap"
+         },
+         {
+          "name": "value",
+          "type": "cached",
+          "value": "eChar"
+         },
+         {
+          "name": "defaultValue",
+          "type": "cached",
+          "value": "eChar"
+         }
+        ]
+       }
+      },
+      {
+       "name": "encSlogans",
+       "value": {
+        "selector": "setCachedObjectFieldValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "encSlogans"
+         },
+         {
+          "name": "fieldName",
+          "type": "cached",
+          "value": "eMaker"
+         },
+         {
+          "name": "value",
+          "type": "computed",
+          "value": {
+           "selector": "formatString",
+           "params": [
+            {
+             "name": "format",
+             "type": "preset",
+             "value": "($1)($2)"
+            },
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "getCachedObjectValue",
+              "params": [
+               {
+                "name": "objectName",
+                "type": "preset",
+                "value": "encSlogans"
+               },
+               {
+                "name": "value",
+                "type": "cached",
+                "value": "eMaker"
+               },
+               {
+                "name": "defaultValue",
+                "type": "preset",
+                "value": ""
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "eEnc"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Finish shirts",
+   "repeat": {
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "fMaker",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtMakers"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       }
+      },
+      {
+       "name": "fLayers",
+       "value": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtShirtLayers"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "shirtPids"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "repeatIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "getCachedObjectValue",
+           "params": [
+            {
+             "name": "objectName",
+             "type": "preset",
+             "value": "encSlogans"
+            },
+            {
+             "name": "value",
+             "type": "cached",
+             "value": "fMaker"
+            },
+            {
+             "name": "defaultValue",
+             "type": "preset",
+             "value": "%20"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "shirtLayers",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtLayers"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "fLayers"
+         }
+        ]
+       }
+      },
+      {
+       "name": "shirtUrls",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtUrls"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "formatString",
+           "params": [
+            {
+             "name": "format",
+             "type": "cached",
+             "value": "fmtShirtUrl"
+            },
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "fLayers"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "shirtLabels",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtLabels"
+         },
+         {
+          "name": "element",
+          "type": "computed",
+          "value": {
+           "selector": "formatString",
+           "params": [
+            {
+             "name": "format",
+             "type": "cached",
+             "value": "fmtShirtLabel"
+            },
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "inc",
+              "params": [
+               {
+                "name": "arg",
+                "type": "cached",
+                "value": "repeatIndex"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "computed",
+             "value": {
+              "selector": "getPlayerNameById",
+              "params": [
+               {
+                "name": "id",
+                "type": "cached",
+                "value": "fMaker"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reveal intro",
+   "actions": [
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 3
+      },
+      "cached": {
+       "to": "players",
+       "header": "revealHeader",
+       "text": "revealText"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Reveal shirts",
+   "repeat": {
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "duration": 5,
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.reveal"
+       ]
+      },
+      "cached": {
+       "to": "players",
+       "playList.0": "players"
+      },
+      "computed": {
+       "header": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtLabels"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       },
+       "text": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtRevealText"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "getPlayerNameById",
+           "params": [
+            {
+             "name": "id",
+             "type": "computed",
+             "value": {
+              "selector": "selectElement",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "shirtDrawers"
+               },
+               {
+                "name": "index",
+                "type": "cached",
+                "value": "repeatIndex"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "getPlayerNameById",
+           "params": [
+            {
+             "name": "id",
+             "type": "computed",
+             "value": {
+              "selector": "selectElement",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "shirtWriters"
+               },
+               {
+                "name": "index",
+                "type": "cached",
+                "value": "repeatIndex"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg3",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "shirtSlogans"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "repeatIndex"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "image": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtUrls"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "emptyAction",
+     "payload": {
+      "preset": {
+       "delay": 2.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bracket setup",
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "alive",
+       "value": {
+        "selector": "shuffleList",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtIdx"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bracket",
+   "repeat": {
+    "qnt": {
+     "selector": "dec",
+     "params": [
+      {
+       "name": "arg",
+       "type": "cached",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "bkL",
+       "value": {
+        "selector": "getCachedValue",
+        "params": [
+         {
+          "name": "name",
+          "type": "preset",
+          "value": "alive.0"
+         }
+        ]
+       }
+      },
+      {
+       "name": "bkR",
+       "value": {
+        "selector": "getCachedValue",
+        "params": [
+         {
+          "name": "name",
+          "type": "preset",
+          "value": "alive.1"
+         }
+        ]
+       }
+      },
+      {
+       "name": "bkPair",
+       "value": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtPairUrl"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "shirtLayers"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "bkL"
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "shirtLayers"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "bkR"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "bkQuestion",
+       "value": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtBracketQuestion"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "shirtSlogans"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "bkL"
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "shirtSlogans"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "bkR"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "createVote",
+     "payload": {
+      "preset": {
+       "type": "target_poll",
+       "terminationCondition": "get_all_votes",
+       "showResultInRealTime": false,
+       "showResultDuration": 3,
+       "showResultDelay": 0,
+       "duration": 20,
+       "oneClick": true,
+       "allowRevoting": false,
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.reminder"
+       ]
+      },
+      "cached": {
+       "actors": "players",
+       "playList.1": "players",
+       "title": "bracketTitle",
+       "targets": "leftRightTargets",
+       "pollVoteTargetsOptions": "leftRightOptions",
+       "image": "bkPair",
+       "question": "bkQuestion"
+      }
+     },
+     "saveValueInCache": [
+      {
+       "name": "bkVoters",
+       "value": {
+        "selector": "getCachedObjectValue",
+        "params": [
+         {
+          "name": "objectName",
+          "type": "preset",
+          "value": "lastActionResult"
+         },
+         {
+          "name": "value",
+          "type": "preset",
+          "value": "answersVoters"
+         },
+         {
+          "name": "defaultValue",
+          "type": "preset",
+          "value": {}
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "bkLeftN",
+       "value": {
+        "selector": "listLength",
+        "params": [
+         {
+          "name": "list",
+          "type": "computed",
+          "value": {
+           "selector": "getCachedObjectValue",
+           "params": [
+            {
+             "name": "objectName",
+             "type": "preset",
+             "value": "bkVoters"
+            },
+            {
+             "name": "value",
+             "type": "cached",
+             "value": "leftRightTargets.0"
+            },
+            {
+             "name": "defaultValue",
+             "type": "preset",
+             "value": []
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "bkRightN",
+       "value": {
+        "selector": "listLength",
+        "params": [
+         {
+          "name": "list",
+          "type": "computed",
+          "value": {
+           "selector": "getCachedObjectValue",
+           "params": [
+            {
+             "name": "objectName",
+             "type": "preset",
+             "value": "bkVoters"
+            },
+            {
+             "name": "value",
+             "type": "cached",
+             "value": "leftRightTargets.1"
+            },
+            {
+             "name": "defaultValue",
+             "type": "preset",
+             "value": []
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "bkRightWins",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "bkLeftN"
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "bkRightN"
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "randomNumber",
+              "params": [
+               {
+                "name": "max",
+                "type": "preset",
+                "value": 2
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 1
+            }
+           ]
+          }
+         },
+         {
+          "name": "elseValue",
+          "type": "computed",
+          "value": {
+           "selector": "greaterThan",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "bkRightN"
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "bkLeftN"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "bkWinner",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "cached",
+          "value": "bkRightWins"
+         },
+         {
+          "name": "thenValue",
+          "type": "cached",
+          "value": "bkR"
+         },
+         {
+          "name": "elseValue",
+          "type": "cached",
+          "value": "bkL"
+         }
+        ]
+       }
+      },
+      {
+       "name": "bkWinMaker",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtMakers"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "bkWinner"
+         }
+        ]
+       }
+      },
+      {
+       "name": "bkWinMakerList",
+       "value": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "bkWinMaker"
+         }
+        ]
+       }
+      },
+      {
+       "name": "aliveLen",
+       "value": {
+        "selector": "listLength",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "alive"
+         }
+        ]
+       }
+      },
+      {
+       "name": "alive",
+       "value": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "computed",
+          "value": {
+           "selector": "sublist",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "alive"
+            },
+            {
+             "name": "start",
+             "type": "preset",
+             "value": 2
+            },
+            {
+             "name": "end",
+             "type": "cached",
+             "value": "aliveLen"
+            }
+           ]
+          }
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "bkWinner"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "updateScore",
+     "payload": {
+      "computed": {
+       "scores": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "createDict",
+           "params": [
+            {
+             "name": "keys",
+             "type": "preset",
+             "value": [
+              "list",
+              "delta"
+             ]
+            },
+            {
+             "name": "values",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "bkWinMakerList"
+               },
+               {
+                "name": "arg2",
+                "type": "preset",
+                "value": 1
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "emptyAction",
+     "payload": {
+      "preset": {
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.success"
+       ]
+      },
+      "cached": {
+       "playList.0": "players"
+      }
+     }
+    },
+    {
+     "key": "animateBox",
+     "payload": {
+      "preset": {
+       "animation": "winner"
+      },
+      "cached": {
+       "userIds": "bkWinMakerList"
+      }
+     }
+    },
+    {
+     "key": "emptyAction",
+     "payload": {
+      "preset": {
+       "delay": 0.6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Gallery board",
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "galleryDecks",
+       "value": {
+        "selector": "sublist",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "allGalleryDecks"
+         },
+         {
+          "name": "start",
+          "type": "preset",
+          "value": 0
+         },
+         {
+          "name": "end",
+          "type": "cached",
+          "value": "numPlayers"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "changeLayout",
+     "payload": {
+      "preset": {
+       "type": "HIGHLIGHT",
+       "direction": "VERTICAL",
+       "percent": 50
+      }
+     }
+    },
+    {
+     "key": "createGenericCardWidget",
+     "payload": {
+      "preset": {
+       "ratio": "1",
+       "textColor": "black",
+       "backgroundImage": "https://res.cloudinary.com/liars-club/image/upload/e_colorize:88,co_rgb:F6F3EC/images/zee_games/merch/wallpaper.jpg"
+      },
+      "cached": {
+       "decks": "galleryDecks"
+      },
+      "computed": {
+       "dimensions": {
+        "selector": "getObjectField",
+        "params": [
+         {
+          "name": "obj",
+          "type": "cached",
+          "value": "galleryDims"
+         },
+         {
+          "name": "field",
+          "type": "cached",
+          "value": "numPlayers"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "setDeckLabels",
+     "payload": {
+      "cached": {
+       "decks": "galleryDecks"
+      },
+      "computed": {
+       "labels": {
+        "selector": "getPlayerNamesByIds",
+        "params": [
+         {
+          "name": "ids",
+          "type": "cached",
+          "value": "shirtMakers"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Gallery cards",
+   "repeat": {
+    "qnt": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "numPlayers"
+      }
+     ]
+    }
+   },
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "galDeck",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "galleryDecks"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       }
+      },
+      {
+       "name": "galImage",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtUrls"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "repeatIndex"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "createCard",
+     "payload": {
+      "preset": {
+       "ratio": 1,
+       "background": "white",
+       "enlargeOnHover": true
+      },
+      "cached": {
+       "deck": "galDeck",
+       "cardImage": "galImage"
+      }
+     }
+    },
+    {
+     "key": "emptyAction",
+     "payload": {
+      "preset": {
+       "delay": 0.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Champion on the gallery",
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "chIdx",
+       "value": {
+        "selector": "getCachedValue",
+        "params": [
+         {
+          "name": "name",
+          "type": "preset",
+          "value": "alive.0"
+         }
+        ]
+       }
+      },
+      {
+       "name": "chMaker",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtMakers"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "chIdx"
+         }
+        ]
+       }
+      },
+      {
+       "name": "chDrawer",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtDrawers"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "chIdx"
+         }
+        ]
+       }
+      },
+      {
+       "name": "chWriter",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtWriters"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "chIdx"
+         }
+        ]
+       }
+      },
+      {
+       "name": "chUrl",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtUrls"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "chIdx"
+         }
+        ]
+       }
+      },
+      {
+       "name": "chSlogan",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "shirtSlogans"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "chIdx"
+         }
+        ]
+       }
+      },
+      {
+       "name": "chMakerList",
+       "value": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "chMaker"
+         }
+        ]
+       }
+      },
+      {
+       "name": "chDrawerList",
+       "value": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "chDrawer"
+         }
+        ]
+       }
+      },
+      {
+       "name": "chWriterList",
+       "value": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "chWriter"
+         }
+        ]
+       }
+      },
+      {
+       "name": "chCrew",
+       "value": {
+        "selector": "unique",
+        "params": [
+         {
+          "name": "list",
+          "type": "computed",
+          "value": {
+           "selector": "createList",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "cached",
+             "value": "chMaker"
+            },
+            {
+             "name": "arg2",
+             "type": "cached",
+             "value": "chDrawer"
+            },
+            {
+             "name": "arg3",
+             "type": "cached",
+             "value": "chWriter"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "chMakerName",
+       "value": {
+        "selector": "getPlayerNameById",
+        "params": [
+         {
+          "name": "id",
+          "type": "cached",
+          "value": "chMaker"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "highlightDecks",
+     "payload": {
+      "preset": {
+       "color": "#F6C44A"
+      },
+      "computed": {
+       "decks": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "selectElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "galleryDecks"
+            },
+            {
+             "name": "index",
+             "type": "cached",
+             "value": "chIdx"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "emptyAction",
+     "payload": {
+      "preset": {
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.success"
+       ]
+      },
+      "cached": {
+       "playList.0": "players"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Champion",
+   "actions": [
+    {
+     "key": "updateScore",
+     "payload": {
+      "computed": {
+       "scores": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "createDict",
+           "params": [
+            {
+             "name": "keys",
+             "type": "preset",
+             "value": [
+              "list",
+              "delta"
+             ]
+            },
+            {
+             "name": "values",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "chMakerList"
+               },
+               {
+                "name": "arg2",
+                "type": "preset",
+                "value": 3
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "updateScore",
+     "payload": {
+      "computed": {
+       "scores": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "createDict",
+           "params": [
+            {
+             "name": "keys",
+             "type": "preset",
+             "value": [
+              "list",
+              "delta"
+             ]
+            },
+            {
+             "name": "values",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "chDrawerList"
+               },
+               {
+                "name": "arg2",
+                "type": "preset",
+                "value": 1
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "updateScore",
+     "payload": {
+      "computed": {
+       "scores": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "createDict",
+           "params": [
+            {
+             "name": "keys",
+             "type": "preset",
+             "value": [
+              "list",
+              "delta"
+             ]
+            },
+            {
+             "name": "values",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "chWriterList"
+               },
+               {
+                "name": "arg2",
+                "type": "preset",
+                "value": 1
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "animateBox",
+     "payload": {
+      "preset": {
+       "animation": "winner"
+      },
+      "cached": {
+       "userIds": "chCrew"
+      }
+     }
+    },
+    {
+     "key": "createMoment",
+     "payload": {
+      "cached": {
+       "list1": "chMakerList",
+       "list2": "chCrew",
+       "mediaUrl": "chUrl"
+      },
+      "computed": {
+       "description": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtMoment"
+         },
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "chMakerName"
+         },
+         {
+          "name": "arg2",
+          "type": "cached",
+          "value": "chSlogan"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Gallery advance",
+   "actions": [
+    {
+     "key": "selectCentralWidgetDeck",
+     "payload": {
+      "preset": {
+       "pulse": false
+      },
+      "cached": {
+       "actors": "host",
+       "decks": "galleryDecks",
+       "defaultSelect": "galleryDecks.0"
+      },
+      "computed": {
+       "question": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtGalleryQuestion"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "getPlayerNameById",
+           "params": [
+            {
+             "name": "id",
+             "type": "cached",
+             "value": "host.0"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "removeAllHighlightDecks"
+    },
+    {
+     "key": "moveCards",
+     "payload": {
+      "preset": {
+       "type": "deck",
+       "to": "galleryDiscard"
+      },
+      "cached": {
+       "from": "galleryDecks"
+      }
+     }
+    },
+    {
+     "key": "removeWidget",
+     "payload": {
+      "preset": {
+       "id": "GenericCardWidget"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Round end",
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "currentMinScore",
+       "value": {
+        "selector": "getMinCurrentScore"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "End game?",
+   "checkWinCondition": true,
+   "actions": [
+    {
+     "key": "createVote",
+     "payload": {
+      "preset": {
+       "type": "target_poll",
+       "terminationCondition": "get_majority",
+       "showResultInRealTime": true,
+       "showResultDuration": 1,
+       "showResultDelay": 0,
+       "duration": 120,
+       "allowRevoting": true
+      },
+      "cached": {
+       "actors": "host",
+       "title": "playAgainTitle",
+       "question": "playAgainQuestion",
+       "targets": "resetScoresKeepScoresTargets",
+       "pollVoteTargetsOptions": "keepScoresResetScoresOptions"
+      }
+     },
+     "saveValueInCache": [
+      {
+       "name": "playAgain",
+       "value": {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "computed",
+          "value": {
+           "selector": "isTargetGotMajority",
+           "params": [
+            {
+             "name": "voteResult",
+             "type": "cached",
+             "value": "lastActionResult"
+            },
+            {
+             "name": "target",
+             "type": "preset",
+             "value": "I'M SO DONE"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "reset",
+       "value": {
+        "selector": "isTargetGotMajority",
+        "params": [
+         {
+          "name": "voteResult",
+          "type": "cached",
+          "value": "lastActionResult"
+         },
+         {
+          "name": "target",
+          "type": "preset",
+          "value": "Reset scores"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reset scores",
+   "skipCondition": [
+    {
+     "selector": "logicalNOT",
+     "params": [
+      {
+       "name": "arg",
+       "type": "cached",
+       "value": "reset"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "key": "updateScore",
+     "payload": {
+      "computed": {
+       "scores": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "createDict",
+           "params": [
+            {
+             "name": "keys",
+             "type": "preset",
+             "value": [
+              "list",
+              "score"
+             ]
+            },
+            {
+             "name": "values",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "players"
+               },
+               {
+                "name": "arg2",
+                "type": "preset",
+                "value": 0
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "End clip",
+   "actions": [
+    {
+     "key": "endClip"
+    }
+   ]
+  },
+  {
+   "name": "Change players",
+   "turnPlayersToSpectators": true,
+   "turnSpectatorsToPlayers": true,
+   "actions": []
+  }
+ ],
+ "playersWinCondition": {
+  "gameOverCondition": {
+   "selector": "logicalNOT",
+   "params": [
+    {
+     "name": "arg",
+     "type": "cached",
+     "value": "playAgain"
+    }
+   ]
+  },
+  "winners": {
+   "selector": "getPlayerNamesByIds",
+   "params": [
+    {
+     "name": "ids",
+     "type": "computed",
+     "value": {
+      "selector": "getPlayersWithMaxScore"
+     }
+    }
+   ]
+  }
+ },
+ "winnersInfo": {
+  "userIds": {
+   "selector": "getPlayersWithMaxScore",
+   "params": []
+  }
+ },
+ "postGameActions": [
+  {
+   "key": "createNotification",
+   "payload": {
+    "preset": {
+     "image": "winner",
+     "duration": 10
+    },
+    "cached": {
+     "to": "players"
+    },
+    "computed": {
+     "header": {
+      "selector": "formatString",
+      "params": [
+       {
+        "name": "format",
+        "type": "cached",
+        "value": "fmtWinnerLine"
+       },
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "winner"
+       },
+       {
+        "name": "arg2",
+        "type": "computed",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayersWithMaxScore"
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "winsWord"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "shareWinWord"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "endClip"
+  }
+ ]
+}

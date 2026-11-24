@@ -27,7 +27,7 @@
         "roleInfo": {
           "id": "player",
           "name": "Player",
-          "description": "You love earning points, and you always play to win \ud83d\ude0e",
+          "description": "You love earning points, and you always play to win 😎",
           "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
           "team": "all",
           "prefix": "a "
@@ -103,6 +103,18 @@
       },
       "naughty_wallpaper": {
         "url": "https://res.cloudinary.com/liars-club/image/upload/images/rainbow_blackjack/naughty_wallpaper.png"
+      },
+      "banner_hw": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/rainbow_blackjack/hw_banner.png"
+      },
+      "fun_wallpaper_hw": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/rainbow_blackjack/hw_wallpaper.jpg"
+      },
+      "nice_wallpaper_hw": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/rainbow_blackjack/hw_nice_wallpaper.jpg"
+      },
+      "naughty_wallpaper_hw": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/rainbow_blackjack/hw_naughty_wallpaper.jpg"
       }
     },
     "strings": {
@@ -180,17 +192,503 @@
         "discardVictimQuestion": "($1), pick a player who has to DISCARD a card!",
         "discardCardQuestion": "Pick the card they have to throw away.",
         "swapVictimAQuestion": "($1), pick the FIRST player in the swap!",
-        "swapCardAQuestion": "Pick a card from the TOP row - the first player's hand.",
+        "swapCardAQuestion": "Pick one of ($1)'s cards.",
         "swapVictimBQuestion": "($1), pick the SECOND player in the swap!",
-        "swapCardBQuestion": "Now pick a card from the MIDDLE row - the second player's hand. The two cards trade places.",
+        "swapCardBQuestion": "Now pick one of ($1)'s cards. The two cards trade places.",
         "naughtyOverviewText": "Naughty mode is played with a bigger, meaner deck: the numbers run 0-13, and there is no Extra Life card to save you.<br><br>Everything else works the same. Every turn each player chooses Hit or Stop. Hit and you are dealt another card. Draw a number you already have and you bust, losing your points for that round.<br><br>If you are dealt 7 unique number cards, you have made a Rainbow draw. That ends the round immediately and you get 25 bonus points.<br><br>Naughty is a shorter game than Nice: the first player to reach 150 points wins!",
-        "naughtyModifiersText": "In Naughty mode every modifier hurts. The deck contains -2, -4, -6, -8, -10 and \u00f72. They do exactly what they say and do not count towards your unique number cards. The \u00f72 is applied first (rounding down), then the minuses are subtracted.<br><br>You never keep a penalty you draw. The moment one turns up you pick another player who is still drawing and it goes in front of them instead. Players who have busted or already stopped are safe from it. If there is nobody left who is still drawing, the penalty stays with you.",
+        "naughtyModifiersText": "In Naughty mode every modifier hurts. The deck contains -2, -4, -6, -8, -10 and ÷2. They do exactly what they say and do not count towards your unique number cards. The ÷2 is applied first (rounding down), then the minuses are subtracted.<br><br>You never keep a penalty you draw. The moment one turns up you pick another player who is still drawing and it goes in front of them instead. Players who have busted or already stopped are safe from it. If there is nobody left who is still drawing, the penalty stays with you.",
         "naughtyActionsText": "There are 5 action cards, and each one is played on another player the moment you draw it.<br><br><b>One More</b> - the player you pick is dealt one more card and is then forced to stop.<br><br><b>Hit 4</b> - the player you pick is dealt 4 more cards immediately.<br><br><b>Steal</b> - pick a player, then take any one of their number or modifier cards for yourself. Careful: if you steal a number you already have, you bust.<br><br><b>Swap</b> - pick two players. Both their hands are laid out, one row each, and you pick one card from each row. The two cards trade places. This can bust both of them at once.<br><br><b>Discard</b> - pick a player, then pick one of their cards to throw away.<br><br>Every one of these cards can only be pointed at a player who is still drawing. Once you have stopped - or busted - nobody can steal from you, swap your cards, make you discard, or hand you a penalty. Stopping keeps you safe.<br><br>If there is nobody left to play them on they simply do nothing: Steal and Discard need one other player still drawing, and Swap needs at least three players still drawing.",
         "naughtySpecialNumbersHeader": "Naughty Mode: Special Numbers",
         "naughtySpecialNumbersText": "<b>The Zero</b> - your score for the round becomes 0 unless you make a Rainbow draw, and you are forced to keep hitting for the rest of the round.<br><br><b>Unlucky 7</b> - there is one of these in the deck. The moment you draw it, every other number and modifier card in front of you is thrown away. All you keep is the 7. The other six 7s are ordinary cards.<br><br><b>Lucky 13</b> - there is one of these in the deck, and it is the only 13 that does not clash. You can hold it alongside an ordinary 13 without busting. Two ordinary 13s still bust you.",
         "penaltyVictimQuestion": "($1), you drew the ($2) - pick who has to take it!",
         "zeroLockHeader": "The Zero has you",
-        "zeroLockText": "You are holding <b>The Zero</b>, so your Stay card is gone - you have to keep hitting for the rest of the round.<br><br>Your score for the round is <b>0</b> unless you get all the way to a Rainbow, which is now the only thing worth playing for.<br><br>Get rid of it and you are free again - a Steal or a Discard played on you takes it away."
+        "zeroLockText": "You are holding <b>The Zero</b>, so your Stay card is gone - you have to keep hitting for the rest of the round.<br><br>Your score for the round is <b>0</b> unless you get all the way to a Rainbow, which is now the only thing worth playing for.<br><br>Get rid of it and you are free again - a Steal or a Discard played on you takes it away.",
+        "deckSetNaughtySrc": "naughty",
+        "deckSetNiceSrc": "cards",
+        "specialCardsNaughtySrc": [
+          "n_just_one_more",
+          "n_flip_four",
+          "n_steal",
+          "n_swap",
+          "n_discard",
+          "hit",
+          "stay",
+          "n_divide_2",
+          "n_minus_2",
+          "n_minus_4",
+          "n_minus_6",
+          "n_minus_8",
+          "n_minus_10"
+        ],
+        "specialCardsNiceSrc": [
+          "freeze",
+          "second_chance",
+          "flip",
+          "hit",
+          "stay",
+          "plus_2",
+          "plus_4",
+          "plus_6",
+          "plus_8",
+          "plus_10",
+          "times_2"
+        ],
+        "specialCardToAdditionNaughtySrc": {
+          "n_minus_2": -2,
+          "n_minus_4": -4,
+          "n_minus_6": -6,
+          "n_minus_8": -8,
+          "n_minus_10": -10
+        },
+        "specialCardToAdditionNiceSrc": {
+          "plus_2": 2,
+          "plus_4": 4,
+          "plus_6": 6,
+          "plus_8": 8,
+          "plus_10": 10
+        },
+        "additionCardsNaughtySrc": [
+          "n_minus_2",
+          "n_minus_4",
+          "n_minus_6",
+          "n_minus_8",
+          "n_minus_10"
+        ],
+        "additionCardsNiceSrc": [
+          "plus_2",
+          "plus_4",
+          "plus_6",
+          "plus_8",
+          "plus_10"
+        ],
+        "multiplierCardNaughtySrc": "n_divide_2",
+        "multiplierCardNiceSrc": "times_2",
+        "stopCardNaughtySrc": "n_just_one_more",
+        "stopCardNiceSrc": "freeze",
+        "stopCardListNaughtySrc": [
+          "n_just_one_more"
+        ],
+        "stopCardListNiceSrc": [
+          "freeze"
+        ],
+        "flipCardNaughtySrc": "n_flip_four",
+        "flipCardNiceSrc": "flip",
+        "flipCardListNaughtySrc": [
+          "n_flip_four"
+        ],
+        "flipCardListNiceSrc": [
+          "flip"
+        ],
+        "stealCardNaughtySrc": "n_steal",
+        "stealCardListNaughtySrc": [
+          "n_steal"
+        ],
+        "swapCardNaughtySrc": "n_swap",
+        "swapCardListNaughtySrc": [
+          "n_swap"
+        ],
+        "discardCardNaughtySrc": "n_discard",
+        "discardCardListNaughtySrc": [
+          "n_discard"
+        ],
+        "zeroCardNaughtySrc": "n_0",
+        "unluckyCardNaughtySrc": "n_7_unlucky",
+        "unluckyCardListNaughtySrc": [
+          "n_7_unlucky"
+        ],
+        "luckyCardNaughtySrc": "n_13_lucky",
+        "penaltyCardsNaughtySrc": [
+          "n_divide_2",
+          "n_minus_2",
+          "n_minus_4",
+          "n_minus_6",
+          "n_minus_8",
+          "n_minus_10"
+        ],
+        "penaltyCardLabelsNaughtySrc": {
+          "n_divide_2": "÷2",
+          "n_minus_2": "−2",
+          "n_minus_4": "−4",
+          "n_minus_6": "−6",
+          "n_minus_8": "−8",
+          "n_minus_10": "−10"
+        },
+        "plainSevenCardNaughtySrc": "n_7",
+        "actionMarkersNaughtySrc": [
+          "n_just_one_more",
+          "n_flip_four",
+          "n_steal",
+          "n_swap",
+          "n_discard"
+        ],
+        "actionMarkersNiceSrc": [
+          "freeze",
+          "flip"
+        ],
+        "pickCardNamesSrc": [
+          "n_0",
+          "n_1",
+          "n_2",
+          "n_3",
+          "n_4",
+          "n_5",
+          "n_6",
+          "n_7",
+          "n_8",
+          "n_9",
+          "n_10",
+          "n_11",
+          "n_12",
+          "n_13",
+          "n_7_unlucky",
+          "n_13_lucky",
+          "n_divide_2",
+          "n_minus_2",
+          "n_minus_4",
+          "n_minus_6",
+          "n_minus_8",
+          "n_minus_10"
+        ],
+        "cardNameToPickDeckSrc": {
+          "n_0": "k_n_0",
+          "n_1": "k_n_1",
+          "n_2": "k_n_2",
+          "n_3": "k_n_3",
+          "n_4": "k_n_4",
+          "n_5": "k_n_5",
+          "n_6": "k_n_6",
+          "n_7": "k_n_7",
+          "n_8": "k_n_8",
+          "n_9": "k_n_9",
+          "n_10": "k_n_10",
+          "n_11": "k_n_11",
+          "n_12": "k_n_12",
+          "n_13": "k_n_13",
+          "n_7_unlucky": "k_n_7_unlucky",
+          "n_13_lucky": "k_n_13_lucky",
+          "n_divide_2": "k_n_divide_2",
+          "n_minus_2": "k_n_minus_2",
+          "n_minus_4": "k_n_minus_4",
+          "n_minus_6": "k_n_minus_6",
+          "n_minus_8": "k_n_minus_8",
+          "n_minus_10": "k_n_minus_10"
+        },
+        "cardNameToPickDeckBSrc": {
+          "n_0": "j_n_0",
+          "n_1": "j_n_1",
+          "n_2": "j_n_2",
+          "n_3": "j_n_3",
+          "n_4": "j_n_4",
+          "n_5": "j_n_5",
+          "n_6": "j_n_6",
+          "n_7": "j_n_7",
+          "n_8": "j_n_8",
+          "n_9": "j_n_9",
+          "n_10": "j_n_10",
+          "n_11": "j_n_11",
+          "n_12": "j_n_12",
+          "n_13": "j_n_13",
+          "n_7_unlucky": "j_n_7_unlucky",
+          "n_13_lucky": "j_n_13_lucky",
+          "n_divide_2": "j_n_divide_2",
+          "n_minus_2": "j_n_minus_2",
+          "n_minus_4": "j_n_minus_4",
+          "n_minus_6": "j_n_minus_6",
+          "n_minus_8": "j_n_minus_8",
+          "n_minus_10": "j_n_minus_10"
+        },
+        "secondChanceCard": "second_chance",
+        "secondChanceCardList": [
+          "second_chance"
+        ],
+        "naughtyWallpaperImg": "naughty_wallpaper",
+        "niceWallpaperImg": "nice_wallpaper"
+      },
+      "Halloween": {
+        "wallpaperImg": "fun_wallpaper_hw",
+        "welcomeHeader": "Welcome to Rainbow Blackjack!",
+        "bannerImg": "banner_hw",
+        "tutorialIntroText": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play this game!",
+        "tutorialModeTitle": "Tutorial mode",
+        "whoNeedsTutorialQuestion": "($1), who needs the tutorial? Click on the players or select from the middle.",
+        "deckLabel": "DECK",
+        "scoreLabelFmt": "($1) (($2))",
+        "forceStopQuestion": "($1), force any active player to stop drawing cards!",
+        "forceFlipQuestion": "($1), force any active player to HIT 3 times RIGHT NOW!",
+        "hitOrStayPrompt": "($1), will you HIT or STAY?",
+        "winnerHeaderFmt": "($1) ($2)!",
+        "winsText": "wins",
+        "shareWinText": "share the win",
+        "everybodyNobodyTargets": [
+          "Everybody!",
+          "Nobody!"
+        ],
+        "everybodyNobodyOptions": {
+          "Everybody!": {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+            "backgroundColor": "#D3D3D3",
+            "boxIconColor": "#D3D3D3",
+            "textColor": "black",
+            "widgetIconColor": "green"
+          },
+          "Nobody!": {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+            "backgroundColor": "#D3D3D3",
+            "boxIconColor": "#D3D3D3",
+            "textColor": "black",
+            "widgetIconColor": "red"
+          }
+        },
+        "overviewHeader": "Overview",
+        "overviewText": "The game is played with a custom deck of cards containing the numbers 0-12 and some special cards.<br><br>A round consists of multiple turns. Every turn, each player votes to Hit or Stop. If you hit, you are dealt another card. The numbers on the cards get added to your total score. If you hit and you are dealt a card you already have, you bust and lose your points in that round. The round ends when everyone busts or stops, and the next round starts.<br><br>If you are dealt 7 unique number cards, you have made a Rainbow draw. This ends the round immediately and you get 25 bonus points.<br><br>The first player to reach 200 points wins!",
+        "modifiersHeader": "Special Cards: Modifiers",
+        "modifiersText": "The deck contains cards that say +2, +4, +6, +8, +10, and x2. These cards do exactly what they say and do not count towards your unique number cards. Multiplication happens before addition.",
+        "actionsHeader": "Special Cards: Actions",
+        "actionsText": "These are 3 special action cards: Stop, Hit 3, and Extra Life.<br><br>If you are dealt a Stop card, you must play it on any player that is still in the round. They will be forced to stop drawing cards for the rest of the round. You can only play Stop cards on players with higher scores (unless you're the highest score). If you are the only remaining player, any Stop cards you draw have no effect.<br><br>If you are dealt a Hit 3 card, you must play it on any player that is still in the round. They are dealt 3 more cards immediately.<br><br>If you are dealt an Extra Life card, it stays in your hand for the rest of the round. If you ever bust, the Extra Life saves you - the card that would have busted you gets discarded along with your Extra Life card and you keep playing.<br><br>If you draw a Stop or Hit 3 card while in the middle of a Hit 3 action, those cards have no effect unless it is the 3rd card you are dealt.",
+        "noActionHeader": "Not choosing Hit or Stop",
+        "noActionText": "If you fail to take an action, a random action will be chosen for you.",
+        "noSpecialActionHeader": "Not taking special card actions",
+        "noSpecialActionText": "If you do not choose a player for the Stop/Hit action, a random valid player will be chosen for you.",
+        "gameModeTitle": "Game Mode",
+        "gameModeQuestion": "($1), do you want to play Nice or Naughty?",
+        "niceNaughtyTargets": [
+          "Nice",
+          "Naughty"
+        ],
+        "niceNaughtyOptions": {
+          "Nice": {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/angel-svgrepo-com.svg",
+            "backgroundColor": "#D3D3D3",
+            "boxIconColor": "#D3D3D3",
+            "textColor": "black",
+            "widgetIconColor": "green"
+          },
+          "Naughty": {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/devil-svgrepo-com.svg",
+            "backgroundColor": "#D3D3D3",
+            "boxIconColor": "#D3D3D3",
+            "textColor": "black",
+            "widgetIconColor": "red"
+          }
+        },
+        "naughtyStopQuestion": "($1), force any active player to draw ONE more card and then stop!",
+        "naughtyFlipQuestion": "($1), force any active player to HIT 4 times RIGHT NOW!",
+        "stealVictimQuestion": "($1), pick a player to STEAL a card from!",
+        "stealCardQuestion": "Pick the card you want to steal.",
+        "discardVictimQuestion": "($1), pick a player who has to DISCARD a card!",
+        "discardCardQuestion": "Pick the card they have to throw away.",
+        "swapVictimAQuestion": "($1), pick the FIRST player in the swap!",
+        "swapCardAQuestion": "Pick one of ($1)'s cards.",
+        "swapVictimBQuestion": "($1), pick the SECOND player in the swap!",
+        "swapCardBQuestion": "Now pick one of ($1)'s cards. The two cards trade places.",
+        "naughtyOverviewText": "Naughty mode is played with a bigger, meaner deck: the numbers run 0-13, and there is no Extra Life card to save you.<br><br>Everything else works the same. Every turn each player chooses Hit or Stop. Hit and you are dealt another card. Draw a number you already have and you bust, losing your points for that round.<br><br>If you are dealt 7 unique number cards, you have made a Rainbow draw. That ends the round immediately and you get 25 bonus points.<br><br>Naughty is a shorter game than Nice: the first player to reach 150 points wins!",
+        "naughtyModifiersText": "In Naughty mode every modifier hurts. The deck contains -2, -4, -6, -8, -10 and ÷2. They do exactly what they say and do not count towards your unique number cards. The ÷2 is applied first (rounding down), then the minuses are subtracted.<br><br>You never keep a penalty you draw. The moment one turns up you pick another player who is still drawing and it goes in front of them instead. Players who have busted or already stopped are safe from it. If there is nobody left who is still drawing, the penalty stays with you.",
+        "naughtyActionsText": "There are 5 action cards, and each one is played on another player the moment you draw it.<br><br><b>One More</b> - the player you pick is dealt one more card and is then forced to stop.<br><br><b>Hit 4</b> - the player you pick is dealt 4 more cards immediately.<br><br><b>Steal</b> - pick a player, then take any one of their number or modifier cards for yourself. Careful: if you steal a number you already have, you bust.<br><br><b>Swap</b> - pick two players. Both their hands are laid out, one row each, and you pick one card from each row. The two cards trade places. This can bust both of them at once.<br><br><b>Discard</b> - pick a player, then pick one of their cards to throw away.<br><br>Every one of these cards can only be pointed at a player who is still drawing. Once you have stopped - or busted - nobody can steal from you, swap your cards, make you discard, or hand you a penalty. Stopping keeps you safe.<br><br>If there is nobody left to play them on they simply do nothing: Steal and Discard need one other player still drawing, and Swap needs at least three players still drawing.",
+        "naughtySpecialNumbersHeader": "Naughty Mode: Special Numbers",
+        "naughtySpecialNumbersText": "<b>The Zero</b> - your score for the round becomes 0 unless you make a Rainbow draw, and you are forced to keep hitting for the rest of the round.<br><br><b>Unlucky 7</b> - there is one of these in the deck. The moment you draw it, every other number and modifier card in front of you is thrown away. All you keep is the 7. The other six 7s are ordinary cards.<br><br><b>Lucky 13</b> - there is one of these in the deck, and it is the only 13 that does not clash. You can hold it alongside an ordinary 13 without busting. Two ordinary 13s still bust you.",
+        "penaltyVictimQuestion": "($1), you drew the ($2) - pick who has to take it!",
+        "zeroLockHeader": "The Zero has you",
+        "zeroLockText": "You are holding <b>The Zero</b>, so your Stay card is gone - you have to keep hitting for the rest of the round.<br><br>Your score for the round is <b>0</b> unless you get all the way to a Rainbow, which is now the only thing worth playing for.<br><br>Get rid of it and you are free again - a Steal or a Discard played on you takes it away.",
+        "deckSetNaughtySrc": "hw_naughty",
+        "deckSetNiceSrc": "hw_cards",
+        "specialCardsNaughtySrc": [
+          "hw_n_just_one_more",
+          "hw_n_flip_four",
+          "hw_n_steal",
+          "hw_n_swap",
+          "hw_n_discard",
+          "hit",
+          "stay",
+          "hw_n_divide_2",
+          "hw_n_minus_2",
+          "hw_n_minus_4",
+          "hw_n_minus_6",
+          "hw_n_minus_8",
+          "hw_n_minus_10"
+        ],
+        "specialCardsNiceSrc": [
+          "hw_freeze",
+          "hw_second_chance",
+          "hw_flip",
+          "hit",
+          "stay",
+          "hw_plus_2",
+          "hw_plus_4",
+          "hw_plus_6",
+          "hw_plus_8",
+          "hw_plus_10",
+          "hw_times_2"
+        ],
+        "specialCardToAdditionNaughtySrc": {
+          "hw_n_minus_2": -2,
+          "hw_n_minus_4": -4,
+          "hw_n_minus_6": -6,
+          "hw_n_minus_8": -8,
+          "hw_n_minus_10": -10
+        },
+        "specialCardToAdditionNiceSrc": {
+          "hw_plus_2": 2,
+          "hw_plus_4": 4,
+          "hw_plus_6": 6,
+          "hw_plus_8": 8,
+          "hw_plus_10": 10
+        },
+        "additionCardsNaughtySrc": [
+          "hw_n_minus_2",
+          "hw_n_minus_4",
+          "hw_n_minus_6",
+          "hw_n_minus_8",
+          "hw_n_minus_10"
+        ],
+        "additionCardsNiceSrc": [
+          "hw_plus_2",
+          "hw_plus_4",
+          "hw_plus_6",
+          "hw_plus_8",
+          "hw_plus_10"
+        ],
+        "multiplierCardNaughtySrc": "hw_n_divide_2",
+        "multiplierCardNiceSrc": "hw_times_2",
+        "stopCardNaughtySrc": "hw_n_just_one_more",
+        "stopCardNiceSrc": "hw_freeze",
+        "stopCardListNaughtySrc": [
+          "hw_n_just_one_more"
+        ],
+        "stopCardListNiceSrc": [
+          "hw_freeze"
+        ],
+        "flipCardNaughtySrc": "hw_n_flip_four",
+        "flipCardNiceSrc": "hw_flip",
+        "flipCardListNaughtySrc": [
+          "hw_n_flip_four"
+        ],
+        "flipCardListNiceSrc": [
+          "hw_flip"
+        ],
+        "stealCardNaughtySrc": "hw_n_steal",
+        "stealCardListNaughtySrc": [
+          "hw_n_steal"
+        ],
+        "swapCardNaughtySrc": "hw_n_swap",
+        "swapCardListNaughtySrc": [
+          "hw_n_swap"
+        ],
+        "discardCardNaughtySrc": "hw_n_discard",
+        "discardCardListNaughtySrc": [
+          "hw_n_discard"
+        ],
+        "zeroCardNaughtySrc": "hw_n_0",
+        "unluckyCardNaughtySrc": "hw_n_7_unlucky",
+        "unluckyCardListNaughtySrc": [
+          "hw_n_7_unlucky"
+        ],
+        "luckyCardNaughtySrc": "hw_n_13_lucky",
+        "penaltyCardsNaughtySrc": [
+          "hw_n_divide_2",
+          "hw_n_minus_2",
+          "hw_n_minus_4",
+          "hw_n_minus_6",
+          "hw_n_minus_8",
+          "hw_n_minus_10"
+        ],
+        "penaltyCardLabelsNaughtySrc": {
+          "hw_n_divide_2": "÷2",
+          "hw_n_minus_2": "−2",
+          "hw_n_minus_4": "−4",
+          "hw_n_minus_6": "−6",
+          "hw_n_minus_8": "−8",
+          "hw_n_minus_10": "−10"
+        },
+        "plainSevenCardNaughtySrc": "hw_n_7",
+        "actionMarkersNaughtySrc": [
+          "hw_n_just_one_more",
+          "hw_n_flip_four",
+          "hw_n_steal",
+          "hw_n_swap",
+          "hw_n_discard"
+        ],
+        "actionMarkersNiceSrc": [
+          "hw_freeze",
+          "hw_flip"
+        ],
+        "pickCardNamesSrc": [
+          "hw_n_0",
+          "hw_n_1",
+          "hw_n_2",
+          "hw_n_3",
+          "hw_n_4",
+          "hw_n_5",
+          "hw_n_6",
+          "hw_n_7",
+          "hw_n_8",
+          "hw_n_9",
+          "hw_n_10",
+          "hw_n_11",
+          "hw_n_12",
+          "hw_n_13",
+          "hw_n_7_unlucky",
+          "hw_n_13_lucky",
+          "hw_n_divide_2",
+          "hw_n_minus_2",
+          "hw_n_minus_4",
+          "hw_n_minus_6",
+          "hw_n_minus_8",
+          "hw_n_minus_10"
+        ],
+        "cardNameToPickDeckSrc": {
+          "hw_n_0": "k_n_0",
+          "hw_n_1": "k_n_1",
+          "hw_n_2": "k_n_2",
+          "hw_n_3": "k_n_3",
+          "hw_n_4": "k_n_4",
+          "hw_n_5": "k_n_5",
+          "hw_n_6": "k_n_6",
+          "hw_n_7": "k_n_7",
+          "hw_n_8": "k_n_8",
+          "hw_n_9": "k_n_9",
+          "hw_n_10": "k_n_10",
+          "hw_n_11": "k_n_11",
+          "hw_n_12": "k_n_12",
+          "hw_n_13": "k_n_13",
+          "hw_n_7_unlucky": "k_n_7_unlucky",
+          "hw_n_13_lucky": "k_n_13_lucky",
+          "hw_n_divide_2": "k_n_divide_2",
+          "hw_n_minus_2": "k_n_minus_2",
+          "hw_n_minus_4": "k_n_minus_4",
+          "hw_n_minus_6": "k_n_minus_6",
+          "hw_n_minus_8": "k_n_minus_8",
+          "hw_n_minus_10": "k_n_minus_10"
+        },
+        "cardNameToPickDeckBSrc": {
+          "hw_n_0": "j_n_0",
+          "hw_n_1": "j_n_1",
+          "hw_n_2": "j_n_2",
+          "hw_n_3": "j_n_3",
+          "hw_n_4": "j_n_4",
+          "hw_n_5": "j_n_5",
+          "hw_n_6": "j_n_6",
+          "hw_n_7": "j_n_7",
+          "hw_n_8": "j_n_8",
+          "hw_n_9": "j_n_9",
+          "hw_n_10": "j_n_10",
+          "hw_n_11": "j_n_11",
+          "hw_n_12": "j_n_12",
+          "hw_n_13": "j_n_13",
+          "hw_n_7_unlucky": "j_n_7_unlucky",
+          "hw_n_13_lucky": "j_n_13_lucky",
+          "hw_n_divide_2": "j_n_divide_2",
+          "hw_n_minus_2": "j_n_minus_2",
+          "hw_n_minus_4": "j_n_minus_4",
+          "hw_n_minus_6": "j_n_minus_6",
+          "hw_n_minus_8": "j_n_minus_8",
+          "hw_n_minus_10": "j_n_minus_10"
+        },
+        "secondChanceCard": "hw_second_chance",
+        "secondChanceCardList": [
+          "hw_second_chance"
+        ],
+        "naughtyWallpaperImg": "naughty_wallpaper_hw",
+        "niceWallpaperImg": "nice_wallpaper_hw"
       }
     },
     "animations": {
@@ -869,52 +1367,52 @@
           "name": "centralWidgetDimensions",
           "value": {
             "1": [
-              2,
-              1
+              1,
+              2
             ],
             "2": [
-              2,
-              2
+              1,
+              3
             ],
             "3": [
-              2,
-              2
+              1,
+              4
             ],
             "4": [
-              2,
-              3
+              1,
+              5
             ],
             "5": [
               2,
               3
             ],
             "6": [
-              3,
-              3
+              2,
+              4
             ],
             "7": [
-              3,
-              3
+              2,
+              4
             ],
             "8": [
-              3,
-              3
+              2,
+              5
             ],
             "9": [
-              4,
-              3
+              2,
+              5
             ],
             "10": [
-              4,
-              3
+              3,
+              4
             ],
             "11": [
-              4,
-              3
+              3,
+              4
             ],
             "12": [
-              4,
-              4
+              3,
+              5
             ]
           }
         },
@@ -1189,13 +1687,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "naughty"
+                "type": "cached",
+                "value": "deckSetNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": "cards"
+                "type": "cached",
+                "value": "deckSetNiceSrc"
               }
             ]
           }
@@ -1212,39 +1710,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_just_one_more",
-                  "n_flip_four",
-                  "n_steal",
-                  "n_swap",
-                  "n_discard",
-                  "hit",
-                  "stay",
-                  "n_divide_2",
-                  "n_minus_2",
-                  "n_minus_4",
-                  "n_minus_6",
-                  "n_minus_8",
-                  "n_minus_10"
-                ]
+                "type": "cached",
+                "value": "specialCardsNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": [
-                  "freeze",
-                  "second_chance",
-                  "flip",
-                  "hit",
-                  "stay",
-                  "plus_2",
-                  "plus_4",
-                  "plus_6",
-                  "plus_8",
-                  "plus_10",
-                  "times_2"
-                ]
+                "type": "cached",
+                "value": "specialCardsNiceSrc"
               }
             ]
           }
@@ -1261,25 +1733,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": {
-                  "n_minus_2": -2,
-                  "n_minus_4": -4,
-                  "n_minus_6": -6,
-                  "n_minus_8": -8,
-                  "n_minus_10": -10
-                }
+                "type": "cached",
+                "value": "specialCardToAdditionNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": {
-                  "plus_2": 2,
-                  "plus_4": 4,
-                  "plus_6": 6,
-                  "plus_8": 8,
-                  "plus_10": 10
-                }
+                "type": "cached",
+                "value": "specialCardToAdditionNiceSrc"
               }
             ]
           }
@@ -1296,25 +1756,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_minus_2",
-                  "n_minus_4",
-                  "n_minus_6",
-                  "n_minus_8",
-                  "n_minus_10"
-                ]
+                "type": "cached",
+                "value": "additionCardsNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": [
-                  "plus_2",
-                  "plus_4",
-                  "plus_6",
-                  "plus_8",
-                  "plus_10"
-                ]
+                "type": "cached",
+                "value": "additionCardsNiceSrc"
               }
             ]
           }
@@ -1331,13 +1779,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_divide_2"
+                "type": "cached",
+                "value": "multiplierCardNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": "times_2"
+                "type": "cached",
+                "value": "multiplierCardNiceSrc"
               }
             ]
           }
@@ -1354,13 +1802,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_just_one_more"
+                "type": "cached",
+                "value": "stopCardNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": "freeze"
+                "type": "cached",
+                "value": "stopCardNiceSrc"
               }
             ]
           }
@@ -1377,17 +1825,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_just_one_more"
-                ]
+                "type": "cached",
+                "value": "stopCardListNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": [
-                  "freeze"
-                ]
+                "type": "cached",
+                "value": "stopCardListNiceSrc"
               }
             ]
           }
@@ -1404,13 +1848,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_flip_four"
+                "type": "cached",
+                "value": "flipCardNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": "flip"
+                "type": "cached",
+                "value": "flipCardNiceSrc"
               }
             ]
           }
@@ -1427,17 +1871,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_flip_four"
-                ]
+                "type": "cached",
+                "value": "flipCardListNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": [
-                  "flip"
-                ]
+                "type": "cached",
+                "value": "flipCardListNiceSrc"
               }
             ]
           }
@@ -1477,8 +1917,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_steal"
+                "type": "cached",
+                "value": "stealCardNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1500,10 +1940,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_steal"
-                ]
+                "type": "cached",
+                "value": "stealCardListNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1527,8 +1965,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_swap"
+                "type": "cached",
+                "value": "swapCardNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1550,10 +1988,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_swap"
-                ]
+                "type": "cached",
+                "value": "swapCardListNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1577,8 +2013,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_discard"
+                "type": "cached",
+                "value": "discardCardNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1600,10 +2036,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_discard"
-                ]
+                "type": "cached",
+                "value": "discardCardListNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1627,8 +2061,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_0"
+                "type": "cached",
+                "value": "zeroCardNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1650,8 +2084,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_7_unlucky"
+                "type": "cached",
+                "value": "unluckyCardNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1673,10 +2107,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_7_unlucky"
-                ]
+                "type": "cached",
+                "value": "unluckyCardListNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1700,8 +2132,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_13_lucky"
+                "type": "cached",
+                "value": "luckyCardNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1723,15 +2155,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_divide_2",
-                  "n_minus_2",
-                  "n_minus_4",
-                  "n_minus_6",
-                  "n_minus_8",
-                  "n_minus_10"
-                ]
+                "type": "cached",
+                "value": "penaltyCardsNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1753,15 +2178,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": {
-                  "n_divide_2": "\u00f72",
-                  "n_minus_2": "\u22122",
-                  "n_minus_4": "\u22124",
-                  "n_minus_6": "\u22126",
-                  "n_minus_8": "\u22128",
-                  "n_minus_10": "\u221210"
-                }
+                "type": "cached",
+                "value": "penaltyCardLabelsNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1783,8 +2201,8 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "n_7"
+                "type": "cached",
+                "value": "plainSevenCardNaughtySrc"
               },
               {
                 "name": "elseValue",
@@ -1829,52 +2247,29 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": [
-                  "n_just_one_more",
-                  "n_flip_four",
-                  "n_steal",
-                  "n_swap",
-                  "n_discard"
-                ]
+                "type": "cached",
+                "value": "actionMarkersNaughtySrc"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": [
-                  "freeze",
-                  "flip"
-                ]
+                "type": "cached",
+                "value": "actionMarkersNiceSrc"
               }
             ]
           }
         },
         {
           "name": "pickCardNames",
-          "value": [
-            "n_0",
-            "n_1",
-            "n_2",
-            "n_3",
-            "n_4",
-            "n_5",
-            "n_6",
-            "n_7",
-            "n_8",
-            "n_9",
-            "n_10",
-            "n_11",
-            "n_12",
-            "n_13",
-            "n_7_unlucky",
-            "n_13_lucky",
-            "n_divide_2",
-            "n_minus_2",
-            "n_minus_4",
-            "n_minus_6",
-            "n_minus_8",
-            "n_minus_10"
-          ]
+          "value": {
+            "selector": "getCachedValue",
+            "params": [
+              {
+                "name": "name",
+                "type": "preset",
+                "value": "pickCardNamesSrc"
+              }
+            ]
+          }
         },
         {
           "name": "pickDeckNames",
@@ -1906,28 +2301,14 @@
         {
           "name": "cardNameToPickDeck",
           "value": {
-            "n_0": "k_n_0",
-            "n_1": "k_n_1",
-            "n_2": "k_n_2",
-            "n_3": "k_n_3",
-            "n_4": "k_n_4",
-            "n_5": "k_n_5",
-            "n_6": "k_n_6",
-            "n_7": "k_n_7",
-            "n_8": "k_n_8",
-            "n_9": "k_n_9",
-            "n_10": "k_n_10",
-            "n_11": "k_n_11",
-            "n_12": "k_n_12",
-            "n_13": "k_n_13",
-            "n_7_unlucky": "k_n_7_unlucky",
-            "n_13_lucky": "k_n_13_lucky",
-            "n_divide_2": "k_n_divide_2",
-            "n_minus_2": "k_n_minus_2",
-            "n_minus_4": "k_n_minus_4",
-            "n_minus_6": "k_n_minus_6",
-            "n_minus_8": "k_n_minus_8",
-            "n_minus_10": "k_n_minus_10"
+            "selector": "getCachedValue",
+            "params": [
+              {
+                "name": "name",
+                "type": "preset",
+                "value": "cardNameToPickDeckSrc"
+              }
+            ]
           }
         },
         {
@@ -1938,88 +2319,88 @@
               1
             ],
             "2": [
-              2,
-              1
+              1,
+              2
             ],
             "3": [
-              3,
-              1
+              1,
+              3
             ],
             "4": [
-              4,
-              1
+              1,
+              4
             ],
             "5": [
-              5,
-              1
+              1,
+              5
             ],
             "6": [
-              3,
-              2
+              2,
+              3
             ],
             "7": [
-              4,
-              2
+              2,
+              4
             ],
             "8": [
-              4,
-              2
+              2,
+              4
             ],
             "9": [
-              5,
-              2
+              2,
+              5
             ],
             "10": [
-              5,
-              2
+              2,
+              5
             ],
             "11": [
-              4,
-              3
+              3,
+              4
             ],
             "12": [
-              4,
-              3
+              3,
+              4
             ],
             "13": [
-              5,
-              3
+              3,
+              5
             ],
             "14": [
-              5,
-              3
+              3,
+              5
             ],
             "15": [
-              5,
-              3
+              3,
+              5
             ],
             "16": [
-              4,
-              4
+              3,
+              6
             ],
             "17": [
-              5,
-              4
+              3,
+              6
             ],
             "18": [
-              5,
-              4
+              3,
+              6
             ],
             "19": [
-              5,
-              4
+              3,
+              7
             ],
             "20": [
-              5,
-              4
+              3,
+              7
             ],
             "21": [
-              5,
-              5
+              3,
+              7
             ],
             "22": [
-              5,
-              5
+              3,
+              8
             ]
           }
         },
@@ -2075,28 +2456,14 @@
         {
           "name": "cardNameToPickDeckB",
           "value": {
-            "n_0": "j_n_0",
-            "n_1": "j_n_1",
-            "n_2": "j_n_2",
-            "n_3": "j_n_3",
-            "n_4": "j_n_4",
-            "n_5": "j_n_5",
-            "n_6": "j_n_6",
-            "n_7": "j_n_7",
-            "n_8": "j_n_8",
-            "n_9": "j_n_9",
-            "n_10": "j_n_10",
-            "n_11": "j_n_11",
-            "n_12": "j_n_12",
-            "n_13": "j_n_13",
-            "n_7_unlucky": "j_n_7_unlucky",
-            "n_13_lucky": "j_n_13_lucky",
-            "n_divide_2": "j_n_divide_2",
-            "n_minus_2": "j_n_minus_2",
-            "n_minus_4": "j_n_minus_4",
-            "n_minus_6": "j_n_minus_6",
-            "n_minus_8": "j_n_minus_8",
-            "n_minus_10": "j_n_minus_10"
+            "selector": "getCachedValue",
+            "params": [
+              {
+                "name": "name",
+                "type": "preset",
+                "value": "cardNameToPickDeckBSrc"
+              }
+            ]
           }
         },
         {
@@ -2130,92 +2497,92 @@
           "name": "swapRowDimensions",
           "value": {
             "1": [
-              1,
-              3
+              2,
+              1
             ],
             "2": [
               2,
-              3
+              2
             ],
             "3": [
-              3,
+              2,
               3
             ],
             "4": [
-              4,
-              3
+              2,
+              4
             ],
             "5": [
-              5,
-              3
+              2,
+              5
             ],
             "6": [
-              6,
-              3
+              2,
+              6
             ],
             "7": [
-              7,
-              3
+              2,
+              7
             ],
             "8": [
-              8,
-              3
+              2,
+              8
             ],
             "9": [
-              9,
-              3
+              2,
+              9
             ],
             "10": [
-              10,
-              3
+              2,
+              10
             ],
             "11": [
-              11,
-              3
+              2,
+              11
             ],
             "12": [
-              12,
-              3
+              2,
+              12
             ],
             "13": [
-              13,
-              3
+              2,
+              13
             ],
             "14": [
-              14,
-              3
+              2,
+              14
             ],
             "15": [
-              15,
-              3
+              2,
+              15
             ],
             "16": [
-              16,
-              3
+              2,
+              16
             ],
             "17": [
-              17,
-              3
+              2,
+              17
             ],
             "18": [
-              18,
-              3
+              2,
+              18
             ],
             "19": [
-              19,
-              3
+              2,
+              19
             ],
             "20": [
-              20,
-              3
+              2,
+              20
             ],
             "21": [
-              21,
-              3
+              2,
+              21
             ],
             "22": [
-              22,
-              3
+              2,
+              22
             ]
           }
         },
@@ -2244,13 +2611,13 @@
               },
               {
                 "name": "thenValue",
-                "type": "preset",
-                "value": "naughty_wallpaper"
+                "type": "cached",
+                "value": "naughtyWallpaperImg"
               },
               {
                 "name": "elseValue",
-                "type": "preset",
-                "value": "nice_wallpaper"
+                "type": "cached",
+                "value": "niceWallpaperImg"
               }
             ]
           }
@@ -3125,6 +3492,17 @@
               "value": false
             }
           ]
+        },
+        {
+          "key": "highlightDecks",
+          "payload": {
+            "preset": {
+              "color": "#FFBF00"
+            },
+            "cached": {
+              "decks": "playerDecks"
+            }
+          }
         }
       ]
     },
@@ -3446,8 +3824,8 @@
                           },
                           {
                             "name": "arg2",
-                            "type": "preset",
-                            "value": "second_chance"
+                            "type": "cached",
+                            "value": "secondChanceCard"
                           }
                         ]
                       }
@@ -4388,8 +4766,8 @@
                           },
                           {
                             "name": "value",
-                            "type": "preset",
-                            "value": "second_chance"
+                            "type": "cached",
+                            "value": "secondChanceCard"
                           },
                           {
                             "name": "defaultValue",
@@ -4442,8 +4820,8 @@
                     },
                     {
                       "name": "value",
-                      "type": "preset",
-                      "value": "second_chance"
+                      "type": "cached",
+                      "value": "secondChanceCard"
                     },
                     {
                       "name": "defaultValue",
@@ -5078,13 +5456,11 @@
               "preset": {
                 "type": "deck",
                 "qnt": 1,
-                "cardNames": [
-                  "second_chance"
-                ],
                 "to": "discard"
               },
               "cached": {
-                "from": "thisDeck"
+                "from": "thisDeck",
+                "cardNames": "secondChanceCardList"
               }
             }
           },
@@ -5113,13 +5489,11 @@
             "payload": {
               "preset": {
                 "deck": "copies",
-                "cardNames": [
-                  "second_chance"
-                ],
                 "qnt": 1
               },
               "cached": {
-                "targets": "thisPlayer"
+                "targets": "thisPlayer",
+                "cardNames": "secondChanceCardList"
               }
             }
           },
@@ -5140,7 +5514,7 @@
             }
           },
           {
-            "key": "highlightDecks",
+            "key": "removeHighlightDecks",
             "skipCondition": {
               "selector": "getCachedValue",
               "params": [
@@ -5152,9 +5526,6 @@
               ]
             },
             "payload": {
-              "preset": {
-                "color": "#FFBF00"
-              },
               "computed": {
                 "decks": {
                   "selector": "createList",
@@ -5765,21 +6136,11 @@
             },
             "payload": {
               "preset": {
-                "animation": "dead"
+                "animation": "dead",
+                "delay": 1
               },
               "cached": {
                 "userIds": "busted"
-              }
-            }
-          },
-          {
-            "key": "emptyAction",
-            "skipCondition": {
-              "selector": "isPrevActionSkipped"
-            },
-            "payload": {
-              "preset": {
-                "delay": 0.5
               }
             }
           }
@@ -5885,6 +6246,94 @@
                 "value": []
               }
             ]
+          },
+          {
+            "key": "removeHighlightDecks",
+            "skipCondition": {
+              "selector": "equals",
+              "params": [
+                {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                    "selector": "listLength",
+                    "params": [
+                      {
+                        "name": "list",
+                        "type": "computed",
+                        "value": {
+                          "selector": "listByDictionary",
+                          "params": [
+                            {
+                              "name": "list",
+                              "type": "computed",
+                              "value": {
+                                "selector": "concat",
+                                "params": [
+                                  {
+                                    "name": "list1",
+                                    "type": "cached",
+                                    "value": "allBusted"
+                                  },
+                                  {
+                                    "name": "list2",
+                                    "type": "cached",
+                                    "value": "allStopped"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "dict",
+                              "type": "cached",
+                              "value": "playerToDeck"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 0
+                }
+              ]
+            },
+            "payload": {
+              "computed": {
+                "decks": {
+                  "selector": "listByDictionary",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "concat",
+                        "params": [
+                          {
+                            "name": "list1",
+                            "type": "cached",
+                            "value": "allBusted"
+                          },
+                          {
+                            "name": "list2",
+                            "type": "cached",
+                            "value": "allStopped"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "dict",
+                      "type": "cached",
+                      "value": "playerToDeck"
+                    }
+                  ]
+                }
+              }
+            }
           }
         ]
       },
@@ -7611,40 +8060,6 @@
             ]
           },
           {
-            "key": "drawArrows",
-            "payload": {
-              "preset": {
-                "duration": 1
-              },
-              "computed": {
-                "arrows": {
-                  "selector": "createDict",
-                  "params": [
-                    {
-                      "name": "keys",
-                      "type": "cached",
-                      "value": "freezePlayer"
-                    },
-                    {
-                      "name": "values",
-                      "type": "computed",
-                      "value": {
-                        "selector": "createList",
-                        "params": [
-                          {
-                            "name": "arg1",
-                            "type": "cached",
-                            "value": "frozen"
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          {
             "key": "moveCards",
             "payload": {
               "preset": {
@@ -7672,11 +8087,8 @@
             }
           },
           {
-            "key": "highlightDecks",
+            "key": "removeHighlightDecks",
             "payload": {
-              "preset": {
-                "color": "#FFBF00"
-              },
               "computed": {
                 "decks": {
                   "selector": "createList",
@@ -9166,6 +9578,125 @@
             }
           },
           {
+            "key": "highlightDecks",
+            "skipCondition": {
+              "selector": "equals",
+              "params": [
+                {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                    "selector": "listLength",
+                    "params": [
+                      {
+                        "name": "list",
+                        "type": "computed",
+                        "value": {
+                          "selector": "listByDictionary",
+                          "params": [
+                            {
+                              "name": "list",
+                              "type": "computed",
+                              "value": {
+                                "selector": "listsSubtract",
+                                "params": [
+                                  {
+                                    "name": "list1",
+                                    "type": "computed",
+                                    "value": {
+                                      "selector": "listsSubtract",
+                                      "params": [
+                                        {
+                                          "name": "list1",
+                                          "type": "cached",
+                                          "value": "players"
+                                        },
+                                        {
+                                          "name": "list2",
+                                          "type": "cached",
+                                          "value": "allBusted"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "list2",
+                                    "type": "cached",
+                                    "value": "allStopped"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "dict",
+                              "type": "cached",
+                              "value": "playerToDeck"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 0
+                }
+              ]
+            },
+            "payload": {
+              "preset": {
+                "color": "#FFBF00"
+              },
+              "computed": {
+                "decks": {
+                  "selector": "listByDictionary",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "listsSubtract",
+                        "params": [
+                          {
+                            "name": "list1",
+                            "type": "computed",
+                            "value": {
+                              "selector": "listsSubtract",
+                              "params": [
+                                {
+                                  "name": "list1",
+                                  "type": "cached",
+                                  "value": "players"
+                                },
+                                {
+                                  "name": "list2",
+                                  "type": "cached",
+                                  "value": "allBusted"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "name": "list2",
+                            "type": "cached",
+                            "value": "allStopped"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "dict",
+                      "type": "cached",
+                      "value": "playerToDeck"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
             "key": "emptyAction",
             "saveValueInCache": [
               {
@@ -10523,8 +11054,7 @@
               },
               "cached": {
                 "decks": "swpaDecks",
-                "actors": "swpaActor",
-                "question": "swapCardAQuestion"
+                "actors": "swpaActor"
               },
               "computed": {
                 "playList.1": {
@@ -10544,6 +11074,30 @@
                       "name": "list",
                       "type": "cached",
                       "value": "swpaDecks"
+                    }
+                  ]
+                },
+                "question": {
+                  "selector": "formatString",
+                  "params": [
+                    {
+                      "name": "format",
+                      "type": "cached",
+                      "value": "swapCardAQuestion"
+                    },
+                    {
+                      "name": "arg1",
+                      "type": "computed",
+                      "value": {
+                        "selector": "getPlayerNameById",
+                        "params": [
+                          {
+                            "name": "id",
+                            "type": "cached",
+                            "value": "swpaVictim.0"
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
@@ -10636,8 +11190,7 @@
               },
               "cached": {
                 "decks": "swpbDecks",
-                "actors": "swpbActor",
-                "question": "swapCardBQuestion"
+                "actors": "swpbActor"
               },
               "computed": {
                 "playList.1": {
@@ -10657,6 +11210,30 @@
                       "name": "list",
                       "type": "cached",
                       "value": "swpbDecks"
+                    }
+                  ]
+                },
+                "question": {
+                  "selector": "formatString",
+                  "params": [
+                    {
+                      "name": "format",
+                      "type": "cached",
+                      "value": "swapCardBQuestion"
+                    },
+                    {
+                      "name": "arg1",
+                      "type": "computed",
+                      "value": {
+                        "selector": "getPlayerNameById",
+                        "params": [
+                          {
+                            "name": "id",
+                            "type": "cached",
+                            "value": "swpbVictim.0"
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
@@ -11112,6 +11689,125 @@
                       "name": "field",
                       "type": "cached",
                       "value": "numPlayers"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "highlightDecks",
+            "skipCondition": {
+              "selector": "equals",
+              "params": [
+                {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                    "selector": "listLength",
+                    "params": [
+                      {
+                        "name": "list",
+                        "type": "computed",
+                        "value": {
+                          "selector": "listByDictionary",
+                          "params": [
+                            {
+                              "name": "list",
+                              "type": "computed",
+                              "value": {
+                                "selector": "listsSubtract",
+                                "params": [
+                                  {
+                                    "name": "list1",
+                                    "type": "computed",
+                                    "value": {
+                                      "selector": "listsSubtract",
+                                      "params": [
+                                        {
+                                          "name": "list1",
+                                          "type": "cached",
+                                          "value": "players"
+                                        },
+                                        {
+                                          "name": "list2",
+                                          "type": "cached",
+                                          "value": "allBusted"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "list2",
+                                    "type": "cached",
+                                    "value": "allStopped"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "dict",
+                              "type": "cached",
+                              "value": "playerToDeck"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 0
+                }
+              ]
+            },
+            "payload": {
+              "preset": {
+                "color": "#FFBF00"
+              },
+              "computed": {
+                "decks": {
+                  "selector": "listByDictionary",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "listsSubtract",
+                        "params": [
+                          {
+                            "name": "list1",
+                            "type": "computed",
+                            "value": {
+                              "selector": "listsSubtract",
+                              "params": [
+                                {
+                                  "name": "list1",
+                                  "type": "cached",
+                                  "value": "players"
+                                },
+                                {
+                                  "name": "list2",
+                                  "type": "cached",
+                                  "value": "allBusted"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "name": "list2",
+                            "type": "cached",
+                            "value": "allStopped"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "dict",
+                      "type": "cached",
+                      "value": "playerToDeck"
                     }
                   ]
                 }
@@ -12003,6 +12699,125 @@
             }
           },
           {
+            "key": "highlightDecks",
+            "skipCondition": {
+              "selector": "equals",
+              "params": [
+                {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                    "selector": "listLength",
+                    "params": [
+                      {
+                        "name": "list",
+                        "type": "computed",
+                        "value": {
+                          "selector": "listByDictionary",
+                          "params": [
+                            {
+                              "name": "list",
+                              "type": "computed",
+                              "value": {
+                                "selector": "listsSubtract",
+                                "params": [
+                                  {
+                                    "name": "list1",
+                                    "type": "computed",
+                                    "value": {
+                                      "selector": "listsSubtract",
+                                      "params": [
+                                        {
+                                          "name": "list1",
+                                          "type": "cached",
+                                          "value": "players"
+                                        },
+                                        {
+                                          "name": "list2",
+                                          "type": "cached",
+                                          "value": "allBusted"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "list2",
+                                    "type": "cached",
+                                    "value": "allStopped"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "dict",
+                              "type": "cached",
+                              "value": "playerToDeck"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 0
+                }
+              ]
+            },
+            "payload": {
+              "preset": {
+                "color": "#FFBF00"
+              },
+              "computed": {
+                "decks": {
+                  "selector": "listByDictionary",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "listsSubtract",
+                        "params": [
+                          {
+                            "name": "list1",
+                            "type": "computed",
+                            "value": {
+                              "selector": "listsSubtract",
+                              "params": [
+                                {
+                                  "name": "list1",
+                                  "type": "cached",
+                                  "value": "players"
+                                },
+                                {
+                                  "name": "list2",
+                                  "type": "cached",
+                                  "value": "allBusted"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "name": "list2",
+                            "type": "cached",
+                            "value": "allStopped"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "dict",
+                      "type": "cached",
+                      "value": "playerToDeck"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
             "key": "emptyAction",
             "saveValueInCache": [
               {
@@ -12622,7 +13437,7 @@
             ]
           },
           {
-            "key": "highlightDecks",
+            "key": "removeHighlightDecks",
             "skipCondition": {
               "selector": "getCachedValue",
               "params": [
@@ -12634,9 +13449,6 @@
               ]
             },
             "payload": {
-              "preset": {
-                "color": "#FFBF00"
-              },
               "computed": {
                 "decks": {
                   "selector": "createList",
@@ -14501,7 +15313,7 @@
             ]
           },
           {
-            "key": "highlightDecks",
+            "key": "removeHighlightDecks",
             "skipCondition": {
               "selector": "logicalNOT",
               "params": [
@@ -14513,9 +15325,6 @@
               ]
             },
             "payload": {
-              "preset": {
-                "color": "#FFBF00"
-              },
               "computed": {
                 "decks": {
                   "selector": "createList",
@@ -14836,6 +15645,94 @@
               },
               "cached": {
                 "listOfPlayers": "remainingPlayers"
+              }
+            }
+          },
+          {
+            "key": "removeHighlightDecks",
+            "skipCondition": {
+              "selector": "equals",
+              "params": [
+                {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                    "selector": "listLength",
+                    "params": [
+                      {
+                        "name": "list",
+                        "type": "computed",
+                        "value": {
+                          "selector": "listByDictionary",
+                          "params": [
+                            {
+                              "name": "list",
+                              "type": "computed",
+                              "value": {
+                                "selector": "concat",
+                                "params": [
+                                  {
+                                    "name": "list1",
+                                    "type": "cached",
+                                    "value": "allBusted"
+                                  },
+                                  {
+                                    "name": "list2",
+                                    "type": "cached",
+                                    "value": "allStopped"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "dict",
+                              "type": "cached",
+                              "value": "playerToDeck"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 0
+                }
+              ]
+            },
+            "payload": {
+              "computed": {
+                "decks": {
+                  "selector": "listByDictionary",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "concat",
+                        "params": [
+                          {
+                            "name": "list1",
+                            "type": "cached",
+                            "value": "allBusted"
+                          },
+                          {
+                            "name": "list2",
+                            "type": "cached",
+                            "value": "allStopped"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "dict",
+                      "type": "cached",
+                      "value": "playerToDeck"
+                    }
+                  ]
+                }
               }
             }
           }

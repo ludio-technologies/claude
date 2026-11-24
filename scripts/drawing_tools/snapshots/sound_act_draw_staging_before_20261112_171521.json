@@ -1,0 +1,5320 @@
+{
+ "id": "7458d828-29b2-4f55-8dc8-245a62361ca0",
+ "createdAt": "2024-08-09T23:05:16.652Z",
+ "updatedAt": "2026-10-01T02:20:31.181Z",
+ "name": "Sound Act Draw!",
+ "type": "FULL",
+ "category": "GAME",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/images/sound_act_draw/SoundActDraw_ludionEW1-01-01.png",
+ "description": {
+  "summary": "Sound, act, or draw the phrase on your card until someone guesses it. Tell some fun travel stories along the way!",
+  "description_title": "Sound Act Draw! Overview",
+  "# Players": "3-8",
+  "players": "3-8",
+  "Duration": "15 mins",
+  "Designers": "Raquel King"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist_cards/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "allowSpectatorBecomePlayer": true,
+   "allowPlayerBecomeSpectator": true,
+   "useDefaultRoles": true,
+   "roleConfirmation": false,
+   "minPlayers": 3,
+   "maxPlayers": 12,
+   "preferredPlayersQnt": [
+    5,
+    6,
+    7
+   ],
+   "showImageRowOnSmallScreen": false,
+   "minExtraRoles": 0,
+   "maxExtraRoles": 0,
+   "time": 15,
+   "notChangeLayoutAfterGame": true,
+   "teams": {
+    "all": {
+     "id": "all",
+     "name": "All",
+     "description": "Just a group of sophisticated card-playing friends...",
+     "color": "#297a4d",
+     "roles": [
+      "player"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "player",
+      "name": "Player",
+      "description": "You love earning points, and you always play to win 😎",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "a "
+     },
+     "isDefaultRole": true,
+     "isRequired": false
+    }
+   ],
+   "rolesPreset": {},
+   "images": {
+    "question": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/questions_gnh6cx.jpg"
+    },
+    "wave_cardback": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/waves_kuo5dh.jpg"
+    },
+    "fish_cardback": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/piranha_dgg0hc.webp"
+    },
+    "cardback": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/sound_act_draw/Sky_MainCardBack.png"
+    },
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/sound_act_draw/SoundActDraw_ludionEW1-01-01.png"
+    },
+    "transparent": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/transparent_sbx4wv.png"
+    },
+    "wallpaper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/takeoff_wallpaper_qhtnbf.jpg"
+    },
+    "arrow": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/arrow_s2g0ap.webp"
+    },
+    "scoring": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/scoring_qcsfds.png"
+    },
+    "winner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+    },
+    "player_score": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/player_score_ckyxfc.png"
+    },
+    "sample_card": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/sound_act_draw/Cinema%20-%20Cards/Sky_MainCardFront_C1-01.png"
+    }
+   },
+   "animations": {
+    "success": "https://lottie.host/7acf1d4a-8669-4ad4-8fbd-c752a9421c33/aGJeW7DeoO.json"
+   },
+   "soundboard": {
+    "default": {
+     "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+     "guess": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
+     "success": "https://res.cloudinary.com/liars-club/video/upload/audio/forsee.mp3",
+     "music_1": "https://res.cloudinary.com/liars-club/video/upload/audio/soft_indie.mp3",
+     "bubbles": "https://res.cloudinary.com/liars-club/video/upload/audio/bubbles.mp3"
+    }
+   },
+   "voices": {
+    "default": {
+     "sad1": "https://res.cloudinary.com/liars-club/video/upload/audio/sound_act_draw/sad1.mp3",
+     "sad2": "https://res.cloudinary.com/liars-club/video/upload/audio/sound_act_draw/sad2.mp3",
+     "sad3": "https://res.cloudinary.com/liars-club/video/upload/audio/sound_act_draw/sad3.mp3",
+     "sad4": "https://res.cloudinary.com/liars-club/video/upload/audio/sound_act_draw/sad4.mp3",
+     "sad5": "https://res.cloudinary.com/liars-club/video/upload/audio/sound_act_draw/sad5.mp3",
+     "sad6": "https://res.cloudinary.com/liars-club/video/upload/audio/sound_act_draw/sad6.mp3"
+    }
+   }
+  },
+  "visualSettings": {
+   "cardHandBackgroundImage": "https://res.cloudinary.com/liars-club/image/upload/blue_background_izlan7.jpg"
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "append",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        },
+        {
+         "name": "element",
+         "type": "cached",
+         "value": "newPlayer"
+        }
+       ]
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "updateScore",
+    "payload": {
+     "computed": {
+      "scores": {
+       "selector": "createList",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "createDict",
+          "params": [
+           {
+            "name": "keys",
+            "type": "preset",
+            "value": [
+             "list",
+             "score"
+            ]
+           },
+           {
+            "name": "values",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "newPlayer"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "currentMinScore"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "preset": {
+      "image": "wallpaper"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "generationToLabel",
+      "value": {
+       "boomerCards": "Boomer",
+       "millenialCards": "Millenial",
+       "genXCards": "Gen X",
+       "genZCards": "Gen Z"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "playAgain",
+      "value": true
+     },
+     {
+      "name": "boomerCards",
+      "value": [
+       "John Lennon",
+       "2001: A Space Odyssey",
+       "Barbie Doll",
+       "Marilyn Monroe",
+       "The Graduate",
+       "Mr. Potato Head",
+       "John F Kennedy",
+       "James Bond",
+       "Slinky",
+       "Muhammad Ali",
+       "Psycho",
+       "Twister (game)",
+       "Clint Eastwood",
+       "The Twilight Zone",
+       "Lego",
+       "Jack Nicholson",
+       "Mary Poppins",
+       "The Moon Landing",
+       "Jimi Hendrix",
+       "Dr. Strangelove",
+       "Lava Lamp",
+       "Jerry Garcia",
+       "Doctor Who",
+       "LSD",
+       "Bob Marley",
+       "Bewitched",
+       "Pinball Machine",
+       "Cher",
+       "Star Trek",
+       "HulaHoop",
+       "Frank Sinatra",
+       "The Godfather",
+       "Yo-yo",
+       "Martin Luther King",
+       "Young Frankenstein",
+       "Paperboy",
+       "Judy Garland",
+       "Planet of the Apes",
+       "Monopoly",
+       "Dolly Parton",
+       "Rocky",
+       "Microwave oven",
+       "Jim Morrison",
+       "A Clockwork Orange",
+       "Disco Ball",
+       "Andy Warhol",
+       "I dream of Jeannie",
+       "Magic 8 Ball",
+       "Stevie Wonder",
+       "The Brady Bunch",
+       "Volkswagen Bus",
+       "Johnny Cash",
+       "Breakfast at Tiffany’s",
+       "G.I. Joe",
+       "Dr. Seuss",
+       "The Flintstones",
+       "Disneyland",
+       "David Bowie",
+       "Batman (TV series)",
+       "Woodstock",
+       "Elvis Presley",
+       "Superman",
+       "Play Doh",
+       "Queen Elizabeth",
+       "Jaws",
+       "Super Bowl",
+       "Ozzy Osbourne",
+       "Scooby-Doo",
+       "Playboy Magazine",
+       "Johnny Carson",
+       "The Addams Family",
+       "Watergate",
+       "Bob Dylan",
+       "Taxi Driver",
+       "Surfing",
+       "Bruce Lee",
+       "The Jetsons",
+       "Etch A Sketch",
+       "Mick Jagger",
+       "Gilligan's Island",
+       "Pong"
+      ]
+     },
+     {
+      "name": "genXCards",
+      "value": [
+       "Kurt Cobain",
+       "Star Wars",
+       "Cassette Tape",
+       "Ronald Regan",
+       "Nightmare on Elm Street",
+       "Skateboarding",
+       "Princess Diana",
+       "The Muppets",
+       "Dr. Martens",
+       "Snoop Dogg",
+       "Dirty Dancing",
+       "Fanny pack",
+       "Oprah",
+       "Cheers",
+       "Doritos",
+       "Larry Bird",
+       "Scarface",
+       "Tetris",
+       "Tupac Shakur",
+       "Alien",
+       "Nike Air Sneakers",
+       "Michael Jackson",
+       "The Breakfast Club",
+       "Boombox",
+       "Prince",
+       "Ghostbusters",
+       "Walkman",
+       "Steven Hawking",
+       "The Simpsons",
+       "Rollerblading",
+       "Freddie Mercury",
+       "Sesame Street",
+       "Atari",
+       "Bill Gates",
+       "Indiana Jones",
+       "Aerobics",
+       "Tom Hanks",
+       "Back to the Future",
+       "Super Mario Brothers",
+       "Mike Tyson",
+       "The Terminator",
+       "Macintosh computer (Apple)",
+       "Eddie Murphy",
+       "Teenage Mutant Ninja Turtles",
+       "Cabbage Patch Kids",
+       "Madonna",
+       "The Goonies",
+       "Rubik’s Cube",
+       "Michael Jordan",
+       "Transformers",
+       "Mullet haircut",
+       "Pamala Anderson",
+       "E.T",
+       "Arcade",
+       "Howard Stern",
+       "Willy Wonka and the Chocolate Factory",
+       "Donkey Kong",
+       "Whitney Houston",
+       "Mad Max",
+       "Sonic the Hedgehog",
+       "Donald Trump",
+       "Miami Vice",
+       "Pepsi",
+       "Tom Cruise",
+       "Halloween",
+       "Dungeons and Dragons",
+       "Bill Clinton",
+       "Grease",
+       "Blockbuster Video",
+       "Jim Carrey",
+       "Pulp Fiction",
+       "VCR",
+       "Steve Jobs",
+       "Top Gun",
+       "MTV network"
+      ]
+     },
+     {
+      "name": "millenialCards",
+      "value": [
+       "Mark Zuckerburg",
+       "Mean Girls",
+       "Compact Disc (CDs)",
+       "Prince Harry",
+       "Avatar",
+       "PlayStation",
+       "Maria Carey",
+       "Toy Story",
+       "Furby",
+       "Britney Spears",
+       "American Pie",
+       "iPod",
+       "Will Smith",
+       "The Fast and the Furious",
+       "XBOX",
+       "Barack Obama",
+       "Harry Potter",
+       "Twitter",
+       "Leonardo Dicaprio",
+       "The Lord of the Rings",
+       "Cornhole",
+       "Lionel Messi",
+       "The Hunger Games",
+       "Facebook",
+       "Elon Musk",
+       "Bridesmaids",
+       "Instagram",
+       "Justin Timberlake",
+       "SpongeBob SquarePants",
+       "Yoga",
+       "Johnny Depp",
+       "The Office",
+       "Jenga",
+       "Jennifer Lopez",
+       "The Hangover",
+       "GameBoy",
+       "Serena Williams",
+       "Elf",
+       "Pokemon",
+       "Tiger Woods",
+       "Shrek",
+       "Amazon",
+       "Christina Agulara",
+       "Bad Santa",
+       "Nintendo Wii",
+       "Kim Kardashian",
+       "Game of Thrones",
+       "Grand Theft Auto",
+       "Eminem",
+       "Breaking Bad",
+       "Tinder",
+       "Lebron James",
+       "The Matrix",
+       "Starbucks",
+       "Amy Winehouse",
+       "South Park",
+       "Smartphones",
+       "Avril Lavigne",
+       "The Big Bang Theory",
+       "Electric Car",
+       "Kanye West",
+       "The Walking Dead",
+       "Tamagotchi",
+       "Jay Z",
+       "The Big Lebowski",
+       "Halo",
+       "Beyonce",
+       "Family Guy",
+       "Lara Croft Tomb Raider",
+       "Lady Gaga",
+       "Jurassic Park",
+       "Mario Kart"
+      ]
+     },
+     {
+      "name": "genZCards",
+      "value": [
+       "Miley Cyrus",
+       "Guardians of the Galaxy",
+       "Tik Tok",
+       "Taylor Swift",
+       "HeartBreak High",
+       "Cryptocurrency",
+       "Doja Cat",
+       "The Joker",
+       "Fake Meat",
+       "Lizzo",
+       "Deadpool",
+       "Ghosting",
+       "Billie Eilish",
+       "Lady Bird",
+       " Drones",
+       "Tom Holland",
+       "Frozen",
+       "E-scooters",
+       "Margot Robbie",
+       "Minions",
+       "OnlyFans",
+       "Post Malone",
+       "Wednesday Adams",
+       "Airpods",
+       "Zendaya",
+       "The Boys",
+       "VR (virtual reality)",
+       "Sydney Sweeney",
+       "Rick and Morty",
+       "Boston Dynamics (Robots)",
+       "Harry Styles",
+       "Kung Fu Panda",
+       "Fidget Spinner",
+       "MrBeast",
+       "The White Lotus",
+       "Fortnite",
+       "Patrick Mahomes",
+       "Dune",
+       "Driverless Cars",
+       "Cardi B",
+       "Inside Out",
+       "Minecraft",
+       "Ariana Grande",
+       "The Mandalorian",
+       "UberEats",
+       "Lana Del Ray",
+       "Fallout",
+       "Metaverse",
+       "Ryan Gosling",
+       "Top Chef",
+       "The Last of Us",
+       "Rihanna",
+       "Squid Game",
+       "Coachella",
+       "Drake",
+       "Stranger Things",
+       "Avocado Toast",
+       "Timothee Chalamet",
+       "Euphoria",
+       "Pumpkin Spice Latte",
+       "Selena Gomez",
+       "Bob’s Burgers",
+       "Tesla Cybertruck",
+       "Bad Bunny",
+       "The Bachelor",
+       "3D printer",
+       "Kamala Harris",
+       "Poor Things",
+       "Artificial Intelligence",
+       "Mac Miller",
+       "Schitt’s Creek",
+       "Ring Camera"
+      ]
+     },
+     {
+      "name": "generationCards",
+      "value": {
+       "selector": "concat",
+       "params": [
+        {
+         "name": "list1",
+         "type": "cached",
+         "value": "boomerCards"
+        },
+        {
+         "name": "list2",
+         "type": "cached",
+         "value": "genXCards"
+        },
+        {
+         "name": "list3",
+         "type": "cached",
+         "value": "millenialCards"
+        },
+        {
+         "name": "list4",
+         "type": "cached",
+         "value": "genZCards"
+        }
+       ]
+      }
+     },
+     {
+      "name": "words",
+      "value": [
+       "1917",
+       "A Beautiful Mind",
+       "A blessing in disguise",
+       "A dime a dozen",
+       "Abstain",
+       "Acrimonious",
+       "Acrobat",
+       "Acting class",
+       "Activation energy",
+       "Adele",
+       "Adidas",
+       "Afterparty",
+       "Air freshener",
+       "Airbnb",
+       "Al Capone",
+       "Al Jazeera",
+       "Alabama",
+       "Aladdin",
+       "Alarm clock",
+       "Alaska",
+       "Alcatraz",
+       "Alexander Graham Bell",
+       "All bark and no bite",
+       "Allegory",
+       "Almond Milk",
+       "Amazon",
+       "Amazon Prime",
+       "Amelia Earhart",
+       "American Airlines",
+       "American Beauty",
+       "American Express",
+       "Amino acids",
+       "Amish Paradise",
+       "Andrew Carnegie",
+       "Andy Warhol",
+       "Angela Merkel",
+       "Angelina Jolie",
+       "Animal crackers",
+       "Anime",
+       "Anne Hathaway",
+       "Antagonist",
+       "Apocalypse",
+       "Applause",
+       "Apple",
+       "Apple pie",
+       "Argentina",
+       "Argo",
+       "Ariana Grande",
+       "Arizona",
+       "Arkansas",
+       "Arm wrestling",
+       "Arthur Miller",
+       "Artificial intelligence",
+       "Arya Stark",
+       "Asteroid belt",
+       "Astronaut",
+       "AT&T",
+       "Atari",
+       "Atlas",
+       "Atomic number",
+       "Audi",
+       "Australia",
+       "Avocado toast",
+       "Ax murderer",
+       "Babe Ruth",
+       "Baby Baby One More Time",
+       "Baby bump",
+       "Baby shower",
+       "Bachelorette party",
+       "Back to the Future",
+       "Backpacking",
+       "Bacon and eggs",
+       "Bad vibes",
+       "Bae",
+       "Baked beans",
+       "Baking soda",
+       "Bamboo",
+       "Banana bread",
+       "Banana Republic",
+       "Bangkok",
+       "Barbie",
+       "Barista",
+       "Baseball game",
+       "Basic",
+       "Basset hound",
+       "Bath robe",
+       "Bath towel",
+       "Batman",
+       "BBQ ribs",
+       "Beat around the bush",
+       "Beat boxing",
+       "Beautiful Day",
+       "Bed Bath & Beyond",
+       "Bed sheets",
+       "Beef stew",
+       "Beethoven",
+       "Beetlejuice",
+       "Beignets",
+       "Ben & Jerry's",
+       "Bench Press",
+       "Bend over backwards",
+       "Benevolent",
+       "Berlin Wall",
+       "Bermuda triangle",
+       "Best Buy",
+       "Best friend",
+       "Better late than never",
+       "Beyoncé",
+       "Big Bang",
+       "Big Ben",
+       "Big Mac",
+       "Bikini",
+       "Bill Nye the Science Guy",
+       "Billie Eilish",
+       "Billing address",
+       "Binge-watch",
+       "Bird seed",
+       "Birkenstocks",
+       "Bitcoin",
+       "Bite off more than you can chew",
+       "Bite the bullet",
+       "Bite the hand that feeds you",
+       "Black hole",
+       "Black tie event",
+       "Blade Runner",
+       "Blake Lively",
+       "Blind date",
+       "Blizzard",
+       "BLT sandwich",
+       "Blu Tack",
+       "Blue shift",
+       "Blurb",
+       "BMW",
+       "Bodyguards",
+       "Bohemian Rhapsody",
+       "Bon appétit",
+       "Boogeyman",
+       "Book fair",
+       "Boston Celtics",
+       "Boston Red Sox",
+       "Botox",
+       "Bounty",
+       "Bowl",
+       "Boxed wine",
+       "Boy Who Cried Wolf",
+       "Brad Pitt",
+       "Brainstorm",
+       "Brand awareness",
+       "Brandenburg Gate",
+       "Brave New World",
+       "Brazil",
+       "Bread box",
+       "Break a leg",
+       "Break the ice",
+       "Breaking Bad",
+       "Breaking news",
+       "Breaking the Habit",
+       "Bridesmaid",
+       "Broke",
+       "Broken promise",
+       "Bromance",
+       "Bruce Lee",
+       "Brunch",
+       "Bruno Mars",
+       "Brussels sprouts",
+       "Bubble Bath",
+       "Buckingham Palace",
+       "Buenos Aires",
+       "Buffalo Bill",
+       "Buffalo Wild Wings",
+       "Buffalo wings",
+       "Buffy the Vampire Slayer",
+       "Bugs",
+       "Build-A-Bear",
+       "Bullet train",
+       "Bunsen burner",
+       "Bureaucracy",
+       "Burger King",
+       "Burn bridges",
+       "Burn the midnight oil",
+       "Burning Man",
+       "Buster Keaton",
+       "Butter chicken",
+       "Butternut squash",
+       "Buzz Aldrin",
+       "By the skin of your teeth",
+       "Bye Bye Bye",
+       "Caesar salad",
+       "Cairo",
+       "Calculus",
+       "California",
+       "Call it a day",
+       "Calvin Klein",
+       "Camaraderie",
+       "Camping",
+       "Canada",
+       "Canceled plans",
+       "Candle holder",
+       "Candle making",
+       "Canon",
+       "Cape Canaveral",
+       "Cape of Good Hope",
+       "Cape Town",
+       "Cappuccino",
+       "Car salesman",
+       "Car wash",
+       "Cardi B",
+       "Carrot top",
+       "Carry-On",
+       "Cashier",
+       "Cassette tape",
+       "Cast Away",
+       "Catalytic converter",
+       "Catch-22",
+       "Caterpillar",
+       "Catfish",
+       "Cathedral",
+       "Caucasus",
+       "Caught between a rock and a hard place",
+       "Cauliflower rice",
+       "Cause and effect",
+       "Ceiling fan",
+       "Centaur",
+       "Central Park",
+       "Central Perk",
+       "Centripetal force",
+       "Chameleon",
+       "Chanel",
+       "Chap stick",
+       "Charlie Chaplin",
+       "Charlize Theron",
+       "Charmin",
+       "Cheat sheet",
+       "Checks and balances",
+       "Cheese fondue",
+       "Cheeseburger",
+       "Cheesecake Factory",
+       "Chemical reaction",
+       "Chevrolet",
+       "Chicago Bulls",
+       "Chicago Cubs",
+       "Chick-fil-A",
+       "Chicken Alfredo",
+       "Chicken noodle soup",
+       "Chicken Nuggets",
+       "Chicken pot pie",
+       "Chili con carne",
+       "Chimera",
+       "Chimney sweep",
+       "China",
+       "Chipotle",
+       "Chocolate chip cookies",
+       "Chopping board",
+       "Chris Hemsworth",
+       "Cicada",
+       "Cinnamon rolls",
+       "Clam chowder",
+       "Cleopatra",
+       "Cliff diving",
+       "Climax",
+       "Cling film",
+       "Clown makeup",
+       "Coachella",
+       "Coaster",
+       "Coca-Cola",
+       "Coconut Oil",
+       "Coffee grinder",
+       "Coffee table",
+       "Cold shoulder",
+       "Cold War",
+       "Coleslaw",
+       "Colonizing Mars",
+       "Colorado",
+       "Commercial Break",
+       "Compromise",
+       "Concealer",
+       "Conflict",
+       "Connecticut",
+       "Constellation",
+       "Consultant",
+       "Convenience store",
+       "Cookie Dough",
+       "Cookie sheet",
+       "Coordinates",
+       "Copilot",
+       "Coral reef",
+       "Coral Reef",
+       "Corkscrew",
+       "Corn maze",
+       "Corn on the cob",
+       "Cornbread",
+       "Corporate management",
+       "Cosmos",
+       "Cost an arm and a leg",
+       "Costco",
+       "Cottage",
+       "Cougar",
+       "Cover story",
+       "Crab cakes",
+       "Cranberry juice",
+       "Cream Cheese Bagel",
+       "Crème brûlée",
+       "Crest",
+       "Crime and Punishment",
+       "Cristiano Ronaldo",
+       "Crocs",
+       "Crop top",
+       "Crossroads",
+       "Cry Me a River by Justin Timberlake",
+       "Cry over spilled milk",
+       "Cult of personality",
+       "Curiosity killed the cat",
+       "Curling",
+       "Cursive",
+       "Curtain call",
+       "Curtain rods",
+       "Cut corners",
+       "Cut to the chase",
+       "Cutting board",
+       "Cutting corners",
+       "CVS",
+       "Dad bod",
+       "Dairy Queen",
+       "Dalai Lama",
+       "Dallas Cowboys",
+       "Danny DeVito",
+       "Danube",
+       "Dark horse",
+       "Dark side of the moon",
+       "David Bowie",
+       "Davy Jones",
+       "Day after tomorrow",
+       "Dead end",
+       "Dead Poets Society",
+       "Dead Sea",
+       "Deep-sea diving",
+       "Default",
+       "Déjà vu",
+       "Delaware",
+       "Delayed flight",
+       "Delhi",
+       "Delta",
+       "Denver Broncos",
+       "Denzel Washington",
+       "Despacito",
+       "Detective Pikachu",
+       "Devil's advocate",
+       "Devil’s Advocate",
+       "Die Hard",
+       "Diet Coke",
+       "Digestion",
+       "Digital nomad",
+       "Dining table",
+       "Diploma",
+       "Disco",
+       "Disgust",
+       "Dishwasher detergent",
+       "Dislike button",
+       "Disney",
+       "Disneyland",
+       "Dodo",
+       "Dog sledding",
+       "Dog walker",
+       "Domino's",
+       "Door mat",
+       "Doppelgänger",
+       "Dorm room",
+       "Double decker bus",
+       "Douglas MacArthur",
+       "Dove",
+       "Downy",
+       "Dr. Pepper",
+       "Dr. Seuss",
+       "Dream sequence",
+       "Drones",
+       "Drop It Like It's Hot",
+       "Dryer sheets",
+       "Dubai",
+       "Dungeons and Dragons",
+       "Dunkin'",
+       "Dunkirk",
+       "Duvet",
+       "Dyson",
+       "E = mc2",
+       "E.E. Cummings",
+       "E.T. the Extra-Terrestrial",
+       "Earl Grey",
+       "Earmuffs",
+       "Earthquake",
+       "Ebenezer Scrooge",
+       "Ed Sheeran",
+       "Edgar Allen Poe",
+       "Egypt",
+       "Eiffel Tower",
+       "Electric current",
+       "Electric scooter",
+       "Electromagnetic field",
+       "Electronic Dance Music",
+       "Elephant",
+       "Ella Fitzgerald",
+       "Elon Musk",
+       "Emily Blunt",
+       "Eminem",
+       "Emma Stone",
+       "Emoji",
+       "Empire",
+       "Empire State Building",
+       "Encyclopedia",
+       "Engagement ring",
+       "ER",
+       "Escape room",
+       "Estee Lauder",
+       "Eurovision",
+       "Event horizon",
+       "Everything Everywhere All at Once",
+       "Evil twin",
+       "Exoplanet",
+       "Expedia",
+       "Exponential function",
+       "Extension cord",
+       "Eyeliner",
+       "Face-off",
+       "Facepalm",
+       "Fahrenheit 451",
+       "Falkland Islands",
+       "Fallen angel",
+       "Family vacation",
+       "Fantasy Football",
+       "Farm to table",
+       "Fast food",
+       "Fear of heights",
+       "Feel like a million bucks",
+       "Feeling under the weather",
+       "Feng Shui",
+       "Ferris Bueller's Day Off",
+       "Feta cheese",
+       "Fidget spinner",
+       "Field goal",
+       "Figure Skating",
+       "Film Festival",
+       "Finch",
+       "Fingerless glove",
+       "Fire extinguisher",
+       "Fireplace",
+       "First aid kit",
+       "Fish and chips",
+       "Fishbowl",
+       "Fist bump",
+       "Flannel",
+       "Flat white",
+       "Flattery",
+       "Flirting",
+       "Floppy Disk",
+       "Florence Nightingale",
+       "Florida",
+       "Flossing",
+       "FOMO",
+       "Food coma",
+       "Food court",
+       "Ford",
+       "Foreshadowing",
+       "Forrest Gump",
+       "Fortnite",
+       "Fortune cookie",
+       "Foul play",
+       "Fragment",
+       "France",
+       "Frank Lloyd Wright",
+       "Fred Astaire",
+       "Frederick Douglass",
+       "Free kick",
+       "Free spirit",
+       "Freeloader",
+       "French fries",
+       "French Quarter",
+       "Friction",
+       "Fried chicken",
+       "Fried green tomatoes",
+       "Friend zone",
+       "Friends",
+       "Friendsgiving",
+       "Frisbee",
+       "Frodo",
+       "Fruit basket",
+       "Fruit juicer",
+       "Fruit loops",
+       "Fruit salad",
+       "Full body tattoo",
+       "Full moon",
+       "Gal Gadot",
+       "Galapagos",
+       "Game of Thrones",
+       "Ganges",
+       "Gangnam Style",
+       "Gangsta's Paradise",
+       "Gap",
+       "Garbage can",
+       "Garden",
+       "Garlic bread",
+       "Garlic press",
+       "Gelato",
+       "General Mills",
+       "Generational wealth",
+       "Genghis Khan",
+       "Geologist",
+       "Geometric progression",
+       "Geometry",
+       "George Gershwin",
+       "George Lucas",
+       "George S. Patton",
+       "George Washington",
+       "Georgia",
+       "Germany",
+       "Ghost in the Shell",
+       "Ghosted",
+       "Gillette",
+       "Giraffe",
+       "Give someone the cold shoulder",
+       "Gladiator",
+       "Glue gun",
+       "Gluten-free",
+       "Go back to the drawing board",
+       "Gold Digger by Kanye West ft. Jamie Foxx",
+       "Gold rush",
+       "Golden Gate Bridge",
+       "Golden State Warriors",
+       "Goodfellas",
+       "Google",
+       "Google Chrome",
+       "GoPro",
+       "Gordon Ramsay",
+       "Goth",
+       "Graduation",
+       "Grand Canyon",
+       "Grand slam",
+       "Grapefruit",
+       "Grass-fed beef",
+       "Gravitational force",
+       "Gravity",
+       "Great Barrier Reef",
+       "Great Wall Of China",
+       "Greece",
+       "Greek yogurt",
+       "Green Bay Packers",
+       "Greenhouse",
+       "Greta Thunberg",
+       "Grey's Anatomy",
+       "Grilled cheese",
+       "Groundhog Day",
+       "Guacamole",
+       "Gucci",
+       "Gumshoe",
+       "Gym Membership",
+       "Gymnast",
+       "H&M",
+       "Hacky sack",
+       "Hail Mary",
+       "Hair clip",
+       "Hair dryer",
+       "Haley's Comet",
+       "Half time show",
+       "Halloween costume",
+       "Halo",
+       "Hammock",
+       "Handyman",
+       "Hanging out",
+       "Hangry",
+       "Hannibal Lecter",
+       "Hanukkah",
+       "Hard Seltzer",
+       "Harper Lee",
+       "Harriet Tubman",
+       "Harry Styles",
+       "Harvey Milk",
+       "Hat trick",
+       "Haunted House",
+       "Havana",
+       "Hawaii",
+       "Hawaiian Shirt",
+       "Head & Shoulders",
+       "Headless Horseman",
+       "Heard it through the grapevine",
+       "Helicopter Parent",
+       "Hermione Granger",
+       "Hershey's",
+       "Hey Ya!",
+       "Higgs Boson",
+       "High School Musical",
+       "Hilton",
+       "Hips Don't Lie",
+       "Hipster",
+       "Hit the books",
+       "Hit the hay",
+       "Hit the nail on the head",
+       "Hit the sack",
+       "Hobby",
+       "Hokkaido",
+       "Holden Caulfield",
+       "Hollaback Girl by Gwen Stefani",
+       "Hollywood Sign",
+       "Home Alone",
+       "Home Depot",
+       "Home run",
+       "Homebrewing",
+       "Honda",
+       "Hoover Dam",
+       "Hopscotch",
+       "Hormones",
+       "Horoscope",
+       "Horseshoe crab",
+       "Hot dog",
+       "Hot in Here",
+       "Hot wings",
+       "Hotel California",
+       "Houdini",
+       "House MD",
+       "Houston Astros",
+       "Huckleberry Finn",
+       "Hulu",
+       "Humidifier",
+       "Hummus and pita",
+       "Hydrochloric acid",
+       "Hyperbole",
+       "Hypothermia",
+       "I Want It That Way",
+       "I Will Always Love You",
+       "I’ll sue you",
+       "Ice cream float",
+       "Ice cream scoop",
+       "Ice cube tray",
+       "Iced tea",
+       "Idaho",
+       "Ignorance is bliss",
+       "IKEA",
+       "Illinois",
+       "Imaginary number",
+       "In the same boat",
+       "Inception",
+       "Index card",
+       "India",
+       "Indiana",
+       "Infinity pool",
+       "Influencer",
+       "Inside joke",
+       "Instagram model",
+       "Instant camera",
+       "Insult to injury",
+       "Interference",
+       "Interstellar",
+       "Introvert",
+       "Iowa",
+       "Ireland",
+       "Ironing board",
+       "Irony",
+       "Irrational number",
+       "Isotope separation",
+       "Israel",
+       "Istanbul",
+       "It takes two to tango",
+       "It's Always Sunny in Philadelphia",
+       "Italy",
+       "J. Edgar Hoover",
+       "Jacinda Ardern",
+       "Jack Kerouac",
+       "Jackie Robinson",
+       "Jackson Pollock",
+       "Jakarta",
+       "James Bond",
+       "Jane Austen",
+       "Japan",
+       "Jennifer Aniston",
+       "Jennifer Lawrence",
+       "Jennifer Lopez",
+       "Jeopardy",
+       "Jerusalem",
+       "JetBlue",
+       "Jimi Hendrix",
+       "Joan of Arc",
+       "Joe Biden",
+       "Jogging",
+       "Johannesburg",
+       "John D. Rockefeller",
+       "John Glenn",
+       "John Harvey Kellogg",
+       "John Steinbeck",
+       "Johnson & Johnson",
+       "Judge a book by its cover",
+       "Judy Garland",
+       "Juice Cleanse",
+       "Jump on the bandwagon",
+       "Jump the gun",
+       "Jungle Book",
+       "Jurassic Park",
+       "Juxtapose",
+       "K-pop",
+       "Kale Salad",
+       "Kansas",
+       "Kansas City Chiefs",
+       "Karaoke",
+       "Karate",
+       "Kardashian",
+       "Karl Marx",
+       "Katniss Everdeen",
+       "Katy Perry",
+       "Keanu Reeves",
+       "Keep your chin up",
+       "Kellogg's",
+       "Kennedy Space Center",
+       "Kentucky",
+       "Kenya",
+       "Key lime pie",
+       "KFC",
+       "Kick the bucket",
+       "Kill two birds with one stone",
+       "Kimchi",
+       "Kinetic energy",
+       "King Arthur",
+       "King Kong",
+       "King Tutankhamun",
+       "Kitchen scale",
+       "Kitten heels",
+       "Kleenex",
+       "Knitting needle",
+       "Kombucha",
+       "Komodo dragon",
+       "Kristen Stewart",
+       "Kroger",
+       "Kuala Lumpur",
+       "L. Frank Baum",
+       "L'Oreal",
+       "La La Land",
+       "Lady Gaga",
+       "Landmine",
+       "Lapland",
+       "Lasagna",
+       "LaserDisc",
+       "Laundry basket",
+       "Laundry hamper",
+       "Lava Lamp",
+       "Leaked documents",
+       "Leaning Tower of Pisa",
+       "Leap year",
+       "Leave no stone unturned",
+       "Legally Blonde",
+       "Leggings",
+       "Lego",
+       "Leonardo Da Vinci",
+       "Leonardo DiCaprio",
+       "Let bygones be bygones",
+       "Let sleeping dogs lie",
+       "Let the cat out of the bag",
+       "Lethargic",
+       "Letters to the editor",
+       "Levi's",
+       "Liberty Bell",
+       "Library of Alexandria",
+       "Life lesson",
+       "Light year",
+       "Limiting belief",
+       "Lincoln Memorial",
+       "Linear equation",
+       "Lipstick",
+       "Literally",
+       "Little Black Dress",
+       "Little Caesars",
+       "Little Red Riding Hood",
+       "Livin' la Vida Loca",
+       "Living room",
+       "Lobster roll",
+       "Logarithmic scale",
+       "Long distance relationship",
+       "Loop",
+       "Lord of the Flies",
+       "Los Angeles Dodgers",
+       "Los Angeles Lakers",
+       "Los Angeles Rams",
+       "Lose Yourself by Eminem",
+       "Lost",
+       "Louis Armstrong",
+       "Louis Vuitton",
+       "Louisiana",
+       "Louvre Museum",
+       "Low Battery",
+       "Lowe's",
+       "Lululemon",
+       "Lunar eclipse",
+       "Lyft",
+       "Mac and cheese",
+       "Macarena",
+       "Macaroni and cheese",
+       "Mad Men",
+       "Madonna",
+       "Mahatma Gandhi",
+       "Maine",
+       "Make a long story short",
+       "Malala",
+       "Malcolm X",
+       "Man Bun",
+       "Manatee",
+       "Manga",
+       "Manila",
+       "Map Quest",
+       "Maple tree",
+       "Marching band",
+       "Mardi Gras",
+       "Margaret Thatcher",
+       "Margaritas",
+       "Marilyn Monroe",
+       "Mario Kart",
+       "Marsupial",
+       "Martha Stewart",
+       "Martini",
+       "Maryland",
+       "Mashed potatoes",
+       "Mass-energy equivalence",
+       "Massachusetts",
+       "Mastercard",
+       "Matcha",
+       "Maybelline",
+       "McDonald's",
+       "McDonalds",
+       "Mean Girls",
+       "Measuring spoons",
+       "Meatloaf",
+       "Meditation",
+       "Megan Thee Stallion",
+       "Memes",
+       "Memoirs of a Geisha",
+       "Mercedes-Benz",
+       "Mercury retrograde",
+       "Meryl Streep",
+       "Metaphor",
+       "Mexico",
+       "Mexico City",
+       "Miami Heat",
+       "Michael Jackson",
+       "Michael Kors",
+       "Michael Scott",
+       "Michelle Obama",
+       "Michigan",
+       "Microsoft",
+       "Microsoft PowerPoint",
+       "Middle seat",
+       "Midnight",
+       "Milky Way",
+       "Mineral water",
+       "Minnesota",
+       "Minnie Mouse",
+       "Minotaur",
+       "Mint mojito",
+       "Miso soup",
+       "Miss the boat",
+       "Miss Universe",
+       "Missile",
+       "Mission Impossible",
+       "Missouri",
+       "Modern Art",
+       "Modern Family",
+       "Molar",
+       "Monocle",
+       "Monsters, Inc.",
+       "Montana",
+       "Montresor",
+       "Morse code",
+       "Mortal",
+       "Moscow",
+       "Mosquito net",
+       "Motorcycle",
+       "Mount Fuji",
+       "Mount Rushmore",
+       "MP3 player",
+       "Mr. Brightside",
+       "Mt. Fuji",
+       "Mt. Kilimanjaro",
+       "Muggle",
+       "Mulan",
+       "Multiplication",
+       "Mumbai",
+       "Mushrooms",
+       "My ex",
+       "My Heart Will Go On",
+       "Nairobi",
+       "Nanny",
+       "Napoleon",
+       "NASCAR",
+       "Navy",
+       "Nebraska",
+       "Neil Armstrong",
+       "Nelson Mandela",
+       "Nestle",
+       "Netflix",
+       "Netherlands",
+       "Neutron star",
+       "Nevada",
+       "New Balance",
+       "New England Patriots",
+       "New Hampshire",
+       "New Jersey",
+       "New Mexico",
+       "New moon",
+       "New Year's Eve",
+       "New York",
+       "New York Giants",
+       "New York Knicks",
+       "New York Yankees",
+       "Newton's Laws",
+       "Niagara Falls",
+       "Nicki Minaj",
+       "Nike",
+       "Nile",
+       "Nina Simone",
+       "Nine lives",
+       "Nintendo",
+       "Nirvana",
+       "Nissan",
+       "Nivea",
+       "No pain no gain",
+       "Noble gases",
+       "Nomadland",
+       "Nonchalant",
+       "Norman Rockwell",
+       "North Carolina",
+       "North Dakota",
+       "North Face",
+       "North Star",
+       "Notre-Dame",
+       "Nuclear decay",
+       "Nuclear fission",
+       "Nuclear fusion",
+       "Nuclear reactor",
+       "Nurse",
+       "Nut allergy",
+       "Oakley",
+       "Obfuscate",
+       "Observatory",
+       "Of Mice and Men",
+       "Off the top of my head",
+       "Offside",
+       "Offstage",
+       "Ohio",
+       "Oink",
+       "Oklahoma",
+       "Oktoberfest",
+       "Old Navy",
+       "Olive Garden",
+       "On the ball",
+       "On the fence",
+       "On the Road",
+       "Once in a blue moon",
+       "Once Upon a Time in Hollywood",
+       "One Direction",
+       "One Hundred Years of Solitude",
+       "Online dating",
+       "Onomatopoeia",
+       "Oops!... I Did It Again",
+       "Open Sesame",
+       "Opera",
+       "Oppenheimer",
+       "Oprah",
+       "Oral-B",
+       "Oregon",
+       "Oreos",
+       "Organic chemistry",
+       "Orion",
+       "Orson Welles",
+       "Otter",
+       "Out of office",
+       "Out of the blue",
+       "Oven mitts",
+       "Oxymoron",
+       "Pac-Man",
+       "Pad thai",
+       "Palm tree",
+       "Pancakes",
+       "Panda",
+       "Pandora's Box",
+       "Panera Bread",
+       "Pantene",
+       "Papa John's",
+       "Paper towels",
+       "Paradox",
+       "Paragon",
+       "Parallel universes",
+       "Parasite",
+       "Parkour",
+       "Parliament",
+       "Passive aggressive",
+       "Pasta Alfredo",
+       "Patagonia",
+       "Patrick Star",
+       "PayPal",
+       "Peaky Blinders",
+       "Peanut butter and jelly",
+       "Pearl necklace",
+       "Pedicure",
+       "Peloton",
+       "Penalty kick",
+       "Penguin",
+       "Pennsylvania",
+       "Pepsi",
+       "Periodic table",
+       "Peter Pan",
+       "Philadelphia Eagles",
+       "Philly Cheesesteak",
+       "Pho soup",
+       "Phone charger",
+       "Pick and roll",
+       "Pickup line",
+       "Pickup truck",
+       "Picky eaters",
+       "Picture frame",
+       "Piece of cake",
+       "Pit stop",
+       "Pittsburgh Steelers",
+       "Pizza",
+       "Pizza Hut",
+       "Plastic straw",
+       "Plastic surgeon",
+       "Platypus",
+       "PlayStation",
+       "Plunger",
+       "Pluto",
+       "Pocahontas",
+       "Pocket protector",
+       "Pokémon Cards",
+       "Poker Face",
+       "Polaroid",
+       "Pole vault",
+       "Pong",
+       "Pool noodle",
+       "Pop song",
+       "Pope Francis",
+       "Popsicle",
+       "Poseidon",
+       "Post-its",
+       "Potato peeler",
+       "Potato salad",
+       "Potential energy",
+       "Power lifter",
+       "Power play",
+       "Praying mantis",
+       "Pregnant",
+       "Pretty Woman",
+       "Pride",
+       "Prime",
+       "Prime Minister",
+       "Prime number",
+       "Prince Harry",
+       "Prince William",
+       "Pringles",
+       "Priyanka Chopra",
+       "Pro Wrestling",
+       "Procrastination",
+       "Procter & Gamble",
+       "Prosciutto",
+       "Protagonist",
+       "Protein shake",
+       "Pterodactyl",
+       "Pueblo",
+       "Pull yourself together",
+       "Pulled pork sandwich",
+       "Pulling your leg",
+       "Pulp Fiction",
+       "Pulsar",
+       "Pumpkin spice latte",
+       "Punk rock",
+       "Put the cart before the horse",
+       "Pythagorean theorem",
+       "Quadratic equation",
+       "Quaker",
+       "Quarantine",
+       "Quarter",
+       "Queen Elizabeth II",
+       "Queso",
+       "Question mark",
+       "Quinoa",
+       "Quintessential",
+       "R2D2",
+       "Rabbit’s foot",
+       "Radio",
+       "Radish",
+       "Raiders of the Lost Ark",
+       "Rain Man",
+       "Rain on someone's parade",
+       "Raining cats and dogs",
+       "Ralph Lauren",
+       "Ramona Flowers",
+       "Rave",
+       "Ray-Ban",
+       "Reaction time",
+       "Recycling bin",
+       "Red eye",
+       "Red giant",
+       "Red herring",
+       "Red Lobster",
+       "Red shift",
+       "Reddit",
+       "Redhead",
+       "Reese Witherspoon",
+       "Reggae",
+       "Relativity theory",
+       "Remote",
+       "Retirement",
+       "Retweet",
+       "Rhino",
+       "Rhode Island",
+       "Ribbon",
+       "Rice cooker",
+       "Riding Dirty",
+       "Rihanna",
+       "Rio de Janeiro",
+       "Robert Downey Jr.",
+       "Robert E. Lee",
+       "Robert Frost",
+       "Robin Hood",
+       "Robinhood",
+       "Rock Paper Scissors",
+       "Rocket fuel",
+       "Rolex",
+       "Rolling in the Deep",
+       "Rome",
+       "Romper",
+       "Root beer float",
+       "Rosa Parks",
+       "Rosé",
+       "Rough draft",
+       "RPG",
+       "Rubik’s Cube",
+       "Run of the mill",
+       "Runway",
+       "Rush Hour",
+       "Russia",
+       "Ruth Bader Ginsburg",
+       "Saffron",
+       "Sagrada Familia",
+       "Sahara",
+       "Sahara Desert",
+       "Samsung",
+       "San Francisco 49ers",
+       "Sandcastle",
+       "Santa",
+       "Sao Paulo",
+       "Sapphire",
+       "Satellite",
+       "Saudi Arabia",
+       "Sauerkraut",
+       "Saving Private Ryan",
+       "Scarlett Johansson",
+       "Scarlett O'Hara",
+       "Scented candles",
+       "Science fiction",
+       "Scotland Yard",
+       "Scout",
+       "Scrambled eggs",
+       "Sea cow",
+       "Seahorse",
+       "Seattle Seahawks",
+       "Secret Santa",
+       "See eye to eye",
+       "Self esteem",
+       "Self-driving car",
+       "Selfie",
+       "Seoul",
+       "Sephora",
+       "Serengeti",
+       "Sesame Street",
+       "Settlers of Catan",
+       "Sewing machine",
+       "Shake weight",
+       "Shakira",
+       "Shanghai",
+       "Shark Tank",
+       "Sheet music",
+       "Sherlock",
+       "Sherlock Holmes",
+       "Shinzo Abe",
+       "Shipwreck",
+       "Shoe rack",
+       "Shoot for the moon",
+       "Shot clock",
+       "Shower caddy",
+       "Shower curtain",
+       "Shrimp cocktail",
+       "Sidekick",
+       "Silicon Valley",
+       "Simba",
+       "Simile",
+       "Simone Biles",
+       "Sit on the fence",
+       "Sit tight",
+       "Sitting Bull",
+       "Six pack",
+       "Skating on thin ice",
+       "Ski bum",
+       "Skip ad",
+       "Skipping school",
+       "Slam dunk",
+       "Slap shot",
+       "Slaughterhouse-Five",
+       "Sleeping in",
+       "Sloppy joe",
+       "Smells Like Teen Spirit",
+       "Smooth Criminal",
+       "Snooze",
+       "Snow White",
+       "Snowball fight",
+       "Sock puppet",
+       "Sofia Vergara",
+       "Soil",
+       "Solar eclipse",
+       "Solar system",
+       "Somersault",
+       "Somewhere Over the Rainbow",
+       "Sony",
+       "Sorority rush",
+       "Soup spoon",
+       "Sourdough bread",
+       "South Africa",
+       "South Carolina",
+       "South Dakota",
+       "South Korea",
+       "Southern Cross",
+       "Spa day",
+       "Space Needle",
+       "Space race",
+       "Spaghetti and meatballs",
+       "Spain",
+       "Spandex",
+       "Sparkling water",
+       "Speak of the devil",
+       "Speak your mind",
+       "Speck",
+       "Speed",
+       "Speed of light",
+       "Sphinx",
+       "Spice rack",
+       "Spill the beans",
+       "Spork",
+       "Spotify",
+       "Spray tan",
+       "Spring Break",
+       "Spring rolls",
+       "Square dancing",
+       "Squid Game",
+       "Squirrel",
+       "St. Louis Cardinals",
+       "Stan",
+       "Standard deviation",
+       "Standup comedy",
+       "Stanley Kubrick",
+       "Star Trek",
+       "Starbucks",
+       "State of Mind",
+       "Statue of Liberty",
+       "Staying Alive",
+       "Steak knives",
+       "Stephen Hawking",
+       "Stick to your guns",
+       "Stiletto",
+       "Stock market",
+       "Stockholm syndrome",
+       "Stonehenge",
+       "Stranger danger",
+       "Stranger Things",
+       "Strawberry milkshake",
+       "String theory",
+       "Striped shirt",
+       "Stuck in a rut",
+       "Student Loans",
+       "Stuffed peppers",
+       "Subatomic particles",
+       "Subway",
+       "Succession",
+       "Succulents",
+       "Suez Canal",
+       "Sundress",
+       "Sunglasses",
+       "Super Mario",
+       "Super Nintendo",
+       "Supernova",
+       "Surfing",
+       "Survivor",
+       "Sushi",
+       "Swag",
+       "Sweden",
+       "Sweet potato fries",
+       "Swing dancing",
+       "Switzerland",
+       "Sword",
+       "Sylvia Plath",
+       "T-Mobile",
+       "Taco",
+       "Taco Bell",
+       "Taj Mahal",
+       "Take it easy",
+       "Take it with a grain of salt",
+       "Target",
+       "Target practice",
+       "Tarot card",
+       "Taylor Swift",
+       "Tea leaves",
+       "Teacher’s assistant",
+       "Tear duct",
+       "Ted Lasso",
+       "Telepathy",
+       "Tenacious",
+       "Tennessee",
+       "Tennessee Williams",
+       "Tennis racket",
+       "Tesla",
+       "Texas",
+       "Thames",
+       "Thanksgiving Turkey",
+       "Thanos",
+       "The Acropolis",
+       "The Adventures of Huckleberry Finn",
+       "The Bachelor",
+       "The ball is in your court",
+       "The best of both worlds",
+       "The Bible",
+       "The Big Bang",
+       "The Birth of Venus",
+       "The Breakfast Club",
+       "The Canterbury Tales",
+       "The Cask of Amontillado",
+       "The Catcher in the Rye",
+       "The Crown",
+       "The early bird catches the worm",
+       "The elephant in the room",
+       "The Empire Strikes Back",
+       "The Exorcist",
+       "The Fugitive",
+       "The Grapes of Wrath",
+       "The Great Depression",
+       "The Great Gatsby",
+       "The King's Speech",
+       "The last straw",
+       "The Lion King",
+       "The Mandalorian",
+       "The Matrix",
+       "The Most Dangerous Game",
+       "The Office",
+       "The Old Man and the Sea",
+       "The Oscars",
+       "The Pope",
+       "The Princess and the Pea",
+       "The Pursuit of Happyness",
+       "The Revenant",
+       "The Shawshank Redemption",
+       "The Shining",
+       "The Silence of the Lambs",
+       "The Simpsons",
+       "The Social Network",
+       "The Sopranos",
+       "The Walking Dead",
+       "The West Wing",
+       "The White House",
+       "The Wright Brothers",
+       "The X-Files",
+       "Theme",
+       "Therapy",
+       "Thermal expansion",
+       "Thirsty",
+       "This Is Us",
+       "Thomas Edison",
+       "Throw caution to the wind",
+       "Throw in the towel",
+       "Thurgood Marshall",
+       "Tide pods",
+       "Tide pool",
+       "TikTok",
+       "Time flies when you're having fun",
+       "Time zone",
+       "Times Square",
+       "Titanic",
+       "To each their own",
+       "To Kill a Mockingbird",
+       "Toilet brush",
+       "Toilet paper",
+       "Toilet paper holder",
+       "Tom Sawyer",
+       "Tomato soup",
+       "Tommy Hilfiger",
+       "Top Gun",
+       "Tornado",
+       "Toronto",
+       "Toronto Maple Leafs",
+       "Torpedos away",
+       "Tortoise and the Hare",
+       "Touch base",
+       "Touchdown",
+       "Tower of London",
+       "Toyota",
+       "Trevi Fountain",
+       "TripAdvisor",
+       "Triple-double",
+       "Trojan horse",
+       "Truth or Dare",
+       "Tuna salad",
+       "Tupac",
+       "Turkey",
+       "Turkish delight",
+       "Turn a blind eye",
+       "Twilight",
+       "Uber",
+       "Ubiquitous",
+       "Ugly duckling",
+       "Ultimate Frisbee",
+       "Umbrella",
+       "Under Armour",
+       "Under the gun",
+       "Under the radar",
+       "Under the weather",
+       "Unicorn",
+       "United Airlines",
+       "United Kingdom",
+       "United Nations",
+       "Uno Reverse",
+       "Up in the air",
+       "Utah",
+       "Utopia",
+       "Valentine’s Day",
+       "Vampire",
+       "Vaseline",
+       "Vatican City",
+       "Vegan",
+       "Vegemite",
+       "Venice Canals",
+       "Venmo",
+       "Venus flytrap",
+       "Verizon",
+       "Vermont",
+       "Vesuvius",
+       "Victoria's Secret",
+       "Video chat",
+       "Vince Lombardi",
+       "Vineyard",
+       "Virginia",
+       "Virtual Reality",
+       "Visa",
+       "Viva La Vida",
+       "Vladimir Putin",
+       "Volcano",
+       "Volkswagen",
+       "Waffle maker",
+       "Waffles",
+       "Walgreens",
+       "Walmart",
+       "Walt Whitman",
+       "Waning Crescent",
+       "Waning Gibbous",
+       "Warby Parker",
+       "Washington",
+       "Washington Monument",
+       "Water filter",
+       "Water pitcher",
+       "Water under the bridge",
+       "Waterbed",
+       "Watson",
+       "Waxing Crescent",
+       "Waxing Gibbous",
+       "Wear your heart on your sleeve",
+       "Weather channel",
+       "Wedding photos",
+       "Wendy's",
+       "West Virginia",
+       "WhatsApp",
+       "Whisper",
+       "White and Nerdy",
+       "White dwarf",
+       "White House",
+       "White noise machine",
+       "William Faulkner",
+       "William the Conqueror",
+       "Willy Wonka",
+       "Wine tasting",
+       "Winter Olympics",
+       "Wisconsin",
+       "Wistful",
+       "Witchcraft",
+       "Wonder Woman",
+       "Wonderwall",
+       "Woodstock",
+       "Working from home",
+       "World peace",
+       "Wormhole",
+       "Worth a thousand words",
+       "Wrap your head around it",
+       "Wyoming",
+       "X-ray vision",
+       "Xbox",
+       "Xenophobia",
+       "Xi Jinping",
+       "Yacht",
+       "Yeah!",
+       "Yellow River",
+       "Yellow taxi",
+       "Yeti",
+       "Yoga mat",
+       "Yoga Pants",
+       "Yosemite National Park",
+       "YouTube channel",
+       "Yukon",
+       "Zara",
+       "Zealous",
+       "Zeus",
+       "Zipper",
+       "Zodiac",
+       "Zoology",
+       "Zumba class"
+      ]
+     },
+     {
+      "name": "unusedWords",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "words"
+        }
+       ]
+      }
+     },
+     {
+      "name": "currentPlayer",
+      "value": {
+       "selector": "selectElement",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        },
+        {
+         "name": "index",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers"
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allPlayers"
+               }
+              },
+              {
+               "name": "index",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "header": "Welcome to Sound Act Draw!",
+      "image": "banner",
+      "duration": 7,
+      "backgroundColor": "#FFC680",
+      "borderColor": "black"
+     },
+     "computed": {
+      "to": {
+       "selector": "allPlayers"
+      },
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "preset",
+         "value": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play this game!"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createMixVote",
+    "payload": {
+     "preset": {
+      "title": "Tutorial mode",
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResultDelay": 0,
+      "point.allowFewerAnswers": true,
+      "point.terminationCondition": "get_all_votes",
+      "poll.answersQuantity": 1,
+      "poll.targets": [
+       "Everybody!",
+       "Nobody!"
+      ],
+      "oneClick": true,
+      "allowRevoting": true,
+      "pollVoteTargetsOptions": {
+       "Everybody!": {
+        "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+        "backgroundColor": "#D3D3D3",
+        "boxIconColor": "#D3D3D3",
+        "textColor": "black",
+        "widgetIconColor": "green"
+       },
+       "Nobody!": {
+        "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+        "backgroundColor": "#D3D3D3",
+        "boxIconColor": "#D3D3D3",
+        "textColor": "black",
+        "widgetIconColor": "red"
+       }
+      },
+      "poll.terminationCondition": "get_all_votes",
+      "backgroundColor": "#FFC680",
+      "borderColor": "black"
+     },
+     "cached": {
+      "actors": "host",
+      "point.targets": "players",
+      "point.answersQuantity": "numPlayers"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "preset",
+         "value": "($1), who needs the tutorial? Click on the players or select from the middle."
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "host.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "voteResult",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "lastActionResult.voteResult"
+        }
+       ]
+      }
+     },
+     {
+      "name": "learners",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "voteResult.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "cached",
+         "value": "voteResult"
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "Everybody!"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": []
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "learners"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createDeck",
+    "payload": {
+     "preset": {
+      "name": "sound_act_draw",
+      "set": "travel",
+      "customName": "travel"
+     }
+    }
+   },
+   {
+    "key": "createDeck",
+    "payload": {
+     "preset": {
+      "name": "sound_act_draw",
+      "set": "conversation",
+      "customName": "conversation"
+     }
+    }
+   },
+   {
+    "key": "shuffleDeck",
+    "payload": {
+     "preset": {
+      "deck": "travel"
+     }
+    }
+   },
+   {
+    "key": "shuffleDeck",
+    "payload": {
+     "preset": {
+      "deck": "conversation"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "playing_deck",
+      "public": true,
+      "enlargeOnHover": true,
+      "label": "Conversation Card"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "discard",
+      "public": true,
+      "facedown": true,
+      "counter": true,
+      "cardback": "cardback",
+      "label": "Discard"
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Tutorial Part 1",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createConversationGroup",
+      "payload": {
+       "preset": {
+        "video": true,
+        "audio": true,
+        "private": false,
+        "indicator": "💡",
+        "isVideoForAll": false
+       },
+       "cached": {
+        "members": "learners"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": true,
+        "sounds.list": [
+         "voices.sad1",
+         "voices.sad5"
+        ]
+       },
+       "cached": {
+        "playList.0": "learners"
+       }
+      }
+     },
+     {
+      "key": "destroyConversationGroups"
+     }
+    ]
+   },
+   {
+    "name": "Start clip",
+    "skipCondition": [
+     {
+      "selector": "greaterThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "gameLoopIndex"
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "startClip",
+      "payload": {
+       "computed": {
+        "title": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "Sound Act Draw!"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Max points",
+    "skipCondition": [
+     {
+      "selector": "greaterThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "gameLoopIndex"
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "title": "Which version are we playing?",
+        "type": "target_poll",
+        "terminationCondition": "get_all_votes",
+        "showResultInRealTime": true,
+        "showResultDuration": 2,
+        "showResult": true,
+        "allowRevoting": false,
+        "targets": [
+         "Standard",
+         "Generations",
+         "SKY"
+        ],
+        "pollVoteTargetsOptions": {
+         "Standard": {
+          "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+          "backgroundColor": "#D3D3D3",
+          "boxIconColor": "#D3D3D3",
+          "textColor": "black",
+          "widgetIconColor": "green"
+         },
+         "Generations": {
+          "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/generations.svg",
+          "backgroundColor": "#D3D3D3",
+          "boxIconColor": "#D3D3D3",
+          "textColor": "black",
+          "widgetIconColor": "purple"
+         },
+         "SKY": {
+          "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/plane.svg",
+          "backgroundColor": "#D3D3D3",
+          "boxIconColor": "#D3D3D3",
+          "textColor": "black",
+          "widgetIconColor": "blue"
+         }
+        },
+        "backgroundColor": "#FFC680",
+        "borderColor": "black"
+       },
+       "computed": {
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "($1), which version of the game do you want to play?"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "host"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       "cached": {
+        "actors": "host"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "edition",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "lastActionResult.voteResult"
+             },
+             {
+              "name": "element",
+              "type": "preset",
+              "value": "Standard"
+             }
+            ]
+           }
+          },
+          {
+           "name": "index",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "skyEdition",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "SKY"
+          }
+         ]
+        }
+       },
+       {
+        "name": "generationsEdition",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "Generations"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "image": "banner",
+        "duration": 12,
+        "backgroundColor": "#FFC680",
+        "borderColor": "black"
+       },
+       "cached": {
+        "to": "players"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "You have chosen to the play the ($1) Edition!"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "edition"
+          }
+         ]
+        },
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "($1)"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "cached",
+              "value": "generationsEdition"
+             },
+             {
+              "name": "thenValue",
+              "type": "preset",
+              "value": "Each group of phrases corresponds to a <b>Boomer</b>, <b>Gen X</b>, <b>Millenial</b>, or <b>Gen Z</b> card!"
+             },
+             {
+              "name": "elseValue",
+              "type": "computed",
+              "value": {
+               "selector": "ifElse",
+               "params": [
+                {
+                 "name": "condition",
+                 "type": "cached",
+                 "value": "skyEdition"
+                },
+                {
+                 "name": "thenValue",
+                 "type": "preset",
+                 "value": "This edition comes with <b>Situation cards</b> (where you fill in the blank) and <b>Conversation cards</b> (where you tell a story in response to a question to earn extra points)."
+                },
+                {
+                 "name": "elseValue",
+                 "type": "preset",
+                 "value": "The phrases are a random assortment of books, movies, locations, concepts, and idioms."
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Tutorial Part 2",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createConversationGroup",
+      "payload": {
+       "preset": {
+        "video": true,
+        "audio": true,
+        "private": false,
+        "indicator": "💡",
+        "isVideoForAll": false
+       },
+       "cached": {
+        "members": "learners"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": true,
+        "sounds.list": [
+         "voices.sad2"
+        ]
+       },
+       "cached": {
+        "playList.0": "learners"
+       }
+      }
+     },
+     {
+      "key": "destroyConversationGroups"
+     }
+    ]
+   },
+   {
+    "name": "Highlight current player, give them 1 travel card",
+    "actions": [
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 35
+       },
+       "computed": {
+        "top": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        },
+        "bottom": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "list2",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "currentPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "highlightPlayers",
+      "payload": {
+       "preset": {
+        "color": "red"
+       },
+       "computed": {
+        "listOfPlayers": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "skipCondition": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getDeckCards",
+             "params": [
+              {
+               "name": "deck",
+               "type": "preset",
+               "value": "travel"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "discard",
+        "to": "travel",
+        "cardType": [
+         "song",
+         "situation",
+         "site",
+         "event",
+         "cinema"
+        ]
+       }
+      }
+     },
+     {
+      "key": "shuffleDeck",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "deck": "travel"
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "travel",
+        "to": "playing_deck",
+        "qnt": 1
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "topCardType",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "playing_deck"
+                }
+               ]
+              }
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "type": "preset",
+           "value": "type"
+          }
+         ]
+        }
+       },
+       {
+        "name": "isSituation",
+        "value": {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "topCardType"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": "situation"
+          }
+         ]
+        }
+       },
+       {
+        "name": "topCardOptions",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "playing_deck"
+                }
+               ]
+              }
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "type": "preset",
+           "value": "options"
+          }
+         ]
+        }
+       },
+       {
+        "name": "topCardImage",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "playing_deck"
+                }
+               ]
+              }
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "type": "preset",
+           "value": "image"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "skyEdition"
+        }
+       ]
+      },
+      "saveValueInCache": [
+       {
+        "name": "isSituation",
+        "value": false
+       },
+       {
+        "name": "randomGeneration",
+        "value": {
+         "selector": "randomElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "preset",
+           "value": [
+            "boomerCards",
+            "millenialCards",
+            "genXCards",
+            "genZCards"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "name": "randomGenerationLabel",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "generationToLabel"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "randomGeneration"
+          }
+         ]
+        }
+       },
+       {
+        "name": "topCardOptions",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "generationsEdition"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "randomElementsList",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedValue",
+               "params": [
+                {
+                 "name": "name",
+                 "type": "cached",
+                 "value": "randomGeneration"
+                }
+               ]
+              }
+             },
+             {
+              "name": "length",
+              "type": "preset",
+              "value": 3
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "randomElementsList",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "unusedWords"
+             },
+             {
+              "name": "length",
+              "type": "preset",
+              "value": 3
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "unusedWords",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "lessThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "unusedWords"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 6
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "words"
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "listsSubtract",
+            "params": [
+             {
+              "name": "list1",
+              "type": "cached",
+              "value": "unusedWords"
+             },
+             {
+              "name": "list2",
+              "type": "cached",
+              "value": "topCardOptions"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "topCardImage",
+        "value": "question"
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "optionAppearances",
+        "value": {
+         "selector": "createDict",
+         "params": [
+          {
+           "name": "keys",
+           "type": "cached",
+           "value": "topCardOptions"
+          },
+          {
+           "name": "values",
+           "type": "preset",
+           "value": [
+            {
+             "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/letter_a.svg",
+             "backgroundColor": "#93c47d",
+             "boxIconColor": "#93c47d",
+             "textColor": "black",
+             "widgetIconColor": "black"
+            },
+            {
+             "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/letter_b.svg",
+             "backgroundColor": "#FFFFCC",
+             "boxIconColor": "#FFFFCC",
+             "textColor": "black",
+             "widgetIconColor": "black"
+            },
+            {
+             "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/letter_c.svg",
+             "backgroundColor": "#e1f2fb",
+             "boxIconColor": "#e1f2fb",
+             "textColor": "black",
+             "widgetIconColor": "black"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 4,
+        "backgroundColor": "#FFC680",
+        "borderColor": "black"
+       },
+       "cached": {
+        "to": "players"
+       },
+       "computed": {
+        "text": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "generationsEdition"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "This is a <b>($1)</b> card."
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "randomGenerationLabel"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": ""
+          }
+         ]
+        },
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "type": "preset",
+           "name": "format",
+           "value": "($1), your turn!"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "currentPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "skipCondition": {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "generationsEdition"
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "duration": 1,
+        "isAnnounceOnly": true
+       },
+       "cached": {
+        "to": "players"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "This is a <b>($1)</b> card."
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "randomGenerationLabel"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.music_1"
+        ]
+       },
+       "cached": {
+        "playList.1": "players"
+       }
+      }
+     },
+     {
+      "key": "createInput",
+      "skipCondition": {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "isSituation"
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "title": "Submit input",
+        "type": "text",
+        "duration": 45,
+        "scope": "player",
+        "lowerCase": true,
+        "terminationCondition": "get_all_values",
+        "vertical": true,
+        "private": true,
+        "backgroundColor": "#FFC680",
+        "borderColor": "black"
+       },
+       "cached": {
+        "image": "topCardImage"
+       },
+       "computed": {
+        "actors": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        },
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "Fill in the blank: ($1)"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "topCardOptions.0"
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "answers",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult"
+          }
+         ]
+        }
+       },
+       {
+        "name": "choice",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "answers"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "currentPlayer"
+             },
+             {
+              "name": "defaultValue",
+              "type": "preset",
+              "value": "(Did not submit)"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createVote",
+      "skipCondition": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "isSituation"
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "title": "Show card",
+        "vertical": true,
+        "type": "target_poll",
+        "terminationCondition": "get_all_votes",
+        "showResultInRealTime": true,
+        "showResultDuration": 0,
+        "duration": 20,
+        "backgroundColor": "#FFC680",
+        "borderColor": "black",
+        "private": true
+       },
+       "cached": {
+        "targets": "topCardOptions",
+        "image": "topCardImage",
+        "pollVoteTargetsOptions": "optionAppearances"
+       },
+       "computed": {
+        "actors": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        },
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "type": "preset",
+           "name": "format",
+           "value": "($1), pick one!"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "currentPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      },
+      "postHandler": "randomSelectForOneAnswerTargetVote",
+      "saveValueInCache": [
+       {
+        "name": "choice",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 1,
+        "isAnnounceOnly": true
+       },
+       "computed": {
+        "to": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        },
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "<b>($1)</b>"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "choice"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 4,
+        "text": "Get ready to give your clue!",
+        "backgroundColor": "#FFC680",
+        "borderColor": "black",
+        "suppressHistory": true
+       },
+       "computed": {
+        "to": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        },
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "\"($1)\""
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "choice.0"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": true,
+        "sounds.list": [
+         "soundboard.bubbles"
+        ]
+       },
+       "cached": {
+        "playList.1": "players"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "delay": 0.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Tutorial Part 3",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createConversationGroup",
+      "payload": {
+       "preset": {
+        "video": true,
+        "audio": true,
+        "private": false,
+        "indicator": "💡",
+        "isVideoForAll": false
+       },
+       "cached": {
+        "members": "learners"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": true,
+        "sounds.list": [
+         "voices.sad3"
+        ]
+       },
+       "cached": {
+        "playList.0": "learners"
+       }
+      }
+     },
+     {
+      "key": "destroyConversationGroups"
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Sound Act Draw",
+    "actions": [
+     {
+      "key": "createDrawing",
+      "payload": {
+       "preset": {
+        "terminationCondition": "get_all",
+        "duration": 75,
+        "capture": true,
+        "vertical": true,
+        "sounds.list": [
+         "soundboard.reminder"
+        ],
+        "sounds.waitForSoundEnd": true
+       },
+       "computed": {
+        "colors": {
+         "selector": "randomElementsList",
+         "params": [
+          {
+           "name": "list",
+           "type": "preset",
+           "value": [
+            "red",
+            "green",
+            "blue",
+            "aqua",
+            "black",
+            "orange",
+            "brown",
+            "gold",
+            "pink",
+            "purple",
+            "coral"
+           ]
+          },
+          {
+           "name": "length",
+           "type": "preset",
+           "value": 6
+          }
+         ]
+        },
+        "question": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "isSituation"
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "topCardOptions.0"
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1), use this whiteboard if you need to draw!"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNameById",
+               "params": [
+                {
+                 "name": "id",
+                 "type": "cached",
+                 "value": "currentPlayer"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "actors": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        },
+        "playList.1": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "lastImage",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult.url"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Mark winners",
+    "actions": [
+     {
+      "key": "createMixVote",
+      "payload": {
+       "preset": {
+        "title": "Mark winner",
+        "terminationCondition": "get_all_votes",
+        "showResultInRealTime": true,
+        "showResultDuration": 2,
+        "showResultDelay": 0,
+        "point.answersQuantity": 6,
+        "point.allowFewerAnswers": true,
+        "point.terminationCondition": "get_all_votes",
+        "poll.answersQuantity": 1,
+        "duration": 60,
+        "poll.targets": [
+         "Nobody got it!"
+        ],
+        "oneClick": true,
+        "allowRevoting": true,
+        "pollVoteTargetsOptions": {
+         "Nobody got it!": {
+          "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+          "backgroundColor": "#D3D3D3",
+          "boxIconColor": "#D3D3D3",
+          "textColor": "black",
+          "widgetIconColor": "red"
+         }
+        },
+        "poll.terminationCondition": "get_all_votes",
+        "sounds.waitForSoundEnd": true,
+        "sounds.list": [
+         "soundboard.reminder"
+        ],
+        "backgroundColor": "#FFC680",
+        "borderColor": "black"
+       },
+       "computed": {
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "($1), who guessed the correct answer first? You may choose up to 6 players."
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "currentPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "playList.1": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        },
+        "actors": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        },
+        "point.targets": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "list2",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "currentPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "winner",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult.voteResult"
+          }
+         ]
+        }
+       },
+       {
+        "name": "success",
+        "value": {
+         "selector": "contains",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "append",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "winner"
+                },
+                {
+                 "name": "element",
+                 "type": "preset",
+                 "value": "Nobody got it!"
+                }
+               ]
+              }
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "success"
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.guess"
+        ]
+       },
+       "cached": {
+        "playList.1": "players"
+       }
+      }
+     },
+     {
+      "key": "animateBox",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "animation": "success"
+       },
+       "computed": {
+        "userIds": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "winner"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "delay": 1
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "append",
+                  "params": [
+                   {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "winner"
+                   },
+                   {
+                    "name": "element",
+                    "type": "cached",
+                    "value": "currentPlayer"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 1
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "playing_deck",
+        "to": "discard"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 3,
+        "backgroundColor": "#FFC680",
+        "borderColor": "black",
+        "text": "... was the phrase!"
+       },
+       "cached": {
+        "to": "players"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "type": "preset",
+           "name": "format",
+           "value": "\"($1)\"..."
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "choice.0"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Conversation card",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "skyEdition"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "moveCards",
+      "skipCondition": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getDeckCards",
+             "params": [
+              {
+               "name": "deck",
+               "type": "preset",
+               "value": "conversation"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "discard",
+        "to": "travel",
+        "cardType": [
+         "conversation"
+        ]
+       }
+      }
+     },
+     {
+      "key": "shuffleDeck",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "deck": "conversation"
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "conversation",
+        "to": "playing_deck",
+        "qnt": 1
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "topCardImage",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "playing_deck"
+                }
+               ]
+              }
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "field",
+           "type": "preset",
+           "value": "image"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createGenericCardWidget",
+      "payload": {
+       "preset": {
+        "ratio": "0.77",
+        "cardback": "wave_cardback",
+        "backgroundImage": "https://res.cloudinary.com/liars-club/image/upload/blue_background_izlan7.jpg",
+        "decks": [
+         "playing_deck",
+         "discard"
+        ],
+        "dimensions": [
+         1,
+         2
+        ]
+       }
+      }
+     },
+     {
+      "key": "selectCentralWidgetDeck",
+      "payload": {
+       "preset": {
+        "duration": 120,
+        "sounds.waitForSoundEnd": true,
+        "sounds.list": [
+         "soundboard.reminder"
+        ],
+        "decks": [
+         "playing_deck",
+         "discard"
+        ]
+       },
+       "computed": {
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "type": "preset",
+           "name": "format",
+           "value": "($1), answer the question! Everyone else, click on the conversation card if the question was answered, otherwise click on the Discard pile."
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "currentPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "actors": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "list2",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "currentPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "playList.1": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "list2",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "currentPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "votes",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult"
+          }
+         ]
+        }
+       },
+       {
+        "name": "numYes",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Compute majority",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "skyEdition"
+       }
+      ]
+     }
+    ],
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "skipCondition": {
+       "selector": "equals",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "votes"
+           },
+           {
+            "name": "value",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "players"
+              },
+              {
+               "name": "index",
+               "type": "cached",
+               "value": "repeatIndex"
+              }
+             ]
+            }
+           },
+           {
+            "name": "defaultValue",
+            "type": "preset",
+            "value": "discard"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": "discard"
+        }
+       ]
+      },
+      "saveValueInCache": [
+       {
+        "name": "numYes",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "numYes"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Success?",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "skyEdition"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "success",
+        "value": {
+         "selector": "greaterThan",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "multiply",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "numYes"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 2
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "dec",
+            "params": [
+             {
+              "name": "arg",
+              "type": "cached",
+              "value": "numPlayers"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Update scores",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "skyEdition"
+       }
+      ]
+     },
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "success"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.success"
+        ]
+       },
+       "cached": {
+        "playList.1": "players"
+       }
+      }
+     },
+     {
+      "key": "animateBox",
+      "payload": {
+       "preset": {
+        "animation": "success"
+       },
+       "computed": {
+        "userIds": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "delay": 1
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "createList",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "currentPlayer"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 1
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Manage variables",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "currentMinScore",
+        "value": {
+         "selector": "getMinCurrentScore"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "PLAY AGAIN?",
+    "skipCondition": [
+     {
+      "selector": "notEqual",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "remainder",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "gameLoopIndex"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 3
+          }
+         ]
+        }
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 2
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "title": "PLAY AGAIN?",
+        "vertical": true,
+        "type": "binary",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "binaryAnswerAliases": [
+         "HELL YEAH!",
+         "I'M SO DONE"
+        ],
+        "pollVoteTargetsOptions": {
+         "HELL YEAH!": {
+          "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+          "backgroundColor": "#D3D3D3",
+          "boxIconColor": "#D3D3D3",
+          "textColor": "black",
+          "widgetIconColor": "green"
+         },
+         "I'M SO DONE": {
+          "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+          "backgroundColor": "#D3D3D3",
+          "boxIconColor": "#D3D3D3",
+          "textColor": "black",
+          "widgetIconColor": "red"
+         }
+        },
+        "duration": 300,
+        "question": "Would you like to keep playing?",
+        "allowRevoting": true,
+        "backgroundColor": "#FFC680",
+        "borderColor": "black"
+       },
+       "cached": {
+        "actors": "players"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "HELL YEAH!"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "checkWinCondition": true
+   },
+   {
+    "name": "Next player",
+    "turnPlayersToSpectators": true,
+    "turnSpectatorsToPlayers": true,
+    "actions": [
+     {
+      "key": "removeWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     },
+     {
+      "key": "removeAllHighlights"
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "playing_deck",
+        "to": "discard"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "currentPlayer",
+        "value": {
+         "selector": "nextPlayer",
+         "params": [
+          {
+           "name": "playersList",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "playerId",
+           "type": "cached",
+           "value": "currentPlayer"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "winCondition": {},
+  "postGameActions": [
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "image": "winner",
+      "backgroundColor": "#FFC680",
+      "borderColor": "black"
+     },
+     "cached": {
+      "to": "players"
+     },
+     "computed": {
+      "header": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "preset",
+         "value": "($1) ($2)!"
+        },
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "winner"
+        },
+        {
+         "name": "arg2",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getPlayersWithMaxScore"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": "wins"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": "share the win"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "endClip"
+   }
+  ],
+  "playersWinCondition": {
+   "gameOverCondition": {
+    "selector": "logicalNOT",
+    "params": [
+     {
+      "name": "arg",
+      "type": "cached",
+      "value": "playAgain"
+     }
+    ]
+   },
+   "winners": {
+    "selector": "getPlayerNamesByIds",
+    "params": [
+     {
+      "name": "ids",
+      "type": "computed",
+      "value": {
+       "selector": "getPlayersWithMaxScore"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "settings": [],
+ "tags": [
+  "creativity",
+  "icebreaker"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Overview",
+     "text": "Player take turns. On your turn, you first receive a Travel card. A Travel card could give you a choice of 3 options, or it could be a situation where you must fill in the blank. Once you've made your choice, you have 60 seconds to sound, act, or draw the phrase until another player guesses the phrase. If someone guesses the phrase, click on that player - both of you earn a point.<br><br>After the Travel card, you will receive a Conversation card with a choice of 2 questions. If you can share a story that answers one of the questions, you receive an extra point.<br><br>Keep playing until one player hits 8 points!"
+    },
+    {
+     "title": "Standard vs. SKY Edition",
+     "text": "The Standard edition takes out the situation cards and the conversation cards, and uses a much larger word list."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "2f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "4f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 0,
+   "autoGame": true,
+   "muteSpectators": false
+  },
+  "setupSettings": {
+   "roles": [
+    [
+     {
+      "id": "player",
+      "name": "Player",
+      "description": "You hate taking points, and you always play to win 😎",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1674600982/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "a "
+     },
+     4
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

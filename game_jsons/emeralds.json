@@ -41,7 +41,7 @@
         "roleInfo": {
           "id": "player",
           "name": "Player",
-          "description": "You hate taking points, and you always play to win \ud83d\ude0e",
+          "description": "You hate taking points, and you always play to win 😎",
           "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
           "team": "all",
           "prefix": "a "
@@ -133,10 +133,16 @@
         "url": "https://res.cloudinary.com/liars-club/image/upload/green_wallpaper_xr6ivy.png"
       },
       "banner": {
-        "url": "https://res.cloudinary.com/liars-club/image/upload/emeralds_banner_y5e7nh.jpg"
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/banner_16x9.png"
       },
       "winner": {
         "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+      },
+      "banner_hw": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/hw_banner.jpg"
+      },
+      "wallpaper_hw": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/hw_wallpaper.jpg"
       }
     },
     "animations": {
@@ -169,6 +175,42 @@
         "victory": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
         "queen": "https://res.cloudinary.com/liars-club/video/upload/audio/blessed.mp3"
       }
+    },
+    "strings": {
+      "Default": {
+        "cardSetFormat": "($1)",
+        "guideSet": "guide",
+        "guideCardNames": [
+          "guide"
+        ],
+        "tutorialCardImageFormat": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/emerald-($1)($2).png",
+        "trickCardImageFormat": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/($1)-($2)($3).png",
+        "suitDisplay": {
+          "emerald": "EMERALD",
+          "ruby": "RUBY",
+          "sapphire": "SAPPHIRE",
+          "topaz": "TOPAZ"
+        },
+        "wallpaperImg": "wallpaper",
+        "bannerImg": "banner"
+      },
+      "Halloween": {
+        "cardSetFormat": "hw_($1)",
+        "guideSet": "hw_guide",
+        "guideCardNames": [
+          "hw_guide"
+        ],
+        "tutorialCardImageFormat": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/hw_emerald-($1)($2).png",
+        "trickCardImageFormat": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/hw_($1)-($2)($3).png",
+        "suitDisplay": {
+          "emerald": "SKULL",
+          "ruby": "BAT",
+          "sapphire": "GHOST",
+          "topaz": "PUMPKIN"
+        },
+        "wallpaperImg": "wallpaper_hw",
+        "bannerImg": "banner_hw"
+      }
     }
   },
   "visualSettings": {
@@ -181,13 +223,11 @@
       "key": "recallCards",
       "payload": {
         "preset": {
-          "deck": "guide",
-          "cardNames": [
-            "guide"
-          ]
+          "deck": "guide"
         },
         "cached": {
-          "targets": "oldPlayer"
+          "targets": "oldPlayer",
+          "cardNames": "guideCardNames"
         }
       }
     },
@@ -225,8 +265,22 @@
         "preset": {
           "name": "emeralds"
         },
-        "cached": {
-          "set": "numPlayers"
+        "computed": {
+          "set": {
+            "selector": "formatString",
+            "params": [
+              {
+                "name": "format",
+                "type": "cached",
+                "value": "cardSetFormat"
+              },
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "numPlayers"
+              }
+            ]
+          }
         }
       }
     },
@@ -326,8 +380,8 @@
             "params": [
               {
                 "name": "format",
-                "type": "preset",
-                "value": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/emerald-($1)($2).png"
+                "type": "cached",
+                "value": "tutorialCardImageFormat"
               },
               {
                 "name": "arg1",
@@ -534,7 +588,7 @@
         "preset": {
           "secondScore": true,
           "order": "highest",
-          "format": "($1) \ud83e\uddba"
+          "format": "($1) 🦺"
         },
         "cached": {
           "from": "players",
@@ -562,8 +616,22 @@
         "preset": {
           "name": "emeralds"
         },
-        "cached": {
-          "set": "numPlayers"
+        "computed": {
+          "set": {
+            "selector": "formatString",
+            "params": [
+              {
+                "name": "format",
+                "type": "cached",
+                "value": "cardSetFormat"
+              },
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "numPlayers"
+              }
+            ]
+          }
         }
       }
     },
@@ -663,8 +731,8 @@
             "params": [
               {
                 "name": "format",
-                "type": "preset",
-                "value": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/emerald-($1)($2).png"
+                "type": "cached",
+                "value": "tutorialCardImageFormat"
               },
               {
                 "name": "arg1",
@@ -719,8 +787,8 @@
     {
       "key": "changeBackground",
       "payload": {
-        "preset": {
-          "image": "wallpaper"
+        "cached": {
+          "image": "wallpaperImg"
         }
       }
     },
@@ -950,13 +1018,13 @@
       "payload": {
         "preset": {
           "header": "Welcome to Emeralds!",
-          "image": "banner",
           "duration": 8,
           "backgroundColor": "#e6ffe6",
           "borderColor": "black"
         },
         "cached": {
-          "to": "players"
+          "to": "players",
+          "image": "bannerImg"
         },
         "computed": {
           "text": {
@@ -1184,8 +1252,22 @@
         "preset": {
           "name": "emeralds"
         },
-        "cached": {
-          "set": "numPlayers"
+        "computed": {
+          "set": {
+            "selector": "formatString",
+            "params": [
+              {
+                "name": "format",
+                "type": "cached",
+                "value": "cardSetFormat"
+              },
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "numPlayers"
+              }
+            ]
+          }
         }
       }
     },
@@ -1194,8 +1276,10 @@
       "payload": {
         "preset": {
           "name": "emeralds",
-          "customName": "guide",
-          "set": "guide"
+          "customName": "guide"
+        },
+        "cached": {
+          "set": "guideSet"
         }
       }
     },
@@ -1274,7 +1358,7 @@
         "preset": {
           "secondScore": true,
           "order": "highest",
-          "format": "($1) \ud83e\uddba"
+          "format": "($1) 🦺"
         },
         "cached": {
           "from": "players",
@@ -1306,7 +1390,7 @@
               "video": true,
               "audio": true,
               "private": false,
-              "indicator": "\ud83d\udca1",
+              "indicator": "💡",
               "isVideoForAll": false
             },
             "cached": {
@@ -1431,8 +1515,8 @@
                 "params": [
                   {
                     "name": "format",
-                    "type": "preset",
-                    "value": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/emerald-($1)($2).png"
+                    "type": "cached",
+                    "value": "tutorialCardImageFormat"
                   },
                   {
                     "name": "arg1",
@@ -1493,11 +1577,11 @@
             "preset": {
               "duration": 4,
               "backgroundColor": "#e6ffe6",
-              "borderColor": "black",
-              "image": "banner"
+              "borderColor": "black"
             },
             "cached": {
-              "to": "players"
+              "to": "players",
+              "image": "bannerImg"
             },
             "computed": {
               "header": {
@@ -1705,6 +1789,14 @@
       "name": "Pre-trick prep",
       "actions": [
         {
+          "key": "shuffleDeck",
+          "payload": {
+            "preset": {
+              "deck": "emeralds"
+            }
+          }
+        },
+        {
           "key": "dealDeck",
           "payload": {
             "preset": {
@@ -1768,7 +1860,7 @@
               "video": true,
               "audio": true,
               "private": false,
-              "indicator": "\ud83d\udca1",
+              "indicator": "💡",
               "isVideoForAll": false
             },
             "cached": {
@@ -2073,13 +2165,11 @@
                 "sounds.waitForSoundEnd": true,
                 "sounds.list": [
                   "soundboard.reminder"
-                ],
-                "playableExclude.cards": [
-                  "guide"
                 ]
               },
               "cached": {
-                "actor": "currentPlayer"
+                "actor": "currentPlayer",
+                "playableExclude.cards": "guideCardNames"
               },
               "computed": {
                 "duration": {
@@ -2290,7 +2380,7 @@
                 "video": true,
                 "audio": true,
                 "private": false,
-                "indicator": "\ud83d\udca1",
+                "indicator": "💡",
                 "isVideoForAll": false
               },
               "cached": {
@@ -2381,16 +2471,14 @@
               "preset": {
                 "oneClick": true,
                 "playable": "availableCards",
-                "playableExclude.cards": [
-                  "guide"
-                ],
                 "sounds.waitForSoundEnd": true,
                 "sounds.list": [
                   "soundboard.reminder"
                 ]
               },
               "cached": {
-                "actor": "currentPlayer"
+                "actor": "currentPlayer",
+                "playableExclude.cards": "guideCardNames"
               },
               "computed": {
                 "duration": {
@@ -2749,7 +2837,7 @@
                 "video": true,
                 "audio": true,
                 "private": false,
-                "indicator": "\ud83d\udca1",
+                "indicator": "💡",
                 "isVideoForAll": false
               },
               "cached": {
@@ -2860,7 +2948,7 @@
                 "video": true,
                 "audio": true,
                 "private": false,
-                "indicator": "\ud83d\udca1",
+                "indicator": "💡",
                 "isVideoForAll": false
               },
               "cached": {
@@ -2930,10 +3018,15 @@
                       "name": "arg1",
                       "type": "computed",
                       "value": {
-                        "selector": "toUpperCase",
+                        "selector": "getCachedObjectValue",
                         "params": [
                           {
-                            "name": "text",
+                            "name": "objectName",
+                            "type": "preset",
+                            "value": "suitDisplay"
+                          },
+                          {
+                            "name": "value",
                             "type": "cached",
                             "value": "leadSuit"
                           }
@@ -2966,8 +3059,8 @@
                   "params": [
                     {
                       "name": "format",
-                      "type": "preset",
-                      "value": "https://res.cloudinary.com/liars-club/image/upload/images/emeralds/($1)-($2)($3).png"
+                      "type": "cached",
+                      "value": "trickCardImageFormat"
                     },
                     {
                       "name": "arg1",
@@ -4341,7 +4434,7 @@
                 "video": true,
                 "audio": true,
                 "private": false,
-                "indicator": "\ud83d\udca1",
+                "indicator": "💡",
                 "isVideoForAll": false
               },
               "cached": {

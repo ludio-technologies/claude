@@ -1,0 +1,5180 @@
+{
+ "id": "d3f0ef35-ee8f-4b9f-9789-fed833c67ad1",
+ "createdAt": "2026-09-20T07:46:25.962Z",
+ "updatedAt": "2026-10-15T16:34:37.002Z",
+ "name": "Photocopy",
+ "type": "FULL",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/photocopy/banner.png",
+ "description": {
+  "summary": "Copy a drawing from a quick glimpse, with less time each hop. Then vote for your favorite chain.",
+  "description_title": "Photocopy Overview",
+  "# Players": "4-12",
+  "players": "4-12",
+  "Duration": "6 mins/round"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist_cards/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "allowSpectatorBecomePlayer": true,
+   "allowPlayerBecomeSpectator": true,
+   "useDefaultRoles": true,
+   "roleConfirmation": false,
+   "minPlayers": 4,
+   "maxPlayers": 12,
+   "preferredPlayersQnt": [
+    6,
+    7,
+    8
+   ],
+   "timePerRound": 6,
+   "teams": {
+    "all": {
+     "id": "all",
+     "name": "All",
+     "description": "Everyone draws.",
+     "color": "#00B4D8",
+     "roles": [
+      "player"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "player",
+      "name": "Artist",
+      "description": "Draw a creature, then photocopy other people's drawings from memory.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "an "
+     },
+     "isDefaultRole": true,
+     "isRequired": false
+    }
+   ],
+   "soundboard": {
+    "default": {
+     "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+     "success": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
+     "reveal": "https://res.cloudinary.com/liars-club/video/upload/audio/forsee.mp3"
+    }
+   },
+   "animations": {
+    "favorite": "https://res.cloudinary.com/liars-club/raw/upload/animations/photocopy/favorite.json"
+   },
+   "images": {
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/photocopy/banner.png"
+    },
+    "wallpaper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/photocopy/wallpaper.jpg"
+    }
+   },
+   "strings": {
+    "Default": {
+     "welcomeHeader": "Welcome to Photocopy!",
+     "fmtTeachMoment": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play Photocopy!",
+     "tutorialModeTitle": "Tutorial mode",
+     "fmtWhoNeedsTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "tut1Header": "Photocopy",
+     "tut1Text": "Every round, each player draws a creature from a prompt like <b>a rockstar octopus</b>. Then the drawing goes on a journey: it is passed from player to player, and each one has to <b>copy it from memory</b>.",
+     "tut2Header": "The glimpse",
+     "tut2Text": "When a drawing reaches you, you get a <b>6-second glimpse</b> of it. Then it vanishes and you redraw what you remember on a blank canvas. You never see the prompt - only the picture.",
+     "tut3Header": "The shrinking clock",
+     "tut3Text": "The original gets <b>60 seconds</b>. Every copy gets less time than the last - 45, 30, 20, then 15 seconds. Bold, simple shapes survive the trip; fine detail does not.",
+     "tut4Header": "The reveal",
+     "tut4Text": "When the chains are done, the board shows them one prompt at a time: the prompt, then the original, then each copy in order. Watch a cowboy penguin turn into a traffic cone.",
+     "tut5Header": "Pick a favorite",
+     "tut5Text": "Then every chain comes back as one album card, and everyone votes for their favorite (you can't pick your own). The favorite gets a celebration. There are no points - everyone drew on every chain, so the reveal is the prize. After every round the host decides whether to keep playing.",
+     "fmtRoundHeader": "Round ($1)",
+     "roundStartText": "Draw your prompt, then copy whatever you glimpse - from memory. The clock shrinks with every copy!",
+     "fmtRoundClip": "Photocopy round ($1)",
+     "fmtDrawOriginal": "Draw ($1). Keep it bold and clear - the next artist gets a ($2)-second glimpse of it, then has to copy it from memory. You have ($3) seconds.",
+     "fmtDrawCopy": "Photocopy number ($1): redraw the picture you just glimpsed, from memory. No peeking! You have ($2) seconds.",
+     "glimpseHeader": "MEMORIZE THIS!",
+     "fmtGlimpseText": "Look closely - in ($1) seconds it vanishes and you'll have to redraw it from memory.",
+     "fmtChainLabel": "($1). ($2)",
+     "voteQuestion": "Vote for your favorite!",
+     "fmtGalleryQuestion": "($1), click any album to continue.",
+     "fmtRevealNext": "($1), click the prompt card to show the next one.",
+     "fmtRevealLast": "($1), click the prompt card to see all the albums and vote.",
+     "emptyLabel": "",
+     "noVotesHeader": "No votes!",
+     "noVotesText": "Nobody voted this round.",
+     "fmtMoment": "($1) - photocopied by ($2)",
+     "playAgainTitle": "PLAY AGAIN?",
+     "playAgainQuestion": "Would you like to play another round?",
+     "playAgainTargets": [
+      "Keep playing",
+      "I'M SO DONE"
+     ],
+     "playAgainOptions": {
+      "Keep playing": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "I'M SO DONE": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "bannerImg": "banner",
+     "wallpaperImg": "wallpaper",
+     "drawColors": [
+      "black",
+      "red",
+      "orange",
+      "gold",
+      "green",
+      "aqua",
+      "blue",
+      "purple",
+      "pink",
+      "brown",
+      "coral"
+     ],
+     "stepDurations": [
+      60,
+      45,
+      30,
+      20,
+      15
+     ],
+     "maxSteps": 5,
+     "glimpseSeconds": 6,
+     "fmtAlbum3": "https://res.cloudinary.com/liars-club/image/upload/l_drawings:($1)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_40,y_96/l_drawings:($2)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_920,y_96/l_drawings:($3)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_40,y_668/images/zee_games/photocopy/album3.png",
+     "fmtAlbum4": "https://res.cloudinary.com/liars-club/image/upload/l_drawings:($1)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_40,y_96/l_drawings:($2)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_920,y_96/l_drawings:($3)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_40,y_668/l_drawings:($4)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_920,y_668/images/zee_games/photocopy/album4.png",
+     "fmtAlbum5": "https://res.cloudinary.com/liars-club/image/upload/l_drawings:($1)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_40,y_96/l_drawings:($2)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_920,y_96/l_drawings:($3)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_1800,y_96/l_drawings:($4)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_40,y_668/l_drawings:($5)/c_pad,w_800,h_480,b_white/fl_layer_apply,g_north_west,x_920,y_668/images/zee_games/photocopy/album5.png",
+     "missingCaptureUrl": "https://res.cloudinary.com/liars-club/image/upload/v1789891342/drawings/photocopy_missing.png",
+     "promptBank": [
+      "a rockstar octopus",
+      "a ballerina T-rex",
+      "a cowboy penguin",
+      "a robot grandma",
+      "a pirate flamingo",
+      "a disco skeleton",
+      "a zombie bride",
+      "a sleepy lifeguard",
+      "a knight in pajamas",
+      "a sumo wrestling mouse",
+      "a wizard on rollerskates",
+      "a chef made of cheese",
+      "a vampire lifeguard",
+      "a giraffe in a tuxedo",
+      "an astronaut cat",
+      "a mermaid firefighter",
+      "a very tall gnome",
+      "a bodybuilder frog",
+      "a ninja lunch lady",
+      "a yeti at the beach",
+      "a snowman in a sauna",
+      "a superhero toddler",
+      "a crab king",
+      "a punk rock fairy",
+      "a scuba-diving cow",
+      "a tap-dancing crocodile",
+      "a detective hamster",
+      "a cyclops dentist",
+      "a scarecrow pop star",
+      "a gorilla hairdresser",
+      "a robot butler",
+      "a witch on a skateboard",
+      "a bear in a suit",
+      "a hula-dancing walrus",
+      "a caveman barista",
+      "a goth unicorn",
+      "a dragon nurse",
+      "a spy chicken",
+      "a mummy at a wedding",
+      "a surfer sloth",
+      "a rabbit magician",
+      "a clown who hates clowns",
+      "a jellyfish judge",
+      "a Viking toddler",
+      "a squid bride",
+      "a monkey mechanic",
+      "a pharaoh on a bicycle",
+      "a swan in a spacesuit",
+      "a wrestler made of jelly",
+      "a fox in a raincoat",
+      "a lion at an interview",
+      "a plumber elf",
+      "an alien tourist",
+      "a moose in a kilt",
+      "a very angry cupcake",
+      "a dinosaur librarian",
+      "a hedgehog ballerina",
+      "a shark in flip-flops",
+      "a goat genie",
+      "a pigeon in a crown",
+      "a pirate baby",
+      "a kangaroo boxer",
+      "a race-car snail",
+      "a robot cowboy",
+      "a duck on stilts",
+      "a teddy bear soldier",
+      "a hippo in a tutu",
+      "an ostrich astronaut",
+      "a troll going to prom",
+      "a very fancy raccoon",
+      "a scientist octopus",
+      "a bee in armor",
+      "a zombie postman",
+      "a sheep in disguise",
+      "a wizard baker",
+      "a ghost doing yoga",
+      "an eagle news anchor",
+      "a jester made of pizza",
+      "a camel at a disco",
+      "a lumberjack fairy",
+      "a koala builder",
+      "a sad robot chef",
+      "a rhino ice skater",
+      "a lobster scientist",
+      "a yeti getting married",
+      "a very muscular grandpa",
+      "a caterpillar pop star",
+      "a parrot pirate captain",
+      "a bulldog in a bonnet",
+      "a spider in high heels",
+      "a knight riding a scooter",
+      "a badger burglar",
+      "a penguin in a sombrero",
+      "a hairy princess",
+      "an orangutan rock climber",
+      "a lizard yoga teacher",
+      "a bat doing ballet",
+      "a chicken firefighter",
+      "a very small giant",
+      "a snowman with abs",
+      "an armored beaver",
+      "a mermaid rugby player",
+      "an owl opera singer",
+      "a cactus wearing trainers",
+      "a hamster king",
+      "a turtle astronaut",
+      "a drag-racing granny",
+      "a pineapple in a tutu",
+      "a wolf in sheep pajamas",
+      "a marshmallow bodybuilder",
+      "a rubber duck detective",
+      "a top-hatted frog",
+      "a goblin accountant",
+      "a flamingo boxer",
+      "a pumpkin-headed teacher",
+      "a robot in banana pajamas",
+      "a sleepy dragon in slippers",
+      "a mummy in a bikini",
+      "a shrimp superhero",
+      "a weightlifting kitten",
+      "a clown on a unicycle",
+      "an elephant ballerina",
+      "a seagull chef",
+      "a zebra in a raincoat",
+      "a fairy godfather",
+      "a raccoon in a spacesuit",
+      "a monster at the office",
+      "a goat flower girl",
+      "a robot cheerleader",
+      "a skeleton surfer",
+      "a bear doing karate",
+      "a penguin bride",
+      "a hotdog gentleman",
+      "a cyclops toddler",
+      "a fish with legs",
+      "a very tired superhero",
+      "a gingerbread ninja",
+      "a chameleon in camouflage pajamas",
+      "a biker moth",
+      "a llama flight attendant",
+      "a genie in a tracksuit",
+      "a knight made of toast",
+      "a cat in a wetsuit",
+      "a wizard at the gym",
+      "a party-hat pig",
+      "a squirrel rock star",
+      "a walrus wedding singer",
+      "a tortoise sprinter",
+      "a dancing mushroom man",
+      "a polar bear DJ"
+     ]
+    }
+   }
+  },
+  "visualSettings": {
+   "backgroundColor": "#F4F6F8",
+   "textColor": "#1B1F24",
+   "borderColor": "#00B4D8"
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "setRole",
+    "payload": {
+     "preset": {
+      "roleId": "player"
+     },
+     "cached": {
+      "playerId": "newPlayer"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "cached": {
+      "image": "wallpaperImg"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "playAgain",
+      "value": true
+     },
+     {
+      "name": "roundNumber",
+      "value": 0
+     },
+     {
+      "name": "slotDecksByN",
+      "value": {
+       "1": [
+        "slot_0",
+        "slot_1"
+       ],
+       "2": [
+        "slot_0",
+        "slot_1"
+       ],
+       "3": [
+        "slot_0",
+        "slot_1",
+        "slot_2"
+       ],
+       "4": [
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3"
+       ],
+       "5": [
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4"
+       ],
+       "6": [
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5"
+       ],
+       "7": [
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5"
+       ],
+       "8": [
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5"
+       ],
+       "9": [
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5"
+       ],
+       "10": [
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5"
+       ],
+       "11": [
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5"
+       ],
+       "12": [
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5"
+       ]
+      }
+     },
+     {
+      "name": "slotDimsByN",
+      "value": {
+       "1": [
+        1,
+        2
+       ],
+       "2": [
+        1,
+        2
+       ],
+       "3": [
+        1,
+        3
+       ],
+       "4": [
+        1,
+        4
+       ],
+       "5": [
+        1,
+        5
+       ],
+       "6": [
+        1,
+        6
+       ],
+       "7": [
+        1,
+        6
+       ],
+       "8": [
+        1,
+        6
+       ],
+       "9": [
+        1,
+        6
+       ],
+       "10": [
+        1,
+        6
+       ],
+       "11": [
+        1,
+        6
+       ],
+       "12": [
+        1,
+        6
+       ]
+      }
+     },
+     {
+      "name": "albumDecksByN",
+      "value": {
+       "1": [
+        "album_0"
+       ],
+       "2": [
+        "album_0",
+        "album_1"
+       ],
+       "3": [
+        "album_0",
+        "album_1",
+        "album_2"
+       ],
+       "4": [
+        "album_0",
+        "album_1",
+        "album_2",
+        "album_3"
+       ],
+       "5": [
+        "album_0",
+        "album_1",
+        "album_2",
+        "album_3",
+        "album_4"
+       ],
+       "6": [
+        "album_0",
+        "album_1",
+        "album_2",
+        "album_3",
+        "album_4",
+        "album_5"
+       ],
+       "7": [
+        "album_0",
+        "album_1",
+        "album_2",
+        "album_3",
+        "album_4",
+        "album_5",
+        "album_6"
+       ],
+       "8": [
+        "album_0",
+        "album_1",
+        "album_2",
+        "album_3",
+        "album_4",
+        "album_5",
+        "album_6",
+        "album_7"
+       ],
+       "9": [
+        "album_0",
+        "album_1",
+        "album_2",
+        "album_3",
+        "album_4",
+        "album_5",
+        "album_6",
+        "album_7",
+        "album_8"
+       ],
+       "10": [
+        "album_0",
+        "album_1",
+        "album_2",
+        "album_3",
+        "album_4",
+        "album_5",
+        "album_6",
+        "album_7",
+        "album_8",
+        "album_9"
+       ],
+       "11": [
+        "album_0",
+        "album_1",
+        "album_2",
+        "album_3",
+        "album_4",
+        "album_5",
+        "album_6",
+        "album_7",
+        "album_8",
+        "album_9",
+        "album_10"
+       ],
+       "12": [
+        "album_0",
+        "album_1",
+        "album_2",
+        "album_3",
+        "album_4",
+        "album_5",
+        "album_6",
+        "album_7",
+        "album_8",
+        "album_9",
+        "album_10",
+        "album_11"
+       ]
+      }
+     },
+     {
+      "name": "albumDimsByN",
+      "value": {
+       "1": [
+        1,
+        1
+       ],
+       "2": [
+        1,
+        2
+       ],
+       "3": [
+        1,
+        3
+       ],
+       "4": [
+        2,
+        2
+       ],
+       "5": [
+        2,
+        3
+       ],
+       "6": [
+        2,
+        3
+       ],
+       "7": [
+        3,
+        3
+       ],
+       "8": [
+        3,
+        3
+       ],
+       "9": [
+        3,
+        3
+       ],
+       "10": [
+        4,
+        3
+       ],
+       "11": [
+        4,
+        3
+       ],
+       "12": [
+        4,
+        3
+       ]
+      }
+     },
+     {
+      "name": "albumRatioByN",
+      "value": {
+       "1": "1.48",
+       "2": "1.48",
+       "3": "1.48",
+       "4": "1.48",
+       "5": "1.48",
+       "6": "2.22",
+       "7": "2.22",
+       "8": "2.22",
+       "9": "2.22",
+       "10": "2.22",
+       "11": "2.22",
+       "12": "2.22"
+      }
+     },
+     {
+      "name": "slotDecks",
+      "value": []
+     },
+     {
+      "name": "albumDecks",
+      "value": []
+     },
+     {
+      "name": "albumRatio",
+      "value": "1.48"
+     },
+     {
+      "name": "revealChain",
+      "value": 0
+     },
+     {
+      "name": "unusedPrompts",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "promptBank"
+        }
+       ]
+      }
+     },
+     {
+      "name": "chainUrls",
+      "value": {}
+     },
+     {
+      "name": "step",
+      "value": 0
+     },
+     {
+      "name": "isOriginal",
+      "value": true
+     },
+     {
+      "name": "drawChains",
+      "value": []
+     },
+     {
+      "name": "drawQuestions",
+      "value": []
+     },
+     {
+      "name": "drawGlimpses",
+      "value": []
+     },
+     {
+      "name": "drawDurations",
+      "value": []
+     },
+     {
+      "name": "albums",
+      "value": []
+     },
+     {
+      "name": "chainLabels",
+      "value": []
+     },
+     {
+      "name": "chainVotes",
+      "value": []
+     },
+     {
+      "name": "voteCount",
+      "value": {}
+     },
+     {
+      "name": "voteResult",
+      "value": {}
+     }
+    ]
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers"
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allPlayers"
+               }
+              },
+              {
+               "name": "index",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "duration": 8
+     },
+     "cached": {
+      "to": "players",
+      "header": "welcomeHeader",
+      "image": "bannerImg"
+     },
+     "computed": {
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtTeachMoment"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createMixVote",
+    "payload": {
+     "preset": {
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResultDelay": 0,
+      "point.allowFewerAnswers": true,
+      "point.terminationCondition": "get_all_votes",
+      "poll.answersQuantity": 1,
+      "oneClick": true,
+      "allowRevoting": true,
+      "poll.terminationCondition": "get_all_votes"
+     },
+     "cached": {
+      "actors": "host",
+      "point.targets": "players",
+      "point.answersQuantity": "numPlayers",
+      "title": "tutorialModeTitle",
+      "poll.targets": "everybodyNobodyTargets",
+      "pollVoteTargetsOptions": "everybodyNobodyOptions"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtWhoNeedsTutorial"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "host.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "voteResult",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "lastActionResult.voteResult"
+        }
+       ]
+      }
+     },
+     {
+      "name": "learners",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "voteResult.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "cached",
+         "value": "voteResult"
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "Everybody!"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": []
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "learners"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_0",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_1",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_2",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_3",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_4",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_5",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_0",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_1",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_2",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_3",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_4",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_5",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_6",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_7",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_8",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_9",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_10",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "album_11",
+      "public": true,
+      "facedown": false,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "boardDiscard",
+      "public": true,
+      "counter": false
+     }
+    }
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Tutorial",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 12
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut1Header",
+        "text": "tut1Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 12
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut2Header",
+        "text": "tut2Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 12
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut3Header",
+        "text": "tut3Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 12
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut4Header",
+        "text": "tut4Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 12
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut5Header",
+        "text": "tut5Text"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Vertical layout",
+    "skipCondition": [
+     {
+      "selector": "greaterThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "gameLoopIndex"
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Round setup",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundNumber",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "gameLoopIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "steps",
+        "value": {
+         "selector": "minValue",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "dec",
+               "params": [
+                {
+                 "name": "arg",
+                 "type": "cached",
+                 "value": "numPlayers"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "maxSteps"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "albumFmt",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "steps"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 3
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "fmtAlbum3"
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "computed",
+              "value": {
+               "selector": "equals",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "steps"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 4
+                }
+               ]
+              }
+             },
+             {
+              "name": "thenValue",
+              "type": "cached",
+              "value": "fmtAlbum4"
+             },
+             {
+              "name": "elseValue",
+              "type": "cached",
+              "value": "fmtAlbum5"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "playersTwice",
+        "value": {
+         "selector": "concat",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "list2",
+           "type": "cached",
+           "value": "players"
+          }
+         ]
+        }
+       },
+       {
+        "name": "promptPool",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "computed",
+              "value": {
+               "selector": "lessThan",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "listLength",
+                  "params": [
+                   {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "unusedPrompts"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "numPlayers"
+                }
+               ]
+              }
+             },
+             {
+              "name": "thenValue",
+              "type": "cached",
+              "value": "promptBank"
+             },
+             {
+              "name": "elseValue",
+              "type": "cached",
+              "value": "unusedPrompts"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "promptPoolSize",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "promptPool"
+          }
+         ]
+        }
+       },
+       {
+        "name": "roundPrompts",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "promptPool"
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       },
+       {
+        "name": "unusedPrompts",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "promptPool"
+          },
+          {
+           "name": "start",
+           "type": "cached",
+           "value": "numPlayers"
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "promptPoolSize"
+          }
+         ]
+        }
+       },
+       {
+        "name": "chainUrls",
+        "value": {}
+       },
+       {
+        "name": "step",
+        "value": 0
+       },
+       {
+        "name": "isOriginal",
+        "value": true
+       },
+       {
+        "name": "drawChains",
+        "value": []
+       },
+       {
+        "name": "drawQuestions",
+        "value": []
+       },
+       {
+        "name": "drawGlimpses",
+        "value": []
+       },
+       {
+        "name": "drawDurations",
+        "value": []
+       },
+       {
+        "name": "albums",
+        "value": []
+       },
+       {
+        "name": "chainLabels",
+        "value": []
+       },
+       {
+        "name": "chainVotes",
+        "value": []
+       },
+       {
+        "name": "voteCount",
+        "value": {}
+       },
+       {
+        "name": "voteResult",
+        "value": {}
+       }
+      ]
+     },
+     {
+      "key": "startClip",
+      "payload": {
+       "computed": {
+        "title": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundClip"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 6
+       },
+       "cached": {
+        "to": "players",
+        "text": "roundStartText"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundHeader"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   [
+    {
+     "name": "Prepare step",
+     "repeat": {
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "prepPlayer",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "repeatIndex"
+           }
+          ]
+         }
+        },
+        {
+         "name": "prepChain",
+         "value": {
+          "selector": "remainder",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "add",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "repeatIndex"
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "subtract",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "numPlayers"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "step"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "numPlayers"
+           }
+          ]
+         }
+        },
+        {
+         "name": "prepPrompt",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "roundPrompts"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "prepChain"
+           }
+          ]
+         }
+        },
+        {
+         "name": "prepSeconds",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "stepDurations"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "step"
+           }
+          ]
+         }
+        },
+        {
+         "name": "prepGlimpse",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "chainUrls"
+           },
+           {
+            "name": "value",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "preset",
+               "value": "($1)_($2)"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "prepChain"
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "dec",
+                "params": [
+                 {
+                  "name": "arg",
+                  "type": "cached",
+                  "value": "step"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "defaultValue",
+            "type": "cached",
+            "value": "missingCaptureUrl"
+           }
+          ]
+         }
+        },
+        {
+         "name": "prepQuestion",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isOriginal"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "fmtDrawOriginal"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "prepPrompt"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "glimpseSeconds"
+              },
+              {
+               "name": "arg3",
+               "type": "cached",
+               "value": "prepSeconds"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "fmtDrawCopy"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "step"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "prepSeconds"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "drawChains",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "drawChains"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "prepChain"
+           }
+          ]
+         }
+        },
+        {
+         "name": "drawQuestions",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "drawQuestions"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "prepQuestion"
+           }
+          ]
+         }
+        },
+        {
+         "name": "drawGlimpses",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "drawGlimpses"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "prepGlimpse"
+           }
+          ]
+         }
+        },
+        {
+         "name": "drawDurations",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "drawDurations"
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "computed",
+               "value": {
+                "selector": "contains",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "concat",
+                   "params": [
+                    {
+                     "name": "list1",
+                     "type": "computed",
+                     "value": {
+                      "selector": "allConnectedUsers"
+                     }
+                    },
+                    {
+                     "name": "list2",
+                     "type": "computed",
+                     "value": {
+                      "selector": "allRobotPlayers"
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "element",
+                  "type": "cached",
+                  "value": "prepPlayer"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "thenValue",
+               "type": "cached",
+               "value": "prepSeconds"
+              },
+              {
+               "name": "elseValue",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Draw step",
+     "parallel": {
+      "type": "smart",
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "createNotification",
+       "skipCondition": {
+        "selector": "getCachedValue",
+        "params": [
+         {
+          "name": "name",
+          "type": "preset",
+          "value": "isOriginal"
+         }
+        ]
+       },
+       "payload": {
+        "preset": {
+         "sounds.waitForSoundEnd": false,
+         "sounds.list": [
+          "soundboard.reminder"
+         ]
+        },
+        "cached": {
+         "header": "glimpseHeader",
+         "duration": "glimpseSeconds"
+        },
+        "computed": {
+         "to": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "players"
+              },
+              {
+               "name": "index",
+               "type": "cached",
+               "value": "spaIndex"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "playList.0": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "players"
+              },
+              {
+               "name": "index",
+               "type": "cached",
+               "value": "spaIndex"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "image": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "drawGlimpses"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "spaIndex"
+           }
+          ]
+         },
+         "text": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "fmtGlimpseText"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "glimpseSeconds"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "createDrawing",
+       "payload": {
+        "preset": {
+         "terminationCondition": "get_all",
+         "capture": true,
+         "vertical": false,
+         "private": true,
+         "tools": [
+          "pen",
+          "eraser",
+          "circle",
+          "circleFill",
+          "rect",
+          "rectFill"
+         ]
+        },
+        "cached": {
+         "colors": "drawColors"
+        },
+        "computed": {
+         "actors": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "players"
+              },
+              {
+               "name": "index",
+               "type": "cached",
+               "value": "spaIndex"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "question": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "drawQuestions"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "spaIndex"
+           }
+          ]
+         },
+         "duration": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "drawDurations"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "spaIndex"
+           }
+          ]
+         }
+        }
+       },
+       "saveValueInCache": [
+        {
+         "name": "chainUrls",
+         "value": {
+          "selector": "setCachedObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "chainUrls"
+           },
+           {
+            "name": "fieldName",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "preset",
+               "value": "($1)_($2)"
+              },
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "selectElement",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "drawChains"
+                 },
+                 {
+                  "name": "index",
+                  "type": "cached",
+                  "value": "spaIndex"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "step"
+              }
+             ]
+            }
+           },
+           {
+            "name": "value",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "lastActionResult"
+              },
+              {
+               "name": "value",
+               "type": "preset",
+               "value": "url"
+              },
+              {
+               "name": "defaultValue",
+               "type": "cached",
+               "value": "missingCaptureUrl"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "highlightPlayers",
+       "payload": {
+        "preset": {
+         "color": "#2ECC71"
+        },
+        "computed": {
+         "listOfPlayers": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "players"
+              },
+              {
+               "name": "index",
+               "type": "cached",
+               "value": "spaIndex"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Finish step",
+     "actions": [
+      {
+       "key": "removeAllHighlights"
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "step",
+         "value": {
+          "selector": "inc",
+          "params": [
+           {
+            "name": "arg",
+            "type": "cached",
+            "value": "step"
+           }
+          ]
+         }
+        },
+        {
+         "name": "isOriginal",
+         "value": false
+        },
+        {
+         "name": "isActionLoop",
+         "value": {
+          "selector": "lessThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "step"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "steps"
+           }
+          ]
+         }
+        },
+        {
+         "name": "drawChains",
+         "value": []
+        },
+        {
+         "name": "drawQuestions",
+         "value": []
+        },
+        {
+         "name": "drawGlimpses",
+         "value": []
+        },
+        {
+         "name": "drawDurations",
+         "value": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   {
+    "name": "Build albums",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "bUrl0",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "chainUrls"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "repeatIndex"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "missingCaptureUrl"
+          }
+         ]
+        }
+       },
+       {
+        "name": "bUrl1",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "chainUrls"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "repeatIndex"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "missingCaptureUrl"
+          }
+         ]
+        }
+       },
+       {
+        "name": "bUrl2",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "chainUrls"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "repeatIndex"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 2
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "missingCaptureUrl"
+          }
+         ]
+        }
+       },
+       {
+        "name": "bUrl3",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "chainUrls"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "repeatIndex"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 3
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "missingCaptureUrl"
+          }
+         ]
+        }
+       },
+       {
+        "name": "bUrl4",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "chainUrls"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "repeatIndex"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 4
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "missingCaptureUrl"
+          }
+         ]
+        }
+       },
+       {
+        "name": "bOff0",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "substring",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl0"
+                },
+                {
+                 "name": "start",
+                 "type": "preset",
+                 "value": 0
+                },
+                {
+                 "name": "end",
+                 "type": "preset",
+                 "value": 5
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "https"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": 51
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": 50
+          }
+         ]
+        }
+       },
+       {
+        "name": "bOff1",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "substring",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl1"
+                },
+                {
+                 "name": "start",
+                 "type": "preset",
+                 "value": 0
+                },
+                {
+                 "name": "end",
+                 "type": "preset",
+                 "value": 5
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "https"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": 51
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": 50
+          }
+         ]
+        }
+       },
+       {
+        "name": "bOff2",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "substring",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl2"
+                },
+                {
+                 "name": "start",
+                 "type": "preset",
+                 "value": 0
+                },
+                {
+                 "name": "end",
+                 "type": "preset",
+                 "value": 5
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "https"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": 51
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": 50
+          }
+         ]
+        }
+       },
+       {
+        "name": "bOff3",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "substring",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl3"
+                },
+                {
+                 "name": "start",
+                 "type": "preset",
+                 "value": 0
+                },
+                {
+                 "name": "end",
+                 "type": "preset",
+                 "value": 5
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "https"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": 51
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": 50
+          }
+         ]
+        }
+       },
+       {
+        "name": "bOff4",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "substring",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl4"
+                },
+                {
+                 "name": "start",
+                 "type": "preset",
+                 "value": 0
+                },
+                {
+                 "name": "end",
+                 "type": "preset",
+                 "value": 5
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "https"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": 51
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": 50
+          }
+         ]
+        }
+       },
+       {
+        "name": "bPid0",
+        "value": {
+         "selector": "substring",
+         "params": [
+          {
+           "name": "text",
+           "type": "cached",
+           "value": "bUrl0"
+          },
+          {
+           "name": "start",
+           "type": "computed",
+           "value": {
+            "selector": "add",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "bOff0"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 21
+             }
+            ]
+           }
+          },
+          {
+           "name": "end",
+           "type": "computed",
+           "value": {
+            "selector": "subtract",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "stringLength",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl0"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 4
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "bPid1",
+        "value": {
+         "selector": "substring",
+         "params": [
+          {
+           "name": "text",
+           "type": "cached",
+           "value": "bUrl1"
+          },
+          {
+           "name": "start",
+           "type": "computed",
+           "value": {
+            "selector": "add",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "bOff1"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 21
+             }
+            ]
+           }
+          },
+          {
+           "name": "end",
+           "type": "computed",
+           "value": {
+            "selector": "subtract",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "stringLength",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl1"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 4
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "bPid2",
+        "value": {
+         "selector": "substring",
+         "params": [
+          {
+           "name": "text",
+           "type": "cached",
+           "value": "bUrl2"
+          },
+          {
+           "name": "start",
+           "type": "computed",
+           "value": {
+            "selector": "add",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "bOff2"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 21
+             }
+            ]
+           }
+          },
+          {
+           "name": "end",
+           "type": "computed",
+           "value": {
+            "selector": "subtract",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "stringLength",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl2"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 4
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "bPid3",
+        "value": {
+         "selector": "substring",
+         "params": [
+          {
+           "name": "text",
+           "type": "cached",
+           "value": "bUrl3"
+          },
+          {
+           "name": "start",
+           "type": "computed",
+           "value": {
+            "selector": "add",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "bOff3"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 21
+             }
+            ]
+           }
+          },
+          {
+           "name": "end",
+           "type": "computed",
+           "value": {
+            "selector": "subtract",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "stringLength",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl3"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 4
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "bPid4",
+        "value": {
+         "selector": "substring",
+         "params": [
+          {
+           "name": "text",
+           "type": "cached",
+           "value": "bUrl4"
+          },
+          {
+           "name": "start",
+           "type": "computed",
+           "value": {
+            "selector": "add",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "bOff4"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 21
+             }
+            ]
+           }
+          },
+          {
+           "name": "end",
+           "type": "computed",
+           "value": {
+            "selector": "subtract",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "stringLength",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "bUrl4"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 4
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "albums",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "albums"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "albumFmt"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "bPid0"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "bPid1"
+             },
+             {
+              "name": "arg3",
+              "type": "cached",
+              "value": "bPid2"
+             },
+             {
+              "name": "arg4",
+              "type": "cached",
+              "value": "bPid3"
+             },
+             {
+              "name": "arg5",
+              "type": "cached",
+              "value": "bPid4"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "chainLabels",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "chainLabels"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "fmtChainLabel"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "inc",
+               "params": [
+                {
+                 "name": "arg",
+                 "type": "cached",
+                 "value": "repeatIndex"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "selectElement",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "roundPrompts"
+                },
+                {
+                 "name": "index",
+                 "type": "cached",
+                 "value": "repeatIndex"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reveal start",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "revealChain",
+        "value": 0
+       },
+       {
+        "name": "slotDecks",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "slotDecksByN"
+          },
+          {
+           "name": "field",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       },
+       {
+        "name": "albumDecks",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "albumDecksByN"
+          },
+          {
+           "name": "field",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       },
+       {
+        "name": "albumRatio",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "albumRatioByN"
+          },
+          {
+           "name": "field",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 55
+       }
+      }
+     }
+    ]
+   },
+   [
+    {
+     "name": "Reveal setup",
+     "actions": [
+      {
+       "key": "createGenericCardWidget",
+       "payload": {
+        "preset": {
+         "ratio": "1.67",
+         "textColor": "black",
+         "backgroundImage": "https://res.cloudinary.com/liars-club/image/upload/e_colorize:88,co_rgb:F6F3EC/images/zee_games/photocopy/wallpaper.jpg"
+        },
+        "cached": {
+         "decks": "slotDecks"
+        },
+        "computed": {
+         "dimensions": {
+          "selector": "getObjectField",
+          "params": [
+           {
+            "name": "obj",
+            "type": "cached",
+            "value": "slotDimsByN"
+           },
+           {
+            "name": "field",
+            "type": "cached",
+            "value": "numPlayers"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "emptyAction",
+       "payload": {
+        "preset": {
+         "sounds.waitForSoundEnd": false,
+         "sounds.list": [
+          "soundboard.reveal"
+         ]
+        },
+        "cached": {
+         "playList.0": "players"
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "preset": {
+         "deck": "slot_0"
+        },
+        "cached": {
+         "label": "emptyLabel"
+        }
+       }
+      },
+      {
+       "key": "createCard",
+       "payload": {
+        "preset": {
+         "ratio": 1.67,
+         "fontHeightPercentage": 14,
+         "background": "#1B1F24",
+         "textColor": "#FFFFFF",
+         "enlargeOnHover": true,
+         "deck": "slot_0"
+        },
+        "computed": {
+         "cardText": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "roundPrompts"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "revealChain"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "emptyAction",
+       "payload": {
+        "preset": {
+         "delay": 0.4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Reveal cards",
+     "repeat": {
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "steps"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "rDeck",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "slotDecks"
+           },
+           {
+            "name": "index",
+            "type": "computed",
+            "value": {
+             "selector": "inc",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "repeatIndex"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "rImage",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "chainUrls"
+           },
+           {
+            "name": "value",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "preset",
+               "value": "($1)_($2)"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "revealChain"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "repeatIndex"
+              }
+             ]
+            }
+           },
+           {
+            "name": "defaultValue",
+            "type": "cached",
+            "value": "missingCaptureUrl"
+           }
+          ]
+         }
+        },
+        {
+         "name": "rLabel",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "playersTwice"
+              },
+              {
+               "name": "index",
+               "type": "computed",
+               "value": {
+                "selector": "add",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "revealChain"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "repeatIndex"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "cached": {
+         "deck": "rDeck",
+         "label": "rLabel"
+        }
+       }
+      },
+      {
+       "key": "createCard",
+       "payload": {
+        "preset": {
+         "ratio": 1.67,
+         "background": "white",
+         "enlargeOnHover": true
+        },
+        "cached": {
+         "deck": "rDeck",
+         "cardImage": "rImage"
+        }
+       }
+      },
+      {
+       "key": "emptyAction",
+       "payload": {
+        "preset": {
+         "delay": 0.4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Reveal clear",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "rLast",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "inc",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "revealChain"
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "numPlayers"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "selectCentralWidgetDeck",
+       "payload": {
+        "preset": {
+         "pulse": true,
+         "decks": [
+          "slot_0"
+         ],
+         "defaultSelect": "slot_0"
+        },
+        "cached": {
+         "actors": "host"
+        },
+        "computed": {
+         "question": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "cached",
+               "value": "rLast"
+              },
+              {
+               "name": "thenValue",
+               "type": "cached",
+               "value": "fmtRevealLast"
+              },
+              {
+               "name": "elseValue",
+               "type": "cached",
+               "value": "fmtRevealNext"
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNameById",
+             "params": [
+              {
+               "name": "id",
+               "type": "cached",
+               "value": "host.0"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "to": "boardDiscard"
+        },
+        "cached": {
+         "from": "slotDecks"
+        }
+       }
+      },
+      {
+       "key": "removeWidget",
+       "payload": {
+        "preset": {
+         "id": "GenericCardWidget"
+        }
+       }
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "revealChain",
+         "value": {
+          "selector": "inc",
+          "params": [
+           {
+            "name": "arg",
+            "type": "cached",
+            "value": "revealChain"
+           }
+          ]
+         }
+        },
+        {
+         "name": "isActionLoop",
+         "value": {
+          "selector": "lessThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "revealChain"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "numPlayers"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   {
+    "name": "Album board",
+    "actions": [
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 60
+       }
+      }
+     },
+     {
+      "key": "createGenericCardWidget",
+      "payload": {
+       "preset": {
+        "textColor": "black",
+        "backgroundImage": "https://res.cloudinary.com/liars-club/image/upload/e_colorize:88,co_rgb:F6F3EC/images/zee_games/photocopy/wallpaper.jpg"
+       },
+       "cached": {
+        "decks": "albumDecks",
+        "ratio": "albumRatio"
+       },
+       "computed": {
+        "dimensions": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "albumDimsByN"
+          },
+          {
+           "name": "field",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "setDeckLabels",
+      "payload": {
+       "cached": {
+        "decks": "albumDecks",
+        "labels": "chainLabels"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Album cards",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "galDeck",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "albumDecks"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "galImage",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "albums"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createCard",
+      "payload": {
+       "preset": {
+        "background": "white",
+        "enlargeOnHover": true
+       },
+       "cached": {
+        "deck": "galDeck",
+        "cardImage": "galImage",
+        "ratio": "albumRatio"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "delay": 0.2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Vote",
+    "parallel": {
+     "type": "smart",
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "selectCentralWidgetDeck",
+      "payload": {
+       "preset": {
+        "duration": 45,
+        "pulse": true,
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.reminder"
+        ]
+       },
+       "cached": {
+        "question": "voteQuestion"
+       },
+       "computed": {
+        "actors": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "playList.0": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "spaIndex"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "decks": {
+         "selector": "removeElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "albumDecks"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "spaIndex"
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "voteResult",
+        "value": {
+         "selector": "setCachedObjectFieldsValues",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "voteResult"
+          },
+          {
+           "name": "fieldsNames",
+           "type": "computed",
+           "value": {
+            "selector": "getObjectKeys",
+            "params": [
+             {
+              "name": "obj",
+              "type": "cached",
+              "value": "lastActionResult"
+             }
+            ]
+           }
+          },
+          {
+           "name": "values",
+           "type": "computed",
+           "value": {
+            "selector": "getObjectValues",
+            "params": [
+             {
+              "name": "obj",
+              "type": "cached",
+              "value": "lastActionResult"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Count ballots",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "vChoice",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "voteResult"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "repeatIndex"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": "none"
+          }
+         ]
+        }
+       },
+       {
+        "name": "voteCount",
+        "value": {
+         "selector": "setCachedObjectFieldValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "voteCount"
+          },
+          {
+           "name": "fieldName",
+           "type": "cached",
+           "value": "vChoice"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "inc",
+            "params": [
+             {
+              "name": "arg",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "voteCount"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "vChoice"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "preset",
+                 "value": 0
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Votes per album",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "chainVotes",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "chainVotes"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "voteCount"
+             },
+             {
+              "name": "value",
+              "type": "computed",
+              "value": {
+               "selector": "selectElement",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "albumDecks"
+                },
+                {
+                 "name": "index",
+                 "type": "cached",
+                 "value": "repeatIndex"
+                }
+               ]
+              }
+             },
+             {
+              "name": "defaultValue",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Count votes",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "maxVotes",
+        "value": {
+         "selector": "maxValue",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "chainVotes"
+          }
+         ]
+        }
+       },
+       {
+        "name": "noVotes",
+        "value": {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "maxVotes"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Favorites",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "aVotes",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "chainVotes"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "aWin",
+        "value": {
+         "selector": "logicalAND",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "aVotes"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "maxVotes"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "maxVotes"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "aStarter",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "repeatIndex"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "aArtists",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "playersTwice"
+          },
+          {
+           "name": "start",
+           "type": "cached",
+           "value": "repeatIndex"
+          },
+          {
+           "name": "end",
+           "type": "computed",
+           "value": {
+            "selector": "add",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "repeatIndex"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "steps"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "aLabel",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "chainLabels"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "aAlbum",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "albums"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "aNames",
+        "value": {
+         "selector": "listToString",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNamesByIds",
+            "params": [
+             {
+              "name": "ids",
+              "type": "cached",
+              "value": "aArtists"
+             }
+            ]
+           }
+          },
+          {
+           "name": "readable",
+           "type": "preset",
+           "value": true
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "highlightDecks",
+      "skipCondition": {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "aWin"
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "color": "#F6C44A"
+       },
+       "computed": {
+        "decks": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "albumDecks"
+             },
+             {
+              "name": "index",
+              "type": "cached",
+              "value": "repeatIndex"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "aWin"
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.success"
+        ]
+       },
+       "cached": {
+        "playList.0": "players"
+       }
+      }
+     },
+     {
+      "key": "animateBox",
+      "skipCondition": {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "aWin"
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "animation": "favorite"
+       },
+       "cached": {
+        "userIds": "aStarter"
+       }
+      }
+     },
+     {
+      "key": "createMoment",
+      "skipCondition": {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "aWin"
+        }
+       ]
+      },
+      "payload": {
+       "cached": {
+        "list1": "aArtists",
+        "list2": "aArtists",
+        "mediaUrl": "aAlbum"
+       },
+       "computed": {
+        "description": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtMoment"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "aLabel"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "aNames"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "No votes",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "noVotes"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 5
+       },
+       "cached": {
+        "to": "players",
+        "header": "noVotesHeader",
+        "text": "noVotesText"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Board advance",
+    "actions": [
+     {
+      "key": "selectCentralWidgetDeck",
+      "payload": {
+       "preset": {
+        "pulse": false
+       },
+       "cached": {
+        "actors": "host",
+        "decks": "albumDecks",
+        "defaultSelect": "albumDecks.0"
+       },
+       "computed": {
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtGalleryQuestion"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "host.0"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "removeAllHighlightDecks"
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "to": "boardDiscard"
+       },
+       "cached": {
+        "from": "albumDecks"
+       }
+      }
+     },
+     {
+      "key": "removeWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "End game?",
+    "checkWinCondition": true,
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "duration": 120,
+        "allowRevoting": true
+       },
+       "cached": {
+        "actors": "host",
+        "title": "playAgainTitle",
+        "question": "playAgainQuestion",
+        "targets": "playAgainTargets",
+        "pollVoteTargetsOptions": "playAgainOptions"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "computed",
+           "value": {
+            "selector": "isTargetGotMajority",
+            "params": [
+             {
+              "name": "voteResult",
+              "type": "cached",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "target",
+              "type": "preset",
+              "value": "I'M SO DONE"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "End clip",
+    "actions": [
+     {
+      "key": "endClip"
+     }
+    ]
+   },
+   {
+    "name": "Change players",
+    "turnPlayersToSpectators": true,
+    "turnSpectatorsToPlayers": true,
+    "actions": []
+   }
+  ],
+  "playersWinCondition": {
+   "gameOverCondition": {
+    "selector": "logicalNOT",
+    "params": [
+     {
+      "name": "arg",
+      "type": "cached",
+      "value": "playAgain"
+     }
+    ]
+   },
+   "winners": {
+    "selector": "getPlayerNamesByIds",
+    "params": [
+     {
+      "name": "ids",
+      "type": "computed",
+      "value": {
+       "selector": "getPlayersWithMaxScore"
+      }
+     }
+    ]
+   }
+  },
+  "postGameActions": [
+   {
+    "key": "endClip"
+   }
+  ]
+ },
+ "settings": [],
+ "tags": [
+  "drawing game",
+  "creativity"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Draw the original",
+     "text": "Every round, each player gets a creature prompt like 'a rockstar octopus' and draws it in 60 seconds. Keep it bold and clear: the next artist only gets a glimpse of it."
+    },
+    {
+     "title": "The glimpse",
+     "text": "Each drawing is passed to the next player, who sees it for 6 seconds. Then it vanishes and they redraw it from memory on a blank canvas. Copiers never see the prompt, only the picture."
+    },
+    {
+     "title": "The shrinking clock",
+     "text": "Every copy gets less time than the last: 45, 30, 20, then 15 seconds. A chain has up to 5 drawings (fewer with 4 or 5 players), and each player draws once on each chain they visit."
+    },
+    {
+     "title": "The reveal",
+     "text": "When the chains are done, the board shows them one prompt at a time: a card with the prompt, then the original, then each copy in order, each labeled with who drew it. The host clicks the prompt card to move on to the next one."
+    },
+    {
+     "title": "Pick a favorite",
+     "text": "Then every chain comes back as one album card holding all of its drawings, and everyone has 45 seconds to vote for their favorite. You can't vote for your own album (the one whose original you drew). The most-voted album lights up, and whoever drew its original gets a celebration. Tied albums all get one."
+    }
+   ]
+  },
+  {
+   "name": "Win Conditions",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "No points",
+     "text": "Photocopy has no scores and no winner: everyone draws on every chain, so the reveal is the prize. After every round the host chooses whether to keep playing."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "2f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "4f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 0,
+   "autoGame": false
+  },
+  "setupSettings": {
+   "roles": [
+    [
+     {
+      "id": "red_player",
+      "name": "red player",
+      "description": "",
+      "avatar": "",
+      "team": "red",
+      "prefix": "a "
+     },
+     1
+    ],
+    [
+     {
+      "id": "red_codemaster",
+      "name": "red codemaster",
+      "description": "",
+      "avatar": "",
+      "team": "red",
+      "prefix": "a "
+     },
+     1
+    ],
+    [
+     {
+      "id": "blue_player",
+      "name": "blue player",
+      "description": "",
+      "avatar": "",
+      "team": "blue",
+      "prefix": "a "
+     },
+     1
+    ],
+    [
+     {
+      "id": "blue_codemaster",
+      "name": "blue codemaster",
+      "description": "",
+      "avatar": "",
+      "team": "blue",
+      "prefix": "a "
+     },
+     1
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

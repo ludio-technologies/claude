@@ -1,0 +1,130 @@
+{
+  "name": "Royal Mafia",
+  "demo": false,
+  "parallel": false,
+  "url": "../setups/ludio-v1-engine-setup/dist/app.output.js",
+  "banner": "https://res.cloudinary.com/liars-club/image/upload/q_auto/f_auto/images/mafia_royal/Prince-Jack_THICK_RGB.png",
+  "description": {
+    "summary": "Execute all the Mafia before they secretly kill everyone in the Town!",
+    "description_title": "Royal Mafia Overview",
+    "# Players": "8-16",
+    "players": "8-16",
+    "Duration": "2 mins/player"
+  },
+  "rules": [
+    {
+      "name": "Basic Rules",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Overview",
+          "text": "There are up to 4 teams: the Mafia, the Town, the Warlock, and the Lovers. The Lovers are introduced into the game by Cupid. Each team is trying to eliminate all members of the other teams to win, though some teams have additional ways to win. When players die, their alignment ('Mafia' or 'Not Mafia') is publicly revealed."
+        },
+        {
+          "title": "Night Phase",
+          "text": "All roles with a Night action get to take their actions during this phase. You don't have to turn your camera or microphone off - the game will hide your camera from other players during the night phase, and the killing Mafia (Regular Mafia/Axe/Bomb) can see each other at night. On most nights at least 1 player will die, but the Mafia cannot kill on Night 0."
+        },
+        {
+          "title": "Day Phase",
+          "text": "At the beginning of each day, the dead players from the previous night are announced and eliminated from the game. The dead players' alignments are also revealed. The rest of the day is spent voting on a player to execute - see Day Voting. The day ends when someone is executed OR when there is too little consensus that the group is forced to go back to sleep without executing anyone."
+        },
+        {
+          "title": "Money and Dictator",
+          "text": "Each player starts with $30 to use during the game. Players bid some of their money every night (a minimum of $1 unless they have less). The player who bids the most money temporarily becomes the Dictator and is awarded an extra 0.5 votes during that Day phase. (Tied bids are broken randomly.)<br><br>When a player dies during the Night phase, their money is liquidated and split equally among the survivors.<br><br>When a player dies during the Day phase, their money is liquidated and split equally between the players who voted for their death."
+        }
+      ]
+    },
+    {
+      "name": "Advanced Rules",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Who gets nominated?",
+          "text": "1. Find the player with the most votes V, and nominate all players who have V votes.<br>2. If you have at least 3 nominees, stop.<br>3. If you have at least 2 nominees and the next-highest number of votes is 1, stop.<br>4. Otherwise, exclude all players who received V votes.<br>5. If no remaining players received votes, stop.<br>6. If you haven't stopped, restart from step 1."
+        },
+        {
+          "title": "What happens if nobody votes?",
+          "text": "The Dictator will always be forced to vote at someone for nominations and executions. This ensures that at least 1 player get nominated."
+        },
+        {
+          "title": "What happens if only 1 player gets nominated?",
+          "text": "That player gets to give a defense but will proceed to get executed."
+        }
+      ]
+    },
+    {
+      "name": "Day Voting",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Full Game Timer",
+          "text": "The entire game is timed. The timer counts down during the discussion phases but is paused during all the other phases. If the discussion timer runs out, all future discussion phases are 45 seconds long."
+        },
+        {
+          "title": "Discussion",
+          "text": "Time is given for the players to discuss their suspicions and share information. The group can proceed to nominations once at least half the group votes to do so. "
+        },
+        {
+          "title": "Nominations",
+          "text": "Everyone votes to nominate a player. This vote is simultaneous and private. The players who receive the most votes get nominated. Going from the player with the least money to the player with the most money, each nominee gives a defense. After a player's defense is done, their microphone is muted so that they cannot respond to any content from other defenses. Nominees are encouraged not to react visually to the defenses after them."
+        },
+        {
+          "title": "Executions",
+          "text": "After every nominee has given a defense, everyone votes to execute one of the nominees. This vote is simultaneous and private. The player who receive the most votes gets executed and their alignment is revealed. If 2 players receive the most votes, they both die. If 3+ players receive the most votes, nobody gets executed and the group goes back to sleep."
+        }
+      ]
+    },
+    {
+      "name": "Win Conditions",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Town",
+          "text": "Town wins if all the Mafia are dead."
+        },
+        {
+          "title": "Mafia",
+          "text": "Mafia wins if all other teams are dead OR Town-aligned Lovers are executed."
+        },
+        {
+          "title": "Warlock",
+          "text": "Warlock wins if all the other teams are dead OR the Warlock earns 2 points (for successfully predicting 2 executions)."
+        },
+        {
+          "title": "Lovers",
+          "text": "Lovers win if all the other teams are dead. If the Lovers contain a Warlock, the Lovers can also win when the Warlock meets its individual win condition."
+        }
+      ]
+    },
+    {
+      "name": "Mechanics",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Not doing your Night action",
+          "text": "If you do not do your night action, your response is randomized and you will be informed of what happened."
+        },
+        {
+          "title": "Warlock and Flirt",
+          "text": "If the Flirt blocks the Warlock, the Warlock is forced to predict NO EXECUTION."
+        },
+        {
+          "title": "Bomb",
+          "text": "The Bomb's shoot-upon-death action only triggers if they still have Mafia teammates who are alive. For example, if there are only 2 players left - a Bomb and a Townsperson - and the Townsperson votes out the Bomb during the day, the Bomb does NOT get to shoot the Townsperson upon death. The Townsperson simply wins the game.<br><br>Because retaliation is not always possible, there are some interesting implications for the Lovers. If you are the Bomb and there is only 1 other Mafia alive, and that Mafia is a Lover who votes to kill you at night, you have no way to \"kill them back\" when you die - your Bomb action won't trigger because you are the only member of team Mafia left."
+        },
+        {
+          "title": "Warlock, Prince, and Arsonist",
+          "text": "When the Prince overrides the Day phase to secretly kill someone, that kill counts as an execution. When the Arsonist overrides the Day phase to light all the doused players on fire, those kills do NOT count as an execution.<br><br>The Warlock can predict that there will be no execution. This can happen in up to 3 ways: the Town is in mourning because of the Prince's death (hence no execution), the Arsonist overrode the day phase (which does not count as an execution), or at least 3 players received the most votes in the execution vote (which forces the game back to the night phase without an execution)."
+        },
+        {
+          "title": "Bulletproof Vests",
+          "text": "1 bulletproof vest blocks exactly 1 kill, unless the kill is enforced. Some vests (like the Warlock's vest or the vest given by the Bodyguard) expire at the end of the night, while other vests (like the Prince's vest) remains with that role permanently until the vest is used up. You die if the number of kills made on you (by the Mafia + Vigilante) exceed the number of vests you have that night."
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "social deduction",
+    "player elimination"
+  ]
+}

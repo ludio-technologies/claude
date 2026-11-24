@@ -1,0 +1,7625 @@
+{
+ "id": "36753ed6-a469-4a1a-a043-8aff4a2b6429",
+ "createdAt": "2026-09-20T07:46:17.952Z",
+ "updatedAt": "2026-10-01T18:56:31.819Z",
+ "name": "Brain Freeze",
+ "type": "FULL",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/brain_freeze/banner.png",
+ "description": {
+  "summary": "A quick ice-cream trick-taker where the highest card wins only if everyone followed the flavor. Every trick you win piles a scoop on your cone, and a fourth scoop is a brain freeze!",
+  "description_title": "Brain Freeze Overview",
+  "# Players": "2-5",
+  "players": "2-5",
+  "Duration": "5 mins/round"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist_cards/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "allowSpectatorBecomePlayer": true,
+   "allowPlayerBecomeSpectator": true,
+   "useDefaultRoles": true,
+   "roleConfirmation": false,
+   "minPlayers": 2,
+   "maxPlayers": 5,
+   "preferredPlayersQnt": [
+    3,
+    4,
+    5
+   ],
+   "minExtraRoles": 0,
+   "maxExtraRoles": 0,
+   "timePerRound": 5,
+   "notChangeLayoutAfterGame": true,
+   "teams": {
+    "all": {
+     "id": "all",
+     "name": "All",
+     "description": "Everyone plays for themselves.",
+     "color": "#5c78dc",
+     "roles": [
+      "player",
+      "1st",
+      "2nd",
+      "3rd",
+      "4th",
+      "5th"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "player",
+      "name": "Player",
+      "description": "Win tricks, take scoops, never take a fourth.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "a "
+     },
+     "isDefaultRole": true,
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "1st",
+      "name": "1st",
+      "team": "all"
+     },
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "2nd",
+      "name": "2nd",
+      "team": "all"
+     },
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "3rd",
+      "name": "3rd",
+      "team": "all"
+     },
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "4th",
+      "name": "4th",
+      "team": "all"
+     },
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "5th",
+      "name": "5th",
+      "team": "all"
+     },
+     "isRequired": false
+    }
+   ],
+   "rolesPreset": {},
+   "images": {
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/brain_freeze/banner.png"
+    },
+    "wallpaper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/brain_freeze/wallpaper.png"
+    },
+    "cardback": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/brain_freeze/cardback.png"
+    },
+    "empty_tub": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/brain_freeze/empty_tub.png"
+    },
+    "spacer": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/brain_freeze/spacer.png"
+    },
+    "tut_example": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/brain_freeze/tut_example.png"
+    },
+    "transparent": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/transparent_sbx4wv.png"
+    },
+    "winner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+    }
+   },
+   "strings": {
+    "Default": {
+     "bannerImg": "banner",
+     "wallpaperImg": "wallpaper",
+     "welcomeHeader": "Welcome to Brain Freeze!",
+     "welcomeText": "<b>($1)</b> - in a moment, choose which players would like Ludio to teach them how to play this game!",
+     "tutorialTitle": "Tutorial mode",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "whoNeedsTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "tut1Header": "How to play - Part 1: the cards",
+     "tut1Text": "The deck has four ice-cream flavors - <b>strawberry, mint, blueberry and mango</b> - numbered 1 to 10. Every round you are dealt <b>10 cards</b> (8 with five players). The leader plays any card; everyone else <b>must play the same flavor</b> if they have one. Only a player with none of that flavor may play something else.",
+     "tut2Header": "How to play - Part 2: who wins the trick",
+     "tut2Text": "If <b>every</b> card in the trick is the led flavor, the <b>HIGHEST</b> card wins. But if <b>anyone</b> could not follow and played another flavor, the trick flips: the <b>LOWEST</b> card wins, whatever its flavor (a tie goes to the card played later). The winner keeps the cards and leads the next trick.",
+     "tut3Header": "How to play - Part 3: winning a trick",
+     "tut3Text": "When you win a trick, <b>all</b> of its cards go into your pile - every one of them can score. You must <b>also</b> take <b>one scoop</b> from the tubs in the middle, of a flavor that was in the trick. If the trick had more than one flavor, <b>you choose</b>: click the tub you want - pick the flavor you are collecting! Each scoop scores <b>1 point for every card of its flavor in your pile</b>. The <b>last scoop in each tub is FANCY</b> and scores double - grab it when you can.",
+     "tut4Header": "How to play - Part 4: an example",
+     "tut4Text": "Alice leads <b>Mint 7</b>, Bob follows with <b>Mint 4</b>, Cara has no mint and plays <b>Mango 2</b>. Someone broke flavor, so the <b>lowest</b> card wins: Cara keeps all three cards. She may scoop <b>mint</b> (2 points: one per mint card in her pile) or <b>mango</b> (1 point). Her scoop keeps scoring for every card of that flavor she wins later in the round.",
+     "tut5Header": "How to play - Part 5: brain freeze and trophies",
+     "tut5Text": "Your scoops show on the cone in your video box, and your points this round are the small score on your camera, updated after every trick. A cone holds <b>three</b> scoops: a <b>fourth</b> is a <b>BRAIN FREEZE</b> - the round ends at once and you score 0. The round's top scorer takes a <b>trophy</b> (big score). <b>First to 3 trophies wins!</b>",
+     "tutExampleImg": "tut_example",
+     "roundHeader": "Round ($1): scoop carefully",
+     "roundText": "You hold <b>($2) cards</b>. Follow the led flavor if you can. All followed = <b>highest wins</b>; anyone broke = <b>lowest wins</b>. Every trick you win forces a scoop onto your cone - <b>three is the limit</b>. ($3) leads the first trick.",
+     "leadACard": "($1), you lead - play any card. Everyone must follow your flavor if they can.",
+     "playACard": "($1), play a card - ($2) was led. If you have none, any card breaks the trick and the LOWEST card wins!",
+     "ledLabel": "($1) led ($2)",
+     "brokeLabel": "($1) has no ($2)!",
+     "takesLabel": "($1) takes it!",
+     "takesScoopLabel": "($1) takes a ($2) scoop",
+     "takesFancyLabel": "($1) takes the FANCY ($2) scoop!",
+     "chooseScoop": "($1), you keep all the cards! Now click a tub: a scoop scores 1 point per card of its flavor in your pile (FANCY x2). A 4th scoop is a brain freeze!",
+     "tubLabel": "($1) - ($2) scoops",
+     "tubFancyLabel": "($1) - last one is FANCY x2",
+     "tubEmptyLabel": "($1) - empty",
+     "freezeHeader": "BRAIN FREEZE!",
+     "freezeText": "<b>($1)</b> just took a <b>4th scoop</b>! The round ends right now and ($1) scores nothing for it. Everyone else scores their scoops as normal.",
+     "resultsHeader": "Round ($1) trophy: ($2)",
+     "resultLine": "<b>($1)</b>: <b>($2) points</b> (strawberry ($3)x($4), mint ($5)x($6), blueberry ($7)x($8), mango ($9)x($10))<br/>",
+     "frozenLine": "<b>($1)</b>: BRAIN FREEZE - 0 points<br/>",
+     "resultsFooter": "<br/>scoops x matching cards captured (fancy scoops count double). First to 3 trophies wins the game.",
+     "flavourNames": {
+      "strawberry": "STRAWBERRY",
+      "mint": "MINT",
+      "blueberry": "BLUEBERRY",
+      "mango": "MANGO"
+     },
+     "clipTitle": "Brain Freeze - Round ($1)",
+     "trophyFormat": "($1) \ud83c\udfc6",
+     "pointsFormat": "($1) pts",
+     "playAgainTitle": "PLAY AGAIN?",
+     "wouldYouLikeTo": "Would you like to play another round?",
+     "resetScoresKeepScoresTargets": [
+      "Reset scores",
+      "Keep scores",
+      "I'M SO DONE"
+     ],
+     "keepScoresResetScoresOptions": {
+      "Keep scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Reset scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "blue"
+      },
+      "I'M SO DONE": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "winnerHeaderFmt": "($1) ($2)!",
+     "winsWord": "wins",
+     "shareWinWord": "share the win"
+    }
+   },
+   "animations": {
+    "winner": "https://lottie.host/3cba778c-312b-410c-8240-c9fdc0c4f5ef/Iu7CfEX2Va.json"
+   },
+   "soundboard": {
+    "default": {
+     "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+     "clap": "https://res.cloudinary.com/liars-club/video/upload/audio/polite_clap.mp3",
+     "reveal": "https://res.cloudinary.com/liars-club/video/upload/audio/forsee.mp3",
+     "freeze": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/failure.mp3",
+     "trophy": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3"
+    }
+   }
+  },
+  "visualSettings": {
+   "backgroundColor": "#e6f2fb",
+   "textColor": "#1e345c",
+   "borderColor": "#5c78dc",
+   "increaseHandHeight": true,
+   "cardHandBackgroundImage": "https://res.cloudinary.com/liars-club/image/upload/wood_qbegm0.jpg"
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "recallCards",
+    "payload": {
+     "preset": {
+      "deck": "brain_freeze_cards"
+     },
+     "cached": {
+      "targets": "oldPlayer"
+     }
+    }
+   },
+   {
+    "key": "moveCards",
+    "payload": {
+     "preset": {
+      "type": "deck",
+      "to": "cones"
+     },
+     "computed": {
+      "from": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "preset",
+         "value": "videobox_($1)"
+        },
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "oldPlayer"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "trickDecks",
+      "value": {
+       "selector": "sublist",
+       "params": [
+        {
+         "name": "list",
+         "type": "preset",
+         "value": [
+          "trick_0",
+          "trick_1",
+          "trick_2",
+          "trick_3",
+          "trick_4"
+         ]
+        },
+        {
+         "name": "start",
+         "type": "preset",
+         "value": 0
+        },
+        {
+         "name": "end",
+         "type": "cached",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     {
+      "name": "wonDecks",
+      "value": {
+       "selector": "sublist",
+       "params": [
+        {
+         "name": "list",
+         "type": "preset",
+         "value": [
+          "won_0",
+          "won_1",
+          "won_2",
+          "won_3",
+          "won_4"
+         ]
+        },
+        {
+         "name": "start",
+         "type": "preset",
+         "value": 0
+        },
+        {
+         "name": "end",
+         "type": "cached",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     {
+      "name": "widgetDecks",
+      "value": {
+       "selector": "getCachedObjectValue",
+       "params": [
+        {
+         "name": "objectName",
+         "type": "preset",
+         "value": "widgetLayout"
+        },
+        {
+         "name": "value",
+         "type": "cached",
+         "value": "numPlayers"
+        },
+        {
+         "name": "defaultValue",
+         "type": "preset",
+         "value": [
+          "trick_0",
+          "trick_1",
+          "trick_2",
+          "trick_3",
+          "tub_strawberry",
+          "tub_mint",
+          "tub_blueberry",
+          "tub_mango"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createVideoboxDecks",
+    "payload": {
+     "cached": {
+      "players": "players"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 45
+     }
+    }
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "trickDecks",
+      "value": {
+       "selector": "sublist",
+       "params": [
+        {
+         "name": "list",
+         "type": "preset",
+         "value": [
+          "trick_0",
+          "trick_1",
+          "trick_2",
+          "trick_3",
+          "trick_4"
+         ]
+        },
+        {
+         "name": "start",
+         "type": "preset",
+         "value": 0
+        },
+        {
+         "name": "end",
+         "type": "cached",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     {
+      "name": "wonDecks",
+      "value": {
+       "selector": "sublist",
+       "params": [
+        {
+         "name": "list",
+         "type": "preset",
+         "value": [
+          "won_0",
+          "won_1",
+          "won_2",
+          "won_3",
+          "won_4"
+         ]
+        },
+        {
+         "name": "start",
+         "type": "preset",
+         "value": 0
+        },
+        {
+         "name": "end",
+         "type": "cached",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     {
+      "name": "widgetDecks",
+      "value": {
+       "selector": "getCachedObjectValue",
+       "params": [
+        {
+         "name": "objectName",
+         "type": "preset",
+         "value": "widgetLayout"
+        },
+        {
+         "name": "value",
+         "type": "cached",
+         "value": "numPlayers"
+        },
+        {
+         "name": "defaultValue",
+         "type": "preset",
+         "value": [
+          "trick_0",
+          "trick_1",
+          "trick_2",
+          "trick_3",
+          "tub_strawberry",
+          "tub_mint",
+          "tub_blueberry",
+          "tub_mango"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "setRole",
+    "payload": {
+     "preset": {
+      "roleId": "player"
+     },
+     "cached": {
+      "playerId": "newPlayer"
+     }
+    }
+   },
+   {
+    "key": "updateScore",
+    "payload": {
+     "computed": {
+      "scores": {
+       "selector": "createList",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "createDict",
+          "params": [
+           {
+            "name": "keys",
+            "type": "preset",
+            "value": [
+             "list",
+             "score"
+            ]
+           },
+           {
+            "name": "values",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "newPlayer"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "currentMinScore"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players",
+      "format": "trophyFormat"
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "secondScore": true,
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players",
+      "format": "pointsFormat"
+     }
+    }
+   },
+   {
+    "key": "createVideoboxDecks",
+    "payload": {
+     "cached": {
+      "players": "players"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 45
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "cached": {
+      "image": "wallpaperImg"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "widgetLayout",
+      "value": {
+       "2": [
+        "trick_0",
+        "trick_1",
+        "spacer_0",
+        "spacer_1",
+        "tub_strawberry",
+        "tub_mint",
+        "tub_blueberry",
+        "tub_mango"
+       ],
+       "3": [
+        "trick_0",
+        "trick_1",
+        "trick_2",
+        "spacer_0",
+        "tub_strawberry",
+        "tub_mint",
+        "tub_blueberry",
+        "tub_mango"
+       ],
+       "4": [
+        "trick_0",
+        "trick_1",
+        "trick_2",
+        "trick_3",
+        "tub_strawberry",
+        "tub_mint",
+        "tub_blueberry",
+        "tub_mango"
+       ],
+       "5": [
+        "trick_0",
+        "trick_1",
+        "trick_2",
+        "trick_3",
+        "trick_4",
+        "tub_strawberry",
+        "tub_mint",
+        "tub_blueberry",
+        "tub_mango",
+        "spacer_10"
+       ]
+      }
+     },
+     {
+      "name": "dimensions",
+      "value": {
+       "2": [
+        2,
+        4
+       ],
+       "3": [
+        2,
+        4
+       ],
+       "4": [
+        2,
+        4
+       ],
+       "5": [
+        2,
+        5
+       ]
+      }
+     },
+     {
+      "name": "trickDecks",
+      "value": {
+       "selector": "sublist",
+       "params": [
+        {
+         "name": "list",
+         "type": "preset",
+         "value": [
+          "trick_0",
+          "trick_1",
+          "trick_2",
+          "trick_3",
+          "trick_4"
+         ]
+        },
+        {
+         "name": "start",
+         "type": "preset",
+         "value": 0
+        },
+        {
+         "name": "end",
+         "type": "cached",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     {
+      "name": "wonDecks",
+      "value": {
+       "selector": "sublist",
+       "params": [
+        {
+         "name": "list",
+         "type": "preset",
+         "value": [
+          "won_0",
+          "won_1",
+          "won_2",
+          "won_3",
+          "won_4"
+         ]
+        },
+        {
+         "name": "start",
+         "type": "preset",
+         "value": 0
+        },
+        {
+         "name": "end",
+         "type": "cached",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     {
+      "name": "widgetDecks",
+      "value": {
+       "selector": "getCachedObjectValue",
+       "params": [
+        {
+         "name": "objectName",
+         "type": "preset",
+         "value": "widgetLayout"
+        },
+        {
+         "name": "value",
+         "type": "cached",
+         "value": "numPlayers"
+        },
+        {
+         "name": "defaultValue",
+         "type": "preset",
+         "value": [
+          "trick_0",
+          "trick_1",
+          "trick_2",
+          "trick_3",
+          "tub_strawberry",
+          "tub_mint",
+          "tub_blueberry",
+          "tub_mango"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "name": "leader",
+      "value": {
+       "selector": "selectElement",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        },
+        {
+         "name": "index",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     },
+     {
+      "name": "roundIndex",
+      "value": 0
+     },
+     {
+      "name": "playAgain",
+      "value": true
+     },
+     {
+      "name": "reset",
+      "value": false
+     },
+     {
+      "name": "champion",
+      "value": false
+     },
+     {
+      "name": "currentMinScore",
+      "value": 0
+     },
+     {
+      "name": "ordinal",
+      "value": {
+       "0": "1st",
+       "1": "2nd",
+       "2": "3rd",
+       "3": "4th",
+       "4": "5th"
+      }
+     },
+     {
+      "name": "cardsPerPlayer",
+      "value": {
+       "2": 10,
+       "3": 10,
+       "4": 10,
+       "5": 8
+      }
+     },
+     {
+      "name": "suitOfTub",
+      "value": {
+       "tub_strawberry": "strawberry",
+       "tub_mint": "mint",
+       "tub_blueberry": "blueberry",
+       "tub_mango": "mango"
+      }
+     },
+     {
+      "name": "scoopCount",
+      "value": {}
+     },
+     {
+      "name": "scoopNum",
+      "value": {}
+     },
+     {
+      "name": "scoopMult",
+      "value": {}
+     },
+     {
+      "name": "cntBySuit",
+      "value": {}
+     },
+     {
+      "name": "tubTaken",
+      "value": {}
+     },
+     {
+      "name": "roundScores",
+      "value": {}
+     },
+     {
+      "name": "frozenPlayer",
+      "value": "BLANK"
+     },
+     {
+      "name": "roundOver",
+      "value": false
+     },
+     {
+      "name": "trickPlayers",
+      "value": []
+     },
+     {
+      "name": "trickSuits",
+      "value": []
+     },
+     {
+      "name": "trickRanks",
+      "value": []
+     },
+     {
+      "name": "presentTubs",
+      "value": []
+     },
+     {
+      "name": "eligibleTubs",
+      "value": []
+     },
+     {
+      "name": "suitsInHand",
+      "value": []
+     },
+     {
+      "name": "ledSuit",
+      "value": ""
+     },
+     {
+      "name": "ledName",
+      "value": ""
+     }
+    ]
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers"
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "players.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "duration": 8
+     },
+     "cached": {
+      "to": "players",
+      "header": "welcomeHeader",
+      "image": "bannerImg"
+     },
+     "computed": {
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "welcomeText"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createMixVote",
+    "payload": {
+     "preset": {
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResultDelay": 0,
+      "point.allowFewerAnswers": true,
+      "point.terminationCondition": "get_all_votes",
+      "poll.answersQuantity": 1,
+      "oneClick": true,
+      "allowRevoting": true,
+      "poll.terminationCondition": "get_all_votes"
+     },
+     "cached": {
+      "actors": "host",
+      "point.targets": "players",
+      "point.answersQuantity": "numPlayers",
+      "title": "tutorialTitle",
+      "poll.targets": "everybodyNobodyTargets",
+      "pollVoteTargetsOptions": "everybodyNobodyOptions"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "whoNeedsTutorial"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "host.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "voteResult",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "lastActionResult.voteResult"
+        }
+       ]
+      }
+     },
+     {
+      "name": "learners",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "voteResult.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "cached",
+         "value": "voteResult"
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "Everybody!"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": []
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "learners"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createVideoboxDecks",
+    "payload": {
+     "cached": {
+      "players": "players"
+     }
+    }
+   },
+   {
+    "key": "createDeck",
+    "payload": {
+     "preset": {
+      "name": "brain_freeze_cards",
+      "set": "cards"
+     }
+    }
+   },
+   {
+    "key": "createDeck",
+    "payload": {
+     "preset": {
+      "name": "brain_freeze_cards",
+      "customName": "scoops",
+      "set": "scoops"
+     }
+    }
+   },
+   {
+    "key": "createDeck",
+    "payload": {
+     "preset": {
+      "name": "brain_freeze_cards",
+      "customName": "cones",
+      "set": "cones"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "trick_0",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "trick_1",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "trick_2",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "trick_3",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "trick_4",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "won_0"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "won_1"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "won_2"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "won_3"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "won_4"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "tub_strawberry",
+      "public": true,
+      "emptyImage": "empty_tub"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "tub_mint",
+      "public": true,
+      "emptyImage": "empty_tub"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "tub_blueberry",
+      "public": true,
+      "emptyImage": "empty_tub"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "tub_mango",
+      "public": true,
+      "emptyImage": "empty_tub"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "spacer_0",
+      "public": true,
+      "counter": false,
+      "emptyImage": "spacer"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "spacer_1",
+      "public": true,
+      "counter": false,
+      "emptyImage": "spacer"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "spacer_10",
+      "public": true,
+      "counter": false,
+      "emptyImage": "spacer"
+     }
+    }
+   },
+   {
+    "key": "setImagesRow",
+    "payload": {
+     "preset": {
+      "maxHeight": 230,
+      "images": [
+       "transparent"
+      ]
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 45
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players",
+      "format": "trophyFormat"
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "secondScore": true,
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players",
+      "format": "pointsFormat"
+     }
+    }
+   },
+   {
+    "key": "showHand",
+    "payload": {
+     "preset": {
+      "to": "spectators"
+     },
+     "cached": {
+      "from": "players"
+     }
+    }
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Tutorial",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 15
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut1Header",
+        "text": "tut1Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 15
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut2Header",
+        "text": "tut2Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 20
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut3Header",
+        "text": "tut3Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 25
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut4Header",
+        "text": "tut4Text",
+        "image": "tutExampleImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 15,
+        "image": "winner"
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut5Header",
+        "text": "tut5Text"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Round setup",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundNumber",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "roundIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "trickLeader",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "leader"
+          }
+         ]
+        }
+       },
+       {
+        "name": "leaderName",
+        "value": {
+         "selector": "getPlayerNameById",
+         "params": [
+          {
+           "name": "id",
+           "type": "cached",
+           "value": "leader"
+          }
+         ]
+        }
+       },
+       {
+        "name": "handSize",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "cardsPerPlayer"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "numPlayers"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 10
+          }
+         ]
+        }
+       },
+       {
+        "name": "scoopCount",
+        "value": {}
+       },
+       {
+        "name": "scoopNum",
+        "value": {}
+       },
+       {
+        "name": "scoopMult",
+        "value": {}
+       },
+       {
+        "name": "cntBySuit",
+        "value": {}
+       },
+       {
+        "name": "tubTaken",
+        "value": {}
+       },
+       {
+        "name": "roundScores",
+        "value": {}
+       },
+       {
+        "name": "frozenPlayer",
+        "value": "BLANK"
+       },
+       {
+        "name": "roundOver",
+        "value": false
+       },
+       {
+        "name": "bestRound",
+        "value": 0
+       },
+       {
+        "name": "trophyNames",
+        "value": []
+       },
+       {
+        "name": "resultsText",
+        "value": ""
+       }
+      ]
+     },
+     {
+      "key": "startClip",
+      "payload": {
+       "computed": {
+        "title": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "clipTitle"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "shuffleDeck",
+      "payload": {
+       "preset": {
+        "deck": "brain_freeze_cards"
+       }
+      }
+     },
+     {
+      "key": "dealDeck",
+      "payload": {
+       "preset": {
+        "deck": "brain_freeze_cards",
+        "sortBy": "weight",
+        "order": "asc"
+       },
+       "cached": {
+        "targets": "players",
+        "qnt": "handSize"
+       }
+      }
+     },
+     {
+      "key": "showAllPlayersHands"
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "scoops",
+        "to": "tub_strawberry",
+        "cardNames": [
+         "scoop_strawberry_1",
+         "scoop_strawberry_2",
+         "scoop_strawberry_3",
+         "scoop_strawberry_4",
+         "scoop_strawberry_5",
+         "scoop_strawberry_6"
+        ]
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "scoops",
+        "to": "tub_mint",
+        "cardNames": [
+         "scoop_mint_1",
+         "scoop_mint_2",
+         "scoop_mint_3",
+         "scoop_mint_4",
+         "scoop_mint_5",
+         "scoop_mint_6"
+        ]
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "scoops",
+        "to": "tub_blueberry",
+        "cardNames": [
+         "scoop_blueberry_1",
+         "scoop_blueberry_2",
+         "scoop_blueberry_3",
+         "scoop_blueberry_4",
+         "scoop_blueberry_5",
+         "scoop_blueberry_6"
+        ]
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "scoops",
+        "to": "tub_mango",
+        "cardNames": [
+         "scoop_mango_1",
+         "scoop_mango_2",
+         "scoop_mango_3",
+         "scoop_mango_4",
+         "scoop_mango_5",
+         "scoop_mango_6"
+        ]
+       }
+      }
+     },
+     {
+      "key": "setDeckLabel",
+      "payload": {
+       "preset": {
+        "deck": "tub_strawberry"
+       },
+       "computed": {
+        "label": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "tubLabel"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "flavourNames"
+             },
+             {
+              "name": "value",
+              "type": "preset",
+              "value": "strawberry"
+             },
+             {
+              "name": "defaultValue",
+              "type": "preset",
+              "value": "?"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 6
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "setDeckLabel",
+      "payload": {
+       "preset": {
+        "deck": "tub_mint"
+       },
+       "computed": {
+        "label": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "tubLabel"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "flavourNames"
+             },
+             {
+              "name": "value",
+              "type": "preset",
+              "value": "mint"
+             },
+             {
+              "name": "defaultValue",
+              "type": "preset",
+              "value": "?"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 6
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "setDeckLabel",
+      "payload": {
+       "preset": {
+        "deck": "tub_blueberry"
+       },
+       "computed": {
+        "label": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "tubLabel"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "flavourNames"
+             },
+             {
+              "name": "value",
+              "type": "preset",
+              "value": "blueberry"
+             },
+             {
+              "name": "defaultValue",
+              "type": "preset",
+              "value": "?"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 6
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "setDeckLabel",
+      "payload": {
+       "preset": {
+        "deck": "tub_mango"
+       },
+       "computed": {
+        "label": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "tubLabel"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "flavourNames"
+             },
+             {
+              "name": "value",
+              "type": "preset",
+              "value": "mango"
+             },
+             {
+              "name": "defaultValue",
+              "type": "preset",
+              "value": "?"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 6
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createGenericCardWidget",
+      "payload": {
+       "preset": {
+        "ratio": "0.77",
+        "cardback": "cardback",
+        "backgroundImage": "https://res.cloudinary.com/liars-club/image/upload/wood_qbegm0.jpg"
+       },
+       "cached": {
+        "decks": "widgetDecks"
+       },
+       "computed": {
+        "dimensions": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "dimensions"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "numPlayers"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": [
+            2,
+            4
+           ]
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 8
+       },
+       "cached": {
+        "to": "players",
+        "image": "bannerImg"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "roundHeader"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        },
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "roundText"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "handSize"
+          },
+          {
+           "name": "arg3",
+           "type": "cached",
+           "value": "leaderName"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   [
+    {
+     "name": "Trick start",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "trickPlayers",
+         "value": []
+        },
+        {
+         "name": "trickSuits",
+         "value": []
+        },
+        {
+         "name": "trickRanks",
+         "value": []
+        },
+        {
+         "name": "ledSuit",
+         "value": ""
+        },
+        {
+         "name": "ledName",
+         "value": ""
+        },
+        {
+         "name": "allFollowed",
+         "value": true
+        },
+        {
+         "name": "presentTubs",
+         "value": []
+        },
+        {
+         "name": "eligibleTubs",
+         "value": []
+        },
+        {
+         "name": "chosenTub",
+         "value": "none"
+        },
+        {
+         "name": "bestValue",
+         "value": -1000
+        },
+        {
+         "name": "winPlayer",
+         "value": "BLANK"
+        },
+        {
+         "name": "winIdx",
+         "value": 0
+        },
+        {
+         "name": "leaderIdx",
+         "value": {
+          "selector": "indexOf",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "trickLeader"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "createGenericCardWidget",
+       "payload": {
+        "preset": {
+         "ratio": "0.77",
+         "cardback": "cardback",
+         "backgroundImage": "https://res.cloudinary.com/liars-club/image/upload/wood_qbegm0.jpg"
+        },
+        "cached": {
+         "decks": "widgetDecks"
+        },
+        "computed": {
+         "dimensions": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "dimensions"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "numPlayers"
+           },
+           {
+            "name": "defaultValue",
+            "type": "preset",
+            "value": [
+             2,
+             4
+            ]
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Show order",
+     "parallel": {
+      "type": "smart",
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "showFakeRole",
+       "payload": {
+        "cached": {
+         "to": "players"
+        },
+        "computed": {
+         "roleId": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "ordinal"
+           },
+           {
+            "name": "value",
+            "type": "computed",
+            "value": {
+             "selector": "remainder",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "add",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "numPlayers"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "computed",
+                  "value": {
+                   "selector": "subtract",
+                   "params": [
+                    {
+                     "name": "arg1",
+                     "type": "cached",
+                     "value": "spaIndex"
+                    },
+                    {
+                     "name": "arg2",
+                     "type": "cached",
+                     "value": "leaderIdx"
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "numPlayers"
+              }
+             ]
+            }
+           },
+           {
+            "name": "defaultValue",
+            "type": "preset",
+            "value": "1st"
+           }
+          ]
+         },
+         "from": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "players"
+              },
+              {
+               "name": "index",
+               "type": "cached",
+               "value": "spaIndex"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Label trick decks",
+     "parallel": {
+      "type": "smart",
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "computed": {
+         "deck": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "trick_($1)"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "spaIndex"
+           }
+          ]
+         },
+         "label": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "players"
+              },
+              {
+               "name": "index",
+               "type": "computed",
+               "value": {
+                "selector": "remainder",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "add",
+                   "params": [
+                    {
+                     "name": "arg1",
+                     "type": "cached",
+                     "value": "leaderIdx"
+                    },
+                    {
+                     "name": "arg2",
+                     "type": "cached",
+                     "value": "spaIndex"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "numPlayers"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Play card loop",
+     "repeat": {
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "currentPlayer",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "index",
+            "type": "computed",
+            "value": {
+             "selector": "remainder",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "add",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "leaderIdx"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "repeatIndex"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "numPlayers"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "currentName",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "currentPlayer"
+           }
+          ]
+         }
+        },
+        {
+         "name": "trickTargetDeck",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "trick_($1)"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "repeatIndex"
+           }
+          ]
+         }
+        },
+        {
+         "name": "isLead",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "repeatIndex"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 0
+           }
+          ]
+         }
+        },
+        {
+         "name": "suitsInHand",
+         "value": {
+          "selector": "fetchHandField",
+          "params": [
+           {
+            "name": "playerId",
+            "type": "cached",
+            "value": "currentPlayer"
+           },
+           {
+            "name": "field",
+            "type": "preset",
+            "value": "suit"
+           }
+          ]
+         }
+        },
+        {
+         "name": "hasLedSuit",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "suitsInHand"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "ledSuit"
+           }
+          ]
+         }
+        },
+        {
+         "name": "playableSuits",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isLead"
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": [
+             "strawberry",
+             "mint",
+             "blueberry",
+             "mango"
+            ]
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "cached",
+               "value": "hasLedSuit"
+              },
+              {
+               "name": "thenValue",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "ledSuit"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "elseValue",
+               "type": "preset",
+               "value": [
+                "strawberry",
+                "mint",
+                "blueberry",
+                "mango"
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "highlightPlayers",
+       "payload": {
+        "preset": {
+         "color": "red"
+        },
+        "computed": {
+         "listOfPlayers": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentPlayer"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "playCards",
+       "payload": {
+        "preset": {
+         "oneClick": true,
+         "playable": "availableCards",
+         "sounds.list": [
+          "soundboard.reminder"
+         ],
+         "sounds.waitForSoundEnd": false
+        },
+        "cached": {
+         "actor": "currentPlayer",
+         "target": "trickTargetDeck",
+         "playableInclude.suits": "playableSuits"
+        },
+        "computed": {
+         "playList.0": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentPlayer"
+           }
+          ]
+         },
+         "notification": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isLead"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "leadACard"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "currentName"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "playACard"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "currentName"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "ledName"
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "duration": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allConnectedUsers"
+               }
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "currentPlayer"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 25
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        }
+       },
+       "postHandler": "playOneRandomCard",
+       "saveValueInCache": [
+        {
+         "name": "lastCardPlayed",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "lastActionResult"
+              },
+              {
+               "name": "value",
+               "type": "preset",
+               "value": "cards"
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": []
+              }
+             ]
+            }
+           },
+           {
+            "name": "index",
+            "type": "preset",
+            "value": 0
+           }
+          ]
+         }
+        },
+        {
+         "name": "playedSuit",
+         "value": {
+          "selector": "getCardField",
+          "params": [
+           {
+            "name": "cardId",
+            "type": "cached",
+            "value": "lastCardPlayed"
+           },
+           {
+            "name": "field",
+            "type": "preset",
+            "value": "suit"
+           }
+          ]
+         }
+        },
+        {
+         "name": "playedRank",
+         "value": {
+          "selector": "getCardField",
+          "params": [
+           {
+            "name": "cardId",
+            "type": "cached",
+            "value": "lastCardPlayed"
+           },
+           {
+            "name": "field",
+            "type": "preset",
+            "value": "rank"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "ledSuit",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isLead"
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "playedSuit"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "ledSuit"
+           }
+          ]
+         }
+        },
+        {
+         "name": "ledName",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "flavourNames"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "ledSuit"
+           },
+           {
+            "name": "defaultValue",
+            "type": "preset",
+            "value": "?"
+           }
+          ]
+         }
+        },
+        {
+         "name": "followed",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "playedSuit"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "ledSuit"
+           }
+          ]
+         }
+        },
+        {
+         "name": "allFollowed",
+         "value": {
+          "selector": "logicalAND",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "allFollowed"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "followed"
+           }
+          ]
+         }
+        },
+        {
+         "name": "playedTub",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "tub_($1)"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "playedSuit"
+           }
+          ]
+         }
+        },
+        {
+         "name": "presentTubs",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "presentTubs"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "playedTub"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "presentTubs"
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "presentTubs"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "playedTub"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "trickPlayers",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "trickPlayers"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "currentPlayer"
+           }
+          ]
+         }
+        },
+        {
+         "name": "trickSuits",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "trickSuits"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "playedSuit"
+           }
+          ]
+         }
+        },
+        {
+         "name": "trickRanks",
+         "value": {
+          "selector": "append",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "trickRanks"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "playedRank"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "setDeckLabel",
+       "skipCondition": {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "isLead"
+         }
+        ]
+       },
+       "payload": {
+        "cached": {
+         "deck": "trickTargetDeck"
+        },
+        "computed": {
+         "label": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "ledLabel"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentName"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "ledName"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "skipCondition": {
+        "selector": "getCachedValue",
+        "params": [
+         {
+          "name": "name",
+          "type": "preset",
+          "value": "followed"
+         }
+        ]
+       },
+       "payload": {
+        "cached": {
+         "deck": "trickTargetDeck"
+        },
+        "computed": {
+         "label": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "brokeLabel"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentName"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "ledName"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "removeAllHighlights"
+      }
+     ]
+    },
+    {
+     "name": "Evaluate winner",
+     "repeat": {
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "evalPlayer",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "trickPlayers"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "repeatIndex"
+           }
+          ]
+         }
+        },
+        {
+         "name": "evalRank",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "trickRanks"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "repeatIndex"
+           }
+          ]
+         }
+        },
+        {
+         "name": "effValue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "allFollowed"
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "evalRank"
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "negate",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "evalRank"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "isBetter",
+         "value": {
+          "selector": "greaterThanOrEqual",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "effValue"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "bestValue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "bestValue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isBetter"
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "effValue"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "bestValue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "winPlayer",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isBetter"
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "evalPlayer"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "winPlayer"
+           }
+          ]
+         }
+        },
+        {
+         "name": "winIdx",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isBetter"
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "repeatIndex"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "winIdx"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pick scoop",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "currentWinner",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "winPlayer"
+           }
+          ]
+         }
+        },
+        {
+         "name": "winnerName",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "currentWinner"
+           }
+          ]
+         }
+        },
+        {
+         "name": "winnerList",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentWinner"
+           }
+          ]
+         }
+        },
+        {
+         "name": "winDeck",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "trick_($1)"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "winIdx"
+           }
+          ]
+         }
+        },
+        {
+         "name": "wonDeck",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "won_($1)"
+           },
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "indexOf",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "players"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "currentWinner"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "eligibleTubs",
+         "value": []
+        },
+        {
+         "name": "eligibleTubs",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalAND",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "contains",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "presentTubs"
+                 },
+                 {
+                  "name": "element",
+                  "type": "preset",
+                  "value": "tub_strawberry"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "lessThan",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getCachedObjectValue",
+                   "params": [
+                    {
+                     "name": "objectName",
+                     "type": "preset",
+                     "value": "tubTaken"
+                    },
+                    {
+                     "name": "value",
+                     "type": "preset",
+                     "value": "strawberry"
+                    },
+                    {
+                     "name": "defaultValue",
+                     "type": "preset",
+                     "value": 0
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 6
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "eligibleTubs"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "tub_strawberry"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "eligibleTubs"
+           }
+          ]
+         }
+        },
+        {
+         "name": "eligibleTubs",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalAND",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "contains",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "presentTubs"
+                 },
+                 {
+                  "name": "element",
+                  "type": "preset",
+                  "value": "tub_mint"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "lessThan",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getCachedObjectValue",
+                   "params": [
+                    {
+                     "name": "objectName",
+                     "type": "preset",
+                     "value": "tubTaken"
+                    },
+                    {
+                     "name": "value",
+                     "type": "preset",
+                     "value": "mint"
+                    },
+                    {
+                     "name": "defaultValue",
+                     "type": "preset",
+                     "value": 0
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 6
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "eligibleTubs"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "tub_mint"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "eligibleTubs"
+           }
+          ]
+         }
+        },
+        {
+         "name": "eligibleTubs",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalAND",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "contains",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "presentTubs"
+                 },
+                 {
+                  "name": "element",
+                  "type": "preset",
+                  "value": "tub_blueberry"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "lessThan",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getCachedObjectValue",
+                   "params": [
+                    {
+                     "name": "objectName",
+                     "type": "preset",
+                     "value": "tubTaken"
+                    },
+                    {
+                     "name": "value",
+                     "type": "preset",
+                     "value": "blueberry"
+                    },
+                    {
+                     "name": "defaultValue",
+                     "type": "preset",
+                     "value": 0
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 6
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "eligibleTubs"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "tub_blueberry"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "eligibleTubs"
+           }
+          ]
+         }
+        },
+        {
+         "name": "eligibleTubs",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "logicalAND",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "contains",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "presentTubs"
+                 },
+                 {
+                  "name": "element",
+                  "type": "preset",
+                  "value": "tub_mango"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "lessThan",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getCachedObjectValue",
+                   "params": [
+                    {
+                     "name": "objectName",
+                     "type": "preset",
+                     "value": "tubTaken"
+                    },
+                    {
+                     "name": "value",
+                     "type": "preset",
+                     "value": "mango"
+                    },
+                    {
+                     "name": "defaultValue",
+                     "type": "preset",
+                     "value": 0
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 6
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "eligibleTubs"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "tub_mango"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "eligibleTubs"
+           }
+          ]
+         }
+        },
+        {
+         "name": "nEligible",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "eligibleTubs"
+           }
+          ]
+         }
+        },
+        {
+         "name": "chosenTub",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "eligibleTubs"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "none"
+              }
+             ]
+            }
+           },
+           {
+            "name": "index",
+            "type": "preset",
+            "value": 0
+           }
+          ]
+         }
+        },
+        {
+         "name": "needChoice",
+         "value": {
+          "selector": "greaterThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "nEligible"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        },
+        {
+         "name": "chooseDuration",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allConnectedUsers"
+               }
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "currentWinner"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 15
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "cached": {
+         "deck": "winDeck"
+        },
+        "computed": {
+         "label": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "takesLabel"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "winnerName"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "animateBox",
+       "payload": {
+        "preset": {
+         "animation": "winner",
+         "sounds.list": [
+          "soundboard.clap"
+         ],
+         "sounds.waitForSoundEnd": false
+        },
+        "cached": {
+         "playList.0": "players",
+         "userIds": "winnerList"
+        }
+       }
+      },
+      {
+       "key": "selectCentralWidgetDeck",
+       "skipCondition": {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "needChoice"
+         }
+        ]
+       },
+       "payload": {
+        "preset": {
+         "sounds.list": [
+          "soundboard.reminder"
+         ],
+         "sounds.waitForSoundEnd": false
+        },
+        "cached": {
+         "actors": "winnerList",
+         "decks": "eligibleTubs",
+         "playList.0": "winnerList",
+         "defaultSelect": "chosenTub",
+         "duration": "chooseDuration"
+        },
+        "computed": {
+         "question": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "chooseScoop"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "winnerName"
+           }
+          ]
+         }
+        }
+       },
+       "saveValueInCache": [
+        {
+         "name": "chosenTub",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "lastActionResult"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "currentWinner"
+           },
+           {
+            "name": "defaultValue",
+            "type": "cached",
+            "value": "chosenTub"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Take scoop",
+     "skipCondition": [
+      {
+       "selector": "equals",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "chosenTub"
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": "none"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "chosenSuit",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "suitOfTub"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "chosenTub"
+           },
+           {
+            "name": "defaultValue",
+            "type": "preset",
+            "value": "strawberry"
+           }
+          ]
+         }
+        },
+        {
+         "name": "chosenName",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "flavourNames"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "chosenSuit"
+           },
+           {
+            "name": "defaultValue",
+            "type": "preset",
+            "value": "?"
+           }
+          ]
+         }
+        },
+        {
+         "name": "scoopK",
+         "value": {
+          "selector": "inc",
+          "params": [
+           {
+            "name": "arg",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "tubTaken"
+              },
+              {
+               "name": "value",
+               "type": "cached",
+               "value": "chosenSuit"
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "scoopName",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "scoop_($1)_($2)"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "chosenSuit"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "scoopK"
+           }
+          ]
+         }
+        },
+        {
+         "name": "scoopNames",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "scoopName"
+           }
+          ]
+         }
+        },
+        {
+         "name": "isFancy",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "scoopK"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 6
+           }
+          ]
+         }
+        },
+        {
+         "name": "scoopValue",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isFancy"
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 2
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        },
+        {
+         "name": "tubTaken",
+         "value": {
+          "selector": "setCachedObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "tubTaken"
+           },
+           {
+            "name": "fieldName",
+            "type": "cached",
+            "value": "chosenSuit"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "scoopK"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tubLeft",
+         "value": {
+          "selector": "subtract",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "preset",
+            "value": 6
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "scoopK"
+           }
+          ]
+         }
+        },
+        {
+         "name": "winnerScoops",
+         "value": {
+          "selector": "inc",
+          "params": [
+           {
+            "name": "arg",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "scoopCount"
+              },
+              {
+               "name": "value",
+               "type": "cached",
+               "value": "currentWinner"
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "scoopCount",
+         "value": {
+          "selector": "setCachedObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "scoopCount"
+           },
+           {
+            "name": "fieldName",
+            "type": "cached",
+            "value": "currentWinner"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "winnerScoops"
+           }
+          ]
+         }
+        },
+        {
+         "name": "multKey",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "($1)_($2)"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentWinner"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "chosenSuit"
+           }
+          ]
+         }
+        },
+        {
+         "name": "scoopMult",
+         "value": {
+          "selector": "setCachedObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "scoopMult"
+           },
+           {
+            "name": "fieldName",
+            "type": "cached",
+            "value": "multKey"
+           },
+           {
+            "name": "value",
+            "type": "computed",
+            "value": {
+             "selector": "add",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "getCachedObjectValue",
+                "params": [
+                 {
+                  "name": "objectName",
+                  "type": "preset",
+                  "value": "scoopMult"
+                 },
+                 {
+                  "name": "value",
+                  "type": "cached",
+                  "value": "multKey"
+                 },
+                 {
+                  "name": "defaultValue",
+                  "type": "preset",
+                  "value": 0
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "scoopValue"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "scoopNum",
+         "value": {
+          "selector": "incObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "scoopNum"
+           },
+           {
+            "name": "ids",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "multKey"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "cone",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "videobox_($1)"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentWinner"
+           }
+          ]
+         }
+        },
+        {
+         "name": "frozen",
+         "value": {
+          "selector": "greaterThanOrEqual",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "winnerScoops"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 4
+           }
+          ]
+         }
+        },
+        {
+         "name": "frozenPlayer",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "frozen"
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "currentWinner"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "frozenPlayer"
+           }
+          ]
+         }
+        },
+        {
+         "name": "roundOver",
+         "value": {
+          "selector": "logicalOR",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "roundOver"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "frozen"
+           }
+          ]
+         }
+        },
+        {
+         "name": "coneCard",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "frozen"
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": "cone_freeze"
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "preset",
+               "value": "cone_($1)($2)($3)($4)"
+              },
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "getCachedObjectValue",
+                "params": [
+                 {
+                  "name": "objectName",
+                  "type": "preset",
+                  "value": "scoopNum"
+                 },
+                 {
+                  "name": "value",
+                  "type": "computed",
+                  "value": {
+                   "selector": "formatString",
+                   "params": [
+                    {
+                     "name": "format",
+                     "type": "preset",
+                     "value": "($1)_($2)"
+                    },
+                    {
+                     "name": "arg1",
+                     "type": "cached",
+                     "value": "currentWinner"
+                    },
+                    {
+                     "name": "arg2",
+                     "type": "preset",
+                     "value": "strawberry"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "defaultValue",
+                  "type": "preset",
+                  "value": 0
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "getCachedObjectValue",
+                "params": [
+                 {
+                  "name": "objectName",
+                  "type": "preset",
+                  "value": "scoopNum"
+                 },
+                 {
+                  "name": "value",
+                  "type": "computed",
+                  "value": {
+                   "selector": "formatString",
+                   "params": [
+                    {
+                     "name": "format",
+                     "type": "preset",
+                     "value": "($1)_($2)"
+                    },
+                    {
+                     "name": "arg1",
+                     "type": "cached",
+                     "value": "currentWinner"
+                    },
+                    {
+                     "name": "arg2",
+                     "type": "preset",
+                     "value": "mint"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "defaultValue",
+                  "type": "preset",
+                  "value": 0
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg3",
+               "type": "computed",
+               "value": {
+                "selector": "getCachedObjectValue",
+                "params": [
+                 {
+                  "name": "objectName",
+                  "type": "preset",
+                  "value": "scoopNum"
+                 },
+                 {
+                  "name": "value",
+                  "type": "computed",
+                  "value": {
+                   "selector": "formatString",
+                   "params": [
+                    {
+                     "name": "format",
+                     "type": "preset",
+                     "value": "($1)_($2)"
+                    },
+                    {
+                     "name": "arg1",
+                     "type": "cached",
+                     "value": "currentWinner"
+                    },
+                    {
+                     "name": "arg2",
+                     "type": "preset",
+                     "value": "blueberry"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "defaultValue",
+                  "type": "preset",
+                  "value": 0
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg4",
+               "type": "computed",
+               "value": {
+                "selector": "getCachedObjectValue",
+                "params": [
+                 {
+                  "name": "objectName",
+                  "type": "preset",
+                  "value": "scoopNum"
+                 },
+                 {
+                  "name": "value",
+                  "type": "computed",
+                  "value": {
+                   "selector": "formatString",
+                   "params": [
+                    {
+                     "name": "format",
+                     "type": "preset",
+                     "value": "($1)_($2)"
+                    },
+                    {
+                     "name": "arg1",
+                     "type": "cached",
+                     "value": "currentWinner"
+                    },
+                    {
+                     "name": "arg2",
+                     "type": "preset",
+                     "value": "mango"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "defaultValue",
+                  "type": "preset",
+                  "value": 0
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "coneCards",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "coneCard"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "moveCards",
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "to": "scoops"
+        },
+        "cached": {
+         "from": "chosenTub",
+         "cardNames": "scoopNames"
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "winnerScoops"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 1
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "to": "cones"
+        },
+        "cached": {
+         "from": "cone"
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "cones"
+        },
+        "cached": {
+         "to": "cone",
+         "cardNames": "coneCards"
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "cached": {
+         "deck": "chosenTub"
+        },
+        "computed": {
+         "label": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "tubLeft"
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "tubEmptyLabel"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "chosenName"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "ifElse",
+             "params": [
+              {
+               "name": "condition",
+               "type": "computed",
+               "value": {
+                "selector": "equals",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "tubLeft"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 1
+                 }
+                ]
+               }
+              },
+              {
+               "name": "thenValue",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "cached",
+                  "value": "tubFancyLabel"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "chosenName"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "elseValue",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "cached",
+                  "value": "tubLabel"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "chosenName"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "tubLeft"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "cached": {
+         "deck": "winDeck"
+        },
+        "computed": {
+         "label": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "isFancy"
+           },
+           {
+            "name": "thenValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "takesFancyLabel"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "winnerName"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "chosenName"
+              }
+             ]
+            }
+           },
+           {
+            "name": "elseValue",
+            "type": "computed",
+            "value": {
+             "selector": "formatString",
+             "params": [
+              {
+               "name": "format",
+               "type": "cached",
+               "value": "takesScoopLabel"
+              },
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "winnerName"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "chosenName"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "createNotification",
+       "skipCondition": {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "frozen"
+         }
+        ]
+       },
+       "payload": {
+        "preset": {
+         "duration": 8,
+         "sounds.list": [
+          "soundboard.freeze"
+         ],
+         "sounds.waitForSoundEnd": false
+        },
+        "cached": {
+         "to": "players",
+         "playList.0": "players",
+         "header": "freezeHeader"
+        },
+        "computed": {
+         "text": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "freezeText"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "winnerName"
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Bank trick",
+     "repeat": {
+      "qnt": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "numPlayers"
+        }
+       ]
+      }
+     },
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "bSuit",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "trickSuits"
+           },
+           {
+            "name": "index",
+            "type": "cached",
+            "value": "repeatIndex"
+           }
+          ]
+         }
+        },
+        {
+         "name": "bKey",
+         "value": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "($1)_($2)"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentWinner"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "bSuit"
+           }
+          ]
+         }
+        },
+        {
+         "name": "cntBySuit",
+         "value": {
+          "selector": "incObjectFieldValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "cntBySuit"
+           },
+           {
+            "name": "ids",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "bKey"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Live score",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "live_strawberry",
+         "value": {
+          "selector": "multiply",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "scoopMult"
+              },
+              {
+               "name": "value",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1)_($2)"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "currentWinner"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": "strawberry"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "cntBySuit"
+              },
+              {
+               "name": "value",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1)_($2)"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "currentWinner"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": "strawberry"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "live_mint",
+         "value": {
+          "selector": "multiply",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "scoopMult"
+              },
+              {
+               "name": "value",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1)_($2)"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "currentWinner"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": "mint"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "cntBySuit"
+              },
+              {
+               "name": "value",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1)_($2)"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "currentWinner"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": "mint"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "live_blueberry",
+         "value": {
+          "selector": "multiply",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "scoopMult"
+              },
+              {
+               "name": "value",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1)_($2)"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "currentWinner"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": "blueberry"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "cntBySuit"
+              },
+              {
+               "name": "value",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1)_($2)"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "currentWinner"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": "blueberry"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "live_mango",
+         "value": {
+          "selector": "multiply",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "scoopMult"
+              },
+              {
+               "name": "value",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1)_($2)"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "currentWinner"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": "mango"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "computed",
+            "value": {
+             "selector": "getCachedObjectValue",
+             "params": [
+              {
+               "name": "objectName",
+               "type": "preset",
+               "value": "cntBySuit"
+              },
+              {
+               "name": "value",
+               "type": "computed",
+               "value": {
+                "selector": "formatString",
+                "params": [
+                 {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1)_($2)"
+                 },
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "currentWinner"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": "mango"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "defaultValue",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "liveRaw",
+         "value": {
+          "selector": "add",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "live_strawberry"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "live_mint"
+           },
+           {
+            "name": "arg3",
+            "type": "cached",
+            "value": "live_blueberry"
+           },
+           {
+            "name": "arg4",
+            "type": "cached",
+            "value": "live_mango"
+           }
+          ]
+         }
+        },
+        {
+         "name": "livePoints",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "currentWinner"
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "frozenPlayer"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 0
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "liveRaw"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "updateScore",
+       "payload": {
+        "computed": {
+         "scores": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "createDict",
+             "params": [
+              {
+               "name": "keys",
+               "type": "preset",
+               "value": [
+                "list",
+                "score",
+                "secondScore"
+               ]
+              },
+              {
+               "name": "values",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "winnerList"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "livePoints"
+                 },
+                 {
+                  "name": "arg3",
+                  "type": "preset",
+                  "value": true
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "End trick",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "payload": {
+        "preset": {
+         "delay": 2
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "payload": {
+        "preset": {
+         "type": "deck"
+        },
+        "cached": {
+         "from": "trickDecks",
+         "to": "wonDeck"
+        }
+       }
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "trickLeader",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "currentWinner"
+           }
+          ]
+         }
+        },
+        {
+         "name": "isActionLoop",
+         "value": {
+          "selector": "logicalAND",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "roundOver"
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "computed",
+            "value": {
+             "selector": "greaterThan",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "playerHand",
+                   "params": [
+                    {
+                     "name": "playerId",
+                     "type": "cached",
+                     "value": "players.0"
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   {
+    "name": "Score round",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "p",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pName",
+        "value": {
+         "selector": "getPlayerNameById",
+         "params": [
+          {
+           "name": "id",
+           "type": "cached",
+           "value": "p"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pFrozen",
+        "value": {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "p"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "frozenPlayer"
+          }
+         ]
+        }
+       },
+       {
+        "name": "m_strawberry",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "scoopMult"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "p"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "strawberry"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "c_strawberry",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "cntBySuit"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "p"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "strawberry"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "s_strawberry",
+        "value": {
+         "selector": "multiply",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "m_strawberry"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "c_strawberry"
+          }
+         ]
+        }
+       },
+       {
+        "name": "m_mint",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "scoopMult"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "p"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "mint"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "c_mint",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "cntBySuit"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "p"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "mint"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "s_mint",
+        "value": {
+         "selector": "multiply",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "m_mint"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "c_mint"
+          }
+         ]
+        }
+       },
+       {
+        "name": "m_blueberry",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "scoopMult"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "p"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "blueberry"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "c_blueberry",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "cntBySuit"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "p"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "blueberry"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "s_blueberry",
+        "value": {
+         "selector": "multiply",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "m_blueberry"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "c_blueberry"
+          }
+         ]
+        }
+       },
+       {
+        "name": "m_mango",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "scoopMult"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "p"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "mango"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "c_mango",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "cntBySuit"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "preset",
+              "value": "($1)_($2)"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "p"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "mango"
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "s_mango",
+        "value": {
+         "selector": "multiply",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "m_mango"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "c_mango"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pRaw",
+        "value": {
+         "selector": "add",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "s_strawberry"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "s_mint"
+          },
+          {
+           "name": "arg3",
+           "type": "cached",
+           "value": "s_blueberry"
+          },
+          {
+           "name": "arg4",
+           "type": "cached",
+           "value": "s_mango"
+          }
+         ]
+        }
+       },
+       {
+        "name": "pRound",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "pFrozen"
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "pRaw"
+          }
+         ]
+        }
+       },
+       {
+        "name": "roundScores",
+        "value": {
+         "selector": "setCachedObjectFieldValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "roundScores"
+          },
+          {
+           "name": "fieldName",
+           "type": "cached",
+           "value": "p"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "pRound"
+          }
+         ]
+        }
+       },
+       {
+        "name": "bestRound",
+        "value": {
+         "selector": "maxValue",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "bestRound"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "pRound"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "pLine",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "pFrozen"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "frozenLine"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "pName"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "resultLine"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "pName"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "pRound"
+             },
+             {
+              "name": "arg3",
+              "type": "cached",
+              "value": "m_strawberry"
+             },
+             {
+              "name": "arg4",
+              "type": "cached",
+              "value": "c_strawberry"
+             },
+             {
+              "name": "arg5",
+              "type": "cached",
+              "value": "m_mint"
+             },
+             {
+              "name": "arg6",
+              "type": "cached",
+              "value": "c_mint"
+             },
+             {
+              "name": "arg7",
+              "type": "cached",
+              "value": "m_blueberry"
+             },
+             {
+              "name": "arg8",
+              "type": "cached",
+              "value": "c_blueberry"
+             },
+             {
+              "name": "arg9",
+              "type": "cached",
+              "value": "m_mango"
+             },
+             {
+              "name": "arg10",
+              "type": "cached",
+              "value": "c_mango"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "resultsText",
+        "value": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "($1)($2)"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "resultsText"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "pLine"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Award trophies",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tp",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "tScore",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "roundScores"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "tp"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "tWin",
+        "value": {
+         "selector": "logicalAND",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "tScore"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "bestRound"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "logicalNOT",
+            "params": [
+             {
+              "name": "arg",
+              "type": "computed",
+              "value": {
+               "selector": "equals",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "tp"
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "frozenPlayer"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "updateScore",
+      "skipCondition": {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "tWin"
+        }
+       ]
+      },
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "createList",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "tp"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 1
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "trophyNames",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "tWin"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "trophyNames"
+             },
+             {
+              "name": "element",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNameById",
+               "params": [
+                {
+                 "name": "id",
+                 "type": "cached",
+                 "value": "tp"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "trophyNames"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Round results",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "champion",
+        "value": {
+         "selector": "greaterThanOrEqual",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getMaxCurrentScore"
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 3
+          }
+         ]
+        }
+       },
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "champion"
+          }
+         ]
+        }
+       },
+       {
+        "name": "trophyText",
+        "value": {
+         "selector": "listToString",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "trophyNames"
+          },
+          {
+           "name": "readable",
+           "type": "preset",
+           "value": true
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 15,
+        "sounds.list": [
+         "soundboard.trophy"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "to": "players",
+        "playList.0": "players"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "resultsHeader"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "trophyText"
+          }
+         ]
+        },
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "($1)($2)"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "resultsText"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "resultsFooter"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Play again vote",
+    "skipCondition": [
+     {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "champion"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "removeWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     },
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "duration": 120,
+        "allowRevoting": true
+       },
+       "cached": {
+        "actors": "host",
+        "title": "playAgainTitle",
+        "question": "wouldYouLikeTo",
+        "targets": "resetScoresKeepScoresTargets",
+        "pollVoteTargetsOptions": "keepScoresResetScoresOptions"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "computed",
+           "value": {
+            "selector": "isTargetGotMajority",
+            "params": [
+             {
+              "name": "voteResult",
+              "type": "cached",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "target",
+              "type": "preset",
+              "value": "I'M SO DONE"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "reset",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "Reset scores"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "restoreWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Reset scores",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "reset"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 0
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "reset",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Return cones",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "cPlayer",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "cHasCone",
+        "value": {
+         "selector": "greaterThan",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "scoopCount"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "cPlayer"
+             },
+             {
+              "name": "defaultValue",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "moveCards",
+      "skipCondition": {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "cHasCone"
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "to": "cones"
+       },
+       "computed": {
+        "from": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "videobox_($1)"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "cPlayer"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Return tubs",
+    "actions": [
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "tub_strawberry",
+        "to": "scoops"
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "tub_mint",
+        "to": "scoops"
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "tub_blueberry",
+        "to": "scoops"
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": "tub_mango",
+        "to": "scoops"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "End round",
+    "checkWinCondition": true,
+    "actions": [
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score",
+               "secondScore"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 0
+                },
+                {
+                 "name": "arg3",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "recallCards",
+      "payload": {
+       "preset": {
+        "deck": "brain_freeze_cards"
+       },
+       "cached": {
+        "targets": "players"
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "to": "brain_freeze_cards"
+       },
+       "cached": {
+        "from": "trickDecks"
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "to": "brain_freeze_cards"
+       },
+       "cached": {
+        "from": "wonDecks"
+       }
+      }
+     },
+     {
+      "key": "removeWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     },
+     {
+      "key": "endClip"
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundIndex",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "roundIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "currentMinScore",
+        "value": {
+         "selector": "getMinCurrentScore"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Change players",
+    "turnPlayersToSpectators": true,
+    "turnSpectatorsToPlayers": true,
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "players",
+        "value": {
+         "selector": "allPlayers"
+        }
+       },
+       {
+        "name": "numPlayers",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          }
+         ]
+        }
+       },
+       {
+        "name": "trickDecks",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "preset",
+           "value": [
+            "trick_0",
+            "trick_1",
+            "trick_2",
+            "trick_3",
+            "trick_4"
+           ]
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       },
+       {
+        "name": "wonDecks",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "preset",
+           "value": [
+            "won_0",
+            "won_1",
+            "won_2",
+            "won_3",
+            "won_4"
+           ]
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       },
+       {
+        "name": "widgetDecks",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "widgetLayout"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "numPlayers"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": [
+            "trick_0",
+            "trick_1",
+            "trick_2",
+            "trick_3",
+            "tub_strawberry",
+            "tub_mint",
+            "tub_blueberry",
+            "tub_mango"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "name": "leader",
+        "value": {
+         "selector": "nextPlayer",
+         "params": [
+          {
+           "name": "playersList",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "playerId",
+           "type": "cached",
+           "value": "leader"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "winCondition": {},
+  "playersWinCondition": {
+   "gameOverCondition": {
+    "selector": "logicalNOT",
+    "params": [
+     {
+      "name": "arg",
+      "type": "cached",
+      "value": "playAgain"
+     }
+    ]
+   },
+   "winners": {
+    "selector": "getPlayerNamesByIds",
+    "params": [
+     {
+      "name": "ids",
+      "type": "computed",
+      "value": {
+       "selector": "getPlayersWithMaxScore"
+      }
+     }
+    ]
+   }
+  },
+  "winnersInfo": {
+   "userIds": {
+    "selector": "getPlayersWithMaxScore"
+   }
+  },
+  "postGameActions": [
+   {
+    "key": "hideAllPlayersHands"
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "image": "winner",
+      "duration": 10
+     },
+     "cached": {
+      "to": "players"
+     },
+     "computed": {
+      "header": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "winnerHeaderFmt"
+        },
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "winner"
+        },
+        {
+         "name": "arg2",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getPlayersWithMaxScore"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "winsWord"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "shareWinWord"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ "settings": [],
+ "tags": [
+  "card game",
+  "push your luck"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "The deal",
+     "text": "The deck has four ice-cream flavors - strawberry, mint, blueberry and mango - numbered 1 to 10. Every round each player is dealt 10 cards (8 cards with five players); the rest of the deck sits out. Hands are sorted by flavor and number.<br><br>In the middle of the table sit four tubs, one per flavor, each holding 6 scoops. The last scoop in every tub is a FANCY scoop worth double."
+    },
+    {
+     "title": "Follow the flavor",
+     "text": "The leader plays any card. Everyone else MUST play a card of the led flavor if they have one - the game only lets you play other flavors when you have none of the led one."
+    },
+    {
+     "title": "Who wins the trick",
+     "text": "If EVERY card in the trick is the led flavor, the HIGHEST card wins.<br><br>If ANYONE could not follow and played a different flavor, the trick flips: the LOWEST card in the trick wins, whatever its flavor. If two cards tie on number, the one played later wins.<br><br>The winner takes the cards into their pile and leads the next trick."
+    },
+    {
+     "title": "Winning a trick: the cards AND a scoop",
+     "text": "When you win a trick you get two things.<br><br>1. ALL the cards in the trick go into your pile. None of them is used up - every card in your pile can score.<br><br>2. You MUST also take one scoop from the tubs in the middle. The scoops are separate from the cards, and the scoop's flavor must be one that was played in the trick. If only one flavor was played you get that one. If several were, YOU choose: click the tub you want (15 seconds, otherwise the first one is picked for you). Choose the flavor you are collecting - that choice decides which of your cards score.<br><br>Each tub holds 6 scoops. The LAST scoop in every tub is a FANCY scoop worth double, so taking the 6th scoop of a flavor is a prize worth chasing.<br><br>Your video box shows a cone with every scoop you hold."
+    },
+    {
+     "title": "Example trick",
+     "text": "Alice leads Mint 7. Bob follows with Mint 4. Cara has no mint, so she plays Mango 2. Someone broke flavor, so the LOWEST card wins: Cara wins with Mango 2.<br><br>Cara puts all three cards in her pile (two mint, one mango) and must take a scoop of mint or mango. A mint scoop is worth 2 points right now (1 per mint card in her pile); a mango scoop is worth 1. Either way, the scoop keeps earning for every card of its flavor she wins later in the round."
+    },
+    {
+     "title": "Brain freeze",
+     "text": "A cone holds THREE scoops. If you win a trick that forces a FOURTH scoop onto your cone, that is a brain freeze: the round ends immediately and you score nothing for it. Everybody else scores their scoops as normal. Winning too much is dangerous - sometimes you want to lose a trick on purpose, and sometimes you want to feed a scoop to someone who already has three."
+    },
+    {
+     "title": "Scoring",
+     "text": "Every scoop on your cone scores 1 point for each card of its flavor in your pile. A FANCY scoop scores 2 per matching card. Cards of a flavor you have no scoop of score nothing.<br><br>Examples: one mint scoop and five mint cards = 5 points. Two mint scoops and five mint cards = 10. A fancy mint scoop and five mint cards = 10. A mango scoop and no mango cards = 0.<br><br>Your points this round are the small score on your camera, updated after every trick you win (a brain freeze drops it to 0). When the hands run out, or a brain freeze ends the round early, the player with the most points takes a TROPHY (ties share it). Trophies are the big score on your camera. Scoops are cleared and everything is reshuffled for the next round."
+    }
+   ]
+  },
+  {
+   "name": "Win Conditions",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "First to three trophies",
+     "text": "The first player to collect 3 trophies wins the game on the spot. Until then, after every round the host decides whether to play another round (keeping or resetting the trophies) or to end the game early, in which case the most trophies wins and ties share the win."
+    }
+   ]
+  },
+  {
+   "name": "Mechanics",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Turn order and timers",
+     "text": "Your position in the trick (1st, 2nd, 3rd...) is shown on your camera. The leader's pile is labeled with the flavor that was led, and a player who could not follow gets a label saying so. You have 25 seconds to play each card; if time runs out a random legal card is played for you. The lead rotates one seat every round."
+    },
+    {
+     "title": "Late joiners",
+     "text": "Players can join or leave between rounds. A player who joins mid-game starts on the lowest current trophy count and is dealt in from the next round."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "2f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "4f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "5f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "6f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 1,
+   "autoGame": true,
+   "muteSpectators": false
+  },
+  "setupSettings": {
+   "roles": [
+    [
+     {
+      "id": "member",
+      "name": "Member",
+      "description": "You are a member of the Commons. Guess the Master's secret word correctly using yes/no questions, and identify the Insider!",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1665457469/commons_i6osix.webp",
+      "team": "members",
+      "prefix": "a "
+     },
+     2
+    ],
+    [
+     {
+      "id": "mongoose",
+      "name": "Mongoose of Truth",
+      "description": "You are told a secret word at the start of the round. All other players try to guess your secret word by asking yes/no questions. If the word is guessed correctly, identify the Insider!",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1665457468/master_tabwxu.webp",
+      "team": "mongoose",
+      "prefix": "the "
+     },
+     1
+    ],
+    [
+     {
+      "id": "snake",
+      "name": "Snake",
+      "description": "Help the members of the Commons guess the Master's secret word without giving yourself away!",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1665457468/insider_mdtvh2.jpg",
+      "team": "snakes",
+      "prefix": "a "
+     },
+     3
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

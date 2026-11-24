@@ -1,0 +1,126 @@
+{
+  "name": "Hungarian Mafia",
+  "demo": false,
+  "parallel": false,
+  "url": "../setups/ludio-v1-engine-setup/dist/app.output.js",
+  "banner": "https://res.cloudinary.com/liars-club/image/upload/images/mafia_hungarian/alien_wallpaper.webp",
+  "description": {
+    "summary": "Execute all the Mafia before they secretly kill everyone in the Town!",
+    "description_title": "Hungarian Mafia Overview",
+    "# Players": "8-16",
+    "players": "8-16",
+    "Duration": "2 mins/player"
+  },
+  "rules": [
+    {
+      "name": "Basic Rules",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Overview",
+          "text": "There are up to 5 teams: the Mafia, the Town, the Alien, the Cult, and the Lovers. The Cult and the Lovers are introduced into the game by the Cult Leader and by Cupid, respectively. Each team is trying to eliminate all members of the other teams to win, though some teams have additional ways to win. When players die, their alignment ('Mafia' or 'Not Mafia') is publicly revealed."
+        },
+        {
+          "title": "Night Phase",
+          "text": "All roles with a Night action get to take their actions during this phase. You don't have to turn your camera or microphone off - the game will hide your camera from other players during the night phase, and the killing Mafia (Regular Mafia/Axe/Bomb) can see each other at night. On most nights at least 1 player will die, but the Mafia cannot kill on Night 0."
+        },
+        {
+          "title": "Day Phase",
+          "text": "At the beginning of each day, the dead players from the previous night are announced and eliminated from the game. The dead players' alignments are also revealed. The rest of the day is spent voting on a player to execute - see Day Voting. The day ends when someone is executed OR when there is too little consensus that the group is forced to go back to sleep without executing anyone."
+        },
+        {
+          "title": "Money and Dictator",
+          "text": "Each player starts with $30 to use during the game. Players bid some of their money every night (a minimum of $1 unless they have less). The player who bids the most money temporarily becomes the Dictator and is awarded an extra 0.5 votes during that Day phase. (Tied bids are broken randomly.) The Dictator pays their full bid; everyone else pays half of their bid, rounded up.<br><br>When a player dies during the Night phase, their money is liquidated and split equally among the survivors.<br><br>When a player dies during the Day phase, their money is liquidated and split equally between the players who voted for their death."
+        }
+      ]
+    },
+    {
+      "name": "Advanced Rules",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Who gets nominated?",
+          "text": "1. Find the player with the most votes V, and nominate all players who have V votes.<br>2. If you have at least 3 nominees, stop.<br>3. If you have at least 2 nominees and the next-highest number of votes is 1, stop.<br>4. Otherwise, exclude all players who received V votes.<br>5. If no remaining players received votes, stop.<br>6. If you haven't stopped, restart from step 1."
+        },
+        {
+          "title": "What happens if nobody votes?",
+          "text": "The Dictator will always be forced to vote at someone for nominations and executions. This ensures that at least 1 player get nominated."
+        },
+        {
+          "title": "What happens if only 1 player gets nominated?",
+          "text": "That player gets to give a defense but will proceed to get executed."
+        }
+      ]
+    },
+    {
+      "name": "Day Voting",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Full Game Timer",
+          "text": "The entire game is timed. The timer counts down during the discussion phases but is paused during all the other phases. If the discussion timer runs out, all future discussion phases are 45 seconds long."
+        },
+        {
+          "title": "Discussion",
+          "text": "Time is given for the players to discuss their suspicions and share information. The group can proceed to nominations once at least half the group votes to do so. "
+        },
+        {
+          "title": "Nominations",
+          "text": "Everyone votes to nominate a player. This vote is simultaneous and private. The players who receive the most votes get nominated. Going from the player with the least money to the player with the most money, each nominee gives a defense. After a player's defense is done, their microphone is muted so that they cannot respond to any content from other defenses. Nominees are encouraged not to react visually to the defenses after them."
+        },
+        {
+          "title": "Executions",
+          "text": "After every nominee has given a defense, everyone votes to execute one of the nominees. This vote is simultaneous and private. The player who receive the most votes gets executed and their alignment is revealed. If 2 players receive the most votes, they both die. If 3+ players receive the most votes, nobody gets executed and the group goes back to sleep."
+        },
+        {
+          "title": "Exiling",
+          "text": "If all the Mafia are dead but an Activated Alien is still alive, the group goes into the Exiling phase.<br><br>Exiling is just like the Day phase, except the nominations and defenses are skipped completely - every vote is an execution vote and the player who receives the most votes is instantly exiled. The Town wins if they can exile the Activated Alien given 2 chances, otherwise the Activated Alien wins for their team.<br><br>During Exiling, the player with the most money is made the Dictator and receives the extra 0.5 votes. This can reset between exiles."
+        }
+      ]
+    },
+    {
+      "name": "Win Conditions",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Town",
+          "text": "Town wins if all the Mafia are dead AND any Activated Aliens have been exiled."
+        },
+        {
+          "title": "Mafia",
+          "text": "Mafia wins if all other teams are dead OR Town-aligned Lovers are executed."
+        },
+        {
+          "title": "Alien",
+          "text": "Alien wins if all the other teams are dead OR the Alien gets executed while activated OR the Activated Alien survives exiling."
+        },
+        {
+          "title": "Cult",
+          "text": "Cult wins if all the other teams are dead OR at least 50% of the surviving players are Cultists at the moment when all the Mafia roles are dead. If the Cult contains an Alien, the Cult can also win when the Alien meets its individual win condition."
+        },
+        {
+          "title": "Lovers",
+          "text": "Lovers win if all the other teams are dead. If the Lovers contain an Alien, the Lovers can also win when the Alien meets its individual win condition."
+        }
+      ]
+    },
+    {
+      "name": "Mechanics",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Not doing your Night action",
+          "text": "If you do not do your night action, your response is randomized and you will be informed of what happened."
+        },
+        {
+          "title": "Hunter, Bomb, and Grand Inquisitor",
+          "text": "Hunter, Bomb, and Grand Inquisitor shoot-upon-death actions only trigger if they still have teammates who are alive. For example, if there are only 2 players left - a Regular Mafia and a Hunter - and the Regular Mafia kills the Hunter at night or votes out the Hunter during the day, the Hunter does NOT get to shoot the Regular Mafia upon death. The Regular Mafia simply wins the game.<br><br>Because retaliation is not always possible, there are some interesting implications for the Lovers. If you are the Bomb and there is only 1 other Mafia alive, and that Mafia is a Lover who votes to kill you at night, you have no way to \"kill them back\" when you die - your Bomb action won't trigger because you are the only member of team Mafia left.<br><br>The Hunter and Grand Inquisitor actions do not trigger if those roles are exiled."
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "social deduction",
+    "player elimination"
+  ]
+}

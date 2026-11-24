@@ -106,7 +106,11 @@ def rank_colors(rank):
 
 
 # ---------------------------------------------------------------- card faces
-CARD_W, CARD_H = 500, 700
+# 580x750 (0.773) - the Emeralds / Roundabout card shape (Ankit 2026-10-01: 500x700 read tall and thin).
+CARD_W, CARD_H = 580, 750
+# The face artwork is laid out on a 500x700 inner canvas and centred on the card.
+INNER_W, INNER_H = 500, 700
+INNER = f'transform="translate({(CARD_W - INNER_W) / 2:g},{(CARD_H - INNER_H) / 2:g})"'
 
 
 def _pips(count, accent, cy):
@@ -125,7 +129,7 @@ def _pips(count, accent, cy):
     gap, r, row_gap = 34, 9, 32
     y = cy - (len(rows) - 1) * row_gap / 2.0
     for row in rows:
-        x0 = CARD_W / 2.0 - (row - 1) * gap / 2.0
+        x0 = INNER_W / 2.0 - (row - 1) * gap / 2.0
         for i in range(row):
             out.append('<circle cx="%.1f" cy="%.1f" r="%d" fill="%s"/>'
                        % (x0 + i * gap, y, r, accent))
@@ -141,8 +145,7 @@ def card_svg(rank):
     caption = ("Wild &#183; 2 in the deck" if rank == JESTER_RANK
                else "%d in the deck" % count)
     # The Jester earns a motley band; every other rank keeps the plain frame so
-    # the ramp reads cleanly down the hand. Inset to x 160..340 so it clears the
-    # corner numerals rather than sitting on top of them.
+    # the ramp reads cleanly down the hand. (Inner-canvas coordinates.)
     motley = ""
     if rank == JESTER_RANK:
         motley = "".join(
@@ -153,20 +156,41 @@ def card_svg(rank):
 <rect width="{CARD_W}" height="{CARD_H}" rx="36" fill="{dark}"/>
 <rect x="8" y="8" width="{CARD_W - 16}" height="{CARD_H - 16}" rx="30" fill="{accent}"/>
 <rect x="30" y="30" width="{CARD_W - 60}" height="{CARD_H - 60}" rx="18" fill="{PAPER}"/>
+<g {INNER}>
 {motley}
-<text x="{CARD_W / 2}" y="330" text-anchor="middle" font-family="Georgia, serif"
+<text x="{INNER_W / 2}" y="330" text-anchor="middle" font-family="Georgia, serif"
       font-size="230" font-weight="bold" fill="{accent}">{numeral}</text>
-<text x="{CARD_W / 2}" y="408" text-anchor="middle" font-family="Georgia, serif"
+<text x="{INNER_W / 2}" y="408" text-anchor="middle" font-family="Georgia, serif"
       font-size="44" fill="{INK}">{title}</text>
 <path d="M140 440 H360" stroke="{light}" stroke-width="4" stroke-linecap="round"/>
 {_pips(count, accent, 500)}
-<text x="{CARD_W / 2}" y="612" text-anchor="middle" font-family="Georgia, serif"
+<text x="{INNER_W / 2}" y="612" text-anchor="middle" font-family="Georgia, serif"
       font-size="26" fill="{INK}" opacity="0.6">{caption}</text>
-<text x="66" y="98" text-anchor="middle" font-family="Georgia, serif"
-      font-size="46" font-weight="bold" fill="{accent}">{numeral}</text>
-<g transform="rotate(180 {CARD_W - 66} {CARD_H - 98})"><text x="{CARD_W - 66}" y="{CARD_H - 98}"
-      text-anchor="middle" font-family="Georgia, serif" font-size="46"
-      font-weight="bold" fill="{accent}">{numeral}</text></g>
+</g>
+</svg>"""
+
+
+def pass_svg():
+    """The Pass card.
+
+    Deliberately off the rank ramp — slate, no numeral, no pip row — because it
+    is not a rank you can be beaten by. It has to be unmistakable at a glance in
+    a hand of 26 cards.
+    """
+    accent, dark, light = "#5A6472", "#3E4652", "#C3C9D2"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CARD_W} {CARD_H}" width="{CARD_W}" height="{CARD_H}">
+<rect width="{CARD_W}" height="{CARD_H}" rx="36" fill="{dark}"/>
+<rect x="8" y="8" width="{CARD_W - 16}" height="{CARD_H - 16}" rx="30" fill="{accent}"/>
+<rect x="30" y="30" width="{CARD_W - 60}" height="{CARD_H - 60}" rx="18" fill="{PAPER}"/>
+<g {INNER}>
+<path d="M150 300 H350 M250 200 V400" stroke="{light}" stroke-width="26"
+      stroke-linecap="round" transform="rotate(45 250 300)"/>
+<text x="{INNER_W / 2}" y="470" text-anchor="middle" font-family="Georgia, serif"
+      font-size="76" font-weight="bold" fill="{accent}">PASS</text>
+<path d="M140 512 H360" stroke="{light}" stroke-width="4" stroke-linecap="round"/>
+<text x="{INNER_W / 2}" y="590" text-anchor="middle" font-family="Georgia, serif"
+      font-size="26" fill="{INK}" opacity="0.6">Sit out this turn</text>
+</g>
 </svg>"""
 
 
@@ -229,10 +253,25 @@ def wallpaper_svg():
 def build_specs():
     specs = [("r%d" % r, card_svg(r)) for r in range(1, 13)]
     specs.append(("jester", card_svg(JESTER_RANK)))
+    specs.append(("pass", pass_svg()))
     specs.append(("cardback", cardback_svg()))
-    specs.append(("banner", banner_svg()))
-    specs.append(("wallpaper", wallpaper_svg()))
+    # banner and wallpaper are NOT generated — see SOURCED below.
     return specs
+
+
+# Banner and wallpaper are real artwork rather than drawn here, both public
+# domain from Wikimedia Commons and cropped to size (nothing added or drawn):
+#
+#   banner     Jacques-Louis David, "The Coronation of Napoleon" (1805-07),
+#              Louvre. Commons: File:Jacques-Louis David - The Coronation of
+#              Napoleon (1805-1807).jpg — public domain (author died 1825).
+#   wallpaper  "Sidewall (Germany), 1880", Cooper Hewitt, Smithsonian Design
+#              Museum. Commons: File:Sidewall (Germany), 1880 (CH 18392233).jpg
+#              — public domain. A burgundy damask: dark enough to carry white
+#              text, textured without competing with the cards on top of it.
+#
+# They live in emperor_art/sourced/ so the upload stays reproducible.
+SOURCED = {"banner": "banner.jpg", "wallpaper": "wallpaper.jpg"}
 
 
 # -------------------------------------------------------------------- upload
@@ -241,7 +280,7 @@ def sign(params):
     return hashlib.sha1(src.encode()).hexdigest()
 
 
-def upload(svg_bytes, public_id):
+def upload(svg_bytes, public_id, filename=None, content_type="image/svg+xml"):
     """Signed upload. invalidate=true or the version-less URL serves a stale copy."""
     ts = str(int(time.time()))
     params = {"folder": FOLDER, "invalidate": "true", "overwrite": "true",
@@ -255,8 +294,9 @@ def upload(svg_bytes, public_id):
     for k, v in fields.items():
         body += ('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n'
                  % (boundary, k, v)).encode()
-    body += ('--%s\r\nContent-Disposition: form-data; name="file"; filename="%s.svg"\r\n'
-             "Content-Type: image/svg+xml\r\n\r\n" % (boundary, public_id)).encode()
+    body += ('--%s\r\nContent-Disposition: form-data; name="file"; filename="%s"\r\n'
+             "Content-Type: %s\r\n\r\n"
+             % (boundary, filename or (public_id + ".svg"), content_type)).encode()
     body += svg_bytes + b"\r\n"
     body += ("--%s--\r\n" % boundary).encode()
 
@@ -345,6 +385,27 @@ def main():
         except Exception as e:
             print("[%2d/%d] %-10s %s: %s" % (i, len(specs), alias, type(e).__name__, e),
                   file=sys.stderr)
+            failures.append(alias)
+
+    # The sourced artwork. Same signed upload, same purge-then-hash check; it
+    # is served as .png like everything else, which Cloudinary transcodes.
+    for alias, fname in SOURCED.items():
+        if args.only and not alias.startswith(tuple(
+                p.strip() for p in args.only.split(",") if p.strip())):
+            continue
+        path = os.path.join(SVG_DIR, "sourced", fname)
+        try:
+            upload(open(path, "rb").read(), alias,
+                   filename=fname, content_type="image/jpeg")
+            url = "%s/%s/%s.png" % (BASE, FOLDER, alias)
+            explicit(alias)
+            png = fetch(url)
+            out[alias] = {"url": url, "sha1": hashlib.sha1(png).hexdigest()[:12],
+                          "bytes": len(png), "source": "wikimedia commons, public domain"}
+            print("[sourced] %-10s ok  %7dB png  sha %s"
+                  % (alias, len(png), out[alias]["sha1"]))
+        except Exception as e:
+            print("[sourced] %-10s %s: %s" % (alias, type(e).__name__, e), file=sys.stderr)
             failures.append(alias)
 
     json.dump(out, open(OUT_JSON, "w"), indent=1)

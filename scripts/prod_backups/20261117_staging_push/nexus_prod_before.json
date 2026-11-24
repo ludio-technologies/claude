@@ -1,0 +1,888 @@
+{
+ "id": "307b1d21-4f78-489e-a381-183dcfde80e0",
+ "createdAt": "2023-01-30T23:58:17.397Z",
+ "updatedAt": "2026-09-18T01:58:53.822Z",
+ "name": "Nexus",
+ "type": "FULL",
+ "category": "GAME",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/nexus_banner_oqxoxm.png",
+ "description": {
+  "summary": "A classic collaborative puzzle game from the hit UK TV show Only Connect!",
+  "description_title": "Nexus Overview",
+  "tutorial_link": "https://www.youtube.com/watch?v=mW2wRD99O4I&ab_channel=Ludio",
+  "Tutorial": "<a href='https://www.youtube.com/watch?v=mW2wRD99O4I&ab_channel=Ludio'>Nexus: How to play</a>",
+  "# Players": "1+",
+  "players": "1+",
+  "Duration": "3 mins per round"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "allowSpectatorBecomePlayer": true,
+   "allowPlayerBecomeSpectator": true,
+   "useDefaultRoles": true,
+   "roleConfirmation": false,
+   "timePerRound": 3,
+   "teams": {
+    "all": {
+     "id": "all",
+     "name": "All",
+     "description": "They just LOVE to solve Nexus puzzles",
+     "color": "#4EC1D0",
+     "roles": [
+      "player"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "player",
+      "name": "Player",
+      "description": "You just LOVE to solve Nexus puzzles.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1665649195/solver_w81lj1.jpg",
+      "team": "all"
+     },
+     "isRequired": false,
+     "isDefaultRole": true
+    }
+   ],
+   "rolesPreset": {},
+   "images": {
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/nexus_banner_oqxoxm.png"
+    },
+    "sample": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/v1674453545/sample_puzzgrid_cdhi1n.png"
+    },
+    "one_category": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/v1674453851/one_category_lryik5.png"
+    },
+    "solved": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/v1674453851/solved_nnpsw9.png"
+    },
+    "background": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/v1674454914/abstract_mfndpf.jpg"
+    }
+   },
+   "voices": {
+    "default": {
+     "nexus1": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus1.mp3",
+     "nexus2": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus2.mp3",
+     "nexus3": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus3.mp3",
+     "nexus4": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus4.mp3",
+     "nexus5": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus5.mp3",
+     "nexus6": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus6.mp3",
+     "nexus7": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus7.mp3",
+     "nexus8": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus8.mp3",
+     "nexus9": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus9.mp3",
+     "nexus10": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus10.mp3",
+     "nexus11": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus11.mp3",
+     "nexus12": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus12.mp3",
+     "nexus13": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus13.mp3",
+     "nexus14": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus14.mp3",
+     "nexus15": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus15.mp3",
+     "nexus16": "https://res.cloudinary.com/liars-club/video/upload/audio/nexus/nexus16.mp3"
+    }
+   }
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     }
+    ]
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     }
+    ]
+   },
+   {
+    "key": "setRole",
+    "payload": {
+     "preset": {
+      "roleId": "player"
+     },
+     "cached": {
+      "playerId": "newPlayer"
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "preset": {
+      "image": "background"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "round",
+      "value": 0
+     },
+     {
+      "name": "difficultyMap",
+      "value": {
+       "Easy": 1,
+       "Medium": 2,
+       "Hard": 3
+      }
+     },
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers"
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allPlayers"
+               }
+              },
+              {
+               "name": "index",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "header": "Welcome to Nexus!",
+      "image": "banner",
+      "duration": 8,
+      "backgroundColor": "#ffd7b5",
+      "borderColor": "black"
+     },
+     "computed": {
+      "to": {
+       "selector": "allPlayers"
+      },
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "preset",
+         "value": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play this game!"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createVote",
+    "payload": {
+     "preset": {
+      "title": "Tutorial Mode",
+      "type": "target_poll",
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResult": true,
+      "allowRevoting": false,
+      "targets": [
+       "Yes Please!",
+       "No Thanks"
+      ],
+      "pollVoteTargetsOptions": {
+       "Yes Please!": {
+        "icon": "https://res.cloudinary.com/liars-club/image/upload/v1657512113/icons/like.svg",
+        "backgroundColor": "#D3D3D3",
+        "boxIconColor": "#D3D3D3",
+        "textColor": "black",
+        "widgetIconColor": "green"
+       },
+       "No Thanks": {
+        "icon": "https://res.cloudinary.com/liars-club/image/upload/v1657512182/icons/dislike.svg",
+        "backgroundColor": "#D3D3D3",
+        "boxIconColor": "#D3D3D3",
+        "textColor": "black",
+        "widgetIconColor": "red"
+       }
+      },
+      "backgroundColor": "#ffd7b5",
+      "borderColor": "black"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "preset",
+         "value": "($1), do you want Ludio to teach your group how to play this game?"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "cached": {
+      "actors": "host"
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "isTargetGotMajority",
+       "params": [
+        {
+         "name": "voteResult",
+         "type": "cached",
+         "value": "lastActionResult"
+        },
+        {
+         "name": "target",
+         "type": "preset",
+         "value": "Yes Please!"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 35
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "oneSolved",
+      "value": false
+     },
+     {
+      "name": "skipStart",
+      "value": true
+     }
+    ]
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Tutorial",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createConfirmation",
+      "payload": {
+       "preset": {
+        "header": "Are you ready for the tutorial?",
+        "text": "Once enough people click Ready, the tutorial will start!",
+        "passCriterion": "majority",
+        "backgroundColor": "#ffd7b5",
+        "borderColor": "black"
+       },
+       "computed": {
+        "actors": {
+         "selector": "allPlayers"
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": true,
+        "sounds.list": [
+         "voices.nexus1",
+         "voices.nexus2",
+         "voices.nexus3"
+        ]
+       },
+       "computed": {
+        "playList.0": {
+         "selector": "allUsers"
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Demo Puzzgrid",
+    "parallel": {
+     "type": "independent"
+    },
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createPuzzgrid",
+      "payload": {
+       "preset": {
+        "id": "01a2d0bf-58ab-4eb5-b800-e686865f6f63",
+        "highlightRepeatedAttempts": true,
+        "highlightOneAwayAttempts": true,
+        "waitForContinue": true,
+        "waitForContinueTimeout": 300
+       },
+       "computed": {
+        "actors": {
+         "selector": "allPlayers"
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Demo Puzzgrid audio",
+    "parallel": {
+     "type": "independent",
+     "isLast": true
+    },
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "delay": 2
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": true,
+        "sounds.list": [
+         "voices.nexus4",
+         "voices.nexus5",
+         "delay.1000",
+         "voices.nexus6",
+         "voices.nexus7",
+         "delay.1000",
+         "voices.nexus8",
+         "voices.nexus9",
+         "voices.nexus10",
+         "delay.1000",
+         "voices.nexus11",
+         "voices.nexus12",
+         "delay.1000",
+         "voices.nexus13",
+         "delay.1000"
+        ]
+       },
+       "computed": {
+        "playList.0": {
+         "selector": "allUsers"
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "header": "Try this one as a warmup!",
+        "duration": 4,
+        "backgroundColor": "#ffd7b5",
+        "borderColor": "black"
+       },
+       "computed": {
+        "to": {
+         "selector": "allPlayers"
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Wrap up demo",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": true,
+        "sounds.list": [
+         "voices.nexus14",
+         "voices.nexus15",
+         "voices.nexus16"
+        ]
+       },
+       "computed": {
+        "playList.0": {
+         "selector": "allUsers"
+        }
+       }
+      }
+     },
+     {
+      "key": "createConfirmation",
+      "payload": {
+       "preset": {
+        "header": "Are you ready to start the game?",
+        "text": "Once enough people click Ready, the real game will start!",
+        "passCriterion": "majority",
+        "backgroundColor": "#ffd7b5",
+        "borderColor": "black"
+       },
+       "computed": {
+        "actors": {
+         "selector": "allPlayers"
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Select difficulty",
+    "turnSpectatorsToPlayers": true,
+    "turnPlayersToSpectators": true,
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "title": "Select difficulty",
+        "type": "target_poll",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResult": true,
+        "allowRevoting": true,
+        "question": "What difficulty of puzzle would you like?",
+        "duration": 30,
+        "targets": [
+         "Easy",
+         "Medium",
+         "Hard"
+        ],
+        "pollVoteTargetsOptions": {
+         "Easy": {
+          "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/stars_1.png",
+          "backgroundColor": "#D3D3D3",
+          "boxIconColor": "#D3D3D3",
+          "textColor": "black",
+          "widgetIconColor": "green"
+         },
+         "Medium": {
+          "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/stars_2.png",
+          "backgroundColor": "#D3D3D3",
+          "boxIconColor": "#D3D3D3",
+          "textColor": "black",
+          "widgetIconColor": "blue"
+         },
+         "Hard": {
+          "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/stars_3.png",
+          "backgroundColor": "#D3D3D3",
+          "boxIconColor": "#D3D3D3",
+          "textColor": "black",
+          "widgetIconColor": "red"
+         }
+        },
+        "backgroundColor": "#ffd7b5",
+        "borderColor": "black"
+       },
+       "cached": {
+        "actors": "host"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "difficulty",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "difficultyMap"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "append",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getCachedValue",
+                  "params": [
+                   {
+                    "name": "name",
+                    "type": "preset",
+                    "value": "lastActionResult.voteResult"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "element",
+                 "type": "preset",
+                 "value": "Medium"
+                }
+               ]
+              }
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Create Nexus",
+    "turnSpectatorsToPlayers": true,
+    "turnPlayersToSpectators": true,
+    "actions": [
+     {
+      "key": "startClip",
+      "payload": {
+       "computed": {
+        "title": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "Nexus #($1)"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "round"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createPuzzgrid",
+      "payload": {
+       "preset": {
+        "time": 240,
+        "allowSkipping": true,
+        "waitForContinue": true,
+        "waitForContinueTimeout": 300,
+        "highlightRepeatedAttempts": true,
+        "highlightOneAwayAttempts": true
+       },
+       "cached": {
+        "minDifficulty": "difficulty",
+        "maxDifficulty": "difficulty"
+       },
+       "computed": {
+        "actors": {
+         "selector": "allPlayers"
+        }
+       }
+      }
+     },
+     {
+      "key": "endClip"
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "round",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "round"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "winCondition": {},
+  "postGameActions": []
+ },
+ "settings": [],
+ "tags": [
+  "word game",
+  "puzzle",
+  "collaborative"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Overview",
+     "text": "You will see 16 words. They must be grouped into 4 categories of 4 words each. All the words within a category have something in common. Group the words correctly before your time runs out!"
+    },
+    {
+     "title": "Make a guess",
+     "text": "Click on a word to add it to your guess. Any player can click on a word.<br><br>Once 4 words have been clicked:<br>- They will be highlighted in red if they do not form a category<br>- They will be highlighted in yellow if they have been clicked before.<br>- They will light up in blue if they are 1 word away from being correct.<br><br>If your 4 words form a correct category, they will get permanently colored in and move to the top of the grid in a row."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 4,
+   "autoGame": true
+  },
+  "setupSettings": {
+   "isDeadChatActive": true,
+   "deadPlayersIsSpectators": true,
+   "roles": [
+    [
+     {
+      "id": "seer",
+      "name": "Seer",
+      "description": "seer",
+      "avatar": "",
+      "team": "villagers"
+     },
+     1
+    ],
+    [
+     {
+      "id": "werewolf",
+      "name": "Werewolf",
+      "description": "werewolf",
+      "avatar": "",
+      "team": "werewolves"
+     },
+     1
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

@@ -1,0 +1,3686 @@
+{
+ "id": "294bbc51-0c8f-47ea-adfb-66d2b3bbe896",
+ "createdAt": "2026-09-12T00:56:54.636Z",
+ "updatedAt": "2026-10-27T12:45:02.959Z",
+ "name": "Sketch Off",
+ "type": "FULL",
+ "category": "GAME",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/images/sketch_off/banner.png",
+ "description": {
+  "summary": "Draw it, don't say it. One player gets a secret word and a whiteboard, their team shouts guesses, and the clock is running.",
+  "description_title": "Sketch Off Overview",
+  "# Players": "2-24",
+  "players": "2-24",
+  "Duration": "20 mins"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "allowSpectatorBecomePlayer": true,
+   "allowPlayerBecomeSpectator": true,
+   "useDefaultRoles": true,
+   "roleConfirmation": false,
+   "minPlayers": 2,
+   "maxPlayers": 24,
+   "preferredPlayersQnt": [
+    6,
+    8,
+    10
+   ],
+   "notChangeLayoutAfterGame": true,
+   "timePerRound": 3,
+   "teams": {
+    "red": {
+     "id": "red",
+     "name": "Red Team",
+     "description": "The Red team",
+     "color": "#D83232",
+     "roles": [
+      "redPlayer",
+      "redDrawer"
+     ]
+    },
+    "blue": {
+     "id": "blue",
+     "name": "Blue Team",
+     "description": "The Blue team",
+     "color": "#4EC1D0",
+     "roles": [
+      "bluePlayer",
+      "blueDrawer"
+     ]
+    },
+    "all": {
+     "id": "all",
+     "name": "All",
+     "description": "Everyone",
+     "color": "",
+     "roles": [
+      "player",
+      "allDrawer"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "player",
+      "name": "Player",
+      "description": "You draw, you guess, you win 😎",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "a "
+     },
+     "isRequired": false,
+     "isDefaultRole": true
+    },
+    {
+     "roleInfo": {
+      "id": "redPlayer",
+      "name": "Red Player",
+      "description": "You're on team Red!",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/tomato_sl45qd.jpg",
+      "team": "red",
+      "prefix": "a "
+     },
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "bluePlayer",
+      "name": "Blue Player",
+      "description": "You're on team Blue!",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/blueberry_lyvnxr.jpg",
+      "team": "blue",
+      "prefix": "a "
+     },
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "redDrawer",
+      "name": "Red Drawer",
+      "description": "",
+      "avatar": "",
+      "team": "red",
+      "prefix": "a "
+     },
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "blueDrawer",
+      "name": "Blue Drawer",
+      "description": "",
+      "avatar": "",
+      "team": "blue",
+      "prefix": "a "
+     },
+     "isRequired": false
+    },
+    {
+     "roleInfo": {
+      "id": "allDrawer",
+      "name": "Drawer",
+      "description": "",
+      "avatar": "",
+      "team": "all",
+      "prefix": "a "
+     },
+     "isRequired": false
+    }
+   ],
+   "rolesPreset": {},
+   "images": {
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/sketch_off/banner_16x9.png"
+    },
+    "wallpaper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/sketch_off/wallpaper.jpg"
+    },
+    "transparent": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/transparent_sbx4wv.png"
+    },
+    "winner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+    },
+    "banner_hw": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/sketch_off/hw_banner.png"
+    },
+    "wallpaper_hw": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/sketch_off/hw_wallpaper.jpg"
+    }
+   },
+   "animations": {
+    "celebrate": "https://lottie.host/0f017a81-c14e-4aaa-945f-9d6be0890808/ArBdeOOodk.json",
+    "hw_celebrate": "https://res.cloudinary.com/liars-club/raw/upload/animations/sketch_off/hw_celebrate.json"
+   },
+   "soundboard": {
+    "default": {
+     "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+     "success": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
+     "points": "https://res.cloudinary.com/liars-club/video/upload/audio/treasure.mp3",
+     "clap": "https://res.cloudinary.com/liars-club/video/upload/audio/polite_clap.mp3"
+    }
+   },
+   "strings": {
+    "Default": {
+     "bannerImg": "banner",
+     "wallpaperImg": "wallpaper",
+     "welcomeHeader": "Welcome to Sketch Off!",
+     "inAMomentTell": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play Sketch Off!",
+     "tutorialModeTitle": "Tutorial mode",
+     "whoNeedsTutorialQuestion": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "widgetIconColor": "red"
+      }
+     },
+     "tut1Header": "One person draws, everyone else guesses",
+     "tut1Text": "Each turn, one player volunteers to be the <b>Drawer</b>. They are shown <b>three secret words</b> and pick one, then get a whiteboard and about 90 seconds to draw it.",
+     "tut2Header": "No letters, no numbers, no talking",
+     "tut2Text": "The Drawer draws only - no words, letters, numbers or gestures. Everyone guessing just shouts answers out loud. There is no wrong guess, so shout early and shout often!",
+     "tut3Header": "The Drawer calls it",
+     "tut3Text": "The moment someone gets it, the Drawer hits <b>Submit</b> to stop the clock, then says whether the word was guessed. Getting it is worth <b>10 points</b> (honor system - be honest!).",
+     "tut4HeaderTeams": "Red vs Blue, three turns each",
+     "tut4TextTeams": "You are on the <b>Red</b> or <b>Blue</b> team and the teams take turns. Only the Drawer's own team can score, so save your guesses for your turn. After three turns each you can keep playing or stop.",
+     "tut4HeaderSolo": "You are all on the same side",
+     "tut4TextSolo": "With a small group there are no teams - <b>everyone</b> scores when the word gets guessed, so you are all playing against the game. Six turns, then you can keep going or stop.",
+     "volunteerTitle": "Who's drawing?",
+     "fmtWhoDraws": "($1), who wants to be the Drawer this turn?",
+     "meTargets": [
+      "ME!"
+     ],
+     "meOptions": {
+      "ME!": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "green"
+      }
+     },
+     "promptTitle": "Pick your word",
+     "promptQuestion": "Pick the word you want to draw - only you can see these.",
+     "fmtYourWord": "You're drawing: ($1)",
+     "fmtDrawing": "($1) is drawing! ($2) - shout out your guesses. ($1), hit Submit as soon as someone gets it.",
+     "gradeTitle": "Did they get it?",
+     "fmtDidTheyGet": "($1) - did they guess your word?",
+     "gotItTargets": [
+      "We got it!",
+      "We didn't get it"
+     ],
+     "gotItOptions": {
+      "We got it!": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "green"
+      },
+      "We didn't get it": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "widgetIconColor": "red"
+      }
+     },
+     "fmtScored": "<b>($1) - 10 points!</b>",
+     "nobodyGotIt": "Nobody got it - no points this turn.",
+     "fmtWordWas": "The word was: ($1)",
+     "playAgainTitle": "PLAY AGAIN?",
+     "playAgainQuestion": "Would you like to keep playing?",
+     "playAgainTargets": [
+      "Reset scores",
+      "Keep scores",
+      "I'M SO DONE"
+     ],
+     "playAgainOptions": {
+      "Keep scores": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "green"
+      },
+      "Reset scores": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "blue"
+      },
+      "I'M SO DONE": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "widgetIconColor": "red"
+      }
+     },
+     "prompts": [
+      "a toaster",
+      "a piggy bank",
+      "an umbrella",
+      "a shopping cart",
+      "a mailbox",
+      "a fire hydrant",
+      "a washing machine",
+      "a hammock",
+      "a lawnmower",
+      "a ceiling fan",
+      "a bunk bed",
+      "a disco ball",
+      "a vending machine",
+      "a shower curtain",
+      "a paper shredder",
+      "a tea kettle",
+      "a mousetrap",
+      "a doorbell",
+      "a bowling ball",
+      "a treadmill",
+      "a sewing machine",
+      "a rocking chair",
+      "a fire escape",
+      "a wheelbarrow",
+      "a stepladder",
+      "a snow globe",
+      "a cuckoo clock",
+      "a vacuum cleaner",
+      "a parking meter",
+      "a revolving door",
+      "a laundry basket",
+      "a bird feeder",
+      "a garden gnome",
+      "a hot water bottle",
+      "a mailbox flag",
+      "a fondue pot",
+      "a birthday cake",
+      "a hot dog",
+      "a stack of pancakes",
+      "an ice cream cone",
+      "a bunch of grapes",
+      "a slice of watermelon",
+      "a cup of coffee",
+      "a box of cereal",
+      "a fortune cookie",
+      "a corn dog",
+      "a jar of pickles",
+      "a lobster dinner",
+      "a cheese wheel",
+      "a milkshake",
+      "a taco",
+      "a wedding cake",
+      "a bag of popcorn",
+      "a sushi roll",
+      "a candy cane",
+      "a hedgehog",
+      "a flamingo",
+      "an octopus",
+      "a hermit crab",
+      "a walrus",
+      "a peacock",
+      "a sloth",
+      "a jellyfish",
+      "a chameleon",
+      "a pelican",
+      "a porcupine",
+      "a seahorse",
+      "a narwhal",
+      "a meerkat",
+      "a tortoise",
+      "a woodpecker",
+      "a beaver building a dam",
+      "a swarm of bees",
+      "a cat in a box",
+      "a dog chasing its tail",
+      "a lighthouse",
+      "a windmill",
+      "a treehouse",
+      "a drive-in movie",
+      "a campsite",
+      "a subway station",
+      "a farmers market",
+      "a ski lift",
+      "a haunted house",
+      "a swimming pool",
+      "a laundromat",
+      "a car wash",
+      "a bus stop in the rain",
+      "a rooftop garden",
+      "an airport baggage claim",
+      "a crowded elevator",
+      "a traffic jam",
+      "a desert island",
+      "a chef flipping a pancake",
+      "a mime trapped in a box",
+      "a lifeguard on a tower",
+      "a busker playing guitar",
+      "a scuba diver",
+      "an astronaut planting a flag",
+      "a barber giving a haircut",
+      "a juggler dropping a ball",
+      "a knight on horseback",
+      "a beekeeper in a suit",
+      "someone walking six dogs",
+      "someone sneezing",
+      "someone stuck in a chimney",
+      "someone reading upside down",
+      "someone painting a portrait",
+      "a referee blowing a whistle",
+      "a photographer taking a selfie",
+      "a snowboarder mid-jump",
+      "a surfer wiping out",
+      "someone carrying too many groceries",
+      "a game of tug of war",
+      "a slam dunk",
+      "a bowling strike",
+      "a game of hopscotch",
+      "a chess board",
+      "a tennis serve",
+      "a pinball machine",
+      "a game of leapfrog",
+      "a piñata",
+      "an obstacle course",
+      "a marathon finish line",
+      "a paper airplane race",
+      "a tornado",
+      "a rainbow after rain",
+      "a volcano erupting",
+      "a solar eclipse",
+      "a shooting star",
+      "an iceberg",
+      "a sandstorm",
+      "a lightning strike",
+      "a waterfall",
+      "a field of sunflowers",
+      "autumn leaves falling",
+      "a snowman melting",
+      "a hot air balloon",
+      "a submarine",
+      "a cable car",
+      "a tow truck",
+      "a paddle boat",
+      "a unicycle",
+      "a hovercraft",
+      "a horse-drawn carriage",
+      "a helicopter landing",
+      "a train going through a tunnel",
+      "a flat tyre",
+      "a rocket launch",
+      "raining cats and dogs",
+      "a needle in a haystack",
+      "the tip of the iceberg",
+      "spilling the beans",
+      "cold feet",
+      "a bull in a china shop",
+      "burning the midnight oil",
+      "letting the cat out of the bag",
+      "walking on eggshells",
+      "a piece of cake",
+      "under the weather",
+      "over the moon",
+      "hitting the nail on the head",
+      "barking up the wrong tree",
+      "putting all your eggs in one basket",
+      "a wolf in sheep's clothing",
+      "biting off more than you can chew",
+      "the elephant in the room",
+      "a firefighter",
+      "a librarian",
+      "a dentist",
+      "a mail carrier",
+      "a magician",
+      "a lumberjack",
+      "a plumber",
+      "a weather forecaster",
+      "a lighthouse keeper",
+      "a crossing guard",
+      "a sailor",
+      "a tailor",
+      "a message in a bottle",
+      "a treasure map",
+      "a house of cards",
+      "a domino chain",
+      "a lost sock",
+      "a broken umbrella",
+      "a jack-in-the-box",
+      "a tangled pair of headphones",
+      "a wobbly table",
+      "a burnt piece of toast",
+      "an overflowing bathtub",
+      "a queue at the post office",
+      "a tent in a storm",
+      "a suitcase that won't close",
+      "a birthday candle that won't blow out",
+      "a spider in the bath",
+      "a shopping list",
+      "a pile of laundry"
+     ],
+     "drawColors": [
+      "black",
+      "red",
+      "orange",
+      "gold",
+      "green",
+      "aqua",
+      "blue",
+      "purple",
+      "pink",
+      "brown",
+      "coral"
+     ],
+     "teamLabels": {
+      "red": "Red",
+      "blue": "Blue",
+      "all": "Everyone"
+     },
+     "animCelebrate": "celebrate"
+    },
+    "Halloween": {
+     "bannerImg": "banner_hw",
+     "wallpaperImg": "wallpaper_hw",
+     "welcomeHeader": "Welcome to Sketch Off!",
+     "inAMomentTell": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play Sketch Off!",
+     "tutorialModeTitle": "Tutorial mode",
+     "whoNeedsTutorialQuestion": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "widgetIconColor": "red"
+      }
+     },
+     "tut1Header": "One person draws, everyone else guesses",
+     "tut1Text": "Each turn, one player volunteers to be the <b>Drawer</b>. They are shown <b>three secret words</b> and pick one, then get a whiteboard and about 90 seconds to draw it.",
+     "tut2Header": "No letters, no numbers, no talking",
+     "tut2Text": "The Drawer draws only - no words, letters, numbers or gestures. Everyone guessing just shouts answers out loud. There is no wrong guess, so shout early and shout often!",
+     "tut3Header": "The Drawer calls it",
+     "tut3Text": "The moment someone gets it, the Drawer hits <b>Submit</b> to stop the clock, then says whether the word was guessed. Getting it is worth <b>10 points</b> (honor system - be honest!).",
+     "tut4HeaderTeams": "Red vs Blue, three turns each",
+     "tut4TextTeams": "You are on the <b>Red</b> or <b>Blue</b> team and the teams take turns. Only the Drawer's own team can score, so save your guesses for your turn. After three turns each you can keep playing or stop.",
+     "tut4HeaderSolo": "You are all on the same side",
+     "tut4TextSolo": "With a small group there are no teams - <b>everyone</b> scores when the word gets guessed, so you are all playing against the game. Six turns, then you can keep going or stop.",
+     "volunteerTitle": "Who's drawing?",
+     "fmtWhoDraws": "($1), who wants to be the Drawer this turn?",
+     "meTargets": [
+      "ME!"
+     ],
+     "meOptions": {
+      "ME!": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "green"
+      }
+     },
+     "promptTitle": "Pick your word",
+     "promptQuestion": "Pick the word you want to draw - only you can see these.",
+     "fmtYourWord": "You're drawing: ($1)",
+     "fmtDrawing": "($1) is drawing! ($2) - shout out your guesses. ($1), hit Submit as soon as someone gets it.",
+     "gradeTitle": "Did they get it?",
+     "fmtDidTheyGet": "($1) - did they guess your word?",
+     "gotItTargets": [
+      "We got it!",
+      "We didn't get it"
+     ],
+     "gotItOptions": {
+      "We got it!": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "green"
+      },
+      "We didn't get it": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "widgetIconColor": "red"
+      }
+     },
+     "fmtScored": "<b>($1) - 10 points!</b>",
+     "nobodyGotIt": "Nobody got it - no points this turn.",
+     "fmtWordWas": "The word was: ($1)",
+     "playAgainTitle": "PLAY AGAIN?",
+     "playAgainQuestion": "Would you like to keep playing?",
+     "playAgainTargets": [
+      "Reset scores",
+      "Keep scores",
+      "I'M SO DONE"
+     ],
+     "playAgainOptions": {
+      "Keep scores": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "green"
+      },
+      "Reset scores": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "widgetIconColor": "blue"
+      },
+      "I'M SO DONE": {
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "widgetIconColor": "red"
+      }
+     },
+     "prompts": [
+      "a jack-o'-lantern",
+      "a witch's broomstick",
+      "a black cat",
+      "a bubbling cauldron",
+      "a tombstone",
+      "a skeleton",
+      "a mummy",
+      "a vampire",
+      "a werewolf howling at the moon",
+      "a ghost",
+      "a bat hanging upside down",
+      "a spider web",
+      "a scarecrow",
+      "candy corn",
+      "a pumpkin patch",
+      "a haunted castle",
+      "a trick-or-treater",
+      "a full moon",
+      "a crystal ball",
+      "a coffin",
+      "a graveyard",
+      "a witch's hat",
+      "a magic wand",
+      "a potion bottle",
+      "a caramel apple",
+      "bobbing for apples",
+      "a hayride",
+      "a corn maze",
+      "a costume party",
+      "a monster under the bed",
+      "Frankenstein's monster",
+      "a zombie hand rising from the ground",
+      "an owl on a branch",
+      "a creaky door",
+      "a candelabra",
+      "a skull",
+      "a spider on a thread",
+      "a bag of candy",
+      "a candy bar",
+      "a lollipop",
+      "a broken mirror",
+      "a fortune teller",
+      "a mad scientist",
+      "a skeleton in the closet",
+      "a pirate costume",
+      "a superhero costume",
+      "a princess costume",
+      "a dragon costume",
+      "an alien costume",
+      "a witch flying past the moon",
+      "a pitchfork",
+      "a raven",
+      "a rat",
+      "a toad",
+      "an eyeball",
+      "a gargoyle",
+      "a bowl of candy by the door",
+      "a porch light",
+      "a pumpkin carving contest",
+      "a pumpkin pie",
+      "a pumpkin spice latte",
+      "a bale of hay",
+      "a creepy doll",
+      "a creepy clown",
+      "a fog machine",
+      "a flashlight under the chin",
+      "ghost stories around a campfire",
+      "someone screaming",
+      "the graveyard shift",
+      "vampire fangs",
+      "a spell book",
+      "a mummy unraveling",
+      "a dancing skeleton",
+      "a ghost town",
+      "a haunted ship",
+      "the Loch Ness Monster",
+      "Bigfoot",
+      "a headless horseman",
+      "a wizard",
+      "a goblin",
+      "a troll under a bridge",
+      "a dragon",
+      "a mermaid",
+      "a skeleton key",
+      "glowing eyes in the dark",
+      "a trick-or-treat bucket",
+      "a lantern",
+      "raking leaves",
+      "a scaredy-cat",
+      "a scary movie marathon",
+      "a tarantula",
+      "paw prints in the mud",
+      "a spooky tree",
+      "a slime monster",
+      "a glow stick",
+      "a toilet-papered house",
+      "a tummy ache from too much candy",
+      "an empty candy wrapper",
+      "a sugar rush",
+      "a haunted elevator"
+     ],
+     "drawColors": [
+      "black",
+      "red",
+      "orange",
+      "gold",
+      "green",
+      "aqua",
+      "blue",
+      "purple",
+      "pink",
+      "brown",
+      "coral"
+     ],
+     "teamLabels": {
+      "red": "Red",
+      "blue": "Blue",
+      "all": "Everyone"
+     },
+     "animCelebrate": "hw_celebrate"
+    }
+   }
+  },
+  "visualSettings": {
+   "backgroundColor": "#f7f3ea",
+   "borderColor": "#20505f",
+   "textColor": "#20505f"
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers",
+       "params": []
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "redTeam",
+      "value": {
+       "selector": "getPlayersFromTeam",
+       "params": [
+        {
+         "name": "teamId",
+         "type": "preset",
+         "value": "red"
+        }
+       ]
+      }
+     },
+     {
+      "name": "blueTeam",
+      "value": {
+       "selector": "getPlayersFromTeam",
+       "params": [
+        {
+         "name": "teamId",
+         "type": "preset",
+         "value": "blue"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "changeLayout",
+    "skipCondition": {
+     "selector": "logicalNOT",
+     "params": [
+      {
+       "name": "arg",
+       "type": "cached",
+       "value": "teamMode"
+      }
+     ]
+    },
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     },
+     "cached": {
+      "top": "redTeam",
+      "bottom": "blueTeam"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "skipCondition": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "teamMode"
+      }
+     ]
+    },
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers",
+       "params": []
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "newRole",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "cached",
+         "value": "teamMode"
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "lessThan",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getPlayersFromTeam",
+                   "params": [
+                    {
+                     "name": "teamId",
+                     "type": "preset",
+                     "value": "red"
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getPlayersFromTeam",
+                   "params": [
+                    {
+                     "name": "teamId",
+                     "type": "preset",
+                     "value": "blue"
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": "redPlayer"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": "bluePlayer"
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "preset",
+         "value": "player"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "setRole",
+    "payload": {
+     "cached": {
+      "playerId": "newPlayer",
+      "roleId": "newRole"
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "redTeam",
+      "value": {
+       "selector": "getPlayersFromTeam",
+       "params": [
+        {
+         "name": "teamId",
+         "type": "preset",
+         "value": "red"
+        }
+       ]
+      }
+     },
+     {
+      "name": "blueTeam",
+      "value": {
+       "selector": "getPlayersFromTeam",
+       "params": [
+        {
+         "name": "teamId",
+         "type": "preset",
+         "value": "blue"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "removeAllHighlights",
+    "skipCondition": {
+     "selector": "logicalNOT",
+     "params": [
+      {
+       "name": "arg",
+       "type": "cached",
+       "value": "teamMode"
+      }
+     ]
+    }
+   },
+   {
+    "key": "highlightPlayers",
+    "skipCondition": {
+     "selector": "logicalNOT",
+     "params": [
+      {
+       "name": "arg",
+       "type": "cached",
+       "value": "teamMode"
+      }
+     ]
+    },
+    "payload": {
+     "preset": {
+      "color": "#D83232"
+     },
+     "cached": {
+      "listOfPlayers": "redTeam"
+     }
+    }
+   },
+   {
+    "key": "highlightPlayers",
+    "skipCondition": {
+     "selector": "logicalNOT",
+     "params": [
+      {
+       "name": "arg",
+       "type": "cached",
+       "value": "teamMode"
+      }
+     ]
+    },
+    "payload": {
+     "preset": {
+      "color": "#4EC1D0"
+     },
+     "cached": {
+      "listOfPlayers": "blueTeam"
+     }
+    }
+   },
+   {
+    "key": "updateScore",
+    "payload": {
+     "computed": {
+      "scores": {
+       "selector": "createList",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "createDict",
+          "params": [
+           {
+            "name": "keys",
+            "type": "preset",
+            "value": [
+             "list",
+             "score"
+            ]
+           },
+           {
+            "name": "values",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "newPlayer"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "currentMinScore"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "skipCondition": {
+     "selector": "logicalNOT",
+     "params": [
+      {
+       "name": "arg",
+       "type": "cached",
+       "value": "teamMode"
+      }
+     ]
+    },
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     },
+     "cached": {
+      "top": "redTeam",
+      "bottom": "blueTeam"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "skipCondition": {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "teamMode"
+      }
+     ]
+    },
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "cached": {
+      "image": "wallpaperImg"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers",
+       "params": []
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "teamMode",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "numPlayers"
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 3
+        }
+       ]
+      }
+     },
+     {
+      "name": "turn",
+      "value": 1
+     },
+     {
+      "name": "playAgain",
+      "value": true
+     },
+     {
+      "name": "reset",
+      "value": false
+     },
+     {
+      "name": "gotIt",
+      "value": false
+     },
+     {
+      "name": "currentMinScore",
+      "value": 0
+     },
+     {
+      "name": "redScore",
+      "value": 0
+     },
+     {
+      "name": "blueScore",
+      "value": 0
+     },
+     {
+      "name": "winner",
+      "value": ""
+     },
+     {
+      "name": "currentTeam",
+      "value": "blue"
+     },
+     {
+      "name": "lastDrawers",
+      "value": {
+       "red": "NONE",
+       "blue": "NONE",
+       "all": "NONE"
+      }
+     },
+     {
+      "name": "drawer",
+      "value": "NONE"
+     },
+     {
+      "name": "chosenPrompt",
+      "value": ""
+     },
+     {
+      "name": "shuffledPlayers",
+      "value": {
+       "selector": "shuffleList",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "divideIndex",
+      "value": {
+       "selector": "integerDivide",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "numPlayers"
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 2
+        }
+       ]
+      }
+     },
+     {
+      "name": "redTeam",
+      "value": {
+       "selector": "sublist",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "shuffledPlayers"
+        },
+        {
+         "name": "start",
+         "type": "preset",
+         "value": 0
+        },
+        {
+         "name": "end",
+         "type": "cached",
+         "value": "divideIndex"
+        }
+       ]
+      }
+     },
+     {
+      "name": "blueTeam",
+      "value": {
+       "selector": "sublist",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "shuffledPlayers"
+        },
+        {
+         "name": "start",
+         "type": "cached",
+         "value": "divideIndex"
+        }
+       ]
+      }
+     },
+     {
+      "name": "unusedPrompts",
+      "value": {
+       "selector": "shuffleList",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "prompts"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers",
+             "params": []
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId",
+             "params": []
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId",
+             "params": []
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allPlayers",
+                "params": []
+               }
+              },
+              {
+               "name": "index",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "duration": 8
+     },
+     "cached": {
+      "header": "welcomeHeader",
+      "image": "bannerImg",
+      "to": "players"
+     },
+     "computed": {
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "inAMomentTell"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createMixVote",
+    "payload": {
+     "preset": {
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResultDelay": 0,
+      "point.allowFewerAnswers": true,
+      "point.terminationCondition": "get_all_votes",
+      "poll.answersQuantity": 1,
+      "oneClick": true,
+      "allowRevoting": true,
+      "poll.terminationCondition": "get_all_votes"
+     },
+     "cached": {
+      "actors": "host",
+      "point.targets": "players",
+      "point.answersQuantity": "numPlayers",
+      "title": "tutorialModeTitle",
+      "poll.targets": "everybodyNobodyTargets",
+      "pollVoteTargetsOptions": "everybodyNobodyOptions"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "whoNeedsTutorialQuestion"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "host.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "voteResult",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "lastActionResult.voteResult"
+        }
+       ]
+      }
+     },
+     {
+      "name": "learners",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "voteResult.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "cached",
+         "value": "voteResult"
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "everybodyNobodyTargets.0"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": []
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "learners"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Tutorial",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 9
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut1Header",
+        "text": "tut1Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 9
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut2Header",
+        "text": "tut2Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 9
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut3Header",
+        "text": "tut3Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 9
+       },
+       "cached": {
+        "to": "learners"
+       },
+       "computed": {
+        "header": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "teamMode"
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "tut4HeaderTeams"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "tut4HeaderSolo"
+          }
+         ]
+        },
+        "text": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "teamMode"
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "tut4TextTeams"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "tut4TextSolo"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Set teams",
+    "skipCondition": [
+     {
+      "selector": "logicalOR",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "greaterThan",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "gameLoopIndex"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "arg2",
+        "type": "computed",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "teamMode"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "setRole",
+      "payload": {
+       "preset": {
+        "roleId": "redPlayer"
+       },
+       "cached": {
+        "playerId": "redTeam"
+       }
+      }
+     },
+     {
+      "key": "setRole",
+      "payload": {
+       "preset": {
+        "roleId": "bluePlayer"
+       },
+       "cached": {
+        "playerId": "blueTeam"
+       }
+      }
+     },
+     {
+      "key": "removeAllHighlights"
+     },
+     {
+      "key": "highlightPlayers",
+      "payload": {
+       "preset": {
+        "color": "#D83232"
+       },
+       "cached": {
+        "listOfPlayers": "redTeam"
+       }
+      }
+     },
+     {
+      "key": "highlightPlayers",
+      "payload": {
+       "preset": {
+        "color": "#4EC1D0"
+       },
+       "cached": {
+        "listOfPlayers": "blueTeam"
+       }
+      }
+     },
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       },
+       "cached": {
+        "top": "redTeam",
+        "bottom": "blueTeam"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Vertical layout",
+    "skipCondition": [
+     {
+      "selector": "logicalOR",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "greaterThan",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "gameLoopIndex"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "arg2",
+        "type": "cached",
+        "value": "teamMode"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Whose turn",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "currentTeam",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "teamMode"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "computed",
+              "value": {
+               "selector": "equals",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "currentTeam"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": "red"
+                }
+               ]
+              }
+             },
+             {
+              "name": "thenValue",
+              "type": "preset",
+              "value": "blue"
+             },
+             {
+              "name": "elseValue",
+              "type": "preset",
+              "value": "red"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": "all"
+          }
+         ]
+        }
+       },
+       {
+        "name": "teamLabel",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "teamLabels"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "currentTeam"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": "Everyone"
+          }
+         ]
+        }
+       },
+       {
+        "name": "teamMembers",
+        "value": {
+         "selector": "getPlayersFromTeam",
+         "params": [
+          {
+           "name": "teamId",
+           "type": "cached",
+           "value": "currentTeam"
+          }
+         ]
+        }
+       },
+       {
+        "name": "teamMembersSafe",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "teamMembers"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "teamMembers"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "players"
+          }
+         ]
+        }
+       },
+       {
+        "name": "lastDrawer",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "lastDrawers"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "currentTeam"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": "NONE"
+          }
+         ]
+        }
+       },
+       {
+        "name": "candidatePool",
+        "value": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "teamMembersSafe"
+          },
+          {
+           "name": "list2",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "lastDrawer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "candidates",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "candidatePool"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "candidatePool"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "teamMembersSafe"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Volunteer to draw",
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_needed_votes",
+        "neededVotes": 1,
+        "showResultInRealTime": true,
+        "showResultDuration": 2,
+        "oneClick": true
+       },
+       "cached": {
+        "actors": "candidates",
+        "title": "volunteerTitle",
+        "targets": "meTargets",
+        "pollVoteTargetsOptions": "meOptions"
+       },
+       "computed": {
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtWhoDraws"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "teamLabel"
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "voters",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult.answersVoters"
+          }
+         ]
+        }
+       },
+       {
+        "name": "drawer",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "getCachedObjectValue",
+            "params": [
+             {
+              "name": "objectName",
+              "type": "preset",
+              "value": "voters"
+             },
+             {
+              "name": "value",
+              "type": "cached",
+              "value": "meTargets.0"
+             },
+             {
+              "name": "defaultValue",
+              "type": "computed",
+              "value": {
+               "selector": "randomElementsList",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "candidates"
+                },
+                {
+                 "name": "length",
+                 "type": "preset",
+                 "value": 1
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "index",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "lastDrawers",
+        "value": {
+         "selector": "setCachedObjectFieldValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "lastDrawers"
+          },
+          {
+           "name": "fieldName",
+           "type": "cached",
+           "value": "currentTeam"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "drawer"
+          }
+         ]
+        }
+       },
+       {
+        "name": "drawerList",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "drawer"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "showFakeRole",
+      "payload": {
+       "cached": {
+        "from": "drawer",
+        "to": "players"
+       },
+       "computed": {
+        "roleId": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "($1)Drawer"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentTeam"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Pick a word",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "promptPool",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "unusedPrompts"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 2
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "unusedPrompts"
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "shuffleList",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "prompts"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "promptChoices",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "promptPool"
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "end",
+           "type": "preset",
+           "value": 3
+          }
+         ]
+        }
+       },
+       {
+        "name": "unusedPrompts",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "promptPool"
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 3
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_all_votes",
+        "showResultInRealTime": false,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "duration": 30,
+        "private": true,
+        "hideOptionsFromNonActors": true,
+        "suppressHistory": true
+       },
+       "cached": {
+        "actors": "drawerList",
+        "title": "promptTitle",
+        "question": "promptQuestion",
+        "targets": "promptChoices"
+       },
+       "computed": {
+        "pollVoteTargetsOptions": {
+         "selector": "createDict",
+         "params": [
+          {
+           "name": "keys",
+           "type": "cached",
+           "value": "promptChoices"
+          },
+          {
+           "name": "values",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "preset",
+              "value": {
+               "backgroundColor": "#D3D3D3",
+               "boxIconColor": "#D3D3D3",
+               "textColor": "black",
+               "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/one.svg",
+               "widgetIconColor": "green"
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": {
+               "backgroundColor": "#D3D3D3",
+               "boxIconColor": "#D3D3D3",
+               "textColor": "black",
+               "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/two.svg",
+               "widgetIconColor": "blue"
+              }
+             },
+             {
+              "name": "arg3",
+              "type": "preset",
+              "value": {
+               "backgroundColor": "#D3D3D3",
+               "boxIconColor": "#D3D3D3",
+               "textColor": "black",
+               "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/three.svg",
+               "widgetIconColor": "purple"
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "chosenPrompt",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "lastActionResult.voteResult"
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "promptChoices.0"
+             }
+            ]
+           }
+          },
+          {
+           "name": "index",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 1,
+        "isAnnounceOnly": true
+       },
+       "cached": {
+        "to": "drawerList"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtYourWord"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "chosenPrompt"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Draw it",
+    "actions": [
+     {
+      "key": "createDrawing",
+      "payload": {
+       "preset": {
+        "terminationCondition": "get_all",
+        "vertical": true,
+        "capture": false,
+        "tools": [
+         "pen",
+         "eraser",
+         "circle",
+         "circleFill",
+         "rect",
+         "rectFill"
+        ],
+        "sounds.list": [
+         "soundboard.reminder"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "actors": "drawerList",
+        "colors": "drawColors",
+        "playList.0": "players"
+       },
+       "computed": {
+        "duration": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "contains",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "allConnectedUsers",
+               "params": []
+              }
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "drawer"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": 90
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": 1
+          }
+         ]
+        },
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtDrawing"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "drawer"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "teamLabel"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Did they get it",
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_all_votes",
+        "showResultInRealTime": true,
+        "showResultDuration": 2,
+        "oneClick": true
+       },
+       "cached": {
+        "actors": "drawerList",
+        "title": "gradeTitle",
+        "targets": "gotItTargets",
+        "pollVoteTargetsOptions": "gotItOptions"
+       },
+       "computed": {
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtDidTheyGet"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "drawer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "gotIt",
+        "value": {
+         "selector": "contains",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "lastActionResult.voteResult"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "gotItTargets.0"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Score the turn",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "gotIt"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.list": [
+         "soundboard.points"
+        ],
+        "delay": 1
+       },
+       "cached": {
+        "playList.0": "players"
+       }
+      }
+     },
+     {
+      "key": "animateBox",
+      "payload": {
+       "cached": {
+        "animation": "animCelebrate",
+        "userIds": "teamMembersSafe"
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "teamMembersSafe"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 10
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "redScore",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "logicalAND",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "teamMode"
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "equals",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "currentTeam"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": "red"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "add",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "redScore"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 10
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "redScore"
+          }
+         ]
+        }
+       },
+       {
+        "name": "blueScore",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "logicalAND",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "teamMode"
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "equals",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "currentTeam"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": "blue"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "add",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "blueScore"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 10
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "blueScore"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reveal the word",
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 7
+       },
+       "cached": {
+        "to": "players"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtWordWas"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "chosenPrompt"
+          }
+         ]
+        },
+        "text": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "gotIt"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "fmtScored"
+             },
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "teamLabel"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "nobodyGotIt"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "End of turn",
+    "actions": [
+     {
+      "key": "hideRole",
+      "payload": {
+       "cached": {
+        "from": "drawer",
+        "to": "players"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "turn",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "turn"
+          }
+         ]
+        }
+       },
+       {
+        "name": "currentMinScore",
+        "value": {
+         "selector": "getMinCurrentScore",
+         "params": []
+        }
+       },
+       {
+        "name": "tieGame",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "teamMode"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "redScore"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "blueScore"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThan",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayersWithMaxScore",
+                  "params": []
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "winner",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "teamMode"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "computed",
+              "value": {
+               "selector": "greaterThan",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "redScore"
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "blueScore"
+                }
+               ]
+              }
+             },
+             {
+              "name": "thenValue",
+              "type": "preset",
+              "value": "Team Red"
+             },
+             {
+              "name": "elseValue",
+              "type": "computed",
+              "value": {
+               "selector": "ifElse",
+               "params": [
+                {
+                 "name": "condition",
+                 "type": "computed",
+                 "value": {
+                  "selector": "greaterThan",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "blueScore"
+                   },
+                   {
+                    "name": "arg2",
+                    "type": "cached",
+                    "value": "redScore"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "thenValue",
+                 "type": "preset",
+                 "value": "Team Blue"
+                },
+                {
+                 "name": "elseValue",
+                 "type": "preset",
+                 "value": "Both teams"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayersWithMaxScore",
+                  "params": []
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Play again",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "computed",
+        "value": {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "remainder",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "dec",
+               "params": [
+                {
+                 "name": "arg",
+                 "type": "cached",
+                 "value": "turn"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 6
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "duration": 120,
+        "allowRevoting": true,
+        "backgroundColor": "#f7f3ea",
+        "borderColor": "#20505f",
+        "textColor": "#20505f"
+       },
+       "cached": {
+        "actors": "host",
+        "title": "playAgainTitle",
+        "question": "playAgainQuestion",
+        "targets": "playAgainTargets",
+        "pollVoteTargetsOptions": "playAgainOptions"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "computed",
+           "value": {
+            "selector": "isTargetGotMajority",
+            "params": [
+             {
+              "name": "voteResult",
+              "type": "cached",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "target",
+              "type": "preset",
+              "value": "I'M SO DONE"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "reset",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "Reset scores"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reset scores",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "reset"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createItemList",
+         "params": [
+          {
+           "name": "length",
+           "type": "preset",
+           "value": 1
+          },
+          {
+           "name": "item",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 0
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "redScore",
+        "value": 0
+       },
+       {
+        "name": "blueScore",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "reset",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Change players",
+    "turnPlayersToSpectators": true,
+    "turnSpectatorsToPlayers": true,
+    "actions": []
+   },
+   {
+    "name": "Check win",
+    "checkWinCondition": true,
+    "actions": []
+   }
+  ],
+  "playersWinCondition": {
+   "gameOverCondition": {
+    "selector": "logicalNOT",
+    "params": [
+     {
+      "name": "arg",
+      "type": "cached",
+      "value": "playAgain"
+     }
+    ]
+   },
+   "winners": {
+    "selector": "getPlayerNamesByIds",
+    "params": [
+     {
+      "name": "ids",
+      "type": "computed",
+      "value": {
+       "selector": "getPlayersWithMaxScore",
+       "params": []
+      }
+     }
+    ]
+   }
+  },
+  "winnersInfo": {
+   "userIds": {
+    "selector": "getPlayersWithMaxScore",
+    "params": []
+   }
+  },
+  "postGameActions": [
+   {
+    "key": "removeAllHighlights"
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "image": "winner",
+      "backgroundColor": "#f7f3ea",
+      "borderColor": "#20505f"
+     },
+     "cached": {
+      "to": "players"
+     },
+     "computed": {
+      "header": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "preset",
+         "value": "($1) ($2)!"
+        },
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "winner"
+        },
+        {
+         "name": "arg2",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "cached",
+            "value": "tieGame"
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": "share the win"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": "wins"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ "settings": [],
+ "tags": [
+  "drawing game",
+  "played in teams",
+  "creativity",
+  "icebreaker"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Overview",
+     "text": "Each turn one player is the Drawer. They are shown three secret words, pick one, and get a whiteboard and about 90 seconds to draw it while everyone else shouts guesses out loud."
+    },
+    {
+     "title": "Volunteering",
+     "text": "Nobody is assigned - the Drawer volunteers by tapping ME! when the prompt comes up. Whoever drew last turn sits that vote out, so the job goes around. If nobody volunteers before the timer runs out, Ludio picks someone at random."
+    },
+    {
+     "title": "What the Drawer may do",
+     "text": "Draw, and nothing else. No letters, no numbers, no gestures, no talking. The whiteboard has a pen, an eraser, shapes and about ten colors - use as much of it as you like."
+    },
+    {
+     "title": "What the guessers may do",
+     "text": "Shout. There is no turn order and no penalty for a wrong guess, so guess early and guess often. Say the word out loud - you do not type anything."
+    },
+    {
+     "title": "Scoring",
+     "text": "The moment somebody says the word, the Drawer hits Submit to stop the clock and then tells Ludio whether the word was guessed. If it was, 10 points. It is an honor system, so be honest. The word is revealed to everyone either way."
+    }
+   ]
+  },
+  {
+   "name": "Advanced Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Four or more players: Red vs Blue",
+     "text": "The group is split into two even teams and the turn passes between them. Only the Drawer's own team scores, so hold your guesses when the other team is up. Each team draws three times, then the host is asked whether to keep playing."
+    },
+    {
+     "title": "Two or three players: everyone together",
+     "text": "With a small group there are no teams. Anyone can volunteer to draw and EVERYONE scores when the word gets guessed, so you are all playing against the game. Six turns, then the host is asked whether to keep going."
+    },
+    {
+     "title": "Joining and leaving",
+     "text": "Players can drop to spectator and spectators can join in between turns. A new player is put on whichever team is short and starts on the current lowest score rather than zero."
+    }
+   ]
+  },
+  {
+   "name": "Win Conditions",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Highest score",
+     "text": "There is no target score - the game runs until the host stops it, and whoever is ahead at that moment wins. In team play that is the team with more points, and a level score is a shared win. In the two or three player game everyone is on the same score, so the group wins or shares the win together."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "2f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "4f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 0,
+   "autoGame": true,
+   "muteSpectators": false
+  },
+  "setupSettings": {
+   "roles": [
+    [
+     {
+      "id": "player",
+      "name": "Player",
+      "description": "You hate taking points, and you always play to win 😎",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1674600982/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "a "
+     },
+     4
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

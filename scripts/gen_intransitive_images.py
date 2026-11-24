@@ -183,24 +183,35 @@ def _mini_board():
 
 
 def banner_svg():
-    """3:2 and centred on purpose.
+    """7:5, 1680x1200, stacked down the middle.
 
-    The games-list card centre-crops this to roughly 3:2 and drops anything
-    outside the middle ~76% horizontally, which clipped the title of the
-    earlier wide, left-weighted version to "Intransitiv". Everything that has
-    to survive the crop is stacked down the middle.
+    The games-page tile is object-fit: cover, centred, at 1.18:1 to 1.52:1,
+    which crops the sides (an older wide version lost its title to
+    "Intransitiv"). Everything that matters sits inside the safe zone
+    x 170..1510, y 90..1110; only the faint grid and the corner tints (the
+    wallpaper's) reach the edges.
     """
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
-<rect width="1200" height="800" fill="{PAPER}"/>
-<text x="600" y="132" text-anchor="middle" font-family="Georgia, serif"
-      font-size="100" font-weight="bold" fill="{INK}">Intransitive</text>
-<text x="600" y="192" text-anchor="middle" font-family="Georgia, serif"
-      font-size="36" fill="{RED}">Rock, paper, scissors as a board game.</text>
-<g transform="translate(410,232) scale(1.0)">{_mini_board()}</g>
-<text x="600" y="682" text-anchor="middle" font-family="Georgia, serif"
-      font-size="32" fill="{INK}" opacity="0.75">Ten pieces. One step a turn.</text>
-<text x="600" y="728" text-anchor="middle" font-family="Georgia, serif"
-      font-size="32" fill="{INK}" opacity="0.75">Reach your opponent's corner to win.</text>
+    grid = []
+    for i in range(0, 1681, 120):
+        grid.append(f'<line x1="{i}" y1="0" x2="{i}" y2="1200" stroke="{INK}" '
+                    f'stroke-width="2" opacity="0.06"/>')
+    for i in range(0, 1201, 120):
+        grid.append(f'<line x1="0" y1="{i}" x2="1680" y2="{i}" stroke="{INK}" '
+                    f'stroke-width="2" opacity="0.06"/>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1200" width="1680" height="1200">
+<rect width="1680" height="1200" fill="{PAPER}"/>
+{''.join(grid)}
+<rect x="1440" y="0" width="240" height="240" fill="{RED}" opacity="0.10"/>
+<rect x="0" y="960" width="240" height="240" fill="{BLUE}" opacity="0.10"/>
+<text x="840" y="262" text-anchor="middle" font-family="Georgia, serif"
+      font-size="172" font-weight="bold" fill="{INK}">Intransitive</text>
+<text x="840" y="340" text-anchor="middle" font-family="Georgia, serif"
+      font-size="50" fill="{RED}">Rock, paper, scissors as a board game.</text>
+<g transform="translate(602.5,388) scale(1.25)">{_mini_board()}</g>
+<text x="840" y="942" text-anchor="middle" font-family="Georgia, serif"
+      font-size="42" fill="{INK}" opacity="0.75">Ten pieces. One step a turn.</text>
+<text x="840" y="1000" text-anchor="middle" font-family="Georgia, serif"
+      font-size="42" fill="{INK}" opacity="0.75">Reach your opponent's corner to win.</text>
 </svg>"""
 
 
@@ -237,6 +248,42 @@ def winner_svg():
 </svg>"""
 
 
+# --------------------------------------------------------------- variant cards
+# The host's start-of-game pick: one card per board size x time control (3x3 grid).
+VARIANT_SIZES = (5, 7, 9)
+VARIANT_CLOCKS = ((0, "No clock"), (300, "5 min each"), (600, "10 min each"))
+
+
+def variant_svg(n, secs, clock_label):
+    """A mini n x n board with both home corners tinted, the size, and the clock."""
+    span, x0, y0 = 230, 85, 52
+    step = span / n
+    cells = []
+    for r in range(n):
+        for c in range(n):
+            cells.append(f'<rect x="{x0 + c * step:.1f}" y="{y0 + r * step:.1f}" width="{step:.1f}" '
+                         f'height="{step:.1f}" fill="#FFFFFF" stroke="{INK}" stroke-width="2.5"/>')
+    cells.append(f'<rect x="{x0 + (n - 1) * step:.1f}" y="{y0:.1f}" width="{step:.1f}" height="{step:.1f}" '
+                 f'fill="{RED}" opacity="0.35"/>')
+    cells.append(f'<rect x="{x0:.1f}" y="{y0 + (n - 1) * step:.1f}" width="{step:.1f}" height="{step:.1f}" '
+                 f'fill="{BLUE}" opacity="0.35"/>')
+    clock = ""
+    if secs:
+        # a small clock face beside the time
+        clock = (f'<circle cx="98" cy="352" r="17" fill="none" stroke="{INK}" stroke-width="5"/>'
+                 f'<path d="M98 342 V352 H107" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>')
+    tx = 212 if secs else 200
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<rect x="6" y="6" width="388" height="388" rx="28" fill="{PAPER}" stroke="{INK}" stroke-width="8"/>
+{''.join(cells)}
+<text x="200" y="322" text-anchor="middle" font-family="Georgia, serif" font-size="46"
+      font-weight="bold" fill="{INK}">{n} &#215; {n}</text>
+{clock}
+<text x="{tx}" y="364" text-anchor="middle" font-family="Georgia, serif" font-size="32"
+      fill="{RED if secs else INK}">{clock_label}</text>
+</svg>"""
+
+
 # ------------------------------------------------------------------- the specs
 def build_specs():
     specs = []
@@ -250,6 +297,9 @@ def build_specs():
     specs.append(("wallpaper", wallpaper_svg()))
     specs.append(("board_bg", board_bg_svg()))
     specs.append(("winner", winner_svg()))
+    for n in VARIANT_SIZES:
+        for secs, label in VARIANT_CLOCKS:
+            specs.append((f"variant_{n}_{secs}", variant_svg(n, secs, label)))
     return specs
 
 

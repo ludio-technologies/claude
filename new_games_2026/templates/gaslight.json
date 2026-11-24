@@ -1,0 +1,3778 @@
+{
+ "gameInitOptions": {
+  "allowRecorder": true,
+  "allowSpectatorBecomePlayer": true,
+  "roleConfirmation": false,
+  "minPlayers": 4,
+  "maxPlayers": 12,
+  "preferredPlayersQnt": [
+   5,
+   8
+  ],
+  "lockedRoles": [
+   "mongoose",
+   "snake"
+  ],
+  "minExtraRoles": 0,
+  "maxExtraRoles": 0,
+  "timePerRound": 3,
+  "teams": {
+   "members": {
+    "id": "members",
+    "name": "Travelers",
+    "description": "",
+    "color": "#CD7F32",
+    "roles": [
+     "member"
+    ]
+   },
+   "snakes": {
+    "id": "snakes",
+    "name": "Sneaks",
+    "description": "",
+    "color": "#3CB371",
+    "roles": [
+     "snake"
+    ]
+   },
+   "mongoose": {
+    "id": "mongoose",
+    "name": "Beacon",
+    "description": "",
+    "color": "blue",
+    "roles": [
+     "mongoose"
+    ]
+   },
+   "nobody": {
+    "id": "nobody",
+    "name": "Nobody",
+    "description": "Nobody wins!",
+    "color": "#939799",
+    "roles": []
+   }
+  },
+  "roles": [
+   {
+    "roleInfo": {
+     "id": "member",
+     "name": "Traveler",
+     "description": "You are a Traveler. Figure out the correct answer to the trivia questions without being influenced by the Sneaks!",
+     "avatar": "https://res.cloudinary.com/liars-club/image/upload/traveler_fuimtp.jpg",
+     "team": "members",
+     "prefix": "a "
+    },
+    "isRequired": false
+   },
+   {
+    "roleInfo": {
+     "id": "mongoose",
+     "name": "Beacon of Light",
+     "description": "Everyone knows you are NOT a Sneak. Figure out the correct answer to the trivia questions without being influenced by the Sneaks!",
+     "avatar": "https://res.cloudinary.com/liars-club/image/upload/gaslight_banner_r6oytr.jpg",
+     "team": "mongoose",
+     "prefix": "the "
+    },
+    "isRequired": true
+   },
+   {
+    "roleInfo": {
+     "id": "snake",
+     "name": "Sneak",
+     "description": "You know who the other Sneaks are. Lead the group astray by getting non-Sneak players to guess the wrong answer to the trivia questions!",
+     "avatar": "https://res.cloudinary.com/liars-club/image/upload/sneak_kztumo.png",
+     "team": "snakes",
+     "prefix": "a "
+    },
+    "isRequired": true
+   }
+  ],
+  "rolesPreset": {
+   "four": {
+    "qnt": 4,
+    "presets": [
+     {
+      "mongoose": 1
+     },
+     {
+      "snake": 1
+     },
+     {
+      "member": 2
+     }
+    ]
+   },
+   "five": {
+    "qnt": 5,
+    "presets": [
+     {
+      "mongoose": 1
+     },
+     {
+      "snake": 2
+     },
+     {
+      "member": 2
+     }
+    ]
+   },
+   "six": {
+    "qnt": 6,
+    "presets": [
+     {
+      "mongoose": 1
+     },
+     {
+      "snake": 2
+     },
+     {
+      "member": 3
+     }
+    ]
+   },
+   "seven": {
+    "qnt": 7,
+    "presets": [
+     {
+      "mongoose": 1
+     },
+     {
+      "snake": 3
+     },
+     {
+      "member": 3
+     }
+    ]
+   },
+   "eight": {
+    "qnt": 8,
+    "presets": [
+     {
+      "mongoose": 1
+     },
+     {
+      "snake": 3
+     },
+     {
+      "member": 4
+     }
+    ]
+   },
+   "nine": {
+    "qnt": 9,
+    "presets": [
+     {
+      "mongoose": 1
+     },
+     {
+      "snake": 4
+     },
+     {
+      "member": 4
+     }
+    ]
+   },
+   "ten": {
+    "qnt": 10,
+    "presets": [
+     {
+      "mongoose": 1
+     },
+     {
+      "snake": 4
+     },
+     {
+      "member": 5
+     }
+    ]
+   },
+   "eleven": {
+    "qnt": 11,
+    "presets": [
+     {
+      "mongoose": 1
+     },
+     {
+      "snake": 4
+     },
+     {
+      "member": 6
+     }
+    ]
+   },
+   "twelve": {
+    "qnt": 12,
+    "presets": [
+     {
+      "mongoose": 1
+     },
+     {
+      "snake": 4
+     },
+     {
+      "member": 7
+     }
+    ]
+   }
+  },
+  "soundboard": {
+   "default": {
+    "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+    "success": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
+    "failure": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/failure.mp3",
+    "wake_up": "https://res.cloudinary.com/liars-club/video/upload/audio/classic_mafia/sounds/gong.mp3",
+    "go_to_sleep": "https://res.cloudinary.com/liars-club/video/upload/audio/classic_mafia/sounds/night.mp3",
+    "snake_hiss": "https://res.cloudinary.com/liars-club/video/upload/audio/intrigue.mp3"
+   }
+  },
+  "animations": {
+   "winner": "https://lottie.host/3cba778c-312b-410c-8240-c9fdc0c4f5ef/Iu7CfEX2Va.json",
+   "loser": "https://assets5.lottiefiles.com/packages/lf20_oAByvh2C1K.json",
+   "snake": "https://lottie.host/98541a83-0189-414e-8d5a-36120980aa9c/qltZOzwsas.json",
+   "truth": "https://lottie.host/f8c6879f-73aa-492b-ae0b-5c0dea0230d8/PhrQfn1ois.json",
+   "jungle": "https://lottie.host/152f122a-b15f-4f8a-81a1-94cc3d59bd70/g8aS95KSUd.json"
+  },
+  "images": {
+   "questions": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/questions_jibw1h.jpg"
+   },
+   "banner": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/gaslight_banner_r6oytr.jpg"
+   },
+   "forest_background": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/dark_cave_background_bp6ykk.png"
+   },
+   "night_background": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/night_gj2zua.jpg"
+   },
+   "mongoose": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/gaslight_banner_r6oytr.jpg"
+   },
+   "snake": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/sneak_kztumo.png"
+   },
+   "member": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/traveler_fuimtp.jpg"
+   },
+   "trivia": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/team_trivia_background_uruo4x.webp"
+   },
+   "winner": {
+    "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+   }
+  },
+  "strings": {
+   "Default": {
+    "welcomeToGaslight": "Welcome to Gaslight!",
+    "tutorialMode": "Tutorial mode",
+    "thisRoundYouAre": "This round, you are a Sneak!",
+    "theQuestionIs": "The question is...",
+    "chooseAnswer": "CHOOSE ANSWER",
+    "thisRoundYouAre2": "This round, you are a Traveler!",
+    "areYouReadyTo2": "Are you ready to move on?",
+    "onceEnoughPeopleHave": "Once enough people have clicked Ready, the game will proceed!",
+    "theSneaksWere": "The Sneaks were ...",
+    "playAgainStr": "PLAY AGAIN?",
+    "wouldYouLikeTo": "Would you like to play again?",
+    "inAMomentTell": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play this game!",
+    "theSneaksAre": "The Sneaks are <b>($1)</b>!",
+    "letSGetReady": "<b>($1)</b><br/><br/>Let's get ready to see the options...",
+    "fmtLine1": "($1)!",
+    "answeredCorrectly": "($1)<br/><br/><b>($2)</b> answered correctly!",
+    "isTheNewBeacon": "($1) is the new Beacon of Light!",
+    "heySneaksTheCorrect": "<b>($1)</b><br/><br/><i>Hey <b>Sneaks</b> ... the correct answer is <b>($2)</b></i>!",
+    "gaslightQuestion": "Gaslight, Question #($1)",
+    "fmtLine2": "($1) ($2)!",
+    "playAgainTargets": [
+     "HELL YEAH!",
+     "I'M SO DONE"
+    ],
+    "playAgainOptions": {
+     "HELL YEAH!": {
+      "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+      "backgroundColor": "#D3D3D3",
+      "boxIconColor": "#D3D3D3",
+      "textColor": "black",
+      "widgetIconColor": "green"
+     },
+     "I'M SO DONE": {
+      "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+      "backgroundColor": "#D3D3D3",
+      "boxIconColor": "#D3D3D3",
+      "textColor": "black",
+      "widgetIconColor": "red"
+     }
+    },
+    "skipOption": "SKIP",
+    "bannerImg": "banner",
+    "forestBgImg": "forest_background",
+    "nightBgImg": "night_background",
+    "everybodyNobodyTargets": [
+     "Everybody!",
+     "Nobody!"
+    ],
+    "everybodyNobodyOptions": {
+     "Everybody!": {
+      "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+      "backgroundColor": "#D3D3D3",
+      "boxIconColor": "#D3D3D3",
+      "textColor": "black",
+      "widgetIconColor": "green"
+     },
+     "Nobody!": {
+      "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+      "backgroundColor": "#D3D3D3",
+      "boxIconColor": "#D3D3D3",
+      "textColor": "black",
+      "widgetIconColor": "red"
+     }
+    },
+    "whoNeedsTutorialQuestion": "($1), who needs the tutorial? Click on the players or select from the middle.",
+    "tutOverviewHeader": "Overview",
+    "tutOverviewText": "Everyone sees a trivia question with 3 possible answers. Some of the players are secretly Sneaks - they know the identities of the other Sneaks. The Sneaks already know the correct answer to the question, and are trying to get as many Travelers (i.e. non-Sneak players) as possible to guess the wrong answer.",
+    "tutBeaconHeader": "The Beacon of Light",
+    "tutBeaconText": "Every round, one Traveler is randomly chosen to be the Beacon of Light. Everyone knows this player is the Beacon (and that this player can therefore NOT be a Sneak).",
+    "tutPickingHeader": "Picking the answer",
+    "tutPickingText": "Before the 2-minute timer runs out, everyone must click on one of the possible answers. Everyone's guesses are then shown simultaneously, and the correct answer is revealed.",
+    "tutScoringHeader": "Scoring",
+    "tutScoringText": "Sneaks get 10 points per non-Sneak player who guessed incorrectly. Travelers get 10 points per Traveler (including the Beacon) who guessed correctly.",
+    "tutWinningHeader": "Winning",
+    "tutWinningText": "You can stop the game after any number of questions. The winner is the player with the most points! We recommend playing to 100."
+   }
+  }
+ },
+ "visualSettings": {
+  "backgroundColor": "#fff0db",
+  "borderColor": "black"
+ },
+ "turnSpectatorToPlayerActions": [
+  {
+   "key": "emptyAction",
+   "saveValueInCache": [
+    {
+     "name": "newPlayer",
+     "value": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "waitingSpectator"
+       }
+      ]
+     }
+    },
+    {
+     "name": "players",
+     "value": {
+      "selector": "allPlayers"
+     }
+    }
+   ]
+  },
+  {
+   "key": "updateScore",
+   "payload": {
+    "computed": {
+     "scores": {
+      "selector": "createItemList",
+      "params": [
+       {
+        "name": "length",
+        "type": "preset",
+        "value": 1
+       },
+       {
+        "name": "item",
+        "type": "computed",
+        "value": {
+         "selector": "createDict",
+         "params": [
+          {
+           "name": "keys",
+           "type": "preset",
+           "value": [
+            "list",
+            "score"
+           ]
+          },
+          {
+           "name": "values",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "newPlayer"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "currentMinScore"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "showScore",
+   "payload": {
+    "preset": {
+     "order": "highest"
+    },
+    "cached": {
+     "from": "players",
+     "to": "players"
+    }
+   }
+  }
+ ],
+ "beforeLoopActions": [
+  {
+   "key": "changeBackground",
+   "payload": {
+    "cached": {
+     "image": "forestBgImg"
+    }
+   }
+  },
+  {
+   "key": "emptyAction",
+   "saveValueInCache": [
+    {
+     "name": "currentMinScore",
+     "value": 0
+    },
+    {
+     "name": "presetTable",
+     "value": {
+      "4": 1,
+      "5": 2,
+      "6": 2,
+      "7": 3,
+      "8": 3,
+      "9": 4,
+      "10": 4,
+      "11": 4,
+      "12": 4
+     }
+    },
+    {
+     "name": "questions",
+     "value": [
+      {
+       "question": "The company Nintendo was founded in 1889. What did it originally make?",
+       "options": [
+        "Playing cards",
+        "Bicycles",
+        "Vacuum cleaners"
+       ],
+       "answer": "Playing cards"
+      },
+      {
+       "question": "Play-Doh was originally manufactured and sold as a...",
+       "options": [
+        "Wallpaper cleaner",
+        "Denture mold",
+        "Ceiling insulation foam"
+       ],
+       "answer": "Wallpaper cleaner"
+      },
+      {
+       "question": "Bubble wrap was originally invented and marketed as...",
+       "options": [
+        "Textured wallpaper",
+        "Greenhouse insulation",
+        "Mattress padding"
+       ],
+       "answer": "Textured wallpaper"
+      },
+      {
+       "question": "In the 1830s, ketchup was briefly sold as a...",
+       "options": [
+        "Medicine for the stomach",
+        "Metal polish",
+        "Hair tonic"
+       ],
+       "answer": "Medicine for the stomach"
+      },
+      {
+       "question": "When it first launched, Coca-Cola was marketed as a...",
+       "options": [
+        "Brain tonic and headache cure",
+        "Liquid floor cleaner",
+        "Children's cough syrup"
+       ],
+       "answer": "Brain tonic and headache cure"
+      },
+      {
+       "question": "American soldiers in the Vietnam War commonly repurposed the toy Slinky as a...",
+       "options": [
+        "Portable radio antenna",
+        "Tripwire alarm",
+        "Makeshift tourniquet"
+       ],
+       "answer": "Portable radio antenna"
+      },
+      {
+       "question": "The chainsaw was originally invented to help with...",
+       "options": [
+        "Childbirth",
+        "Trimming jungle vines",
+        "Cutting blocks of ice"
+       ],
+       "answer": "Childbirth"
+      },
+      {
+       "question": "The man who designed the modern Frisbee had his remains...",
+       "options": [
+        "Molded into memorial Frisbees",
+        "Pressed into a vinyl record",
+        "Sealed inside a bowling ball"
+       ],
+       "answer": "Molded into memorial Frisbees"
+      },
+      {
+       "question": "The inventor of the Pringles can was, at his request, partly...",
+       "options": [
+        "Buried inside a Pringles can",
+        "Given a Pringle-shaped headstone",
+        "Cremated with a full can in his arms"
+       ],
+       "answer": "Buried inside a Pringles can"
+      },
+      {
+       "question": "The world's first webcam was set up so people could keep an eye on a...",
+       "options": [
+        "Coffee pot",
+        "Fish tank",
+        "Office door"
+       ],
+       "answer": "Coffee pot"
+      },
+      {
+       "question": "The very first mechanical alarm clock could only ring at one fixed time:",
+       "options": [
+        "4 a.m.",
+        "On every hour",
+        "Exactly at sunrise"
+       ],
+       "answer": "4 a.m."
+      },
+      {
+       "question": "The shell of the very first computer mouse was made of...",
+       "options": [
+        "Wood",
+        "Bakelite",
+        "Aluminum"
+       ],
+       "answer": "Wood"
+      },
+      {
+       "question": "Which of these animals has three hearts?",
+       "options": [
+        "The octopus",
+        "The giraffe",
+        "The crocodile"
+       ],
+       "answer": "The octopus"
+      },
+      {
+       "question": "Which creature has blue blood because it is based on copper, not iron?",
+       "options": [
+        "The horseshoe crab",
+        "The blue whale",
+        "The electric eel"
+       ],
+       "answer": "The horseshoe crab"
+      },
+      {
+       "question": "A shrimp's heart is located in its...",
+       "options": [
+        "Head",
+        "Tail",
+        "Front claws"
+       ],
+       "answer": "Head"
+      },
+      {
+       "question": "Wombat droppings are famously shaped like...",
+       "options": [
+        "Cubes",
+        "Perfect spheres",
+        "Tiny pyramids"
+       ],
+       "answer": "Cubes"
+      },
+      {
+       "question": "Which animal has fingerprints so close to ours they can confuse crime scenes?",
+       "options": [
+        "The koala",
+        "The chimpanzee",
+        "The raccoon"
+       ],
+       "answer": "The koala"
+      },
+      {
+       "question": "Which tiny creature can survive the vacuum of outer space?",
+       "options": [
+        "The tardigrade",
+        "The cockroach",
+        "The scorpion"
+       ],
+       "answer": "The tardigrade"
+      },
+      {
+       "question": "To survive dry spells, a garden snail can sleep for up to...",
+       "options": [
+        "3 years",
+        "6 months",
+        "6 weeks"
+       ],
+       "answer": "3 years"
+      },
+      {
+       "question": "Which of these can hold its breath longer than a dolphin?",
+       "options": [
+        "The sloth",
+        "The hippo",
+        "The sea otter"
+       ],
+       "answer": "The sloth"
+      },
+      {
+       "question": "A starfish is unusual among animals because it has no...",
+       "options": [
+        "Brain",
+        "Stomach",
+        "Eyes"
+       ],
+       "answer": "Brain"
+      },
+      {
+       "question": "Which of these is the only bird that can truly fly backwards?",
+       "options": [
+        "The hummingbird",
+        "The kingfisher",
+        "The swift"
+       ],
+       "answer": "The hummingbird"
+      },
+      {
+       "question": "Flamingos are pink mainly because of what in their diet?",
+       "options": [
+        "Pigments from shrimp and algae",
+        "Red clay they swallow",
+        "Iron in the water"
+       ],
+       "answer": "Pigments from shrimp and algae"
+      },
+      {
+       "question": "Sea otters sometimes hold hands while sleeping in order to...",
+       "options": [
+        "Keep from drifting apart",
+        "Share body heat",
+        "Pass food to each other"
+       ],
+       "answer": "Keep from drifting apart"
+      },
+      {
+       "question": "A study found that dairy cows produce more milk if they have a...",
+       "options": [
+        "Name",
+        "Window with a view",
+        "Radio playing nearby"
+       ],
+       "answer": "Name"
+      },
+      {
+       "question": "Which flavor can cats not taste at all?",
+       "options": [
+        "Sweetness",
+        "Saltiness",
+        "Bitterness"
+       ],
+       "answer": "Sweetness"
+      },
+      {
+       "question": "A group of flamingos is officially called a...",
+       "options": [
+        "Flamboyance",
+        "Blush",
+        "Shimmer"
+       ],
+       "answer": "Flamboyance"
+      },
+      {
+       "question": "A group of owls is officially called a...",
+       "options": [
+        "Parliament",
+        "Senate",
+        "Congress"
+       ],
+       "answer": "Parliament"
+      },
+      {
+       "question": "A group of crows is officially called a...",
+       "options": [
+        "Murder",
+        "Menace",
+        "Gloom"
+       ],
+       "answer": "Murder"
+      },
+      {
+       "question": "A group of pugs is officially called a...",
+       "options": [
+        "Grumble",
+        "Wrinkle",
+        "Snort"
+       ],
+       "answer": "Grumble"
+      },
+      {
+       "question": "A group of ferrets is officially called a...",
+       "options": [
+        "Business",
+        "Bother",
+        "Fidget"
+       ],
+       "answer": "Business"
+      },
+      {
+       "question": "A group of jellyfish is officially called a...",
+       "options": [
+        "Smack",
+        "Sting",
+        "Drift"
+       ],
+       "answer": "Smack"
+      },
+      {
+       "question": "A group of porcupines is officially called a...",
+       "options": [
+        "Prickle",
+        "Bristle",
+        "Needle"
+       ],
+       "answer": "Prickle"
+      },
+      {
+       "question": "A baby puffin is officially called a...",
+       "options": [
+        "Puffling",
+        "Pufflet",
+        "Downy"
+       ],
+       "answer": "Puffling"
+      },
+      {
+       "question": "The dot over a lowercase 'i' or 'j' has an actual name:",
+       "options": [
+        "A tittle",
+        "A jot",
+        "A pip"
+       ],
+       "answer": "A tittle"
+      },
+      {
+       "question": "The little plastic or metal tip on the end of a shoelace is called...",
+       "options": [
+        "An aglet",
+        "A ferrule",
+        "A nib"
+       ],
+       "answer": "An aglet"
+      },
+      {
+       "question": "The '#' symbol is technically named the...",
+       "options": [
+        "Octothorpe",
+        "Hexpoint",
+        "Crosshatch"
+       ],
+       "answer": "Octothorpe"
+      },
+      {
+       "question": "The medical term for the rumbling sound of your stomach is...",
+       "options": [
+        "Borborygmus",
+        "Rumbolus",
+        "Gastralgia"
+       ],
+       "answer": "Borborygmus"
+      },
+      {
+       "question": "The smooth space between your eyebrows is anatomically called the...",
+       "options": [
+        "Glabella",
+        "Philtrum",
+        "Nasion"
+       ],
+       "answer": "Glabella"
+      },
+      {
+       "question": "The fear of the number 13 is called...",
+       "options": [
+        "Triskaidekaphobia",
+        "Decaphobia",
+        "Tridecophobia"
+       ],
+       "answer": "Triskaidekaphobia"
+      },
+      {
+       "question": "The word 'nerd' first appeared in print in a book by...",
+       "options": [
+        "Dr. Seuss",
+        "Mark Twain",
+        "Roald Dahl"
+       ],
+       "answer": "Dr. Seuss"
+      },
+      {
+       "question": "'Boustrophedon' is an ancient style of...",
+       "options": [
+        "Writing in alternating directions",
+        "Plowing fields in a spiral",
+        "Counting on both hands"
+       ],
+       "answer": "Writing in alternating directions"
+      },
+      {
+       "question": "The longest word in most major dictionaries refers to a...",
+       "options": [
+        "Lung disease",
+        "Dinosaur",
+        "Legal document"
+       ],
+       "answer": "Lung disease"
+      },
+      {
+       "question": "'Wi-Fi' officially stands for...",
+       "options": [
+        "Nothing at all",
+        "Wireless Fidelity",
+        "Wireless Field"
+       ],
+       "answer": "Nothing at all"
+      },
+      {
+       "question": "Which planet has a day that is longer than its own year?",
+       "options": [
+        "Venus",
+        "Mercury",
+        "Mars"
+       ],
+       "answer": "Venus"
+      },
+      {
+       "question": "Which planet has the hottest surface in the solar system?",
+       "options": [
+        "Venus",
+        "Mercury",
+        "They're about equal"
+       ],
+       "answer": "Venus"
+      },
+      {
+       "question": "Which planet would float if you could drop it in a giant bathtub?",
+       "options": [
+        "Saturn",
+        "Neptune",
+        "Uranus"
+       ],
+       "answer": "Saturn"
+      },
+      {
+       "question": "On which planet are the sunsets blue instead of orange?",
+       "options": [
+        "Mars",
+        "Jupiter",
+        "Mercury"
+       ],
+       "answer": "Mars"
+      },
+      {
+       "question": "A single teaspoon of a neutron star would weigh about as much as...",
+       "options": [
+        "A mountain",
+        "A cruise ship",
+        "A blue whale"
+       ],
+       "answer": "A mountain"
+      },
+      {
+       "question": "There are more stars in the observable universe than there are...",
+       "options": [
+        "Grains of sand on Earth's beaches",
+        "Atoms in your body",
+        "Ways to shuffle a deck of cards"
+       ],
+       "answer": "Grains of sand on Earth's beaches"
+      },
+      {
+       "question": "On which planet do scientists think it actually rains diamonds?",
+       "options": [
+        "Neptune",
+        "Venus",
+        "Mars"
+       ],
+       "answer": "Neptune"
+      },
+      {
+       "question": "Light from the Sun takes about how long to reach Earth?",
+       "options": [
+        "8 minutes",
+        "8 seconds",
+        "8 hours"
+       ],
+       "answer": "8 minutes"
+      },
+      {
+       "question": "The astronauts' footprints on the Moon will likely last for about...",
+       "options": [
+        "Millions of years",
+        "A few centuries",
+        "Until the next moonquake"
+       ],
+       "answer": "Millions of years"
+      },
+      {
+       "question": "Mount Chimborazo in Ecuador, not Everest, is the point on Earth that is...",
+       "options": [
+        "Farthest from Earth's center",
+        "Closest to the Sun",
+        "The hardest to breathe on"
+       ],
+       "answer": "Farthest from Earth's center"
+      },
+      {
+       "question": "Because of the Moon drifting away, each day on Earth is slowly getting...",
+       "options": [
+        "Longer",
+        "Shorter",
+        "Exactly the same"
+       ],
+       "answer": "Longer"
+      },
+      {
+       "question": "Astronauts on long missions temporarily grow taller by about...",
+       "options": [
+        "2 inches",
+        "Half an inch",
+        "5 inches"
+       ],
+       "answer": "2 inches"
+      },
+      {
+       "question": "You are at your tallest at what point in the day?",
+       "options": [
+        "In the morning",
+        "Late at night",
+        "Right after exercise"
+       ],
+       "answer": "In the morning"
+      },
+      {
+       "question": "For its size, the strongest muscle in the human body is the...",
+       "options": [
+        "Jaw muscle",
+        "Tongue",
+        "Heart"
+       ],
+       "answer": "Jaw muscle"
+      },
+      {
+       "question": "Humans share roughly what percentage of their DNA with a banana?",
+       "options": [
+        "About 60%",
+        "About 30%",
+        "About 10%"
+       ],
+       "answer": "About 60%"
+      },
+      {
+       "question": "Your body contains enough iron to make one small...",
+       "options": [
+        "Nail",
+        "Door key",
+        "Spoon"
+       ],
+       "answer": "Nail"
+      },
+      {
+       "question": "Bananas are very slightly radioactive because they contain...",
+       "options": [
+        "Potassium",
+        "Uranium",
+        "Radon"
+       ],
+       "answer": "Potassium"
+      },
+      {
+       "question": "The red food coloring 'carmine' is traditionally made from...",
+       "options": [
+        "Crushed beetles",
+        "Beet skins",
+        "Red algae"
+       ],
+       "answer": "Crushed beetles"
+      },
+      {
+       "question": "Worcestershire sauce gets much of its flavor from fermented...",
+       "options": [
+        "Anchovies",
+        "Oyster shells",
+        "Squid ink"
+       ],
+       "answer": "Anchovies"
+      },
+      {
+       "question": "Botanically speaking, a peanut is actually a...",
+       "options": [
+        "Legume",
+        "Nut",
+        "Berry"
+       ],
+       "answer": "Legume"
+      },
+      {
+       "question": "Botanically, tomatoes, cucumbers, and watermelons are all classified as...",
+       "options": [
+        "Berries",
+        "Melons",
+        "Gourds"
+       ],
+       "answer": "Berries"
+      },
+      {
+       "question": "The vanilla-like flavoring 'castoreum' historically came from a beaver's...",
+       "options": [
+        "Scent glands",
+        "Liver",
+        "Teeth"
+       ],
+       "answer": "Scent glands"
+      },
+      {
+       "question": "Cleopatra lived closer in time to which of these than to the building of the Great Pyramid?",
+       "options": [
+        "The first Moon landing",
+        "The invention of the wheel",
+        "The invention of writing"
+       ],
+       "answer": "The first Moon landing"
+      },
+      {
+       "question": "Oxford University had already been teaching for centuries before the founding of...",
+       "options": [
+        "The Aztec Empire",
+        "The Roman Colosseum",
+        "The Viking Age"
+       ],
+       "answer": "The Aztec Empire"
+      },
+      {
+       "question": "Harvard University was founded before the invention of...",
+       "options": [
+        "Calculus",
+        "The telescope",
+        "Shakespeare's final play"
+       ],
+       "answer": "Calculus"
+      },
+      {
+       "question": "France carried out its last guillotine execution the same year as the release of...",
+       "options": [
+        "Star Wars",
+        "Jaws",
+        "E.T."
+       ],
+       "answer": "Star Wars"
+      },
+      {
+       "question": "The last woolly mammoths were still alive on Earth while...",
+       "options": [
+        "The Great Pyramid was being built",
+        "The Roman Empire was falling",
+        "Columbus was sailing to America"
+       ],
+       "answer": "The Great Pyramid was being built"
+      },
+      {
+       "question": "The fax machine was actually invented before...",
+       "options": [
+        "The American Civil War",
+        "The French Revolution",
+        "Napoleon's coronation"
+       ],
+       "answer": "The American Civil War"
+      },
+      {
+       "question": "Anne Frank and Martin Luther King Jr. were...",
+       "options": [
+        "Born in the same year",
+        "Both born in Germany",
+        "Distant cousins"
+       ],
+       "answer": "Born in the same year"
+      },
+      {
+       "question": "Before politics, Ronald Reagan worked as a lifeguard and reportedly...",
+       "options": [
+        "Saved 77 people",
+        "Wrestled an alligator",
+        "Never fully learned to swim"
+       ],
+       "answer": "Saved 77 people"
+      },
+      {
+       "question": "The shortest war in recorded history, under 45 minutes, was between Britain and...",
+       "options": [
+        "Zanzibar",
+        "Tunisia",
+        "Morocco"
+       ],
+       "answer": "Zanzibar"
+      },
+      {
+       "question": "A real Victorian plumber who helped popularize the flush toilet was actually named...",
+       "options": [
+        "Thomas Crapper",
+        "John Loo",
+        "William Flushman"
+       ],
+       "answer": "Thomas Crapper"
+      },
+      {
+       "question": "Napoleon Bonaparte was once famously mobbed and forced to flee by a horde of...",
+       "options": [
+        "Rabbits",
+        "Geese",
+        "Bees"
+       ],
+       "answer": "Rabbits"
+      },
+      {
+       "question": "Which was invented first?",
+       "options": [
+        "The flush toilet",
+        "The telephone",
+        "They came the same decade"
+       ],
+       "answer": "The flush toilet"
+      },
+      {
+       "question": "Which of these countries has no permanent rivers at all?",
+       "options": [
+        "Saudi Arabia",
+        "Egypt",
+        "Iceland"
+       ],
+       "answer": "Saudi Arabia"
+      },
+      {
+       "question": "Which country actually has the most ancient pyramids?",
+       "options": [
+        "Sudan",
+        "Egypt",
+        "Mexico"
+       ],
+       "answer": "Sudan"
+      },
+      {
+       "question": "At their absolute closest, Russia and the United States are only about how far apart?",
+       "options": [
+        "2.4 miles",
+        "50 miles",
+        "300 miles"
+       ],
+       "answer": "2.4 miles"
+      },
+      {
+       "question": "Which single U.S. state is both the easternmost and the westernmost?",
+       "options": [
+        "Alaska",
+        "Maine",
+        "Hawaii"
+       ],
+       "answer": "Alaska"
+      },
+      {
+       "question": "The largest desert in the world is actually...",
+       "options": [
+        "Antarctica",
+        "The Sahara",
+        "The Arabian Desert"
+       ],
+       "answer": "Antarctica"
+      },
+      {
+       "question": "A few thousand years ago, the Sahara Desert was...",
+       "options": [
+        "Green and full of lakes",
+        "Completely frozen",
+        "Under the ocean"
+       ],
+       "answer": "Green and full of lakes"
+      },
+      {
+       "question": "Australia is actually wider than...",
+       "options": [
+        "The Moon",
+        "Mars",
+        "Mercury"
+       ],
+       "answer": "The Moon"
+      },
+      {
+       "question": "Which city has more miles of canals than Venice?",
+       "options": [
+        "Birmingham",
+        "Amsterdam",
+        "Hamburg"
+       ],
+       "answer": "Birmingham"
+      },
+      {
+       "question": "On a hot summer day, the Eiffel Tower can grow taller by about...",
+       "options": [
+        "6 inches",
+        "2 feet",
+        "1 inch"
+       ],
+       "answer": "6 inches"
+      },
+      {
+       "question": "Measured from its base, the tallest mountain on Earth is not Everest but...",
+       "options": [
+        "Mauna Kea",
+        "K2",
+        "Denali"
+       ],
+       "answer": "Mauna Kea"
+      },
+      {
+       "question": "The very first product ever scanned with a barcode in a store was a...",
+       "options": [
+        "Pack of chewing gum",
+        "Carton of milk",
+        "Box of cereal"
+       ],
+       "answer": "Pack of chewing gum"
+      },
+      {
+       "question": "The first item ever sold on eBay was a...",
+       "options": [
+        "Broken laser pointer",
+        "Used textbook",
+        "Beanie Baby"
+       ],
+       "answer": "Broken laser pointer"
+      },
+      {
+       "question": "The very first video uploaded to YouTube was about...",
+       "options": [
+        "Elephants at the zoo",
+        "A cat playing piano",
+        "A sneezing panda"
+       ],
+       "answer": "Elephants at the zoo"
+      },
+      {
+       "question": "Before it was called Google, the search engine was originally named...",
+       "options": [
+        "BackRub",
+        "SearchIt",
+        "WebCrawl"
+       ],
+       "answer": "BackRub"
+      },
+      {
+       "question": "The QWERTY keyboard layout was arranged mainly to...",
+       "options": [
+        "Stop old typewriters from jamming",
+        "Help people type faster",
+        "Match the piano keyboard"
+       ],
+       "answer": "Stop old typewriters from jamming"
+      },
+      {
+       "question": "A 'jiffy' is genuinely a real unit of...",
+       "options": [
+        "Time",
+        "Distance",
+        "Weight"
+       ],
+       "answer": "Time"
+      },
+      {
+       "question": "The number of ways to shuffle a standard deck of 52 cards is...",
+       "options": [
+        "Greater than the number of atoms on Earth",
+        "About one trillion",
+        "Roughly a billion billion"
+       ],
+       "answer": "Greater than the number of atoms on Earth"
+      },
+      {
+       "question": "Jars of honey found sealed in ancient Egyptian tombs turned out to be...",
+       "options": [
+        "Still edible",
+        "Fossilized solid",
+        "Turned to vinegar"
+       ],
+       "answer": "Still edible"
+      },
+      {
+       "question": "The heart of a blue whale is roughly the size of a...",
+       "options": [
+        "Small car",
+        "Microwave",
+        "Washing machine"
+       ],
+       "answer": "Small car"
+      },
+      {
+       "question": "A bolt of lightning is roughly how hot compared to the surface of the Sun?",
+       "options": [
+        "About 5 times hotter",
+        "About the same",
+        "About half as hot"
+       ],
+       "answer": "About 5 times hotter"
+      },
+      {
+       "question": "Scotland's official national animal is the...",
+       "options": [
+        "Unicorn",
+        "Griffin",
+        "Phoenix"
+       ],
+       "answer": "Unicorn"
+      },
+      {
+       "question": "The 'S' in U.S. President Harry S. Truman's name officially stands for...",
+       "options": [
+        "Nothing \u2014 it is just the letter S",
+        "Solomon",
+        "Samuel"
+       ],
+       "answer": "Nothing \u2014 it is just the letter S"
+      }
+     ]
+    },
+    {
+     "name": "players",
+     "value": {
+      "selector": "allPlayers"
+     }
+    },
+    {
+     "name": "mongoose",
+     "value": {
+      "selector": "getPlayersByRole",
+      "params": [
+       {
+        "name": "role",
+        "type": "preset",
+        "value": "mongoose"
+       }
+      ]
+     }
+    },
+    {
+     "name": "snakes",
+     "value": {
+      "selector": "getPlayersByRole",
+      "params": [
+       {
+        "name": "role",
+        "type": "preset",
+        "value": "snake"
+       }
+      ]
+     }
+    },
+    {
+     "name": "members",
+     "value": {
+      "selector": "getPlayersByRole",
+      "params": [
+       {
+        "name": "role",
+        "type": "preset",
+        "value": "member"
+       }
+      ]
+     }
+    },
+    {
+     "name": "guessed",
+     "value": false
+    },
+    {
+     "name": "numPlayers",
+     "value": {
+      "selector": "listLength",
+      "params": [
+       {
+        "name": "list",
+        "type": "cached",
+        "value": "players"
+       }
+      ]
+     }
+    },
+    {
+     "name": "playAgain",
+     "value": true
+    }
+   ]
+  },
+  {
+   "key": "showScore",
+   "payload": {
+    "preset": {
+     "order": "highest"
+    },
+    "cached": {
+     "from": "players",
+     "to": "players"
+    }
+   }
+  },
+  {
+   "key": "emptyAction",
+   "saveValueInCache": [
+    {
+     "name": "host",
+     "value": {
+      "selector": "ifElse",
+      "params": [
+       {
+        "name": "condition",
+        "type": "computed",
+        "value": {
+         "selector": "contains",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "allPlayers"
+           }
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "getHostPlayerId"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "thenValue",
+        "type": "computed",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getHostPlayerId"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "elseValue",
+        "type": "computed",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "selectElement",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "allPlayers"
+              }
+             },
+             {
+              "name": "index",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "createNotification",
+   "payload": {
+    "preset": {
+     "duration": 8
+    },
+    "cached": {
+     "header": "welcomeToGaslight",
+     "image": "bannerImg"
+    },
+    "computed": {
+     "to": {
+      "selector": "allPlayers"
+     },
+     "text": {
+      "selector": "formatString",
+      "params": [
+       {
+        "name": "format",
+        "type": "cached",
+        "value": "inAMomentTell"
+       },
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "listToString",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNamesByIds",
+            "params": [
+             {
+              "name": "ids",
+              "type": "cached",
+              "value": "host"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "createMixVote",
+   "payload": {
+    "preset": {
+     "terminationCondition": "get_all_votes",
+     "showResultInRealTime": true,
+     "showResultDuration": 2,
+     "showResultDelay": 0,
+     "point.allowFewerAnswers": true,
+     "point.terminationCondition": "get_all_votes",
+     "poll.answersQuantity": 1,
+     "oneClick": true,
+     "allowRevoting": true,
+     "poll.terminationCondition": "get_all_votes"
+    },
+    "cached": {
+     "actors": "host",
+     "point.targets": "players",
+     "point.answersQuantity": "numPlayers",
+     "title": "tutorialMode",
+     "poll.targets": "everybodyNobodyTargets",
+     "pollVoteTargetsOptions": "everybodyNobodyOptions"
+    },
+    "computed": {
+     "question": {
+      "selector": "formatString",
+      "params": [
+       {
+        "name": "format",
+        "type": "cached",
+        "value": "whoNeedsTutorialQuestion"
+       },
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "getPlayerNameById",
+         "params": [
+          {
+           "name": "id",
+           "type": "cached",
+           "value": "host.0"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   },
+   "saveValueInCache": [
+    {
+     "name": "voteResult",
+     "value": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "lastActionResult.voteResult"
+       }
+      ]
+     }
+    },
+    {
+     "name": "learners",
+     "value": {
+      "selector": "ifElse",
+      "params": [
+       {
+        "name": "condition",
+        "type": "computed",
+        "value": {
+         "selector": "contains",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "voteResult.0"
+          }
+         ]
+        }
+       },
+       {
+        "name": "thenValue",
+        "type": "cached",
+        "value": "voteResult"
+       },
+       {
+        "name": "elseValue",
+        "type": "computed",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "contains",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "voteResult"
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "everybodyNobodyTargets.0"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "tutorial",
+     "value": {
+      "selector": "greaterThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "learners"
+          }
+         ]
+        }
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "gameLoop": [
+  {
+   "name": "Tutorial",
+   "skipCondition": [
+    {
+     "selector": "logicalNOT",
+     "params": [
+      {
+       "name": "arg",
+       "type": "cached",
+       "value": "tutorial"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "image": "snake",
+       "duration": 20
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tutOverviewHeader",
+       "text": "tutOverviewText"
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "image": "mongoose",
+       "duration": 20
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tutBeaconHeader",
+       "text": "tutBeaconText"
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "image": "questions",
+       "duration": 20
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tutPickingHeader",
+       "text": "tutPickingText"
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "image": "trivia",
+       "duration": 20
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tutScoringHeader",
+       "text": "tutScoringText"
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "payload": {
+      "preset": {
+       "image": "winner",
+       "duration": 20
+      },
+      "cached": {
+       "to": "learners",
+       "header": "tutWinningHeader",
+       "text": "tutWinningText"
+      }
+     }
+    },
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "tutorial",
+       "value": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RERAND",
+   "turnSpectatorsToPlayers": true,
+   "skipCondition": [
+    {
+     "selector": "logicalAND",
+     "params": [
+      {
+       "name": "arg1",
+       "type": "computed",
+       "value": {
+        "selector": "equals",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "gameLoopIndex"
+         },
+         {
+          "name": "arg2",
+          "type": "preset",
+          "value": 0
+         }
+        ]
+       }
+      },
+      {
+       "name": "arg2",
+       "type": "computed",
+       "value": {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "tutorial"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "tutorial",
+       "value": false
+      },
+      {
+       "name": "mongoose",
+       "value": {
+        "selector": "createList",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "nextPlayer",
+           "params": [
+            {
+             "name": "playersList",
+             "type": "cached",
+             "value": "players"
+            },
+            {
+             "name": "playerId",
+             "type": "computed",
+             "value": {
+              "selector": "selectElement",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "mongoose"
+               },
+               {
+                "name": "index",
+                "type": "preset",
+                "value": 0
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "snakes",
+       "value": {
+        "selector": "randomElementsList",
+        "params": [
+         {
+          "name": "list",
+          "type": "computed",
+          "value": {
+           "selector": "listsSubtract",
+           "params": [
+            {
+             "name": "list1",
+             "type": "cached",
+             "value": "players"
+            },
+            {
+             "name": "list2",
+             "type": "cached",
+             "value": "mongoose"
+            }
+           ]
+          }
+         },
+         {
+          "name": "length",
+          "type": "computed",
+          "value": {
+           "selector": "getCachedObjectValue",
+           "params": [
+            {
+             "name": "objectName",
+             "type": "preset",
+             "value": "presetTable"
+            },
+            {
+             "name": "value",
+             "type": "computed",
+             "value": {
+              "selector": "listLength",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "players"
+               }
+              ]
+             }
+            },
+            {
+             "name": "defaultValue",
+             "type": "computed",
+             "value": {
+              "selector": "floor",
+              "params": [
+               {
+                "name": "arg",
+                "type": "computed",
+                "value": {
+                 "selector": "multiply",
+                 "params": [
+                  {
+                   "name": "arg1",
+                   "type": "preset",
+                   "value": 0.35
+                  },
+                  {
+                   "name": "arg2",
+                   "type": "computed",
+                   "value": {
+                    "selector": "listLength",
+                    "params": [
+                     {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "players"
+                     }
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "members",
+       "value": {
+        "selector": "listsSubtract",
+        "params": [
+         {
+          "name": "list1",
+          "type": "cached",
+          "value": "players"
+         },
+         {
+          "name": "list2",
+          "type": "computed",
+          "value": {
+           "selector": "concat",
+           "params": [
+            {
+             "name": "list1",
+             "type": "cached",
+             "value": "mongoose"
+            },
+            {
+             "name": "list2",
+             "type": "cached",
+             "value": "snakes"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "REVEALS",
+   "actions": [
+    {
+     "key": "changeBackground",
+     "payload": {
+      "preset": {
+       "sounds.waitForSoundEnd": true,
+       "sounds.list": [
+        "soundboard.go_to_sleep"
+       ]
+      },
+      "cached": {
+       "image": "nightBgImg"
+      },
+      "computed": {
+       "playList.1": {
+        "selector": "allLivePlayers"
+       }
+      }
+     }
+    },
+    {
+     "key": "createIndividualConversationGroups",
+     "payload": {
+      "preset": {
+       "video": true,
+       "audio": false,
+       "private": true
+      }
+     }
+    },
+    {
+     "key": "setRole",
+     "payload": {
+      "preset": {
+       "roleId": "member"
+      },
+      "cached": {
+       "playerId": "players"
+      }
+     }
+    },
+    {
+     "key": "setRole",
+     "payload": {
+      "preset": {
+       "roleId": "mongoose"
+      },
+      "cached": {
+       "playerId": "mongoose"
+      }
+     }
+    },
+    {
+     "key": "setRole",
+     "payload": {
+      "preset": {
+       "roleId": "snake"
+      },
+      "cached": {
+       "playerId": "snakes"
+      }
+     }
+    },
+    {
+     "key": "showFakeRole",
+     "payload": {
+      "preset": {
+       "roleId": "member"
+      },
+      "cached": {
+       "to": "players",
+       "from": "players"
+      }
+     }
+    },
+    {
+     "key": "showFakeRole",
+     "payload": {
+      "preset": {
+       "roleId": "mongoose"
+      },
+      "cached": {
+       "to": "players",
+       "from": "mongoose"
+      }
+     }
+    },
+    {
+     "key": "showFakeRole",
+     "payload": {
+      "preset": {
+       "roleId": "snake"
+      },
+      "cached": {
+       "to": "snakes",
+       "from": "snakes"
+      }
+     }
+    },
+    {
+     "key": "createConversationGroup",
+     "payload": {
+      "preset": {
+       "video": true,
+       "audio": false,
+       "private": true,
+       "indicator": "\ud83e\udd9d"
+      },
+      "cached": {
+       "members": "snakes"
+      }
+     }
+    },
+    {
+     "key": "emptyAction",
+     "payload": {
+      "preset": {
+       "delay": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Member Reveal",
+   "parallel": {
+    "type": "independent"
+   },
+   "actions": [
+    {
+     "key": "createNotification",
+     "title": "SHOW MEMBERS",
+     "payload": {
+      "preset": {
+       "image": "member"
+      },
+      "cached": {
+       "header": "thisRoundYouAre2"
+      },
+      "computed": {
+       "to": {
+        "selector": "listsSubtract",
+        "params": [
+         {
+          "name": "list1",
+          "type": "cached",
+          "value": "players"
+         },
+         {
+          "name": "list2",
+          "type": "computed",
+          "value": {
+           "selector": "concat",
+           "params": [
+            {
+             "name": "list1",
+             "type": "cached",
+             "value": "snakes"
+            },
+            {
+             "name": "list2",
+             "type": "cached",
+             "value": "mongoose"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Snakes Reveal",
+   "parallel": {
+    "type": "independent",
+    "isLast": true
+   },
+   "actions": [
+    {
+     "key": "createNotification",
+     "title": "SHOW SNAKES",
+     "payload": {
+      "preset": {
+       "image": "snake",
+       "sounds.waitForSoundEnd": true,
+       "sounds.list": [
+        "soundboard.snake_hiss"
+       ]
+      },
+      "cached": {
+       "to": "snakes",
+       "playList.1": "snakes",
+       "header": "thisRoundYouAre"
+      },
+      "computed": {
+       "text": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "theSneaksAre"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "listToString",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "getPlayerNamesByIds",
+              "params": [
+               {
+                "name": "ids",
+                "type": "cached",
+                "value": "snakes"
+               }
+              ]
+             }
+            },
+            {
+             "name": "readable",
+             "type": "preset",
+             "value": true
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "WAKE UP",
+   "actions": [
+    {
+     "key": "createConfirmation",
+     "payload": {
+      "preset": {
+       "passCriterion": "two-thirds",
+       "timer": 20,
+       "sounds.waitForSoundEnd": true,
+       "sounds.list": [
+        "soundboard.wake_up"
+       ]
+      },
+      "cached": {
+       "header": "areYouReadyTo2",
+       "text": "onceEnoughPeopleHave"
+      },
+      "computed": {
+       "actors": {
+        "selector": "allLivePlayers"
+       },
+       "playList.1": {
+        "selector": "allLivePlayers"
+       }
+      }
+     }
+    },
+    {
+     "key": "destroyConversationGroups"
+    },
+    {
+     "key": "emptyAction",
+     "payload": {
+      "preset": {
+       "delay": 2
+      }
+     }
+    },
+    {
+     "key": "changeBackground",
+     "payload": {
+      "cached": {
+       "image": "forestBgImg"
+      }
+     }
+    },
+    {
+     "key": "createNotification",
+     "title": "SHOW MONGOOSE",
+     "payload": {
+      "preset": {
+       "image": "mongoose",
+       "duration": 4
+      },
+      "cached": {
+       "to": "players"
+      },
+      "computed": {
+       "header": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "isTheNewBeacon"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "getPlayerNameById",
+           "params": [
+            {
+             "name": "id",
+             "type": "computed",
+             "value": {
+              "selector": "selectElement",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "mongoose"
+               },
+               {
+                "name": "index",
+                "type": "preset",
+                "value": 0
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "animateBox",
+     "payload": {
+      "preset": {
+       "animation": "truth"
+      },
+      "cached": {
+       "userIds": "mongoose"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "CHOOSE QUESTION",
+   "actions": [
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "randomIndex",
+       "value": {
+        "selector": "randomNumber",
+        "params": [
+         {
+          "name": "max",
+          "type": "computed",
+          "value": {
+           "selector": "subtract",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "listLength",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "questions"
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 1
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "currentQuestion",
+       "value": {
+        "selector": "selectElement",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "questions"
+         },
+         {
+          "name": "index",
+          "type": "cached",
+          "value": "randomIndex"
+         }
+        ]
+       }
+      },
+      {
+       "name": "questions",
+       "value": {
+        "selector": "concat",
+        "params": [
+         {
+          "name": "list1",
+          "type": "computed",
+          "value": {
+           "selector": "sublist",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "questions"
+            },
+            {
+             "name": "start",
+             "type": "preset",
+             "value": 0
+            },
+            {
+             "name": "end",
+             "type": "cached",
+             "value": "randomIndex"
+            }
+           ]
+          }
+         },
+         {
+          "name": "list2",
+          "type": "computed",
+          "value": {
+           "selector": "sublist",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "questions"
+            },
+            {
+             "name": "start",
+             "type": "computed",
+             "value": {
+              "selector": "add",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "randomIndex"
+               },
+               {
+                "name": "arg2",
+                "type": "preset",
+                "value": 1
+               }
+              ]
+             }
+            },
+            {
+             "name": "end",
+             "type": "computed",
+             "value": {
+              "selector": "listLength",
+              "params": [
+               {
+                "name": "list",
+                "type": "cached",
+                "value": "questions"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "options",
+       "value": {
+        "selector": "shuffleList",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "currentQuestion.options"
+         }
+        ]
+       }
+      },
+      {
+       "name": "optionAppearances",
+       "value": {
+        "selector": "createDict",
+        "params": [
+         {
+          "name": "keys",
+          "type": "computed",
+          "value": {
+           "selector": "append",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "options"
+            },
+            {
+             "name": "element",
+             "type": "cached",
+             "value": "skipOption"
+            }
+           ]
+          }
+         },
+         {
+          "name": "values",
+          "type": "preset",
+          "value": [
+           {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/letter_a.svg",
+            "backgroundColor": "#93c47d",
+            "boxIconColor": "#93c47d",
+            "textColor": "black",
+            "widgetIconColor": "black"
+           },
+           {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/letter_b.svg",
+            "backgroundColor": "#b6d7a8",
+            "boxIconColor": "#b6d7a8",
+            "textColor": "black",
+            "widgetIconColor": "black"
+           },
+           {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/letter_c.svg",
+            "backgroundColor": "#e1f2fb",
+            "boxIconColor": "#e1f2fb",
+            "textColor": "black",
+            "widgetIconColor": "black"
+           },
+           {
+            "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/next-svgrepo-com.svg",
+            "backgroundColor": "#D3D3D3",
+            "boxIconColor": "#D3D3D3",
+            "textColor": "black",
+            "widgetIconColor": "green"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SHOW ANSWER",
+   "parallel": {
+    "type": "independent"
+   },
+   "actions": [
+    {
+     "key": "createNotification",
+     "title": "SHOW ANSWER",
+     "payload": {
+      "preset": {
+       "image": "questions",
+       "duration": 10
+      },
+      "cached": {
+       "to": "snakes",
+       "header": "theQuestionIs"
+      },
+      "computed": {
+       "text": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "heySneaksTheCorrect"
+         },
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "currentQuestion.question"
+         },
+         {
+          "name": "arg2",
+          "type": "cached",
+          "value": "currentQuestion.answer"
+         },
+         {
+          "name": "arg3",
+          "type": "computed",
+          "value": {
+           "selector": "listToString",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "currentQuestion.options"
+            },
+            {
+             "name": "readable",
+             "type": "preset",
+             "value": true
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "MEMBER ANNOUNCEMENT",
+   "parallel": {
+    "type": "independent",
+    "isLast": true
+   },
+   "actions": [
+    {
+     "key": "createNotification",
+     "title": "MEMBER ANNOUNCEMENT",
+     "payload": {
+      "preset": {
+       "image": "questions",
+       "duration": 10
+      },
+      "cached": {
+       "header": "theQuestionIs"
+      },
+      "computed": {
+       "to": {
+        "selector": "concat",
+        "params": [
+         {
+          "name": "list1",
+          "type": "cached",
+          "value": "mongoose"
+         },
+         {
+          "name": "list2",
+          "type": "cached",
+          "value": "members"
+         }
+        ]
+       },
+       "text": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "letSGetReady"
+         },
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "currentQuestion.question"
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "listToString",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "currentQuestion.options"
+            },
+            {
+             "name": "readable",
+             "type": "preset",
+             "value": true
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "CHOOSE ANSWER",
+   "actions": [
+    {
+     "key": "startClip",
+     "payload": {
+      "computed": {
+       "title": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "gaslightQuestion"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "inc",
+           "params": [
+            {
+             "name": "arg",
+             "type": "cached",
+             "value": "gameLoopIndex"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "createVote",
+     "payload": {
+      "preset": {
+       "type": "target_poll",
+       "terminationCondition": "get_all_votes",
+       "showResultInRealTime": false,
+       "allowRevoting": true,
+       "showResultDuration": 1,
+       "showResultDelay": 0,
+       "duration": 135
+      },
+      "cached": {
+       "actors": "players",
+       "pollVoteTargetsOptions": "optionAppearances",
+       "question": "currentQuestion.question",
+       "title": "chooseAnswer"
+      },
+      "computed": {
+       "targets": {
+        "selector": "append",
+        "params": [
+         {
+          "name": "list",
+          "type": "cached",
+          "value": "options"
+         },
+         {
+          "name": "element",
+          "type": "cached",
+          "value": "skipOption"
+         }
+        ]
+       }
+      }
+     },
+     "saveValueInCache": [
+      {
+       "name": "skipped",
+       "value": {
+        "selector": "isTargetGotMajority",
+        "params": [
+         {
+          "name": "voteResult",
+          "type": "cached",
+          "value": "lastActionResult"
+         },
+         {
+          "name": "target",
+          "type": "cached",
+          "value": "skipOption"
+         }
+        ]
+       }
+      },
+      {
+       "name": "votes",
+       "value": {
+        "selector": "getCachedValue",
+        "params": [
+         {
+          "name": "name",
+          "type": "preset",
+          "value": "lastActionResult.answersVoters"
+         }
+        ]
+       }
+      },
+      {
+       "name": "membersGettingPoints",
+       "value": {
+        "selector": "listsSubtract",
+        "params": [
+         {
+          "name": "list1",
+          "type": "computed",
+          "value": {
+           "selector": "getCachedObjectValue",
+           "params": [
+            {
+             "name": "objectName",
+             "type": "preset",
+             "value": "votes"
+            },
+            {
+             "name": "value",
+             "type": "cached",
+             "value": "currentQuestion.answer"
+            },
+            {
+             "name": "defaultValue",
+             "type": "preset",
+             "value": []
+            }
+           ]
+          }
+         },
+         {
+          "name": "list2",
+          "type": "cached",
+          "value": "snakes"
+         }
+        ]
+       }
+      },
+      {
+       "name": "numMembersNotGettingPoints",
+       "value": {
+        "selector": "listLength",
+        "params": [
+         {
+          "name": "list",
+          "type": "computed",
+          "value": {
+           "selector": "listsSubtract",
+           "params": [
+            {
+             "name": "list1",
+             "type": "computed",
+             "value": {
+              "selector": "concat",
+              "params": [
+               {
+                "name": "list1",
+                "type": "cached",
+                "value": "mongoose"
+               },
+               {
+                "name": "list2",
+                "type": "cached",
+                "value": "members"
+               }
+              ]
+             }
+            },
+            {
+             "name": "list2",
+             "type": "cached",
+             "value": "membersGettingPoints"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "key": "createNotification",
+     "title": "SHOW ANSWER",
+     "skipCondition": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "skipped"
+       }
+      ]
+     },
+     "payload": {
+      "preset": {
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.success"
+       ]
+      },
+      "cached": {
+       "to": "players",
+       "playList.1": "players"
+      },
+      "computed": {
+       "header": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtLine1"
+         },
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "currentQuestion.answer"
+         }
+        ]
+       },
+       "text": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "answeredCorrectly"
+         },
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "currentQuestion.question"
+         },
+         {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+           "selector": "listToString",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "ifElse",
+              "params": [
+               {
+                "name": "condition",
+                "type": "computed",
+                "value": {
+                 "selector": "greaterThan",
+                 "params": [
+                  {
+                   "name": "arg1",
+                   "type": "computed",
+                   "value": {
+                    "selector": "listLength",
+                    "params": [
+                     {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "membersGettingPoints"
+                     }
+                    ]
+                   }
+                  },
+                  {
+                   "name": "arg2",
+                   "type": "preset",
+                   "value": 0
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "thenValue",
+                "type": "computed",
+                "value": {
+                 "selector": "getPlayerNamesByIds",
+                 "params": [
+                  {
+                   "name": "ids",
+                   "type": "cached",
+                   "value": "membersGettingPoints"
+                  }
+                 ]
+                }
+               },
+               {
+                "name": "elseValue",
+                "type": "preset",
+                "value": [
+                 "Nobody"
+                ]
+               }
+              ]
+             }
+            },
+            {
+             "name": "readable",
+             "type": "preset",
+             "value": true
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "UPDATE SCORES",
+   "actions": [
+    {
+     "key": "updateScore",
+     "skipCondition": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "skipped"
+       }
+      ]
+     },
+     "payload": {
+      "computed": {
+       "scores": {
+        "selector": "createItemList",
+        "params": [
+         {
+          "name": "length",
+          "type": "preset",
+          "value": 1
+         },
+         {
+          "name": "item",
+          "type": "computed",
+          "value": {
+           "selector": "createDict",
+           "params": [
+            {
+             "name": "keys",
+             "type": "preset",
+             "value": [
+              "list",
+              "delta"
+             ]
+            },
+            {
+             "name": "values",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "membersGettingPoints"
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "multiply",
+                 "params": [
+                  {
+                   "name": "arg1",
+                   "type": "computed",
+                   "value": {
+                    "selector": "listLength",
+                    "params": [
+                     {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "membersGettingPoints"
+                     }
+                    ]
+                   }
+                  },
+                  {
+                   "name": "arg2",
+                   "type": "preset",
+                   "value": 10
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "animateBox",
+     "skipCondition": {
+      "selector": "equals",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "membersGettingPoints"
+          }
+         ]
+        }
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     },
+     "payload": {
+      "preset": {
+       "animation": "winner"
+      },
+      "cached": {
+       "userIds": "membersGettingPoints"
+      }
+     }
+    },
+    {
+     "key": "updateScore",
+     "skipCondition": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "skipped"
+       }
+      ]
+     },
+     "payload": {
+      "computed": {
+       "scores": {
+        "selector": "createItemList",
+        "params": [
+         {
+          "name": "length",
+          "type": "preset",
+          "value": 1
+         },
+         {
+          "name": "item",
+          "type": "computed",
+          "value": {
+           "selector": "createDict",
+           "params": [
+            {
+             "name": "keys",
+             "type": "preset",
+             "value": [
+              "list",
+              "delta"
+             ]
+            },
+            {
+             "name": "values",
+             "type": "computed",
+             "value": {
+              "selector": "createList",
+              "params": [
+               {
+                "name": "arg1",
+                "type": "cached",
+                "value": "snakes"
+               },
+               {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                 "selector": "multiply",
+                 "params": [
+                  {
+                   "name": "arg1",
+                   "type": "cached",
+                   "value": "numMembersNotGettingPoints"
+                  },
+                  {
+                   "name": "arg2",
+                   "type": "preset",
+                   "value": 10
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "animateBox",
+     "skipCondition": {
+      "selector": "logicalOR",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "numMembersNotGettingPoints"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "arg2",
+        "type": "computed",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "skipped"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "payload": {
+      "preset": {
+       "animation": "snake"
+      },
+      "cached": {
+       "userIds": "snakes"
+      }
+     }
+    },
+    {
+     "key": "emptyAction",
+     "saveValueInCache": [
+      {
+       "name": "currentMinScore",
+       "value": {
+        "selector": "getPlayerScore",
+        "params": [
+         {
+          "name": "playerId",
+          "type": "computed",
+          "value": {
+           "selector": "randomElement",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "getPlayersWithMinScore"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "REVEAL SNAKES",
+   "actions": [
+    {
+     "key": "createNotification",
+     "skipCondition": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "skipped"
+       }
+      ]
+     },
+     "title": "REVEAL SNAKES",
+     "payload": {
+      "preset": {
+       "image": "snake",
+       "sounds.waitForSoundEnd": false,
+       "sounds.list": [
+        "soundboard.snake_hiss"
+       ]
+      },
+      "cached": {
+       "to": "players",
+       "playList.1": "players",
+       "header": "theSneaksWere"
+      },
+      "computed": {
+       "text": {
+        "selector": "formatString",
+        "params": [
+         {
+          "name": "format",
+          "type": "cached",
+          "value": "fmtLine1"
+         },
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "listToString",
+           "params": [
+            {
+             "name": "list",
+             "type": "computed",
+             "value": {
+              "selector": "getPlayerNamesByIds",
+              "params": [
+               {
+                "name": "ids",
+                "type": "cached",
+                "value": "snakes"
+               }
+              ]
+             }
+            },
+            {
+             "name": "readable",
+             "type": "preset",
+             "value": true
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "showFakeRole",
+     "skipCondition": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "skipped"
+       }
+      ]
+     },
+     "payload": {
+      "preset": {
+       "roleId": "snake"
+      },
+      "cached": {
+       "to": "players",
+       "from": "snakes"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "PLAY AGAIN?",
+   "skipCondition": [
+    {
+     "selector": "notEqual",
+     "params": [
+      {
+       "name": "arg1",
+       "type": "computed",
+       "value": {
+        "selector": "remainder",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "cached",
+          "value": "gameLoopIndex"
+         },
+         {
+          "name": "arg2",
+          "type": "preset",
+          "value": 5
+         }
+        ]
+       }
+      },
+      {
+       "name": "arg2",
+       "type": "preset",
+       "value": 4
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "key": "createVote",
+     "payload": {
+      "preset": {
+       "type": "binary",
+       "terminationCondition": "get_majority",
+       "showResultInRealTime": true,
+       "showResultDuration": 1,
+       "showResultDelay": 0,
+       "duration": 120,
+       "allowRevoting": true
+      },
+      "cached": {
+       "actors": "players",
+       "title": "playAgainStr",
+       "question": "wouldYouLikeTo",
+       "binaryAnswerAliases": "playAgainTargets",
+       "pollVoteTargetsOptions": "playAgainOptions"
+      }
+     },
+     "saveValueInCache": [
+      {
+       "name": "winnerText",
+       "value": {
+        "selector": "ifElse",
+        "params": [
+         {
+          "name": "condition",
+          "type": "computed",
+          "value": {
+           "selector": "equals",
+           "params": [
+            {
+             "name": "arg1",
+             "type": "computed",
+             "value": {
+              "selector": "listLength",
+              "params": [
+               {
+                "name": "list",
+                "type": "computed",
+                "value": {
+                 "selector": "getPlayersWithMaxScore"
+                }
+               }
+              ]
+             }
+            },
+            {
+             "name": "arg2",
+             "type": "preset",
+             "value": 1
+            }
+           ]
+          }
+         },
+         {
+          "name": "thenValue",
+          "type": "preset",
+          "value": "wins"
+         },
+         {
+          "name": "elseValue",
+          "type": "preset",
+          "value": "share the win"
+         }
+        ]
+       }
+      },
+      {
+       "name": "playAgain",
+       "value": {
+        "selector": "isTargetGotMajority",
+        "params": [
+         {
+          "name": "voteResult",
+          "type": "cached",
+          "value": "lastActionResult"
+         },
+         {
+          "name": "target",
+          "type": "cached",
+          "value": "playAgainTargets.0"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "END GAME",
+   "skipCondition": [
+    {
+     "selector": "getCachedValue",
+     "params": [
+      {
+       "name": "name",
+       "type": "preset",
+       "value": "playAgain"
+      }
+     ]
+    }
+   ],
+   "actions": [],
+   "checkWinCondition": true
+  },
+  {
+   "name": "End clip",
+   "actions": [
+    {
+     "key": "endClip"
+    }
+   ]
+  }
+ ],
+ "playersWinCondition": {
+  "gameOverCondition": {
+   "selector": "logicalOR",
+   "params": [
+    {
+     "name": "arg1",
+     "type": "computed",
+     "value": {
+      "selector": "equals",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "questions"
+          }
+         ]
+        }
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     }
+    },
+    {
+     "name": "arg2",
+     "type": "computed",
+     "value": {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "computed",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "playAgain"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "winners": {
+   "selector": "getPlayerNamesByIds",
+   "params": [
+    {
+     "name": "ids",
+     "type": "computed",
+     "value": {
+      "selector": "getPlayersWithMaxScore"
+     }
+    }
+   ]
+  }
+ },
+ "postGameActions": [
+  {
+   "key": "createNotification",
+   "payload": {
+    "preset": {
+     "image": "winner"
+    },
+    "cached": {
+     "to": "players"
+    },
+    "computed": {
+     "header": {
+      "selector": "formatString",
+      "params": [
+       {
+        "name": "format",
+        "type": "cached",
+        "value": "fmtLine2"
+       },
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "winner"
+       },
+       {
+        "name": "arg2",
+        "type": "computed",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayersWithMaxScore"
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": "wins"
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": "share the win"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "endClip"
+  }
+ ]
+}

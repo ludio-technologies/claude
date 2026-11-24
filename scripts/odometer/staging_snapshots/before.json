@@ -1,0 +1,4930 @@
+{
+ "id": "62eb52ff-68b9-44ef-8578-6cfb93bd005f",
+ "createdAt": "2026-09-20T07:00:42.801Z",
+ "updatedAt": "2026-10-02T23:55:32.894Z",
+ "name": "Odometer",
+ "type": "FULL",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/odometer/banner.png",
+ "description": {
+  "summary": "Beat the table with a bigger or better set of one number or one color. First to empty their hand wins the round.",
+  "description_title": "Odometer Overview",
+  "# Players": "2-6",
+  "players": "2-6",
+  "Duration": "5 mins/round"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist_cards/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "allowSpectatorBecomePlayer": true,
+   "allowPlayerBecomeSpectator": true,
+   "useDefaultRoles": true,
+   "roleConfirmation": false,
+   "minPlayers": 2,
+   "maxPlayers": 6,
+   "preferredPlayersQnt": [
+    3,
+    4,
+    5
+   ],
+   "minExtraRoles": 0,
+   "maxExtraRoles": 0,
+   "timePerRound": 5,
+   "notChangeLayoutAfterGame": true,
+   "aiBotModel": "deepseek/deepseek-v4-pro-0813",
+   "aiBotVisionModel": "xiaomi/mimo-v2.6-pro",
+   "teams": {
+    "all": {
+     "id": "all",
+     "name": "All",
+     "description": "Everyone plays for themselves; fewest points wins.",
+     "color": "#d9772a",
+     "roles": [
+      "player"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "player",
+      "name": "Player",
+      "description": "Empty your hand first; every card left is a penalty point.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "a "
+     },
+     "isDefaultRole": true,
+     "isRequired": false
+    }
+   ],
+   "rolesPreset": {},
+   "images": {
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/odometer/banner.png"
+    },
+    "wallpaper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/odometer/wallpaper.png"
+    },
+    "cardback": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/odometer/cardback.png"
+    },
+    "card_9_blue": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/odometer/o_9_blue.png"
+    },
+    "transparent": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/transparent_sbx4wv.png"
+    },
+    "winner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+    }
+   },
+   "strings": {
+    "Default": {
+     "bannerImg": "banner",
+     "wallpaperImg": "wallpaper",
+     "welcomeHeader": "Welcome to Odometer!",
+     "welcomeText": "<b>($1)</b> - in a moment, choose which players would like Ludio to teach them how to play this game!",
+     "tutorialTitle": "Tutorial mode",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "whoNeedsTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "tut1Header": "How to play - Part 1: the deck",
+     "tut1Text": "The deck is <b>54 cards: digits 1 to 9 in six colors</b>. Everyone is dealt <b>9 cards</b>. The goal is to be the first to <b>empty your hand</b> - when someone does, every card still in your hand is a <b>penalty point</b>. Fewest points wins.",
+     "tut2Header": "How to play - Part 2: beating the table",
+     "tut2Text": "The leader plays <b>one card</b>. Each player after them must <b>beat the table or pass</b>. To beat it, play a set with the <b>same number of cards, or exactly one more</b>, all of <b>one number or one color</b>, worth more. A set is worth its digits read from highest to lowest: 2 and 8 make <b>82</b>, and 2, 4 and 9 make <b>942</b> - so a bigger set always wins.",
+     "tut3Header": "How to play - Part 3: take one, pass, lead",
+     "tut3Text": "After you beat a set, <b>take one card from it</b> into your hand (click it) - the rest are scrapped. To pass, confirm with <b>nothing selected</b>; you may play again on your next turn. When everyone else has passed in turn, the table is cleared and the <b>last player to play leads</b> a fresh round with one card.",
+     "tut4Header": "How to play - Part 4: ending a hand",
+     "tut4Text": "The hand ends the moment someone plays their <b>last card</b>. A leader whose <b>whole hand is one number or one color</b> may play it all at once and end the hand on the spot. Everyone else scores <b>one point per card left</b>. The classic game ends when someone reaches <b>15 points</b>; here the host decides after every hand whether to keep going.",
+     "handHeader": "Hand ($1): ($2) leads",
+     "handText": "Everyone has 9 cards. <b>($1)</b> leads with one card. Beat the table with a set of the same size or one bigger, all one number or one color - or pass. Empty your hand first!",
+     "leadLabel": "($1) leads - play one card",
+     "toPlayLabel": "($1) to play",
+     "playedLabel": "($1) plays ($2)",
+     "tableLabel": "($1): ($2)",
+     "blankLabel": "",
+     "leadPrompt": "($1), you lead: play ONE card. If your whole hand is one number or one color you may play all of it and end the hand.",
+     "followPrompt": "($1), beat ($2): play ($3) or ($4) cards of one number or one color worth more - or confirm with nothing selected to pass.",
+     "takeQuestion": "($1), take one card from the beaten set into your hand - click it.",
+     "outHeader": "($1) emptied their hand!",
+     "outText": "($1)<br/>Fewest points wins!($2)",
+     "scoreLine": "<b>($1)</b>: +($2)<br/>",
+     "bustLine": "<br/><b>($1)</b> reached ($2)+ points - the classic game ends now. ($3), your call!",
+     "noBustText": "",
+     "clipTitle": "Odometer - Hand ($1)",
+     "secondScoreFormat": "($1)\ud83c\udccf",
+     "playAgainTitle": "PLAY AGAIN?",
+     "wouldYouLikeTo": "Would you like to play another hand?",
+     "resetScoresKeepScoresTargets": [
+      "Reset scores",
+      "Keep scores",
+      "I'M SO DONE"
+     ],
+     "keepScoresResetScoresOptions": {
+      "Keep scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Reset scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "blue"
+      },
+      "I'M SO DONE": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "winnerHeaderFmt": "($1) ($2)!",
+     "winsWord": "wins with the fewest points",
+     "shareWinWord": "share the win with the fewest points"
+    }
+   },
+   "animations": {
+    "winner": "https://lottie.host/3cba778c-312b-410c-8240-c9fdc0c4f5ef/Iu7CfEX2Va.json",
+    "roundWin": "https://res.cloudinary.com/liars-club/raw/upload/animations/odometer/round_win.json"
+   },
+   "soundboard": {
+    "default": {
+     "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+     "clap": "https://res.cloudinary.com/liars-club/video/upload/audio/polite_clap.mp3",
+     "reveal": "https://res.cloudinary.com/liars-club/video/upload/audio/forsee.mp3"
+    }
+   }
+  },
+  "visualSettings": {
+   "backgroundColor": "#f7f3e8",
+   "textColor": "#22262e",
+   "borderColor": "#d9772a",
+   "increaseHandHeight": true,
+   "cardHandBackgroundImage": "https://res.cloudinary.com/liars-club/image/upload/wood_qbegm0.jpg"
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "recallCards",
+    "payload": {
+     "preset": {
+      "deck": "garage"
+     },
+     "cached": {
+      "targets": "oldPlayer"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 45
+     }
+    }
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "setRole",
+    "payload": {
+     "preset": {
+      "roleId": "player"
+     },
+     "cached": {
+      "playerId": "newPlayer"
+     }
+    }
+   },
+   {
+    "key": "updateScore",
+    "payload": {
+     "computed": {
+      "scores": {
+       "selector": "createList",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "createDict",
+          "params": [
+           {
+            "name": "keys",
+            "type": "preset",
+            "value": [
+             "list",
+             "score"
+            ]
+           },
+           {
+            "name": "values",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "newPlayer"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "currentMaxScore"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "lowest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "secondScore": true,
+      "order": "lowest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players",
+      "format": "secondScoreFormat"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 45
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "cached": {
+      "image": "wallpaperImg"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "handLeader",
+      "value": {
+       "selector": "selectElement",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        },
+        {
+         "name": "index",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     },
+     {
+      "name": "current",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "handLeader"
+        }
+       ]
+      }
+     },
+     {
+      "name": "lastPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "handLeader"
+        }
+       ]
+      }
+     },
+     {
+      "name": "roundIndex",
+      "value": 0
+     },
+     {
+      "name": "playAgain",
+      "value": true
+     },
+     {
+      "name": "reset",
+      "value": false
+     },
+     {
+      "name": "currentMaxScore",
+      "value": 0
+     },
+     {
+      "name": "classicEnd",
+      "value": 15
+     },
+     {
+      "name": "setSlots",
+      "value": [
+       "set_0",
+       "set_1",
+       "set_2",
+       "set_3",
+       "set_4",
+       "set_5"
+      ]
+     },
+     {
+      "name": "tableCount",
+      "value": 0
+     },
+     {
+      "name": "tablePow",
+      "value": 0
+     },
+     {
+      "name": "tableValue",
+      "value": ""
+     },
+     {
+      "name": "passStreak",
+      "value": 0
+     },
+     {
+      "name": "handOver",
+      "value": false
+     },
+     {
+      "name": "revealText",
+      "value": ""
+     }
+    ]
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers"
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "players.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "duration": 8
+     },
+     "cached": {
+      "to": "players",
+      "header": "welcomeHeader",
+      "image": "bannerImg"
+     },
+     "computed": {
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "welcomeText"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createMixVote",
+    "payload": {
+     "preset": {
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResultDelay": 0,
+      "point.allowFewerAnswers": true,
+      "point.terminationCondition": "get_all_votes",
+      "poll.answersQuantity": 1,
+      "oneClick": true,
+      "allowRevoting": true,
+      "poll.terminationCondition": "get_all_votes"
+     },
+     "cached": {
+      "actors": "host",
+      "point.targets": "players",
+      "point.answersQuantity": "numPlayers",
+      "title": "tutorialTitle",
+      "poll.targets": "everybodyNobodyTargets",
+      "pollVoteTargetsOptions": "everybodyNobodyOptions"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "whoNeedsTutorial"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "host.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "voteResult",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "lastActionResult.voteResult"
+        }
+       ]
+      }
+     },
+     {
+      "name": "learners",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "voteResult.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "cached",
+         "value": "voteResult"
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "Everybody!"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": []
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "learners"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createDeck",
+    "payload": {
+     "preset": {
+      "name": "odometer_cards",
+      "set": "all",
+      "customName": "garage"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "scrapyard"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "ramp"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "set_0",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "set_1",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "set_2",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "set_3",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "set_4",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "set_5",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "new_0",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "new_1",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "new_2",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "new_3",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "new_4",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "new_5",
+      "public": true
+     }
+    }
+   },
+   {
+    "key": "setImagesRow",
+    "payload": {
+     "preset": {
+      "maxHeight": 230,
+      "images": [
+       "transparent"
+      ]
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 45
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "lowest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "secondScore": true,
+      "order": "lowest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players",
+      "format": "secondScoreFormat"
+     }
+    }
+   },
+   {
+    "key": "showHand",
+    "payload": {
+     "preset": {
+      "to": "spectators"
+     },
+     "cached": {
+      "from": "players"
+     }
+    }
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Tutorial",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 15
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut1Header",
+        "text": "tut1Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 15
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut2Header",
+        "text": "tut2Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 15
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut3Header",
+        "text": "tut3Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 15,
+        "image": "winner"
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut4Header",
+        "text": "tut4Text"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hand setup",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundNumber",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "roundIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "current",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "handLeader"
+          }
+         ]
+        }
+       },
+       {
+        "name": "lastPlayer",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "handLeader"
+          }
+         ]
+        }
+       },
+       {
+        "name": "tableCount",
+        "value": 0
+       },
+       {
+        "name": "tablePow",
+        "value": 0
+       },
+       {
+        "name": "tableValue",
+        "value": ""
+       },
+       {
+        "name": "passStreak",
+        "value": 0
+       },
+       {
+        "name": "handOver",
+        "value": false
+       },
+       {
+        "name": "revealText",
+        "value": ""
+       }
+      ]
+     },
+     {
+      "key": "shuffleDeck",
+      "payload": {
+       "preset": {
+        "deck": "garage"
+       }
+      }
+     },
+     {
+      "key": "dealDeck",
+      "payload": {
+       "preset": {
+        "deck": "garage",
+        "qnt": 9,
+        "sortBy": "weight",
+        "order": "desc"
+       },
+       "cached": {
+        "targets": "players"
+       }
+      }
+     },
+     {
+      "key": "showAllPlayersHands"
+     },
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score",
+               "secondScore"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 9
+                },
+                {
+                 "name": "arg3",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "startClip",
+      "payload": {
+       "computed": {
+        "title": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "clipTitle"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createGenericCardWidget",
+      "payload": {
+       "preset": {
+        "ratio": "0.77",
+        "dimensions": [
+         2,
+         6
+        ],
+        "decks": [
+         "set_0",
+         "set_1",
+         "set_2",
+         "set_3",
+         "set_4",
+         "set_5",
+         "new_0",
+         "new_1",
+         "new_2",
+         "new_3",
+         "new_4",
+         "new_5"
+        ],
+        "cardback": "cardback",
+        "backgroundImage": "https://res.cloudinary.com/liars-club/image/upload/wood_qbegm0.jpg"
+       }
+      }
+     },
+     {
+      "key": "setDeckLabel",
+      "payload": {
+       "preset": {
+        "deck": "set_0"
+       },
+       "computed": {
+        "label": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "leadLabel"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "handLeader"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 6
+       },
+       "cached": {
+        "to": "players",
+        "image": "bannerImg"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "handHeader"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "handLeader"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "handText"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "handLeader"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   [
+    {
+     "name": "Turn prep",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "isLeading",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "tableCount"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 0
+           }
+          ]
+         }
+        },
+        {
+         "name": "currentName",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "current"
+           }
+          ]
+         }
+        },
+        {
+         "name": "handSize",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "playerHand",
+             "params": [
+              {
+               "name": "playerId",
+               "type": "cached",
+               "value": "current"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "nxt",
+         "value": {
+          "selector": "nextPlayer",
+          "params": [
+           {
+            "name": "playersList",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "playerId",
+            "type": "cached",
+            "value": "current"
+           }
+          ]
+         }
+        },
+        {
+         "name": "countPlusOne",
+         "value": {
+          "selector": "inc",
+          "params": [
+           {
+            "name": "arg",
+            "type": "cached",
+            "value": "tableCount"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "highlightPlayers",
+       "payload": {
+        "preset": {
+         "color": "red"
+        },
+        "computed": {
+         "listOfPlayers": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "current"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "preset": {
+         "deck": "new_0"
+        },
+        "computed": {
+         "label": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "toPlayLabel"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentName"
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Lead",
+     "skipCondition": [
+      {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "isLeading"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "playCards",
+       "payload": {
+        "preset": {
+         "target": "ramp",
+         "minCards": 1,
+         "maxCards": 9,
+         "playable": "allAvailable",
+         "sounds.list": [
+          "soundboard.reminder"
+         ],
+         "sounds.waitForSoundEnd": false,
+         "aiBotContext.enabled": true,
+         "aiBotContext.summary": "Odometer is a climbing card game. Cards are digits 1-9 in six colors; each card is labeled '<Color> <digit>'. The goal is to empty your hand first; every card left when someone goes out is a penalty point. A SET is cards that all share one digit OR all share one color. A set is worth its digits sorted from highest to lowest and read as a number: Blue 2 + Blue 8 = 82, Red 4 + Green 4 + Blue 4 = 444. To beat the table you play a set with the SAME number of cards as the table and a higher value, or EXACTLY ONE MORE card (any value). After beating, you take one card of the beaten set into your hand.",
+         "aiBotContext.goal": "You lead. If EVERY card in your hand shares one digit or one color, play your whole hand: the hand ends and you score 0. Otherwise play exactly ONE card: the one that fits worst with the rest of your hand (its digit and its color are the ones you hold fewest of); among those, prefer a high digit. Decide quickly: do not list options."
+        },
+        "cached": {
+         "actor": "current"
+        },
+        "computed": {
+         "notification": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "leadPrompt"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentName"
+           }
+          ]
+         },
+         "playList.0": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "current"
+           }
+          ]
+         },
+         "duration": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "concat",
+                "params": [
+                 {
+                  "name": "list1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "allConnectedUsers"
+                  }
+                 },
+                 {
+                  "name": "list2",
+                  "type": "computed",
+                  "value": {
+                   "selector": "allRobotPlayers"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "current"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 30
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        }
+       },
+       "preHandler": {
+        "error": "Lead with exactly ONE card - or your whole hand, if every card in it is the same number or the same color.",
+        "success": {
+         "selector": "logicalAND",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "greaterThanOrEqual",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "inputCards"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "logicalOR",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "lessThanOrEqual",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "listLength",
+                  "params": [
+                   {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                     "selector": "unique",
+                     "params": [
+                      {
+                       "name": "list",
+                       "type": "computed",
+                       "value": {
+                        "selector": "fetchCardsField",
+                        "params": [
+                         {
+                          "name": "cards",
+                          "type": "cached",
+                          "value": "inputCards"
+                         },
+                         {
+                          "name": "field",
+                          "type": "preset",
+                          "value": "rank"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 1
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "lessThanOrEqual",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "listLength",
+                  "params": [
+                   {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                     "selector": "unique",
+                     "params": [
+                      {
+                       "name": "list",
+                       "type": "computed",
+                       "value": {
+                        "selector": "fetchCardsField",
+                        "params": [
+                         {
+                          "name": "cards",
+                          "type": "cached",
+                          "value": "inputCards"
+                         },
+                         {
+                          "name": "field",
+                          "type": "preset",
+                          "value": "suit"
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 1
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "logicalOR",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "equals",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "listLength",
+                  "params": [
+                   {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "inputCards"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 1
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "equals",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "listLength",
+                  "params": [
+                   {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "inputCards"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "handSize"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       "postHandler": "playOneRandomCard"
+      }
+     ]
+    },
+    {
+     "name": "Follow",
+     "skipCondition": [
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "isLeading"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "playCards",
+       "payload": {
+        "preset": {
+         "target": "ramp",
+         "minCards": 0,
+         "maxCards": 9,
+         "playable": "allAvailable",
+         "sounds.list": [
+          "soundboard.reminder"
+         ],
+         "sounds.waitForSoundEnd": false,
+         "aiBotContext.enabled": true,
+         "aiBotContext.summary": "Odometer is a climbing card game. Cards are digits 1-9 in six colors; each card is labeled '<Color> <digit>'. The goal is to empty your hand first; every card left when someone goes out is a penalty point. A SET is cards that all share one digit OR all share one color. A set is worth its digits sorted from highest to lowest and read as a number: Blue 2 + Blue 8 = 82, Red 4 + Green 4 + Blue 4 = 444. To beat the table you play a set with the SAME number of cards as the table and a higher value, or EXACTLY ONE MORE card (any value). After beating, you take one card of the beaten set into your hand."
+        },
+        "cached": {
+         "actor": "current"
+        },
+        "computed": {
+         "aiBotContext.goal": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "preset",
+            "value": "The table holds ($1) card(s) worth ($2). Check in this order and play the first that works. 1) If a legal set would use up your whole hand, play it - you win the hand. 2) Play ($3) cards that all share one digit or one color (any value beats the table), choosing the lowest-value such set. 3) Play ($1) cards that all share one digit or one color and are worth MORE than ($2), choosing the lowest-value such set. 4) Otherwise pass by selecting NO cards. Never mix digits and colors in one set. Decide quickly: do not list options."
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "tableCount"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "tableValue"
+           },
+           {
+            "name": "arg3",
+            "type": "cached",
+            "value": "countPlusOne"
+           }
+          ]
+         },
+         "notification": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "followPrompt"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentName"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "tableValue"
+           },
+           {
+            "name": "arg3",
+            "type": "cached",
+            "value": "tableCount"
+           },
+           {
+            "name": "arg4",
+            "type": "cached",
+            "value": "countPlusOne"
+           }
+          ]
+         },
+         "playList.0": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "current"
+           }
+          ]
+         },
+         "duration": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "concat",
+                "params": [
+                 {
+                  "name": "list1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "allConnectedUsers"
+                  }
+                 },
+                 {
+                  "name": "list2",
+                  "type": "computed",
+                  "value": {
+                   "selector": "allRobotPlayers"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "current"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 30
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        }
+       },
+       "preHandler": {
+        "error": "Play the same number of cards as the table or one more, all one number or all one color, worth more than the table - or confirm with nothing selected to pass.",
+        "success": {
+         "selector": "logicalOR",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "inputCards"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "logicalAND",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "logicalOR",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "lessThanOrEqual",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listLength",
+                     "params": [
+                      {
+                       "name": "list",
+                       "type": "computed",
+                       "value": {
+                        "selector": "unique",
+                        "params": [
+                         {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                           "selector": "fetchCardsField",
+                           "params": [
+                            {
+                             "name": "cards",
+                             "type": "cached",
+                             "value": "inputCards"
+                            },
+                            {
+                             "name": "field",
+                             "type": "preset",
+                             "value": "rank"
+                            }
+                           ]
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "name": "arg2",
+                    "type": "preset",
+                    "value": 1
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "computed",
+                 "value": {
+                  "selector": "lessThanOrEqual",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listLength",
+                     "params": [
+                      {
+                       "name": "list",
+                       "type": "computed",
+                       "value": {
+                        "selector": "unique",
+                        "params": [
+                         {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                           "selector": "fetchCardsField",
+                           "params": [
+                            {
+                             "name": "cards",
+                             "type": "cached",
+                             "value": "inputCards"
+                            },
+                            {
+                             "name": "field",
+                             "type": "preset",
+                             "value": "suit"
+                            }
+                           ]
+                          }
+                         }
+                        ]
+                       }
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "name": "arg2",
+                    "type": "preset",
+                    "value": 1
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "computed",
+              "value": {
+               "selector": "logicalOR",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "equals",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                     "selector": "listLength",
+                     "params": [
+                      {
+                       "name": "list",
+                       "type": "cached",
+                       "value": "inputCards"
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "name": "arg2",
+                    "type": "computed",
+                    "value": {
+                     "selector": "inc",
+                     "params": [
+                      {
+                       "name": "arg",
+                       "type": "cached",
+                       "value": "tableCount"
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "computed",
+                 "value": {
+                  "selector": "logicalAND",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                     "selector": "equals",
+                     "params": [
+                      {
+                       "name": "arg1",
+                       "type": "computed",
+                       "value": {
+                        "selector": "listLength",
+                        "params": [
+                         {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "inputCards"
+                         }
+                        ]
+                       }
+                      },
+                      {
+                       "name": "arg2",
+                       "type": "cached",
+                       "value": "tableCount"
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "name": "arg2",
+                    "type": "computed",
+                    "value": {
+                     "selector": "greaterThan",
+                     "params": [
+                      {
+                       "name": "arg1",
+                       "type": "computed",
+                       "value": {
+                        "selector": "sumAllElementsList",
+                        "params": [
+                         {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                           "selector": "append",
+                           "params": [
+                            {
+                             "name": "list",
+                             "type": "computed",
+                             "value": {
+                              "selector": "fetchCardsField",
+                              "params": [
+                               {
+                                "name": "cards",
+                                "type": "cached",
+                                "value": "inputCards"
+                               },
+                               {
+                                "name": "field",
+                                "type": "preset",
+                                "value": "pow"
+                               }
+                              ]
+                             }
+                            },
+                            {
+                             "name": "element",
+                             "type": "preset",
+                             "value": 0
+                            }
+                           ]
+                          }
+                         }
+                        ]
+                       }
+                      },
+                      {
+                       "name": "arg2",
+                       "type": "cached",
+                       "value": "tablePow"
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "After the play",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "playedCount",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getDeckCards",
+             "params": [
+              {
+               "name": "deck",
+               "type": "preset",
+               "value": "ramp"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "wasPass",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "playedCount"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 0
+           }
+          ]
+         }
+        },
+        {
+         "name": "wentOut",
+         "value": {
+          "selector": "logicalAND",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "greaterThan",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "playedCount"
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "playerHand",
+                   "params": [
+                    {
+                     "name": "playerId",
+                     "type": "cached",
+                     "value": "current"
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "oldCount",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "tableCount"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "A pass",
+     "skipCondition": [
+      {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "wasPass"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "passStreak",
+         "value": {
+          "selector": "inc",
+          "params": [
+           {
+            "name": "arg",
+            "type": "cached",
+            "value": "passStreak"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "A play stands",
+     "skipCondition": [
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "wasPass"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "sortDeck",
+       "payload": {
+        "preset": {
+         "deck": "ramp",
+         "sortBy": "rank",
+         "order": "desc"
+        }
+       },
+       "saveValueInCache": [
+        {
+         "name": "newPow",
+         "value": {
+          "selector": "sumAllElementsList",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "getObjectFieldList",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getDeckCards",
+                   "params": [
+                    {
+                     "name": "deck",
+                     "type": "preset",
+                     "value": "ramp"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "field",
+                  "type": "preset",
+                  "value": "pow"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "newValue",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getObjectFieldList",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "getDeckCards",
+                "params": [
+                 {
+                  "name": "deck",
+                  "type": "preset",
+                  "value": "ramp"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "field",
+               "type": "preset",
+               "value": "rank"
+              }
+             ]
+            }
+           },
+           {
+            "name": "readable",
+            "type": "preset",
+            "value": false
+           },
+           {
+            "name": "delimiter",
+            "type": "preset",
+            "value": ""
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "ramp"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "ramp",
+         "to": "new_0",
+         "qnt": 1
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "ramp"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "ramp",
+         "to": "new_1",
+         "qnt": 1
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "ramp"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "ramp",
+         "to": "new_2",
+         "qnt": 1
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "ramp"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "ramp",
+         "to": "new_3",
+         "qnt": 1
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "ramp"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "ramp",
+         "to": "new_4",
+         "qnt": 1
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "ramp"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "ramp",
+         "to": "new_5"
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "preset": {
+         "deck": "new_0"
+        },
+        "computed": {
+         "label": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "playedLabel"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentName"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "newValue"
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Take one card - choose",
+     "skipCondition": [
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "wasPass"
+        }
+       ]
+      },
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "wentOut"
+        }
+       ]
+      },
+      {
+       "selector": "lessThanOrEqual",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "oldCount"
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 1
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "selectCentralWidgetDeck",
+       "payload": {
+        "preset": {
+         "sounds.waitForSoundEnd": false,
+         "sounds.list": [
+          "soundboard.reminder"
+         ],
+         "defaultSelect": "set_0",
+         "aiBotContext.enabled": true,
+         "aiBotContext.summary": "Odometer is a climbing card game. Cards are digits 1-9 in six colors; each card is labeled '<Color> <digit>'. The goal is to empty your hand first; every card left when someone goes out is a penalty point. A SET is cards that all share one digit OR all share one color. A set is worth its digits sorted from highest to lowest and read as a number: Blue 2 + Blue 8 = 82, Red 4 + Green 4 + Blue 4 = 444. To beat the table you play a set with the SAME number of cards as the table and a higher value, or EXACTLY ONE MORE card (any value). After beating, you take one card of the beaten set into your hand.",
+         "aiBotContext.goal": "You beat the table and must take ONE card from the beaten set into your hand. Take the card whose digit or color matches the most cards already in your hand, so it can join a set later; on a tie, take the lowest digit."
+        },
+        "computed": {
+         "actors": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "current"
+           }
+          ]
+         },
+         "playList.0": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "current"
+           }
+          ]
+         },
+         "decks": {
+          "selector": "sublist",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "setSlots"
+           },
+           {
+            "name": "start",
+            "type": "preset",
+            "value": 0
+           },
+           {
+            "name": "end",
+            "type": "computed",
+            "value": {
+             "selector": "minValue",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "oldCount"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 6
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "question": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "takeQuestion"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentName"
+           }
+          ]
+         },
+         "duration": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "concat",
+                "params": [
+                 {
+                  "name": "list1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "allConnectedUsers"
+                  }
+                 },
+                 {
+                  "name": "list2",
+                  "type": "computed",
+                  "value": {
+                   "selector": "allRobotPlayers"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "current"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 20
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        }
+       },
+       "saveValueInCache": [
+        {
+         "name": "pickDeck",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "lastActionResult"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "current"
+           },
+           {
+            "name": "defaultValue",
+            "type": "preset",
+            "value": "set_0"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "dealDeck",
+       "payload": {
+        "preset": {
+         "qnt": 1,
+         "sortBy": "weight",
+         "order": "desc"
+        },
+        "cached": {
+         "deck": "pickDeck"
+        },
+        "computed": {
+         "targets": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "current"
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Take one card - the only one",
+     "skipCondition": [
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "wasPass"
+        }
+       ]
+      },
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "wentOut"
+        }
+       ]
+      },
+      {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "computed",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "oldCount"
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "dealDeck",
+       "payload": {
+        "preset": {
+         "deck": "set_0",
+         "qnt": 1,
+         "sortBy": "weight",
+         "order": "desc"
+        },
+        "computed": {
+         "targets": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "current"
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "The play becomes the table",
+     "skipCondition": [
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "wasPass"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "moveCards",
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": [
+          "set_0",
+          "set_1",
+          "set_2",
+          "set_3",
+          "set_4",
+          "set_5"
+         ],
+         "to": "scrapyard"
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "new_0"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "new_0",
+         "to": "set_0"
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "new_1"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "new_1",
+         "to": "set_1"
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "new_2"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "new_2",
+         "to": "set_2"
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "new_3"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "new_3",
+         "to": "set_3"
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "new_4"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "new_4",
+         "to": "set_4"
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getDeckCards",
+               "params": [
+                {
+                 "name": "deck",
+                 "type": "preset",
+                 "value": "new_5"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": "new_5",
+         "to": "set_5"
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "preset": {
+         "deck": "set_0"
+        },
+        "computed": {
+         "label": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "tableLabel"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "currentName"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "newValue"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "preset": {
+         "deck": "new_0"
+        },
+        "cached": {
+         "label": "blankLabel"
+        }
+       }
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "tableCount",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "playedCount"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tablePow",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "newPow"
+           }
+          ]
+         }
+        },
+        {
+         "name": "tableValue",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "newValue"
+           }
+          ]
+         }
+        },
+        {
+         "name": "lastPlayer",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "current"
+           }
+          ]
+         }
+        },
+        {
+         "name": "passStreak",
+         "value": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Out of cards",
+     "skipCondition": [
+      {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "wentOut"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "handOver",
+         "value": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Round status",
+     "actions": [
+      {
+       "key": "updateScore",
+       "payload": {
+        "computed": {
+         "scores": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "createDict",
+             "params": [
+              {
+               "name": "keys",
+               "type": "preset",
+               "value": [
+                "list",
+                "score",
+                "secondScore"
+               ]
+              },
+              {
+               "name": "values",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                   "selector": "createList",
+                   "params": [
+                    {
+                     "name": "arg1",
+                     "type": "cached",
+                     "value": "current"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "computed",
+                  "value": {
+                   "selector": "listLength",
+                   "params": [
+                    {
+                     "name": "list",
+                     "type": "computed",
+                     "value": {
+                      "selector": "playerHand",
+                      "params": [
+                       {
+                        "name": "playerId",
+                        "type": "cached",
+                        "value": "current"
+                       }
+                      ]
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "name": "arg3",
+                  "type": "preset",
+                  "value": true
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "roundOver",
+         "value": {
+          "selector": "logicalAND",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "logicalNOT",
+             "params": [
+              {
+               "name": "arg",
+               "type": "cached",
+               "value": "handOver"
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "computed",
+            "value": {
+             "selector": "greaterThanOrEqual",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "passStreak"
+              },
+              {
+               "name": "arg2",
+               "type": "computed",
+               "value": {
+                "selector": "dec",
+                "params": [
+                 {
+                  "name": "arg",
+                  "type": "cached",
+                  "value": "numPlayers"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Everyone passed",
+     "skipCondition": [
+      {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "roundOver"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "emptyAction",
+       "payload": {
+        "preset": {
+         "sounds.list": [
+          "soundboard.clap"
+         ],
+         "sounds.waitForSoundEnd": false
+        },
+        "cached": {
+         "playList.0": "players"
+        }
+       }
+      },
+      {
+       "key": "animateBox",
+       "payload": {
+        "preset": {
+         "animation": "roundWin"
+        },
+        "computed": {
+         "userIds": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "lastPlayer"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "from": [
+          "set_0",
+          "set_1",
+          "set_2",
+          "set_3",
+          "set_4",
+          "set_5"
+         ],
+         "to": "scrapyard"
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "preset": {
+         "deck": "set_0"
+        },
+        "computed": {
+         "label": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "leadLabel"
+           },
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNameById",
+             "params": [
+              {
+               "name": "id",
+               "type": "cached",
+               "value": "lastPlayer"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "preset": {
+         "deck": "new_0"
+        },
+        "cached": {
+         "label": "blankLabel"
+        }
+       }
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "tableCount",
+         "value": 0
+        },
+        {
+         "name": "tablePow",
+         "value": 0
+        },
+        {
+         "name": "tableValue",
+         "value": ""
+        },
+        {
+         "name": "passStreak",
+         "value": 0
+        },
+        {
+         "name": "current",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "lastPlayer"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "emptyAction",
+       "payload": {
+        "preset": {
+         "delay": 2.5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Next player",
+     "skipCondition": [
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "roundOver"
+        }
+       ]
+      },
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "handOver"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "current",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "nxt"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Hand finished?",
+     "actions": [
+      {
+       "key": "removeAllHighlights"
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "isActionLoop",
+         "value": {
+          "selector": "logicalNOT",
+          "params": [
+           {
+            "name": "arg",
+            "type": "cached",
+            "value": "handOver"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   {
+    "name": "Score the hand",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "scorePlayer",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "cardsLeft",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "playerHand",
+            "params": [
+             {
+              "name": "playerId",
+              "type": "cached",
+              "value": "scorePlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "revealText",
+        "value": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "preset",
+           "value": "($1)($2)"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "revealText"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "scoreLine"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNameById",
+               "params": [
+                {
+                 "name": "id",
+                 "type": "cached",
+                 "value": "scorePlayer"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "cardsLeft"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "createList",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "scorePlayer"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "cardsLeft"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Announce the hand",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "classicOver",
+        "value": {
+         "selector": "greaterThanOrEqual",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getMaxCurrentScore"
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "classicEnd"
+          }
+         ]
+        }
+       },
+       {
+        "name": "bustText",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "classicOver"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "formatString",
+            "params": [
+             {
+              "name": "format",
+              "type": "cached",
+              "value": "bustLine"
+             },
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listToString",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "computed",
+                 "value": {
+                  "selector": "getPlayerNamesByIds",
+                  "params": [
+                   {
+                    "name": "ids",
+                    "type": "computed",
+                    "value": {
+                     "selector": "getPlayersWithMaxScore"
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "classicEnd"
+             },
+             {
+              "name": "arg3",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNameById",
+               "params": [
+                {
+                 "name": "id",
+                 "type": "cached",
+                 "value": "host.0"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "noBustText"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 8,
+        "sounds.list": [
+         "soundboard.reveal"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "to": "players",
+        "playList.0": "players"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "outHeader"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "currentName"
+          }
+         ]
+        },
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "outText"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "revealText"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "bustText"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Play again vote",
+    "actions": [
+     {
+      "key": "removeWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     },
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "duration": 120,
+        "allowRevoting": true
+       },
+       "cached": {
+        "actors": "host",
+        "title": "playAgainTitle",
+        "question": "wouldYouLikeTo",
+        "targets": "resetScoresKeepScoresTargets",
+        "pollVoteTargetsOptions": "keepScoresResetScoresOptions"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "computed",
+           "value": {
+            "selector": "isTargetGotMajority",
+            "params": [
+             {
+              "name": "voteResult",
+              "type": "cached",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "target",
+              "type": "preset",
+              "value": "I'M SO DONE"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "reset",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "Reset scores"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "restoreWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Reset scores",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "reset"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 0
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "End round",
+    "checkWinCondition": true,
+    "actions": [
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score",
+               "secondScore"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 0
+                },
+                {
+                 "name": "arg3",
+                 "type": "preset",
+                 "value": true
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "recallCards",
+      "payload": {
+       "preset": {
+        "deck": "garage"
+       },
+       "cached": {
+        "targets": "players"
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "from": [
+         "scrapyard",
+         "ramp",
+         "set_0",
+         "set_1",
+         "set_2",
+         "set_3",
+         "set_4",
+         "set_5",
+         "new_0",
+         "new_1",
+         "new_2",
+         "new_3",
+         "new_4",
+         "new_5"
+        ],
+        "to": "garage"
+       }
+      }
+     },
+     {
+      "key": "removeWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     },
+     {
+      "key": "endClip"
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundIndex",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "roundIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "handLeader",
+        "value": {
+         "selector": "nextPlayer",
+         "params": [
+          {
+           "name": "playersList",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "playerId",
+           "type": "cached",
+           "value": "handLeader"
+          }
+         ]
+        }
+       },
+       {
+        "name": "currentMaxScore",
+        "value": {
+         "selector": "getMaxCurrentScore"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Change players",
+    "turnPlayersToSpectators": true,
+    "turnSpectatorsToPlayers": true,
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "players",
+        "value": {
+         "selector": "allPlayers"
+        }
+       },
+       {
+        "name": "numPlayers",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          }
+         ]
+        }
+       },
+       {
+        "name": "handLeader",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "contains",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "players"
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "handLeader"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "handLeader"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "players.0"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "winCondition": {},
+  "playersWinCondition": {
+   "gameOverCondition": {
+    "selector": "logicalNOT",
+    "params": [
+     {
+      "name": "arg",
+      "type": "cached",
+      "value": "playAgain"
+     }
+    ]
+   },
+   "winners": {
+    "selector": "getPlayerNamesByIds",
+    "params": [
+     {
+      "name": "ids",
+      "type": "computed",
+      "value": {
+       "selector": "getPlayersWithMinScore"
+      }
+     }
+    ]
+   }
+  },
+  "winnersInfo": {
+   "userIds": {
+    "selector": "getPlayersWithMinScore"
+   }
+  },
+  "postGameActions": [
+   {
+    "key": "hideAllPlayersHands"
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "image": "winner",
+      "duration": 10
+     },
+     "cached": {
+      "to": "players"
+     },
+     "computed": {
+      "header": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "winnerHeaderFmt"
+        },
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "winner"
+        },
+        {
+         "name": "arg2",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getPlayersWithMinScore"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "winsWord"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "shareWinWord"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ "settings": [],
+ "tags": [
+  "card game",
+  "strategic",
+  "new"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "The deck",
+     "text": "54 cards: the digits 1 to 9 in six colors (red, blue, green, yellow, purple, orange), one of each. Every hand, each player is dealt 9 cards.<br><br>The goal is to be the first to empty your hand. When someone does, every card still in your hand is one penalty point. Fewest points wins."
+    },
+    {
+     "title": "Leading",
+     "text": "The leader plays ONE card face up to the table. Then, going round the table, each player either beats the table or passes.<br><br>If a leader's whole hand is one number or one color, they may play all of it at once - and the hand ends on the spot."
+    },
+    {
+     "title": "Beating the table",
+     "text": "To beat the table, play a set with the SAME NUMBER of cards as the table or EXACTLY ONE MORE. All the cards in your set must share one number or one color, and the set must be worth more than the table.<br><br>A set is worth its digits read from highest to lowest: a 2 and an 8 are worth 82 (not 28), and a 2, a 4 and a 9 are worth 942. So a set one card bigger always wins, and among sets of the same size the higher digits win."
+    },
+    {
+     "title": "Take one card",
+     "text": "After you beat a set, you must take ONE card from the beaten set into your hand - click the one you want. The rest of that set is scrapped. If you have just emptied your hand, you take nothing: the hand is over."
+    },
+    {
+     "title": "Passing",
+     "text": "To pass, confirm with nothing selected. Passing does not knock you out: you may play again on your next turn. When everyone else has passed in turn after a play, the table is cleared and the last player to play leads a fresh round with one card."
+    },
+    {
+     "title": "Scores",
+     "text": "Points are penalties. Your total is the big score on your camera; the small score (\ud83c\udccf) is how many cards each player has left in their hand right now. Between hands, the player to the left of the previous first player leads."
+    }
+   ]
+  },
+  {
+   "name": "Win Conditions",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Fewest points wins",
+     "text": "After every hand the host decides whether to keep playing (keeping or resetting the scores) or to end the game. When the game ends, the player with the FEWEST points wins; ties share the win.<br><br>The classic game ends as soon as someone reaches 15 points. Odometer tells the table when that happens and leaves the decision to the host."
+    }
+   ]
+  },
+  {
+   "name": "Mechanics",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Playing a set",
+     "text": "On your turn, click the cards you want to play and confirm. If the set is not legal, the game tells you why and you can pick again. Leaders have 30 seconds (a random card is played if time runs out); everyone else has 30 seconds, and running out of time counts as a pass. Choosing the card to take has a 20-second timer and defaults to the first card of the beaten set."
+    },
+    {
+     "title": "The table",
+     "text": "The top row of the table shows the set to beat, one card per slot, with its value in the label. Your play appears in the bottom row while you choose the card to take, then moves up to become the new table."
+    },
+    {
+     "title": "Late joiners",
+     "text": "Players can join or leave between hands. A player who joins mid-game starts on the highest current score, so nobody can win by arriving late."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "2f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "4f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "5f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "6f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 1,
+   "autoGame": true,
+   "muteSpectators": false
+  },
+  "setupSettings": {
+   "roles": [
+    [
+     {
+      "id": "member",
+      "name": "Member",
+      "description": "You are a member of the Commons. Guess the Master's secret word correctly using yes/no questions, and identify the Insider!",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1665457469/commons_i6osix.webp",
+      "team": "members",
+      "prefix": "a "
+     },
+     2
+    ],
+    [
+     {
+      "id": "mongoose",
+      "name": "Mongoose of Truth",
+      "description": "You are told a secret word at the start of the round. All other players try to guess your secret word by asking yes/no questions. If the word is guessed correctly, identify the Insider!",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1665457468/master_tabwxu.webp",
+      "team": "mongoose",
+      "prefix": "the "
+     },
+     1
+    ],
+    [
+     {
+      "id": "snake",
+      "name": "Snake",
+      "description": "Help the members of the Commons guess the Master's secret word without giving yourself away!",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/v1665457468/insider_mdtvh2.jpg",
+      "team": "snakes",
+      "prefix": "a "
+     },
+     3
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

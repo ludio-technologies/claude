@@ -238,12 +238,22 @@ ACTIONS: Dict[str, dict] = {
     "createConversationGroup":  {"required": ["members"], "recommended": ["indicator"]},
     "destroyConversationGroup": {"required": ["id"]},
     "destroyConversationGroups":{"required": []},
-    "createPuzzgrid":           {"required": ["actors"]},
+    "createPuzzgrid":           {"required": ["actors"]},  # optional showCursors: see CURSOR_ACTIONS
     "animateBox":               {"required": ["userIds", "animation"]},
     "removeWidget":             {"required": ["id"]},
     "restoreWidget":            {"required": ["id"]},
     "createMessage":            {"required": ["text", "sender"]},
     "createInput":              {"required": ["title", "type", "question", "terminationCondition", "scope", "actors"]},
+    # createKeyboard: a createInput that draws Ludio's on-screen keyboard NEXT TO the
+    # central widget, so the board stays visible while players type (Wordle/Hangman-style
+    # guessing). Same core fields and the same result shape as createInput —
+    # lastActionResult is {playerId: answer}, read with getObjectValues. Extras: per-key
+    # colouring (backgroundColorMapping), clickable/unclickable keys, minLetters/maxLetters,
+    # and `viewers` (players who see the keyboard read-only). Full field list in
+    # KEYBOARD_FIELDS; per-field checks in _check_create_keyboard. Reference setups on
+    # staging: "Keyboard Demo" c9fbaa8a (every field, one step each), "Is it a Word?
+    # Keyboard" a0765213, "Knockout Keyboard" dafcc2b7.
+    "createKeyboard":           {"required": ["title", "type", "question", "terminationCondition", "scope", "actors"]},
     # teamsAndRoles module — see Ludio engine docs (1WUwKK6gqSOB_Rl1GNJs84aRtjwbImTVPUuA8L1-S_wA).
     # NOTE: there is NO `hideFakeRole` action. Use `hideRole` to un-show whatever
     # role (real OR fake) was previously shown to `to:` players for `from:` players.
@@ -338,7 +348,7 @@ ACTIONS: Dict[str, dict] = {
     "showHand":                 {"required": ["from", "to"]},
     "createGenericCardWidget":  {"required": ["dimensions", "decks"]},
     "createVideoboxDecks":      {"required": ["players"]},
-    "selectCentralWidgetDeck":  {"required": ["actors"]},
+    "selectCentralWidgetDeck":  {"required": ["actors"]},  # optional deckBorderColor: see _looks_like_color
     "flipOverTopCard":          {"required": ["deck"]},
     "createCard":               {"required": ["deck"]},
     "createTextCards":          {"required": ["deck", "cardText"]},
@@ -363,8 +373,8 @@ ACTIONS: Dict[str, dict] = {
     # registered with their essential required params so they aren't reported as
     # "Unknown action key". (Confirmed against prod Pitfall/Speedfall.)
     "createCodenames": {"required": ["words"]},   # words = the word-grid source
-    "setMasterClue":   {"required": ["team"]},    # which team's spymaster clues
-    "teamTurn":        {"required": ["team"]},    # whose team's turn it is
+    "setMasterClue":   {"required": ["team"]},    # which team's spymaster clues; result: MASTER_CLUE_RESULT_FIELDS
+    "teamTurn":        {"required": ["team"]},    # whose team's turn it is; optional showCursors/cursorActors
 }
 
 VALID_PARAM_TYPES = {"preset", "cached", "computed"}
@@ -532,7 +542,79 @@ COSMETIC_KEYS = {"backgroundColor", "borderColor", "textColor"}
 # "Drawing with tools" (ptr.ludio.gg setup 707afdd8-51c9-40e2-804e-61824bb04c31),
 # which enumerates the full set; no other game on either host uses the param yet.
 # The 'Fill' variants are the filled-shape counterparts of their outline versions.
-DRAWING_TOOLS = {"pen", "eraser", "circle", "circleFill", "rect", "rectFill"}
+# "fill" (engine spec, 2026-11-04) is a paint bucket: the actor picks a colour and
+# clicks inside an enclosed area, and the area containing that point is filled
+# (unlike circleFill/rectFill, which draw filled shapes). The engine's tool list is
+# exactly these seven. Undo is NOT a tool (devs, 2026-11-04): an Undo button is always
+# shown to the actors, removes only the actor's own last stroke/shape/fill, and is
+# disabled when they have nothing to undo or the drawing is finished.
+DRAWING_TOOLS = {"pen", "eraser", "circle", "circleFill", "rect", "rectFill", "fill"}
+
+# createGenericCardWidget's optional 'compact' layout, per Ankit (2026-11-03): the
+# decks butt together with no margin/padding and get square corners, and deck
+# labels, counters and the eyeball icon only show on hover (web) or long-press
+# (mobile/tablet). "all" applies it everywhere, "mobile_only" on phones only.
+# Omit it for the normal spaced-out widget. First used by Lucky Letters on staging.
+WIDGET_COMPACT_VALUES = {"all", "mobile_only"}
+
+# selectCentralWidgetDeck's optional 'deckBorderColor' (Ankit 2026-11-03): the
+# border colour of the selectable decks while the pick is open, as a colour name
+# ("black") or hex code ("#000000"). Omit it for the engine's default border.
+# First used by Palette (black, on the colour picks).
+_HEX_COLOR_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+
+
+# Live cursors (Ankit 2026-11-03): 'showCursors: true' shows the cursorActors' mouse
+# cursors to everyone as they move them around the screen, in real time.
+# 'cursorActors' is a list of player IDs; omitted, it is probably every player
+# (unconfirmed). Only these actions support them: Pitfall's teamTurn (cursorActors =
+# the guessing team, getPlayersByRole) and Nexus's createPuzzgrid (showCursors only).
+CURSOR_ACTIONS = {"teamTurn", "createPuzzgrid"}
+CURSOR_FIELDS = ("showCursors", "cursorActors")
+
+# AI bots with reasoning models (2026-11-04). gameInitOptions.aiBotReasoning turns on
+# a reasoning model's thinking at this effort; the staging "Pitfall · AI reasoning
+# demo" (a2192668) runs anthropic/claude-opus-5.5 with "medium". The level names are
+# OpenRouter's reasoning efforts - only "medium" is confirmed in a Ludio setup.
+AI_BOT_REASONING_LEVELS = {"none", "minimal", "low", "medium", "high", "xhigh"}
+AI_BOT_MODEL_KEYS = ("aiBotModel", "aiBotVisionModel")
+# setMasterClue's lastActionResult. targetWords (the words the Guide meant) and
+# reasoning (the bot's reasoning, as text) only come from an AI Guide, so read them
+# with getObjectField + defaultValue; the demo uses [] and "no reasoning".
+MASTER_CLUE_RESULT_FIELDS = {"team", "clue", "number", "targetWords", "reasoning"}
+MASTER_CLUE_BOT_ONLY_FIELDS = {"targetWords", "reasoning"}
+
+
+def _looks_like_color(v: Any) -> bool:
+    """A hex code (#rgb, #rgba, #rrggbb, #rrggbbaa) or a plain CSS colour name."""
+    return isinstance(v, str) and (bool(_HEX_COLOR_RE.match(v)) or (v.isalpha() and v.isascii()))
+
+# createKeyboard payload fields. Source of truth is the staging "Keyboard Demo"
+# (c9fbaa8a-e74b-46c2-9b3c-818df0538365), which exercises each one, plus the
+# createInput fields it inherits. Prefixed families (aiBotContext.*, sounds.*,
+# playList.*, options.*) are matched by prefix in _check_create_keyboard.
+KEYBOARD_FIELDS = {
+    # shared with createInput
+    "title", "type", "question", "terminationCondition", "scope", "actors", "duration",
+    "private", "vertical", "image", "defaultValue", "lowerCase", "options",
+    "checkIfValid", "checkIfInvalid", "checkIfSingle", "overrideSpellCheck",
+    "allowResubmit", "suppressHistory", "showResult", "revealResults",
+    "backgroundColor", "borderColor", "textColor",
+    # keyboard-only
+    "viewers", "clickable", "unclickable", "backgroundColorMapping",
+    "minLetters", "maxLetters", "skip",
+}
+# 'skip' (Ankit 2026-11-03): one non-alphanumeric character ("👊", "!") drawn as an
+# extra white key at the right end of the top row, next to P. Pressing it submits
+# that character as the answer - a normal string result - so one keyboard can offer
+# "guess a letter" plus a second choice that can't be mistaken for a letter or digit
+# (Knockout: 👊 = attempt a knockout). Omit it for no extra key.
+# A single emoji may be several code points: variation selectors, skin tones and
+# zero-width-joined parts are folded into the one character by _keyboard_skip_chars.
+EMOJI_MODIFIERS = {"︎", "️"} | {chr(c) for c in range(0x1F3FB, 0x1F400)}
+KEYBOARD_FIELD_PREFIXES = ("aiBotContext.", "sounds.", "playList.", "options.")
+KEYBOARD_TYPES = {"text", "number"}
+KEYBOARD_TERMINATIONS = {"get_all_values", "get_majority", "get_two_thirds", "time"}
 
 # Free engine variables that must never appear as the target name of saveValueInCache.
 # isActionLoop is excluded: setting it to false to break a loop IS a valid use.
@@ -609,6 +691,15 @@ HOST_CACHE_VALUE = {
 
 # emeralds.json is used as the reference template for standard patterns
 _EMERALDS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'game_jsons', 'emeralds.json')
+
+
+def _keyboard_skip_chars(s: str) -> int:
+    """How many characters a player would see in a createKeyboard 'skip' value: each
+    zero-width-joined part counts once, ignoring emoji modifiers ('👍🏽', '❤️' -> 1)."""
+    parts = ["".join(c for c in p if c not in EMOJI_MODIFIERS) for p in s.split("‍")]
+    if len(parts) > 1 and all(len(p) == 1 for p in parts):
+        return 1
+    return sum(len(p) for p in parts)
 
 
 # ─── Validator ────────────────────────────────────────────────────────────────
@@ -959,6 +1050,65 @@ class Validator:
         self._check_asset_urls_resolve()
         self._check_spectator_transitions()
         self._check_contains_list_initialized()
+        self._check_ai_bot_options()
+
+    def _check_ai_bot_options(self):
+        """gameInitOptions' AI-bot keys, and the fields read off setMasterClue's result."""
+        if not isinstance(self.data, dict):
+            return
+        gio = self.data.get("gameInitOptions") or {}
+        for k in AI_BOT_MODEL_KEYS:
+            if k in gio and not (isinstance(gio[k], str) and "/" in gio[k]):
+                self.warn(f"gameInitOptions.{k}", f"'{k}' is {gio[k]!r}; it takes an OpenRouter model id "
+                                                  "such as 'anthropic/claude-opus-5.5'.")
+        if "aiBotReasoning" in gio:
+            level = gio["aiBotReasoning"]
+            if not isinstance(level, str):
+                self.err("gameInitOptions.aiBotReasoning",
+                         f"'aiBotReasoning' must be a string effort level such as 'medium' (got {level!r}).")
+            elif level not in AI_BOT_REASONING_LEVELS:
+                self.warn("gameInitOptions.aiBotReasoning",
+                          f"'aiBotReasoning' is {level!r}; expected one of {sorted(AI_BOT_REASONING_LEVELS)} "
+                          "(only 'medium' is confirmed in a Ludio setup).")
+
+        def field_reads(o, out):
+            """(field, has_default) for each getObjectField(obj=lastActionResult, field=...) under o."""
+            if isinstance(o, dict):
+                if o.get("selector") == "getObjectField":
+                    ps = {p.get("name"): p for p in o.get("params", []) if isinstance(p, dict)}
+                    obj, fld = ps.get("obj", {}), ps.get("field", {})
+                    if (obj.get("type") == "cached" and obj.get("value") == "lastActionResult"
+                            and fld.get("type") == "preset"):
+                        out.append((fld.get("value"), "defaultValue" in ps))
+                for v in o.values():
+                    field_reads(v, out)
+            elif isinstance(o, list):
+                for v in o:
+                    field_reads(v, out)
+            return out
+
+        def walk(o, path):
+            if isinstance(o, dict):
+                if o.get("key") == "setMasterClue":
+                    for i, e in enumerate(o.get("saveValueInCache") or []):
+                        if not isinstance(e, dict):
+                            continue
+                        p = f"{path}.saveValueInCache[{i}]"
+                        for fld, has_default in field_reads(e.get("value"), []):
+                            if fld not in MASTER_CLUE_RESULT_FIELDS:
+                                self.warn(p, f"setMasterClue's result has no field {fld!r}; it has "
+                                             f"{sorted(MASTER_CLUE_RESULT_FIELDS)}.")
+                            elif fld in MASTER_CLUE_BOT_ONLY_FIELDS and not has_default:
+                                self.warn(p, f"setMasterClue result field {fld!r} only comes from an AI "
+                                             "Guide; give getObjectField a defaultValue for human Guides "
+                                             "(e.g. [] for targetWords, 'no reasoning' for reasoning).")
+                for k, v in o.items():
+                    walk(v, f"{path}.{k}")
+            elif isinstance(o, list):
+                for i, v in enumerate(o):
+                    walk(v, f"{path}[{i}]")
+
+        walk(self.data, "")
 
     def _check_contains_list_initialized(self):
         """A cache var used as the `list` arg of a `contains(...)` selector must
@@ -1739,9 +1889,19 @@ class Validator:
         Only fires when BOTH the list is a cached reference (so the dotted path can
         resolve) AND the index is a preset integer (so the path is statically known).
         Mixed cases (list computed, index cached) stay as full selectors.
+
+        NOT suggested for the top-level `value` of a saveValueInCache entry. The
+        shorthand is a *param* form: `{"type": "cached", "value": "order.0"}`. A
+        saveValueInCache value has no type tag, so the same string is stored as a
+        LITERAL — the var ends up holding the characters "order.0" rather than a
+        player id, and the failure surfaces much later as "Cannot read properties
+        of undefined". Taking this advice there is a crash, not a cleanup.
         """
         def walk(node, path=""):
             if isinstance(node, dict):
+                # e.g. "...saveValueInCache[0].value" — the entry's own value.
+                if re.search(r"\.saveValueInCache\[\d+\]\.value$", path):
+                    return
                 if node.get("selector") == "selectElement":
                     params = {p.get("name"): p for p in node.get("params", []) if isinstance(p, dict)}
                     lst = params.get("list") or {}
@@ -2133,6 +2293,7 @@ class Validator:
     # board too far. ≤ this many rows ⇒ vertical space is fine, an image row
     # belongs at the bottom to host player hands.
     PREMIUM_ROW_THRESHOLD = 3
+    KEYBOARD_ROW_HEIGHT = 170      # image-row height a createKeyboard needs
 
     @staticmethod
     def _image_row_is_trivial(images_field) -> bool:
@@ -2172,11 +2333,14 @@ class Validator:
         # all setImagesRow actions with enough context to classify them.
         max_rows = 0
         has_deal = False
+        has_keyboard = False
         rows_collected = []        # list of (preset.maxHeight, preset.images)
         def walk(node):
-            nonlocal max_rows, has_deal
+            nonlocal max_rows, has_deal, has_keyboard
             if isinstance(node, dict):
                 key = node.get("key")
+                if key == "createKeyboard":
+                    has_keyboard = True
                 if key == "createGenericCardWidget":
                     preset = (node.get("payload") or {}).get("preset") or {}
                     dims = preset.get("dimensions")
@@ -2200,8 +2364,24 @@ class Validator:
         real_rows    = [r for r in rows_collected if not self._image_row_is_trivial(r[1])]
         # "Tall enough for the hand": 140 for default hand, 230 when increaseHandHeight=true.
         target_height = 230 if increased else 140
+        # A transparent spacer IS the hand strip the non-premium rule asks for, so
+        # count every row here (trivial or real) — only its height matters.
         any_tall_enough = any(isinstance(h, (int, float)) and h >= target_height
-                              for (h, _img) in real_rows)
+                              for (h, _img) in rows_collected)
+
+        if has_keyboard:
+            # createKeyboard draws under the board, a little taller than an increaseHandHeight
+            # hand (Ankit 2026-10-21: Letterbox / Betterbox) — it needs the strip whatever
+            # the board's row count, so the premium-board rule below doesn't apply.
+            if not any(isinstance(h, (int, float)) and h >= self.KEYBOARD_ROW_HEIGHT
+                       for (h, _img) in rows_collected):
+                self.warn("setImagesRow",
+                          f"The game uses createKeyboard but has no setImagesRow of at least "
+                          f"{self.KEYBOARD_ROW_HEIGHT}. The keyboard is a little taller than an "
+                          f"increaseHandHeight hand; add setImagesRow(images=['transparent'], "
+                          f"maxHeight={self.KEYBOARD_ROW_HEIGHT}) in beforeLoopActions so it "
+                          "doesn't cover the board.")
+            return
 
         if not has_deal:
             # Players don't get cards → only complain about transparent spacers
@@ -2677,6 +2857,15 @@ class Validator:
                     self.err(path, f"'{key}' fires but the central widget is currently hidden — "
                              "removeWidget was called without a subsequent restoreWidget. "
                              "Call restoreWidget before this action.")
+            elif key == "createKeyboard" and state["visible"] is not True:
+                # The keyboard is drawn beside the central widget; with no board on
+                # screen there is nothing to keep visible, and createInput is the
+                # plain text box for that case.
+                where = ("was never created" if state["visible"] is None
+                         else "is hidden (removeWidget without restoreWidget)")
+                self.warn(path, f"'createKeyboard' fires but the central widget {where}. "
+                          "The keyboard exists to keep the board visible while players type; "
+                          "restoreWidget first, or use createInput if no board is needed.")
             elif key in ("createVote", "createInput") and state["visible"] is True:
                 self.warn(path, f"'{key}' fires while the central card widget is visible. "
                           "Vote/input prompts usually want the widget hidden first so the "
@@ -2684,7 +2873,9 @@ class Validator:
                           "removeWidget → createVote/createInput → restoreWidget. "
                           "If this is a vote where an actor picks ANOTHER PLAYER, use "
                           "createCardVote instead — it's built to keep the card board visible "
-                          "while voting at players. (Ignore if this game genuinely wants both visible.)")
+                          "while voting at players. If players should TYPE while seeing the "
+                          "board, use createKeyboard (same fields as createInput). "
+                          "(Ignore if this game genuinely wants both visible.)")
 
         def visit_flat(actions, base_path):
             if not isinstance(actions, list):
@@ -2826,8 +3017,9 @@ class Validator:
         # to keep scores also keeps teams (no reshuffle that round). The renamed targets
         # propagate into the saveValueInCache 'reset' lookup string, so both checks
         # below would fire — skip them for this game only.
+        # Betterbox (2026-10-05) uses the same keep-teams / shuffle-teams labels.
         source_basename = os.path.basename(self._source_path) if getattr(self, "_source_path", None) else ""
-        if source_basename == "interference.json":
+        if source_basename in ("interference.json", "betterbox.json"):
             return
 
         # Check 1: targets must be exactly the three standard options.
@@ -3398,6 +3590,9 @@ class Validator:
                         # 'fillRect', 'Circle').
                         near = [v for v in DRAWING_TOOLS if v.lower() == t.lower()]
                         hint = f" Did you mean '{near[0]}'?" if near else ""
+                        if t.lower() == "undo":
+                            hint = (" 'undo' is not a tool: the whiteboard always shows actors an Undo button "
+                                    "(it removes their own last stroke, shape or fill), so drop it from the list.")
                         self.err(path, f"createDrawing 'tools' has unknown tool '{t}'. "
                                        f"Valid tools: {sorted(DRAWING_TOOLS)}.{hint}")
                 dupes = sorted({t for t in tools_val if isinstance(t, str)
@@ -3405,6 +3600,9 @@ class Validator:
                 if dupes:
                     self.warn(path, f"createDrawing 'tools' lists {dupes} more than once — "
                                     "duplicates have no effect.")
+
+        if key == "createKeyboard":
+            self._check_create_keyboard(obj, path, preset_s or {}, cached_s or {}, computed_s or {})
 
         # createVote/createMixVote/createCardVote postHandler checks
         post_handler = obj.get("postHandler")
@@ -3425,6 +3623,43 @@ class Validator:
                     self.err(path, f"'{key}' uses postHandler 'randomSelectNeededVoters' but neither "
                              "'neededVotes' nor 'neededVoters' is in the payload. Add 'neededVotes': N "
                              "to specify how many random targets to select.")
+
+        # Live cursors: only on CURSOR_ACTIONS; showCursors a boolean, cursorActors a list
+        cursor_fields = [f for f in CURSOR_FIELDS
+                         if f in (preset_s or {}) or f in (cached_s or {}) or f in (computed_s or {})]
+        if cursor_fields and key not in CURSOR_ACTIONS:
+            self.warn(path, f"'{key}' has {cursor_fields}, but live cursors only work on "
+                            f"{sorted(CURSOR_ACTIONS)}; the engine ignores them here.")
+        elif cursor_fields:
+            show = (preset_s or {}).get("showCursors")
+            if "showCursors" in (preset_s or {}) and not isinstance(show, bool):
+                self.err(path, f"'{key}' 'showCursors' must be true or false (got {show!r}).")
+            if "cursorActors" in (preset_s or {}) and not isinstance(preset_s["cursorActors"], list):
+                self.err(path, f"'{key}' 'cursorActors' must be a list of player IDs "
+                               f"(got {type(preset_s['cursorActors']).__name__}).")
+            show_set = any("showCursors" in (s or {}) for s in (preset_s, cached_s, computed_s))
+            if "cursorActors" in cursor_fields and (not show_set or show is False):
+                self.warn(path, f"'{key}' sets 'cursorActors' but not 'showCursors: true', so no "
+                                "cursors are shown and cursorActors does nothing.")
+
+        # selectCentralWidgetDeck: 'deckBorderColor' must be a colour name or hex code
+        if key == "selectCentralWidgetDeck" and "deckBorderColor" in (preset_s or {}):
+            border = preset_s["deckBorderColor"]
+            if not _looks_like_color(border):
+                hint = (f" Did you mean '#{border}'?" if isinstance(border, str)
+                        and re.fullmatch(r"[0-9a-fA-F]{6}", border) else "")
+                self.err(path, f"selectCentralWidgetDeck 'deckBorderColor' is {border!r}; it takes a colour "
+                               f"name ('black') or hex code ('#000000').{hint}")
+
+        # createGenericCardWidget: 'compact' must be one of WIDGET_COMPACT_VALUES
+        if key == "createGenericCardWidget" and "compact" in (preset_s or {}):
+            compact_val = preset_s["compact"]
+            if compact_val not in WIDGET_COMPACT_VALUES:
+                near = [v for v in WIDGET_COMPACT_VALUES
+                        if isinstance(compact_val, str) and v.replace("_", "") == compact_val.lower().replace("_", "")]
+                hint = f" Did you mean '{near[0]}'?" if near else ""
+                self.err(path, f"createGenericCardWidget 'compact' is {compact_val!r}, but it only takes "
+                               f"{sorted(WIDGET_COMPACT_VALUES)} (omit it for the normal layout).{hint}")
 
         # createGenericCardWidget: dimensions[0] * dimensions[1] must be >= len(decks)
         if key == "createGenericCardWidget":
@@ -3458,6 +3693,138 @@ class Validator:
 
         # Payload section type consistency
         self._check_payload_types(payload, path)
+
+    def _check_create_keyboard(self, obj: dict, path: str, preset_s: dict, cached_s: dict,
+                               computed_s: dict):
+        """createKeyboard field checks. Only preset (literal) values can be checked;
+        cached and computed ones resolve at runtime."""
+        fields = set(preset_s) | set(cached_s) | set(computed_s)
+
+        # Unknown fields: almost always a typo ('clickables', 'backgroundColorMap'),
+        # which the engine ignores silently.
+        for f in sorted(fields):
+            if f in KEYBOARD_FIELDS or f.startswith(KEYBOARD_FIELD_PREFIXES):
+                continue
+            if f == "maxCount":
+                self.warn(path, "createKeyboard has 'maxCount' — that is createInput's length cap. "
+                                "The keyboard caps length with 'maxLetters' (and 'minLetters').")
+            else:
+                self.warn(path, f"createKeyboard has unknown field '{f}'; the engine ignores it. "
+                                f"Known fields: {sorted(KEYBOARD_FIELDS)} plus "
+                                f"{', '.join(p + '*' for p in KEYBOARD_FIELD_PREFIXES)}.")
+
+        kb_type = preset_s.get("type")
+        if "type" in preset_s and kb_type not in KEYBOARD_TYPES:
+            self.err(path, f"createKeyboard 'type' must be one of {sorted(KEYBOARD_TYPES)} "
+                           f"(got {kb_type!r}).")
+
+        term = preset_s.get("terminationCondition")
+        if "terminationCondition" in preset_s and term not in KEYBOARD_TERMINATIONS:
+            hint = (" 'get_all_votes' is the vote condition; an input-style action uses "
+                    "'get_all_values'." if term == "get_all_votes" else "")
+            self.err(path, f"createKeyboard 'terminationCondition' {term!r} is not one of "
+                           f"{sorted(KEYBOARD_TERMINATIONS)}.{hint}")
+
+        if "scope" in preset_s and preset_s["scope"] not in ("player", "team"):
+            self.err(path, f"createKeyboard 'scope' must be 'player' or 'team' "
+                           f"(got {preset_s['scope']!r}).")
+
+        # Key lists: one character per entry. A multi-character entry ('ab', 'Enter')
+        # matches no key, so the restriction or colour silently does nothing.
+        def check_keys(keys, label):
+            if not isinstance(keys, list):
+                self.err(path, f"createKeyboard '{label}' must be a list of single characters, "
+                               f"got {type(keys).__name__}.")
+                return []
+            bad = [k for k in keys if not (isinstance(k, str) and len(k) == 1)]
+            if bad:
+                self.err(path, f"createKeyboard '{label}' entries must be single characters; "
+                               f"{bad} match no key.")
+            if kb_type == "number":
+                letters = [k for k in keys if isinstance(k, str) and len(k) == 1
+                           and not k.isdigit() and k != " "]
+                if letters:
+                    self.warn(path, f"createKeyboard is type 'number' but '{label}' lists "
+                                    f"{letters}; the number keyboard has only digits and space.")
+            return [k for k in keys if isinstance(k, str)]
+
+        for label in ("clickable", "unclickable"):
+            if label in preset_s:
+                keys = check_keys(preset_s[label], label)
+                if label == "clickable" and isinstance(preset_s[label], list) and not keys:
+                    self.warn(path, "createKeyboard 'clickable' is an empty list, so no key "
+                                    "can be pressed. Omit it to leave every key clickable.")
+
+        cmap = preset_s.get("backgroundColorMapping")
+        if "backgroundColorMapping" in preset_s:
+            if not isinstance(cmap, dict):
+                self.err(path, "createKeyboard 'backgroundColorMapping' must be a dict of "
+                               "{color: [keys]} (a colour name or hex code to a list of "
+                               f"single characters), got {type(cmap).__name__}.")
+            else:
+                seen: Dict[str, str] = {}
+                for color, keys in cmap.items():
+                    for k in check_keys(keys, f"backgroundColorMapping.{color}"):
+                        lk = k.lower()
+                        if lk in seen and seen[lk] != color:
+                            self.warn(path, f"createKeyboard backgroundColorMapping colours key "
+                                            f"'{k}' both {seen[lk]!r} and {color!r}; only one "
+                                            "can show.")
+                        seen.setdefault(lk, color)
+
+        if "skip" in preset_s:
+            skip = preset_s["skip"]
+            if not isinstance(skip, str):
+                self.err(path, f"createKeyboard 'skip' must be a one-character string such as "
+                               f"'👊' or '!' (got {type(skip).__name__} {skip!r}).")
+            elif _keyboard_skip_chars(skip) != 1:
+                self.err(path, f"createKeyboard 'skip' must be exactly one character (got {skip!r}); "
+                               "it becomes a single extra key.")
+            elif skip.isalnum() or skip.isspace():
+                self.err(path, f"createKeyboard 'skip' is {skip!r}, which a player could also type as "
+                               "a letter, digit or space, so the game can't tell a skip from a normal "
+                               "answer. Use a symbol or emoji such as '👊' or '!'.")
+            else:
+                for label in ("clickable", "unclickable"):
+                    if isinstance(preset_s.get(label), list) and skip in preset_s[label]:
+                        self.warn(path, f"createKeyboard lists the skip key {skip!r} in '{label}'; "
+                                        "'skip' already adds that key, so leave it out.")
+
+        lo, hi = preset_s.get("minLetters"), preset_s.get("maxLetters")
+        for label, v in (("minLetters", lo), ("maxLetters", hi)):
+            if v is not None and (isinstance(v, bool) or not isinstance(v, int) or v < 1):
+                self.err(path, f"createKeyboard '{label}' must be a positive integer (got {v!r}).")
+        if isinstance(lo, int) and isinstance(hi, int) and lo > hi:
+            self.err(path, f"createKeyboard minLetters {lo} > maxLetters {hi}: Enter can never "
+                           "be pressed, so nobody can answer.")
+
+        # viewers see the keyboard read-only; they should not also be actors.
+        if "viewers" in preset_s and not isinstance(preset_s["viewers"], list):
+            self.err(path, "createKeyboard 'viewers' must be a list of player IDs.")
+        if "viewers" in fields:
+            def src(f):
+                for sec in (preset_s, cached_s, computed_s):
+                    if f in sec:
+                        return json.dumps(sec[f], sort_keys=True)
+                return None
+            if src("viewers") is not None and src("viewers") == src("actors"):
+                self.warn(path, "createKeyboard 'viewers' is the same list as 'actors'. Viewers "
+                                "are the players who watch the keyboard WITHOUT typing — usually "
+                                "everyone else, e.g. listsSubtract(players, actors).")
+            if preset_s.get("private") is True:
+                self.warn(path, "createKeyboard sets both 'private': true and 'viewers'. "
+                                "private hides the prompt from non-actors, which defeats the "
+                                "point of viewers; drop one of them.")
+
+        # Result shape is createInput's {playerId: answer}, not a vote result.
+        svc = obj.get("saveValueInCache", [])
+        if isinstance(svc, list):
+            for i, entry in enumerate(svc):
+                if isinstance(entry, dict) and self._refs_vote_result(entry.get("value")):
+                    self.err(f"{path}.saveValueInCache[{i}]",
+                             "createKeyboard's lastActionResult is a {playerId: answer} dict, like "
+                             "createInput — there is no .voteResult. Read the answers with "
+                             "getObjectValues(lastActionResult).")
 
     def _check_payload_types(self, payload: Any, path: str):
         """Check that values in preset/cached/computed payload sections have appropriate types."""
@@ -3648,7 +4015,18 @@ class Validator:
                     if isinstance(svc, list):
                         for entry in svc:
                             if isinstance(entry, dict) and "value" in entry:
-                                collect(entry["value"], subtrees)
+                                val = entry["value"]
+                                # A bare getCachedValue AS the entry value is
+                                # already the hoisted form — a saveValueInCache
+                                # value cannot use the type='cached' shorthand
+                                # this check would tell you to switch to, so
+                                # counting it only produces advice that breaks
+                                # the game. Seeding N vars from one source
+                                # legitimately repeats it N times.
+                                if (isinstance(val, dict)
+                                        and val.get("selector") == "getCachedValue"):
+                                    continue
+                                collect(val, subtrees)
 
                     groups: dict = {}
                     for s in subtrees:

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ludio.gg/schemas/trivia-bank.json",
+  "title": "Ludio trivia question bank",
+  "description": "Everything build_trivia.build_game needs besides the assets file and a base game. Produced by the Trivia Studio board and assistant, or by a writer by hand. Rules JSON Schema cannot express are listed in $comment and enforced by build_trivia.py.",
+  "$comment": "Also enforced by the build: format.vetoes < number of rounds; every question's answer is one of its options; every image/answer_image/banner/wallpaper name is in the assets file (audio too, once the assets file records audio).",
+  "type": "object",
+  "required": ["rounds", "images_folder"],
+  "additionalProperties": false,
+  "properties": {
+    "batch": {"type": "string", "description": "Label for this bank, e.g. trivia_138."},
+    "_readme": {"type": "array", "items": {"type": "string"}, "description": "Notes for a human editor. Ignored by the build."},
+    "images_folder": {"type": "string", "minLength": 1, "description": "Cloudinary folder holding this bank's images, e.g. images/zee_trivia/trivia_138."},
+    "audio_folder": {"type": "string", "minLength": 1, "description": "Cloudinary folder holding this bank's audio clips. Required if any question has audio."},
+    "setups": {"type": "object", "description": "Ankit's weekly nights only: which live and staging setups each night deploys to. Studio games leave it out."},
+
+    "format": {
+      "type": "object",
+      "description": "The game's shape. Every field is optional; the defaults are the classic Ludio night (4 categories, 1 veto, 3 rounds played).",
+      "additionalProperties": false,
+      "properties": {
+        "vetoes": {"type": "integer", "minimum": 0, "maximum": 4, "default": 1, "description": "Categories the players vote out before play. Rounds played = number of rounds - vetoes. 0 = every category is played."},
+        "timer": {"type": "integer", "minimum": 10, "maximum": 300, "default": 60, "description": "Seconds to answer each question, for any category without its own timer."},
+        "points": {"type": "integer", "minimum": 1, "default": 10, "description": "Points per correct answer."}
+      }
+    },
+
+    "game": {
+      "type": "object",
+      "description": "The game's identity. Any field left out keeps what the base game has.",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 40, "pattern": "^(?!.*\\(\\$).*\\S.*$", "description": "Shown as 'Welcome to <name>!' and '<name>, Round 2'."},
+        "banner": {"type": "string", "minLength": 1, "description": "Image asset name in images_folder; shown in the welcome and round-start notifications."},
+        "wallpaper": {"type": "string", "minLength": 1, "description": "Image asset name in images_folder; the game background."},
+        "password": {"type": ["string", "null"], "minLength": 1, "description": "If a string, the host must type it (case-insensitive) to start. null removes the step. The template has none."}
+      }
+    },
+
+    "rounds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "One entry per category. With vetoes, players remove some before play, so the order here is not the running order.",
+      "items": {"$ref": "#/$defs/category"}
+    }
+  },
+
+  "$defs": {
+    "category": {
+      "type": "object",
+      "required": ["round", "category", "questions"],
+      "additionalProperties": false,
+      "properties": {
+        "round": {"type": "integer", "minimum": 1, "description": "Stable number for this category; names its question list in the game (round<N>Questions)."},
+        "category": {"type": "string", "minLength": 1, "description": "Shown to players in the veto vote and at the start of the round. Must be unique."},
+        "kind": {"enum": ["text", "picture", "audio"], "description": "Review hint only; the game decides per question from what it carries."},
+        "timer": {"type": "integer", "minimum": 10, "maximum": 300, "description": "Seconds to answer each question in this category. Overrides format.timer."},
+        "note": {"type": "string", "description": "Writer's note for reviewers. Ignored by the build."},
+        "_note": {"type": "string", "description": "As note."},
+        "questions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/question"}, "description": "Any number, at least 1 (per night, for a two-night bank)."}
+      }
+    },
+
+    "question": {
+      "type": "object",
+      "required": ["q", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "q": {"type": "string", "minLength": 1, "description": "The question as the host reads it."},
+        "answer": {"type": "string", "minLength": 1, "description": "Shown to the host while grading. For multiple choice, must be one of options."},
+        "options": {"type": "array", "minItems": 2, "maxItems": 10, "uniqueItems": true, "items": {"type": "string", "minLength": 1}, "description": "Makes the question multiple choice: teams vote between these instead of typing."},
+        "image": {"type": "string", "minLength": 1, "description": "Image asset name shown with the question."},
+        "image_negate": {"type": "boolean", "description": "Show the image colour-inverted."},
+        "answer_image": {"type": "string", "minLength": 1, "description": "Image asset name shown while the host grades, instead of image."},
+        "audio": {"type": "string", "minLength": 1, "description": "Audio asset name played with the question."},
+        "audio_short": {"type": "string", "minLength": 1, "description": "A short cut of the clip replayed while grading."},
+        "night": {"enum": ["fri", "sat"], "description": "Ankit's two-night banks only: which night the question belongs to."},
+        "n": {"type": "integer", "description": "Ankit's two-night banks only: the asset number (odd = Friday, even = Saturday)."},
+        "note": {"type": "string", "description": "Review only. Ignored by the build."},
+        "draft": {"type": "string", "description": "Review only: the planned picture or clip."},
+        "shows": {"type": "string", "description": "Review only."},
+        "song": {"type": "string", "description": "Review only."}
+      }
+    }
+  }
+}

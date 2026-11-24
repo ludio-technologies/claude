@@ -1,0 +1,5563 @@
+{
+ "id": "9a5a4347-4beb-47cc-9afb-c60cb818c77f",
+ "createdAt": "2026-09-20T06:04:17.236Z",
+ "updatedAt": "2026-10-19T22:46:51.785Z",
+ "name": "Definitely",
+ "type": "FULL",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/definitely/banner.png",
+ "description": {
+  "summary": "Everyone writes a convincing fake answer to an obscure question, and the real one hides among them. Spot the truth and fool the table.",
+  "description_title": "Definitely Overview",
+  "# Players": "3-12",
+  "players": "3-12",
+  "Duration": "4 mins/round"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist_cards/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "allowSpectatorBecomePlayer": true,
+   "allowPlayerBecomeSpectator": true,
+   "useDefaultRoles": true,
+   "roleConfirmation": false,
+   "minPlayers": 3,
+   "maxPlayers": 12,
+   "preferredPlayersQnt": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "timePerRound": 4,
+   "aiBotModel": "deepseek/deepseek-v4-pro-0813",
+   "aiBotVisionModel": "xiaomi/mimo-v2.6-pro",
+   "teams": {
+    "all": {
+     "id": "all",
+     "name": "All",
+     "description": "Everyone bluffs, everyone votes.",
+     "color": "#E0B341",
+     "roles": [
+      "player"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "player",
+      "name": "Player",
+      "description": "Write a convincing fake answer, then spot the real one.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "a "
+     },
+     "isDefaultRole": true,
+     "isRequired": false
+    }
+   ],
+   "rolesPreset": {},
+   "images": {
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/definitely/banner.png"
+    },
+    "wallpaper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/definitely/wallpaper.jpg"
+    },
+    "board": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/definitely/board.jpg"
+    },
+    "winner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+    },
+    "banner_hw": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/definitely/hw_banner.png"
+    },
+    "wallpaper_hw": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/definitely/hw_wallpaper.jpg"
+    }
+   },
+   "animations": {
+    "winner": "https://lottie.host/3cba778c-312b-410c-8240-c9fdc0c4f5ef/Iu7CfEX2Va.json",
+    "success": "https://lottie.host/806b6dc1-37a2-40f8-8ad3-7d25a3c42655/9ibvyYpxWu.json"
+   },
+   "soundboard": {
+    "default": {
+     "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+     "success": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
+     "failure": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/failure.mp3",
+     "place": "https://res.cloudinary.com/liars-club/video/upload/audio/other/swap.mp3",
+     "clap": "https://res.cloudinary.com/liars-club/video/upload/audio/polite_clap.mp3",
+     "treasure": "https://res.cloudinary.com/liars-club/video/upload/audio/treasure.mp3",
+     "silly_music": "https://res.cloudinary.com/liars-club/video/upload/audio/silly_music.mp3",
+     "prompt": "https://res.cloudinary.com/liars-club/video/upload/audio/forsee.mp3",
+     "music_1": "https://res.cloudinary.com/liars-club/video/upload/audio/soft_indie.mp3",
+     "music_2": "https://res.cloudinary.com/liars-club/video/upload/audio/music_2.mp3",
+     "music_3": "https://res.cloudinary.com/liars-club/video/upload/audio/music_3.mp3"
+    }
+   },
+   "strings": {
+    "Default": {
+     "welcomeHeader": "Welcome to Definitely!",
+     "fmtTeachMoment": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play Definitely!",
+     "tutorialModeTitle": "Tutorial mode",
+     "fmtWhoNeedsTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "tut1Header": "Definitely",
+     "tut1Text": "Every round everyone gets the same prompt from one of five categories: an obscure <b>word</b>, a forgotten <b>person</b>, an organisation's <b>initials</b>, an obscure <b>film</b>, or a real odd <b>law</b>. Nobody is told the real answer - the game keeps it.",
+     "tut2Header": "Bluffing",
+     "tut2Text": "You have 60 seconds to type a fake answer that sounds real. The real answer and everyone's fakes land on the board, shuffled. Hover over a card to read it larger.",
+     "tut3Header": "Voting",
+     "tut3Text": "Read every answer, then click the one you think is real. Your votes stay hidden until the reveal. Don't pick your own bluff - it scores nothing.",
+     "tut4Header": "Scoring",
+     "tut4Text": "<b>+2</b> for picking the truth.<br/><b>+1</b> for every player fooled by your bluff.<br/>Type the real answer by accident and you get <b>+2</b> and sit out the vote.",
+     "tut5Header": "Winning",
+     "tut5Text": "Every 3 rounds the host decides whether to keep playing. Most points wins.<br/><br/>Tip: the truth is usually plainer than the bluffs - so write plain.",
+     "fmtRoundHeader": "Round ($1)",
+     "fmtRoundText": "Category: ($1), <b>($2)</b><br/>($3)<br/><br/>Write a fake answer that sounds real.",
+     "fmtRoundClip": "Definitely - round ($1)",
+     "categoryQuestions": {
+      "Words": "What does this word mean?",
+      "People": "Who was this person?",
+      "Initials": "What do these initials stand for?",
+      "Movies": "What is this film about?",
+      "Laws": "What does this real law forbid?"
+     },
+     "unknownCategoryQuestion": "What is the real answer?",
+     "writeBluffTitle": "Your bluff",
+     "fmtWriteBluffQuestion": "($1) - ($2) Write a fake answer that sounds like the real one.",
+     "blankText": "(left it blank)",
+     "accidentHeader": "Too good!",
+     "fmtAccidentText": "<b>($1)</b> wrote the real answer by accident. +2 each - they sit out the vote this round.",
+     "slotLabels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "voteQuestion": "Read every answer (hover to enlarge), then click the one you think is real. Picking your own bluff scores nothing.",
+     "noVotersHeader": "Nobody left to vote",
+     "noVotersText": "Everyone wrote the real answer, so there is no vote this round.",
+     "truthLabel": "THE TRUTH",
+     "fmtReviewBoard": "The real answer was: ($1). ($2), click it to continue!",
+     "playAgainTitle": "PLAY AGAIN?",
+     "playAgainQuestion": "Would you like to play 3 more rounds?",
+     "resetScoresKeepScoresTargets": [
+      "Reset scores",
+      "Keep scores",
+      "I'M SO DONE"
+     ],
+     "keepScoresResetScoresOptions": {
+      "Keep scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Reset scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "blue"
+      },
+      "I'M SO DONE": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "fmtWinnerLine": "($1) ($2)!",
+     "winsWord": "wins",
+     "shareWinWord": "share the win",
+     "bannerImg": "banner",
+     "wallpaperImg": "wallpaper",
+     "definitelyBank": [
+      {
+       "category": "Words",
+       "prompt": "Callipygian",
+       "answer": "Having shapely buttocks"
+      },
+      {
+       "category": "Words",
+       "prompt": "Borborygmus",
+       "answer": "A rumbling noise made by gas in the intestines"
+      },
+      {
+       "category": "Words",
+       "prompt": "Pandiculation",
+       "answer": "Stretching and yawning at the same time"
+      },
+      {
+       "category": "Words",
+       "prompt": "Ultracrepidarian",
+       "answer": "Someone who gives opinions on things they know nothing about"
+      },
+      {
+       "category": "Words",
+       "prompt": "Zarf",
+       "answer": "A holder for a hot coffee cup"
+      },
+      {
+       "category": "Words",
+       "prompt": "Lunule",
+       "answer": "The pale half-moon at the base of a fingernail"
+      },
+      {
+       "category": "Words",
+       "prompt": "Griffonage",
+       "answer": "Careless or illegible handwriting"
+      },
+      {
+       "category": "Words",
+       "prompt": "Absquatulate",
+       "answer": "To leave abruptly; to run off"
+      },
+      {
+       "category": "Words",
+       "prompt": "Gongoozler",
+       "answer": "Someone who idly watches boats on a canal"
+      },
+      {
+       "category": "Words",
+       "prompt": "Mumpsimus",
+       "answer": "A person who stubbornly sticks to a mistake"
+      },
+      {
+       "category": "Words",
+       "prompt": "Sialoquent",
+       "answer": "Spraying saliva when you speak"
+      },
+      {
+       "category": "Words",
+       "prompt": "Wamble",
+       "answer": "To feel sick or have a churning stomach"
+      },
+      {
+       "category": "Words",
+       "prompt": "Crapulous",
+       "answer": "Feeling ill from too much eating or drinking"
+      },
+      {
+       "category": "Words",
+       "prompt": "Nudiustertian",
+       "answer": "Relating to the day before yesterday"
+      },
+      {
+       "category": "Words",
+       "prompt": "Hircine",
+       "answer": "Of or like a goat, especially in smell"
+      },
+      {
+       "category": "Words",
+       "prompt": "Quockerwodger",
+       "answer": "A wooden puppet worked by strings"
+      },
+      {
+       "category": "Words",
+       "prompt": "Winklepicker",
+       "answer": "A shoe with a long, sharply pointed toe"
+      },
+      {
+       "category": "Words",
+       "prompt": "Groak",
+       "answer": "To stare at someone eating, hoping they'll share"
+      },
+      {
+       "category": "Words",
+       "prompt": "Oxter",
+       "answer": "The armpit"
+      },
+      {
+       "category": "Words",
+       "prompt": "Bumfuzzle",
+       "answer": "To confuse or fluster someone"
+      },
+      {
+       "category": "Words",
+       "prompt": "Erinaceous",
+       "answer": "Of or like a hedgehog"
+      },
+      {
+       "category": "Words",
+       "prompt": "Lalochezia",
+       "answer": "Swearing to relieve stress or pain"
+      },
+      {
+       "category": "Words",
+       "prompt": "Agelast",
+       "answer": "A person who never laughs"
+      },
+      {
+       "category": "Words",
+       "prompt": "Pogonotrophy",
+       "answer": "Growing a beard"
+      },
+      {
+       "category": "Words",
+       "prompt": "Tarantism",
+       "answer": "An urge to dance, once blamed on a spider bite"
+      },
+      {
+       "category": "Words",
+       "prompt": "Deipnosophist",
+       "answer": "Someone skilled at dinner-table conversation"
+      },
+      {
+       "category": "Words",
+       "prompt": "Mundungus",
+       "answer": "Foul-smelling, poor-quality tobacco"
+      },
+      {
+       "category": "Words",
+       "prompt": "Pilgarlic",
+       "answer": "A bald-headed person"
+      },
+      {
+       "category": "Words",
+       "prompt": "Snickersnee",
+       "answer": "A large knife"
+      },
+      {
+       "category": "Words",
+       "prompt": "Fuzzle",
+       "answer": "To make someone drunk or confused"
+      },
+      {
+       "category": "Words",
+       "prompt": "Cachinnate",
+       "answer": "To laugh loudly"
+      },
+      {
+       "category": "Words",
+       "prompt": "Slubberdegullion",
+       "answer": "A slovenly, worthless person"
+      },
+      {
+       "category": "Words",
+       "prompt": "Kenspeckle",
+       "answer": "Easily recognised; conspicuous"
+      },
+      {
+       "category": "Words",
+       "prompt": "Tatterdemalion",
+       "answer": "A person dressed in rags"
+      },
+      {
+       "category": "Words",
+       "prompt": "Anserine",
+       "answer": "Of or like a goose; silly"
+      },
+      {
+       "category": "Words",
+       "prompt": "Blatherskite",
+       "answer": "Someone who talks at length without making sense"
+      },
+      {
+       "category": "Words",
+       "prompt": "Brannigan",
+       "answer": "A drinking spree or a brawl"
+      },
+      {
+       "category": "Words",
+       "prompt": "Tmesis",
+       "answer": "Putting a word inside another word, like abso-blooming-lutely"
+      },
+      {
+       "category": "Words",
+       "prompt": "Yaffle",
+       "answer": "A green woodpecker"
+      },
+      {
+       "category": "Words",
+       "prompt": "Smellfungus",
+       "answer": "A habitual fault-finder"
+      },
+      {
+       "category": "Words",
+       "prompt": "Hypnopompic",
+       "answer": "Relating to the moments just before waking up"
+      },
+      {
+       "category": "Words",
+       "prompt": "Zenzizenzizenzic",
+       "answer": "The eighth power of a number"
+      },
+      {
+       "category": "Words",
+       "prompt": "Peristeronic",
+       "answer": "Relating to pigeons"
+      },
+      {
+       "category": "Words",
+       "prompt": "Opsimath",
+       "answer": "Someone who starts learning late in life"
+      },
+      {
+       "category": "Words",
+       "prompt": "Humdudgeon",
+       "answer": "An imaginary illness"
+      },
+      {
+       "category": "Words",
+       "prompt": "Growlery",
+       "answer": "A room you retreat to when in a bad mood"
+      },
+      {
+       "category": "Words",
+       "prompt": "Bumbershoot",
+       "answer": "An umbrella"
+      },
+      {
+       "category": "Words",
+       "prompt": "Jentacular",
+       "answer": "Relating to breakfast"
+      },
+      {
+       "category": "Words",
+       "prompt": "Quidnunc",
+       "answer": "A nosy gossip"
+      },
+      {
+       "category": "Words",
+       "prompt": "Rhinotillexomania",
+       "answer": "Compulsive nose-picking"
+      },
+      {
+       "category": "Words",
+       "prompt": "Cockalorum",
+       "answer": "A self-important little man"
+      },
+      {
+       "category": "Words",
+       "prompt": "Apricity",
+       "answer": "The warmth of the sun in winter"
+      },
+      {
+       "category": "Words",
+       "prompt": "Xanthodontous",
+       "answer": "Having yellow teeth"
+      },
+      {
+       "category": "Words",
+       "prompt": "Wayzgoose",
+       "answer": "An annual summer outing for a printing firm's staff"
+      },
+      {
+       "category": "Words",
+       "prompt": "Dactylion",
+       "answer": "The tip of the middle finger"
+      },
+      {
+       "category": "Words",
+       "prompt": "Batrachophagous",
+       "answer": "Frog-eating"
+      },
+      {
+       "category": "Words",
+       "prompt": "Meldrop",
+       "answer": "A drip hanging from the end of the nose"
+      },
+      {
+       "category": "Words",
+       "prompt": "Ranarium",
+       "answer": "A place where frogs are kept or bred"
+      },
+      {
+       "category": "Words",
+       "prompt": "Nubivagant",
+       "answer": "Wandering among the clouds"
+      },
+      {
+       "category": "Words",
+       "prompt": "Gowpen",
+       "answer": "The bowl made by cupping your two hands together"
+      },
+      {
+       "category": "People",
+       "prompt": "Mary Toft",
+       "answer": "Eighteenth-century Englishwoman who faked giving birth to rabbits"
+      },
+      {
+       "category": "People",
+       "prompt": "Joshua Norton",
+       "answer": "Declared himself Emperor of the United States in 1859"
+      },
+      {
+       "category": "People",
+       "prompt": "Anna Coleman Ladd",
+       "answer": "Sculptor who made portrait masks for disfigured First World War soldiers"
+      },
+      {
+       "category": "People",
+       "prompt": "Violet Jessop",
+       "answer": "Stewardess who survived the Titanic, Britannic and Olympic disasters"
+      },
+      {
+       "category": "People",
+       "prompt": "Tarrare",
+       "answer": "French showman who could eat almost anything, including live animals"
+      },
+      {
+       "category": "People",
+       "prompt": "Timothy Dexter",
+       "answer": "Eccentric who got rich shipping coal to Newcastle"
+      },
+      {
+       "category": "People",
+       "prompt": "Adam Rainer",
+       "answer": "The only recorded person to be both a dwarf and a giant"
+      },
+      {
+       "category": "People",
+       "prompt": "Charles Osborne",
+       "answer": "Iowa farmer who hiccupped continuously for 68 years"
+      },
+      {
+       "category": "People",
+       "prompt": "William Buckland",
+       "answer": "Geologist who tried to eat his way through the animal kingdom"
+      },
+      {
+       "category": "People",
+       "prompt": "Ching Shih",
+       "answer": "Pirate queen who commanded a fleet of hundreds of ships"
+      },
+      {
+       "category": "People",
+       "prompt": "Jeanne Baret",
+       "answer": "First woman to sail around the world, disguised as a man"
+      },
+      {
+       "category": "People",
+       "prompt": "Michael Malloy",
+       "answer": "New Yorker who survived a gang's repeated attempts to murder him"
+      },
+      {
+       "category": "People",
+       "prompt": "Elmer McCurdy",
+       "answer": "Outlaw whose mummified body turned up in a funfair in 1976"
+      },
+      {
+       "category": "People",
+       "prompt": "Thomas Blood",
+       "answer": "Tried to steal the Crown Jewels in 1671 and was pardoned"
+      },
+      {
+       "category": "People",
+       "prompt": "Charles Blondin",
+       "answer": "Crossed Niagara Falls on a tightrope, once cooking an omelette"
+      },
+      {
+       "category": "People",
+       "prompt": "Dorothy Levitt",
+       "answer": "Pioneer motorist who told women to carry a mirror to see behind"
+      },
+      {
+       "category": "People",
+       "prompt": "Robert Liston",
+       "answer": "Victorian surgeon who could amputate a leg in under three minutes"
+      },
+      {
+       "category": "People",
+       "prompt": "Wilhelm Voigt",
+       "answer": "Shoemaker who dressed as a captain and seized a town hall"
+      },
+      {
+       "category": "People",
+       "prompt": "Anna Anderson",
+       "answer": "Woman who spent decades claiming to be Grand Duchess Anastasia"
+      },
+      {
+       "category": "People",
+       "prompt": "Poon Lim",
+       "answer": "Sailor who survived 133 days alone on a raft"
+      },
+      {
+       "category": "People",
+       "prompt": "Vesna Vulović",
+       "answer": "Flight attendant who survived a fall of 33,000 feet without a parachute"
+      },
+      {
+       "category": "People",
+       "prompt": "Eugene Bullard",
+       "answer": "First African-American fighter pilot, who flew for France"
+      },
+      {
+       "category": "People",
+       "prompt": "Bass Reeves",
+       "answer": "One of the first Black deputy US marshals in the Wild West"
+      },
+      {
+       "category": "People",
+       "prompt": "Mary Fields",
+       "answer": "First African-American woman to carry mail by stagecoach"
+      },
+      {
+       "category": "People",
+       "prompt": "Annie Edson Taylor",
+       "answer": "First person to go over Niagara Falls in a barrel, aged 63"
+      },
+      {
+       "category": "People",
+       "prompt": "Frank Hayes",
+       "answer": "Jockey who won a race despite dying halfway round"
+      },
+      {
+       "category": "People",
+       "prompt": "Franz Reichelt",
+       "answer": "Tailor who died testing his parachute suit off the Eiffel Tower"
+      },
+      {
+       "category": "People",
+       "prompt": "Peter Freuchen",
+       "answer": "Arctic explorer who won a TV quiz show's top prize in 1956"
+      },
+      {
+       "category": "People",
+       "prompt": "Giovanni Belzoni",
+       "answer": "Circus strongman who became a pioneering Egyptian archaeologist"
+      },
+      {
+       "category": "People",
+       "prompt": "William Banting",
+       "answer": "Undertaker whose diet pamphlet made his surname mean 'slimming'"
+      },
+      {
+       "category": "People",
+       "prompt": "Mary Kingsley",
+       "answer": "Victorian explorer who canoed through West Africa in full skirts"
+      },
+      {
+       "category": "People",
+       "prompt": "Hans Langseth",
+       "answer": "Grew the longest beard ever recorded, over 17 feet"
+      },
+      {
+       "category": "People",
+       "prompt": "Alvin 'Shipwreck' Kelly",
+       "answer": "1920s celebrity who sat on top of flagpoles for days"
+      },
+      {
+       "category": "People",
+       "prompt": "Henry Box Brown",
+       "answer": "Escaped slavery by mailing himself north in a wooden crate"
+      },
+      {
+       "category": "People",
+       "prompt": "Wenseslao Moguel",
+       "answer": "Mexican soldier who survived a firing squad and a head shot"
+      },
+      {
+       "category": "People",
+       "prompt": "Theodore Hook",
+       "answer": "Prankster who sent thousands of tradesmen to one London address"
+      },
+      {
+       "category": "People",
+       "prompt": "Ferdinand Waldo Demara",
+       "answer": "Impostor who worked as a surgeon, monk and prison warden"
+      },
+      {
+       "category": "People",
+       "prompt": "Sarah Guppy",
+       "answer": "Inventor who patented a bed with built-in exercise equipment"
+      },
+      {
+       "category": "People",
+       "prompt": "Chrysippus",
+       "answer": "Greek philosopher said to have died laughing at a donkey"
+      },
+      {
+       "category": "People",
+       "prompt": "Hannah Snell",
+       "answer": "Woman who served as a Royal Marine disguised as a man"
+      },
+      {
+       "category": "Initials",
+       "prompt": "FIDE",
+       "answer": "The world chess federation"
+      },
+      {
+       "category": "Initials",
+       "prompt": "BIPM",
+       "answer": "The international bureau that keeps the world's weights and measures"
+      },
+      {
+       "category": "Initials",
+       "prompt": "FIPRESCI",
+       "answer": "The international federation of film critics"
+      },
+      {
+       "category": "Initials",
+       "prompt": "UPU",
+       "answer": "The Universal Postal Union, which coordinates postal services worldwide"
+      },
+      {
+       "category": "Initials",
+       "prompt": "ICZN",
+       "answer": "The commission that rules on the scientific naming of animals"
+      },
+      {
+       "category": "Initials",
+       "prompt": "IUCN",
+       "answer": "The body that publishes the Red List of endangered species"
+      },
+      {
+       "category": "Initials",
+       "prompt": "IBBY",
+       "answer": "An international board promoting children's books"
+      },
+      {
+       "category": "Initials",
+       "prompt": "FIG",
+       "answer": "The international gymnastics federation"
+      },
+      {
+       "category": "Initials",
+       "prompt": "FEI",
+       "answer": "The international federation for equestrian sports"
+      },
+      {
+       "category": "Initials",
+       "prompt": "IMO",
+       "answer": "The UN agency for shipping and maritime safety"
+      },
+      {
+       "category": "Initials",
+       "prompt": "ITU",
+       "answer": "The UN agency for telecommunications"
+      },
+      {
+       "category": "Initials",
+       "prompt": "IAU",
+       "answer": "The astronomers' union that names planets and stars"
+      },
+      {
+       "category": "Initials",
+       "prompt": "ICAO",
+       "answer": "The UN agency for civil aviation"
+      },
+      {
+       "category": "Initials",
+       "prompt": "WIPO",
+       "answer": "The World Intellectual Property Organization"
+      },
+      {
+       "category": "Initials",
+       "prompt": "FIL",
+       "answer": "The international luge federation"
+      },
+      {
+       "category": "Initials",
+       "prompt": "IBU",
+       "answer": "The international biathlon union"
+      },
+      {
+       "category": "Initials",
+       "prompt": "WBF",
+       "answer": "The World Bridge Federation, for the card game"
+      },
+      {
+       "category": "Initials",
+       "prompt": "WDF",
+       "answer": "The World Darts Federation"
+      },
+      {
+       "category": "Initials",
+       "prompt": "WKF",
+       "answer": "The World Karate Federation"
+      },
+      {
+       "category": "Initials",
+       "prompt": "IFAB",
+       "answer": "The board that writes the rules of football"
+      },
+      {
+       "category": "Initials",
+       "prompt": "ICOMOS",
+       "answer": "The international council on monuments and historic sites"
+      },
+      {
+       "category": "Initials",
+       "prompt": "IFLA",
+       "answer": "The international federation of library associations"
+      },
+      {
+       "category": "Initials",
+       "prompt": "WFTDA",
+       "answer": "The Women's Flat Track Derby Association, for roller derby"
+      },
+      {
+       "category": "Initials",
+       "prompt": "WCF",
+       "answer": "The World Curling Federation"
+      },
+      {
+       "category": "Initials",
+       "prompt": "ITTF",
+       "answer": "The international table tennis federation"
+      },
+      {
+       "category": "Initials",
+       "prompt": "UIAA",
+       "answer": "The international climbing and mountaineering federation"
+      },
+      {
+       "category": "Initials",
+       "prompt": "FCI",
+       "answer": "The international federation of kennel clubs, for dog breeds"
+      },
+      {
+       "category": "Initials",
+       "prompt": "WOSM",
+       "answer": "The World Organization of the Scout Movement"
+      },
+      {
+       "category": "Initials",
+       "prompt": "IUPAC",
+       "answer": "The union that names chemical elements and compounds"
+      },
+      {
+       "category": "Initials",
+       "prompt": "IFSC",
+       "answer": "The international federation of sport climbing"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Rubber (2010)",
+       "answer": "A car tyre comes to life and goes on a killing spree"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Zardoz (1974)",
+       "answer": "Sean Connery fights a giant floating stone head in the future"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Big Man Japan (2007)",
+       "answer": "A middle-aged man grows giant to fight monsters, in mockumentary style"
+      },
+      {
+       "category": "Movies",
+       "prompt": "House / Hausu (1977)",
+       "answer": "Schoolgirls visit an aunt's house that eats them one by one"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Wild Zero (1999)",
+       "answer": "A Japanese rock band fights zombies and aliens"
+      },
+      {
+       "category": "Movies",
+       "prompt": "A Boy and His Dog (1975)",
+       "answer": "A teenager and his telepathic dog roam post-apocalyptic America"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Phase IV (1974)",
+       "answer": "Intelligent ants outwit scientists in the Arizona desert"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Night of the Lepus (1972)",
+       "answer": "Giant mutant rabbits terrorise Arizona"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Stuff (1985)",
+       "answer": "A tasty dessert from underground takes over everyone who eats it"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Frogs (1972)",
+       "answer": "Swamp creatures turn on a wealthy family at their island mansion"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Miracle Mile (1988)",
+       "answer": "With nuclear war seventy minutes away, a man searches for his date"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Brain That Wouldn't Die (1962)",
+       "answer": "A surgeon keeps his fiancée's severed head alive while seeking a body"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Robot Monster (1953)",
+       "answer": "A gorilla in a diving helmet wipes out all but eight humans"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Six-String Samurai (1998)",
+       "answer": "A Buddy Holly lookalike fights his way to Lost Vegas"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Happiness of the Katakuris (2001)",
+       "answer": "A family's guesthouse guests keep dying, so they sing about it"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Yeti: Giant of the 20th Century (1977)",
+       "answer": "A thawed-out giant yeti is taken to Canada by a businessman"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Roar (1981)",
+       "answer": "A family is menaced by over a hundred real lions"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Apple (1980)",
+       "answer": "A 1994-set disco musical where a music mogul is the Devil"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Rat Pfink a Boo Boo (1966)",
+       "answer": "A rock singer and a gardener become superheroes to rescue a girlfriend"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Incredible Melting Man (1977)",
+       "answer": "An astronaut returns from Saturn, melts, and kills people"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Gymkata (1985)",
+       "answer": "A gymnast enters a deadly contest to win a satellite base"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Peanut Butter Solution (1985)",
+       "answer": "A boy's magic recipe makes his hair grow out of control"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Tammy and the T-Rex (1994)",
+       "answer": "A teenager's brain is put inside a robot dinosaur"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Nukie (1987)",
+       "answer": "An alien searches Africa for its brother, held by American scientists"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Blood Freak (1972)",
+       "answer": "A biker eats tainted turkey and becomes a turkey-headed monster"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Zaat (1971)",
+       "answer": "A mad scientist turns himself into a giant walking catfish"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Beast of Yucca Flats (1961)",
+       "answer": "An atomic blast turns a defecting scientist into a rampaging brute"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Monster a Go-Go (1965)",
+       "answer": "An astronaut returns as a radioactive giant, then simply vanishes"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Q: The Winged Serpent (1982)",
+       "answer": "An Aztec flying god nests on top of the Chrysler Building"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Zone Troopers (1985)",
+       "answer": "American soldiers in wartime Italy find a crashed alien spaceship"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Sssssss (1973)",
+       "answer": "A snake scientist slowly turns his assistant into a king cobra"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Hobgoblins (1988)",
+       "answer": "Small creatures escape a film vault and make people's fantasies deadly"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Legend of the Titanic (1999)",
+       "answer": "An animated Titanic where an octopus saves everyone and nobody dies"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Sir Billi (2012)",
+       "answer": "Sean Connery voices a skateboarding Scottish vet who rescues a beaver"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Theodore Rex (1995)",
+       "answer": "Whoopi Goldberg is partnered with a talking dinosaur cop"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Trog (1970)",
+       "answer": "Joan Crawford finds a living caveman and tries to civilise him"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Cat-Women of the Moon (1953)",
+       "answer": "Astronauts find a colony of telepathic women living on the Moon"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Deafula (1975)",
+       "answer": "A vampire film performed entirely in American Sign Language"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Skidoo (1968)",
+       "answer": "A retired gangster takes LSD in prison; Groucho Marx plays God"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Spaced Invaders (1990)",
+       "answer": "Martians invade a small town after mishearing a radio drama"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Salmon Act 1986, section 32 (UK)",
+       "answer": "Handling a salmon in suspicious circumstances"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Licensing Act 1872, section 12 (UK)",
+       "answer": "Being drunk while in charge of a cow, horse or steam engine"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Metropolitan Police Act 1839, section 54 (London)",
+       "answer": "Flying a kite to the annoyance of the neighbours"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Metropolitan Police Act 1839, section 54, item 17 (London)",
+       "answer": "Making a slide on the ice in the street"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Town Police Clauses Act 1847, section 28 (UK)",
+       "answer": "Beating a carpet in the street, unless it's a doormat before 8am"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Town Police Clauses Act 1847 – washing lines (UK)",
+       "answer": "Hanging your washing across the street"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Town Police Clauses Act 1847 – door-bells (UK)",
+       "answer": "Knocking on a door or ringing a doorbell and running away"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Polish Potatoes (Notification) (England) Order 2004",
+       "answer": "Importing Polish potatoes without telling the authorities two days ahead"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Library Offences Act 1898 (UK)",
+       "answer": "Using violent, abusive or obscene language in a library"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Metropolitan Streets Act 1867 (London)",
+       "answer": "Driving cattle through the streets between 10am and 7pm"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Prerogativa Regis, 1324 (England)",
+       "answer": "Keeping a whale or sturgeon you catch: they belong to the monarch"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Skamania County Ordinance 69-01 (Washington State)",
+       "answer": "Killing a Bigfoot"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Chico Municipal Code 9.60.030 (California)",
+       "answer": "Producing, testing or storing a nuclear weapon within city limits"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Carmel-by-the-Sea Municipal Code (California)",
+       "answer": "Wearing high heels over two inches without a permit"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Wisconsin Statute 97.18(4)",
+       "answer": "Restaurants serving margarine instead of butter unless the customer asks"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Currency Act, section 8 (Canada)",
+       "answer": "Paying for something with more than 25 one-cent coins"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Massachusetts General Laws chapter 148, section 55",
+       "answer": "Selling exploding golf balls"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Louisiana Revised Statute 14:68.6",
+       "answer": "Ordering a pizza to someone who didn't ask for it"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Minnesota Statute 343.36",
+       "answer": "Holding a greased-pig catching contest"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Arkansas Code 1-4-105",
+       "answer": "Pronouncing the state's name with the final S sounded"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Los Angeles Municipal Code 56.02",
+       "answer": "Using Silly String in Hollywood on Halloween night"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Retail Gasoline Dispensing Safety Act 1949 (New Jersey)",
+       "answer": "Drivers pumping their own petrol"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Hawaii's 1927 outdoor advertising law",
+       "answer": "Putting up billboards anywhere in the state"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Swiss Animal Protection Ordinance 2008",
+       "answer": "Keeping a guinea pig on its own without a companion"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Paris police ordinance of 1800 (repealed 2013)",
+       "answer": "Women wearing trousers without police permission"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Venice city ordinance, 2008",
+       "answer": "Feeding the pigeons in St Mark's Square"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Monza city ordinance, 2004 (Italy)",
+       "answer": "Keeping a goldfish in a curved bowl"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Sarpourenx mayoral decree, 2008 (France)",
+       "answer": "Dying within the village"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Singapore chewing gum ban, 1992",
+       "answer": "Importing or selling chewing gum"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Icelandic Personal Names Act",
+       "answer": "Giving your baby a name the naming committee hasn't approved"
+      }
+     ]
+    },
+    "Halloween": {
+     "welcomeHeader": "Welcome to Definitely!",
+     "fmtTeachMoment": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play Definitely!",
+     "tutorialModeTitle": "Tutorial mode",
+     "fmtWhoNeedsTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "tut1Header": "Definitely",
+     "tut1Text": "Every round everyone gets the same prompt from one of five categories: an obscure <b>word</b>, a forgotten <b>person</b>, an organisation's <b>initials</b>, an obscure <b>film</b>, or a real odd <b>law</b>. Nobody is told the real answer - the game keeps it.",
+     "tut2Header": "Bluffing",
+     "tut2Text": "You have 60 seconds to type a fake answer that sounds real. The real answer and everyone's fakes land on the board, shuffled. Hover over a card to read it larger.",
+     "tut3Header": "Voting",
+     "tut3Text": "Read every answer, then click the one you think is real. Your votes stay hidden until the reveal. Don't pick your own bluff - it scores nothing.",
+     "tut4Header": "Scoring",
+     "tut4Text": "<b>+2</b> for picking the truth.<br/><b>+1</b> for every player fooled by your bluff.<br/>Type the real answer by accident and you get <b>+2</b> and sit out the vote.",
+     "tut5Header": "Winning",
+     "tut5Text": "Every 3 rounds the host decides whether to keep playing. Most points wins.<br/><br/>Tip: the truth is usually plainer than the bluffs - so write plain.",
+     "fmtRoundHeader": "Round ($1)",
+     "fmtRoundText": "Category: ($1), <b>($2)</b><br/>($3)<br/><br/>Write a fake answer that sounds real.",
+     "fmtRoundClip": "Definitely - round ($1)",
+     "categoryQuestions": {
+      "Words": "What does this word mean?",
+      "People": "Who was this person?",
+      "Initials": "What do these initials stand for?",
+      "Movies": "What is this film about?",
+      "Laws": "What does this real law forbid?"
+     },
+     "unknownCategoryQuestion": "What is the real answer?",
+     "writeBluffTitle": "Your bluff",
+     "fmtWriteBluffQuestion": "($1) - ($2) Write a fake answer that sounds like the real one.",
+     "blankText": "(left it blank)",
+     "accidentHeader": "Too good!",
+     "fmtAccidentText": "<b>($1)</b> wrote the real answer by accident. +2 each - they sit out the vote this round.",
+     "slotLabels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "voteQuestion": "Read every answer (hover to enlarge), then click the one you think is real. Picking your own bluff scores nothing.",
+     "noVotersHeader": "Nobody left to vote",
+     "noVotersText": "Everyone wrote the real answer, so there is no vote this round.",
+     "truthLabel": "THE TRUTH",
+     "fmtReviewBoard": "The real answer was: ($1). ($2), click it to continue!",
+     "playAgainTitle": "PLAY AGAIN?",
+     "playAgainQuestion": "Would you like to play 3 more rounds?",
+     "resetScoresKeepScoresTargets": [
+      "Reset scores",
+      "Keep scores",
+      "I'M SO DONE"
+     ],
+     "keepScoresResetScoresOptions": {
+      "Keep scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Reset scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "blue"
+      },
+      "I'M SO DONE": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "fmtWinnerLine": "($1) ($2)!",
+     "winsWord": "wins",
+     "shareWinWord": "share the win",
+     "bannerImg": "banner_hw",
+     "wallpaperImg": "wallpaper_hw",
+     "definitelyBank": [
+      {
+       "category": "Words",
+       "prompt": "Taphophile",
+       "answer": "Someone who loves visiting cemeteries"
+      },
+      {
+       "category": "Words",
+       "prompt": "Coimetrophobia",
+       "answer": "An intense fear of cemeteries"
+      },
+      {
+       "category": "Words",
+       "prompt": "Samhainophobia",
+       "answer": "An intense fear of Halloween"
+      },
+      {
+       "category": "Words",
+       "prompt": "Phasmophobia",
+       "answer": "An intense fear of ghosts"
+      },
+      {
+       "category": "Words",
+       "prompt": "Nyctophobia",
+       "answer": "An intense fear of the dark"
+      },
+      {
+       "category": "Words",
+       "prompt": "Psychopomp",
+       "answer": "A spirit or guide who escorts souls to the afterlife"
+      },
+      {
+       "category": "Words",
+       "prompt": "Ossuary",
+       "answer": "A container or room where the bones of the dead are kept"
+      },
+      {
+       "category": "Words",
+       "prompt": "Thanatology",
+       "answer": "The scientific study of death and dying"
+      },
+      {
+       "category": "Words",
+       "prompt": "Vespertine",
+       "answer": "Active or happening in the evening"
+      },
+      {
+       "category": "Words",
+       "prompt": "Crepuscular",
+       "answer": "Active at twilight, like many bats and owls"
+      },
+      {
+       "category": "Words",
+       "prompt": "Lemures",
+       "answer": "Restless, wandering spirits of the dead in ancient Rome"
+      },
+      {
+       "category": "Words",
+       "prompt": "Bogle",
+       "answer": "A Scottish goblin or ghost"
+      },
+      {
+       "category": "Words",
+       "prompt": "Fetch",
+       "answer": "A ghostly double of a living person, seen as an omen of death"
+      },
+      {
+       "category": "Words",
+       "prompt": "Cucurbit",
+       "answer": "Any plant of the gourd family, like a pumpkin"
+      },
+      {
+       "category": "Words",
+       "prompt": "Ignis fatuus",
+       "answer": "A ghostly light seen over marshes at night; a will-o'-the-wisp"
+      },
+      {
+       "category": "Words",
+       "prompt": "Sepulchral",
+       "answer": "Gloomy and dismal, like a tomb"
+      },
+      {
+       "category": "Words",
+       "prompt": "Cerement",
+       "answer": "A waxed cloth used to wrap a dead body"
+      },
+      {
+       "category": "Words",
+       "prompt": "Catafalque",
+       "answer": "A decorated platform that holds a coffin during a funeral"
+      },
+      {
+       "category": "Words",
+       "prompt": "Mortsafe",
+       "answer": "An iron cage built over a grave to stop body snatchers"
+      },
+      {
+       "category": "Words",
+       "prompt": "Resurrectionist",
+       "answer": "A body snatcher who dug up corpses to sell to anatomists"
+      },
+      {
+       "category": "Words",
+       "prompt": "Strigine",
+       "answer": "Of or like an owl"
+      },
+      {
+       "category": "Words",
+       "prompt": "Chiropteran",
+       "answer": "A bat"
+      },
+      {
+       "category": "Words",
+       "prompt": "Hagridden",
+       "answer": "Tormented, as if ridden by a witch in the night"
+      },
+      {
+       "category": "Words",
+       "prompt": "Apotropaic",
+       "answer": "Meant to ward off evil or bad luck"
+      },
+      {
+       "category": "Words",
+       "prompt": "Scrying",
+       "answer": "Looking into a crystal ball or mirror to see the future"
+      },
+      {
+       "category": "Words",
+       "prompt": "Tasseography",
+       "answer": "Telling fortunes by reading tea leaves"
+      },
+      {
+       "category": "Words",
+       "prompt": "Gloaming",
+       "answer": "Twilight; the fading light after sunset"
+      },
+      {
+       "category": "Words",
+       "prompt": "Taphonomy",
+       "answer": "The study of how living things decay and become fossils"
+      },
+      {
+       "category": "Words",
+       "prompt": "Lychgate",
+       "answer": "A roofed churchyard gateway where a coffin waited before a funeral"
+      },
+      {
+       "category": "Words",
+       "prompt": "Sin-eater",
+       "answer": "Someone paid to eat food off a corpse to take on its sins"
+      },
+      {
+       "category": "People",
+       "prompt": "William Burke",
+       "answer": "Murderer who sold his victims' bodies to an Edinburgh anatomist"
+      },
+      {
+       "category": "People",
+       "prompt": "Bess Houdini",
+       "answer": "Held a séance every Halloween for ten years to reach her dead husband"
+      },
+      {
+       "category": "People",
+       "prompt": "Kate Fox",
+       "answer": "Girl whose 'spirit rapping' tricks helped launch Spiritualism"
+      },
+      {
+       "category": "People",
+       "prompt": "Sarah Winchester",
+       "answer": "Rifle heiress who kept building onto her mansion for decades"
+      },
+      {
+       "category": "People",
+       "prompt": "Eusapia Palladino",
+       "answer": "Italian medium tested by scientists and repeatedly caught cheating"
+      },
+      {
+       "category": "People",
+       "prompt": "Daniel Dunglas Home",
+       "answer": "Victorian medium said to have floated out of one window and in another"
+      },
+      {
+       "category": "People",
+       "prompt": "Helen Duncan",
+       "answer": "Medium jailed under Britain's 1735 Witchcraft Act in 1944"
+      },
+      {
+       "category": "People",
+       "prompt": "John Polidori",
+       "answer": "Doctor who wrote the first modern vampire story, The Vampyre"
+      },
+      {
+       "category": "People",
+       "prompt": "Max Schreck",
+       "answer": "Actor who played the vampire Count Orlok in Nosferatu"
+      },
+      {
+       "category": "People",
+       "prompt": "Maila Nurmi",
+       "answer": "Actress who created the TV horror hostess Vampira"
+      },
+      {
+       "category": "People",
+       "prompt": "Cassandra Peterson",
+       "answer": "Actress who plays Elvira, Mistress of the Dark"
+      },
+      {
+       "category": "People",
+       "prompt": "Jack Pierce",
+       "answer": "Makeup artist who created the flat-headed look of Frankenstein's monster"
+      },
+      {
+       "category": "People",
+       "prompt": "Matthew Hopkins",
+       "answer": "Called himself the Witchfinder General in 1640s England"
+      },
+      {
+       "category": "People",
+       "prompt": "Tituba",
+       "answer": "Enslaved woman who was among the first accused in the Salem witch trials"
+      },
+      {
+       "category": "People",
+       "prompt": "Bridget Bishop",
+       "answer": "The first person executed in the Salem witch trials"
+      },
+      {
+       "category": "People",
+       "prompt": "Giles Corey",
+       "answer": "Salem farmer crushed under stones for refusing to enter a plea"
+      },
+      {
+       "category": "People",
+       "prompt": "Mercy Brown",
+       "answer": "Rhode Island woman exhumed in 1892 by neighbors who feared she was a vampire"
+      },
+      {
+       "category": "People",
+       "prompt": "Lorraine Warren",
+       "answer": "Ghost hunter whose cases inspired The Conjuring films"
+      },
+      {
+       "category": "People",
+       "prompt": "Harry Price",
+       "answer": "Ghost hunter who investigated 'the most haunted house in England'"
+      },
+      {
+       "category": "People",
+       "prompt": "Peter Plogojowitz",
+       "answer": "Serbian villager dug up in 1725 as a suspected vampire"
+      },
+      {
+       "category": "People",
+       "prompt": "Étienne-Gaspard Robert",
+       "answer": "Showman who scared 1790s Paris with projected ghosts"
+      },
+      {
+       "category": "People",
+       "prompt": "John Henry Pepper",
+       "answer": "Lecturer who made famous a stage illusion of a see-through ghost"
+      },
+      {
+       "category": "People",
+       "prompt": "Giovanni Aldini",
+       "answer": "Scientist who made a dead man's face twitch with electricity in 1803"
+      },
+      {
+       "category": "People",
+       "prompt": "Bobby Pickett",
+       "answer": "Singer of the 1962 Halloween hit Monster Mash"
+      },
+      {
+       "category": "People",
+       "prompt": "Screamin' Jay Hawkins",
+       "answer": "Singer who rose out of a coffin on stage"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Killer Klowns from Outer Space (1988)",
+       "answer": "Aliens who look like clowns wrap people in cotton candy"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Black Sheep (2006)",
+       "answer": "Genetically engineered sheep turn killer on a New Zealand farm"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Death Bed: The Bed That Eats (1977)",
+       "answer": "A demonic bed swallows anyone who lies on it"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Gingerdead Man (2005)",
+       "answer": "A murderer's soul ends up inside a gingerbread cookie"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Slugs (1988)",
+       "answer": "Flesh-eating slugs invade a small town"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Squirm (1976)",
+       "answer": "A fallen power line drives worms to attack a Georgia town"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Trick 'r Treat (2007)",
+       "answer": "Linked Halloween tales overseen by a tiny trick-or-treater who punishes rule-breakers"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Monster Squad (1987)",
+       "answer": "A gang of kids takes on Dracula and his monsters"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Ernest Scared Stupid (1991)",
+       "answer": "A bumbling handyman frees a troll who turns kids into wooden dolls"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Pumpkinhead (1988)",
+       "answer": "A grieving father summons a demon to take revenge"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Basket Case (1982)",
+       "answer": "A young man carries his monstrous twin brother around in a wicker basket"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Car (1977)",
+       "answer": "A driverless black car terrorizes a desert town"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Night of the Comet (1984)",
+       "answer": "Two Valley girl sisters survive a comet that wipes out most people"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Chopping Mall (1986)",
+       "answer": "Security robots hunt teenagers locked in a shopping mall overnight"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Dolls (1987)",
+       "answer": "Stranded travelers spend the night in a house full of living dolls"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Abominable Dr. Phibes (1971)",
+       "answer": "Vincent Price takes revenge on doctors using the plagues of Egypt"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Tingler (1959)",
+       "answer": "A creature in the spine feeds on fear and can only be stopped by screaming"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Carnival of Souls (1962)",
+       "answer": "After a car crash, a woman is haunted by pale figures at an abandoned pavilion"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Troll 2 (1990)",
+       "answer": "Vegetarian goblins try to turn a vacationing family into plants to eat"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Waxwork (1988)",
+       "answer": "Teens at a wax museum get pulled into the exhibits' monster worlds"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Ghoulies (1984)",
+       "answer": "A young man's black magic summons a gang of small demons"
+      },
+      {
+       "category": "Movies",
+       "prompt": "The Video Dead (1987)",
+       "answer": "Zombies climb out of a haunted television set"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Dead Snow (2009)",
+       "answer": "Medical students at a ski cabin are attacked by Nazi zombies"
+      },
+      {
+       "category": "Movies",
+       "prompt": "Mad Monster Party? (1967)",
+       "answer": "Stop-motion Dr. Frankenstein gathers monsters to announce his retirement"
+      },
+      {
+       "category": "Movies",
+       "prompt": "WNUF Halloween Special (2013)",
+       "answer": "A local TV station's live broadcast from a haunted house goes horribly wrong"
+      },
+      {
+       "category": "Initials",
+       "prompt": "SPR",
+       "answer": "The Society for Psychical Research, which has investigated ghosts since 1882"
+      },
+      {
+       "category": "Initials",
+       "prompt": "BFRO",
+       "answer": "The Bigfoot Field Researchers Organization"
+      },
+      {
+       "category": "Initials",
+       "prompt": "MUFON",
+       "answer": "The Mutual UFO Network, which investigates UFO sightings"
+      },
+      {
+       "category": "Initials",
+       "prompt": "TAPS",
+       "answer": "The Atlantic Paranormal Society, the team from TV's Ghost Hunters"
+      },
+      {
+       "category": "Initials",
+       "prompt": "CSICOP",
+       "answer": "The Committee for the Scientific Investigation of Claims of the Paranormal"
+      },
+      {
+       "category": "Initials",
+       "prompt": "HWA",
+       "answer": "The Horror Writers Association, which gives out the Bram Stoker Awards"
+      },
+      {
+       "category": "Initials",
+       "prompt": "NCA",
+       "answer": "The National Confectioners Association, the US candy industry group"
+      },
+      {
+       "category": "Initials",
+       "prompt": "EVP",
+       "answer": "Electronic voice phenomena: supposed spirit voices on audio recordings"
+      },
+      {
+       "category": "Initials",
+       "prompt": "NDE",
+       "answer": "Near-death experience: the visions some people report after almost dying"
+      },
+      {
+       "category": "Initials",
+       "prompt": "HPL",
+       "answer": "The horror writer Howard Phillips Lovecraft"
+      },
+      {
+       "category": "Initials",
+       "prompt": "SCP",
+       "answer": "Secure, Contain, Protect: an online horror fiction project about a secret agency"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Witchcraft Act 1735 (Great Britain)",
+       "answer": "Pretending to use witchcraft or to summon spirits"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Witchcraft Act 1563 (Scotland)",
+       "answer": "Practicing witchcraft, or asking a witch for help"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Fraudulent Mediums Act 1951 (UK)",
+       "answer": "Pretending to contact spirits of the dead for money"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Vagrancy Act 1824, section 4 (England)",
+       "answer": "Telling fortunes by palmistry or similar tricks"
+      },
+      {
+       "category": "Laws",
+       "prompt": "New York Penal Law 165.35",
+       "answer": "Fortune telling for money, unless it's just for entertainment"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Criminal Code, section 365 (Canada, repealed 2018)",
+       "answer": "Pretending to practice witchcraft"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Georgia Code 16-11-38 (anti-mask law)",
+       "answer": "Wearing a mask in public, except for Halloween and other holidays"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Bavarian Public Holidays Act (Germany)",
+       "answer": "Public dance parties on All Saints' Day, the day after Halloween"
+      },
+      {
+       "category": "Laws",
+       "prompt": "Chesapeake City Code (Virginia)",
+       "answer": "Older kids going trick-or-treating"
+      }
+     ]
+    }
+   }
+  },
+  "visualSettings": {
+   "backgroundColor": "#1E3A34",
+   "textColor": "white",
+   "borderColor": "#E0B341"
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "setRole",
+    "payload": {
+     "preset": {
+      "roleId": "player"
+     },
+     "cached": {
+      "playerId": "newPlayer"
+     }
+    }
+   },
+   {
+    "key": "updateScore",
+    "payload": {
+     "computed": {
+      "scores": {
+       "selector": "createList",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "createDict",
+          "params": [
+           {
+            "name": "keys",
+            "type": "preset",
+            "value": [
+             "list",
+             "score"
+            ]
+           },
+           {
+            "name": "values",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "newPlayer"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "currentMinScore"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "cached": {
+      "image": "wallpaperImg"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "currentMinScore",
+      "value": 0
+     },
+     {
+      "name": "playAgain",
+      "value": true
+     },
+     {
+      "name": "reset",
+      "value": false
+     },
+     {
+      "name": "widgetDims",
+      "value": {
+       "1": [
+        1,
+        1
+       ],
+       "2": [
+        1,
+        2
+       ],
+       "3": [
+        1,
+        3
+       ],
+       "4": [
+        2,
+        2
+       ],
+       "5": [
+        2,
+        3
+       ],
+       "6": [
+        2,
+        3
+       ],
+       "7": [
+        3,
+        3
+       ],
+       "8": [
+        3,
+        3
+       ],
+       "9": [
+        3,
+        3
+       ],
+       "10": [
+        4,
+        3
+       ],
+       "11": [
+        4,
+        3
+       ],
+       "12": [
+        4,
+        3
+       ],
+       "13": [
+        5,
+        3
+       ]
+      }
+     },
+     {
+      "name": "allSlotDecks",
+      "value": [
+       "slot_0",
+       "slot_1",
+       "slot_2",
+       "slot_3",
+       "slot_4",
+       "slot_5",
+       "slot_6",
+       "slot_7",
+       "slot_8",
+       "slot_9",
+       "slot_10",
+       "slot_11",
+       "slot_12"
+      ]
+     },
+     {
+      "name": "entries",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "definitelyBank"
+        }
+       ]
+      }
+     },
+     {
+      "name": "roundsSinceVote",
+      "value": 0
+     },
+     {
+      "name": "bluffers",
+      "value": []
+     },
+     {
+      "name": "slotDecks",
+      "value": []
+     },
+     {
+      "name": "slotAuthors",
+      "value": []
+     },
+     {
+      "name": "deckToAuthor",
+      "value": {}
+     },
+     {
+      "name": "answers",
+      "value": {}
+     },
+     {
+      "name": "accidentals",
+      "value": []
+     },
+     {
+      "name": "blanks",
+      "value": []
+     },
+     {
+      "name": "voters",
+      "value": []
+     },
+     {
+      "name": "votes",
+      "value": {}
+     },
+     {
+      "name": "deckVoters",
+      "value": {}
+     },
+     {
+      "name": "revealLabels",
+      "value": []
+     }
+    ]
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers"
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allPlayers"
+               }
+              },
+              {
+               "name": "index",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "duration": 8
+     },
+     "cached": {
+      "to": "players",
+      "header": "welcomeHeader",
+      "image": "bannerImg"
+     },
+     "computed": {
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtTeachMoment"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createMixVote",
+    "payload": {
+     "preset": {
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResultDelay": 0,
+      "point.allowFewerAnswers": true,
+      "point.terminationCondition": "get_all_votes",
+      "poll.answersQuantity": 1,
+      "oneClick": true,
+      "allowRevoting": true,
+      "poll.terminationCondition": "get_all_votes"
+     },
+     "cached": {
+      "actors": "host",
+      "point.targets": "players",
+      "point.answersQuantity": "numPlayers",
+      "title": "tutorialModeTitle",
+      "poll.targets": "everybodyNobodyTargets",
+      "pollVoteTargetsOptions": "everybodyNobodyOptions"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtWhoNeedsTutorial"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "host.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "voteResult",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "lastActionResult.voteResult"
+        }
+       ]
+      }
+     },
+     {
+      "name": "learners",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "voteResult.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "cached",
+         "value": "voteResult"
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "Everybody!"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": []
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "learners"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_0",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_1",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_2",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_3",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_4",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_5",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_6",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_7",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_8",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_9",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_10",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_11",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_12",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "discard",
+      "public": true,
+      "counter": false
+     }
+    }
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Tutorial",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut1Header",
+        "text": "tut1Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut2Header",
+        "text": "tut2Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 12
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut3Header",
+        "text": "tut3Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 16
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut4Header",
+        "text": "tut4Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14,
+        "image": "winner"
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut5Header",
+        "text": "tut5Text"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Round setup",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundNumber",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "gameLoopIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "roundsSinceVote",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "roundsSinceVote"
+          }
+         ]
+        }
+       },
+       {
+        "name": "bluffers",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "players"
+          }
+         ]
+        }
+       },
+       {
+        "name": "entries",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "entries"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "definitelyBank"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "entries"
+          }
+         ]
+        }
+       },
+       {
+        "name": "entries",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "entries"
+          }
+         ]
+        }
+       },
+       {
+        "name": "entryCount",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "entries"
+          }
+         ]
+        }
+       },
+       {
+        "name": "entry",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "entries"
+          },
+          {
+           "name": "index",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "entries",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "entries"
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 1
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "entryCount"
+          }
+         ]
+        }
+       },
+       {
+        "name": "category",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "entry"
+          },
+          {
+           "name": "field",
+           "type": "preset",
+           "value": "category"
+          }
+         ]
+        }
+       },
+       {
+        "name": "prompt",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "entry"
+          },
+          {
+           "name": "field",
+           "type": "preset",
+           "value": "prompt"
+          }
+         ]
+        }
+       },
+       {
+        "name": "answer",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "entry"
+          },
+          {
+           "name": "field",
+           "type": "preset",
+           "value": "answer"
+          }
+         ]
+        }
+       },
+       {
+        "name": "answerLower",
+        "value": {
+         "selector": "toLowerCase",
+         "params": [
+          {
+           "name": "text",
+           "type": "cached",
+           "value": "answer"
+          }
+         ]
+        }
+       },
+       {
+        "name": "categoryQuestion",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "categoryQuestions"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "category"
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "unknownCategoryQuestion"
+          }
+         ]
+        }
+       },
+       {
+        "name": "answers",
+        "value": {}
+       },
+       {
+        "name": "accidentals",
+        "value": []
+       },
+       {
+        "name": "blanks",
+        "value": []
+       },
+       {
+        "name": "votes",
+        "value": {}
+       },
+       {
+        "name": "deckVoters",
+        "value": {}
+       },
+       {
+        "name": "revealLabels",
+        "value": []
+       }
+      ]
+     },
+     {
+      "key": "startClip",
+      "payload": {
+       "computed": {
+        "title": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundClip"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 12
+       },
+       "cached": {
+        "to": "players",
+        "image": "bannerImg"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundHeader"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        },
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundText"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "category"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "prompt"
+          },
+          {
+           "name": "arg3",
+           "type": "cached",
+           "value": "categoryQuestion"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Write bluffs",
+    "actions": [
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       }
+      }
+     },
+     {
+      "key": "createInput",
+      "payload": {
+       "preset": {
+        "type": "text",
+        "terminationCondition": "get_all_values",
+        "scope": "player",
+        "duration": 60,
+        "private": true,
+        "vertical": true,
+        "maxCount": 90,
+        "defaultValue": "",
+        "sounds.waitForSoundEnd": false,
+        "aiBotContext.enabled": true,
+        "aiBotContext.summary": "Definitely is a bluffing game like Balderdash. Everyone gets the same obscure prompt and invents a fake answer; the game adds the real answer. All the answers go up on the board and players vote for the one they believe is real. You score 1 point for every player who picks your fake. Categories: Words (what an obscure word means), People (who an obscure person was), Initials (what the letters stand for), Movies (what an obscure film is about), Laws (what an odd real law forbids).",
+        "aiBotContext.goal": "Your answer must be FALSE. This is a bluffing game: making things up is the whole point, so invent freely. Do not write the real answer, and do not write anything close to it. If you think you know or can guess the real meaning, deliberately change the key facts (a different thing, place, job, era or purpose), or ignore it and invent something entirely new. The fake should still sound believable, written the way a real answer in this category would be: a dictionary-style definition for a word, a short biography line for a person, the full name for initials, a one-line plot for a film, the thing the law forbids. Plain and specific beats funny or dramatic. Under 90 characters. Do not use em-dashes."
+       },
+       "cached": {
+        "actors": "bluffers",
+        "playList.0": "bluffers",
+        "title": "writeBluffTitle"
+       },
+       "computed": {
+        "sounds.list": {
+         "selector": "concat",
+         "params": [
+          {
+           "name": "list1",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "preset",
+              "value": "soundboard.reminder"
+             }
+            ]
+           }
+          },
+          {
+           "name": "list2",
+           "type": "computed",
+           "value": {
+            "selector": "randomElementsList",
+            "params": [
+             {
+              "name": "list",
+              "type": "preset",
+              "value": [
+               "soundboard.music_1",
+               "soundboard.music_2",
+               "soundboard.music_3"
+              ]
+             },
+             {
+              "name": "length",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtWriteBluffQuestion"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "prompt"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "categoryQuestion"
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "answers",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Scan bluffs",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "sPlayer",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "sIsBluffer",
+        "value": {
+         "selector": "contains",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "bluffers"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "sPlayer"
+          }
+         ]
+        }
+       },
+       {
+        "name": "sText",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "answers"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "sPlayer"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": ""
+          }
+         ]
+        }
+       },
+       {
+        "name": "sLower",
+        "value": {
+         "selector": "toLowerCase",
+         "params": [
+          {
+           "name": "text",
+           "type": "cached",
+           "value": "sText"
+          }
+         ]
+        }
+       },
+       {
+        "name": "sIsTruth",
+        "value": {
+         "selector": "logicalAND",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "sIsBluffer"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "sLower"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "answerLower"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "sIsBlank",
+        "value": {
+         "selector": "logicalAND",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "sIsBluffer"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "stringLength",
+               "params": [
+                {
+                 "name": "text",
+                 "type": "cached",
+                 "value": "sLower"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "accidentals",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "sIsTruth"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "accidentals"
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "sPlayer"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "accidentals"
+          }
+         ]
+        }
+       },
+       {
+        "name": "blanks",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "sIsBlank"
+          },
+          {
+           "name": "thenValue",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "blanks"
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "sPlayer"
+             }
+            ]
+           }
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "blanks"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Board setup",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "dropped",
+        "value": {
+         "selector": "concat",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "accidentals"
+          },
+          {
+           "name": "list2",
+           "type": "cached",
+           "value": "blanks"
+          }
+         ]
+        }
+       },
+       {
+        "name": "answers",
+        "value": {
+         "selector": "setCachedObjectFieldValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "answers"
+          },
+          {
+           "name": "fieldName",
+           "type": "preset",
+           "value": "__truth__"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "answer"
+          }
+         ]
+        }
+       },
+       {
+        "name": "slotAuthors",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "listsSubtract",
+               "params": [
+                {
+                 "name": "list1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "list2",
+                 "type": "cached",
+                 "value": "dropped"
+                }
+               ]
+              }
+             },
+             {
+              "name": "element",
+              "type": "preset",
+              "value": "__truth__"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "slotCount",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotAuthors"
+          }
+         ]
+        }
+       },
+       {
+        "name": "slotDecks",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "allSlotDecks"
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "slotCount"
+          }
+         ]
+        }
+       },
+       {
+        "name": "deckToAuthor",
+        "value": {
+         "selector": "createDict",
+         "params": [
+          {
+           "name": "keys",
+           "type": "cached",
+           "value": "slotDecks"
+          },
+          {
+           "name": "values",
+           "type": "cached",
+           "value": "slotAuthors"
+          }
+         ]
+        }
+       },
+       {
+        "name": "truthIdx",
+        "value": {
+         "selector": "indexOf",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotAuthors"
+          },
+          {
+           "name": "element",
+           "type": "preset",
+           "value": "__truth__"
+          }
+         ]
+        }
+       },
+       {
+        "name": "truthSlot",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotDecks"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "truthIdx"
+          }
+         ]
+        }
+       },
+       {
+        "name": "truthSlotList",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "truthSlot"
+          }
+         ]
+        }
+       },
+       {
+        "name": "voters",
+        "value": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "bluffers"
+          },
+          {
+           "name": "list2",
+           "type": "cached",
+           "value": "accidentals"
+          }
+         ]
+        }
+       },
+       {
+        "name": "numVoters",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "voters"
+          }
+         ]
+        }
+       },
+       {
+        "name": "noVoters",
+        "value": {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "voters"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "updateScore",
+      "skipCondition": [
+       {
+        "selector": "equals",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "listLength",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "accidentals"
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg2",
+          "type": "preset",
+          "value": 0
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "accidentals"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 2
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "skipCondition": [
+       {
+        "selector": "equals",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "listLength",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "accidentals"
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg2",
+          "type": "preset",
+          "value": 0
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "preset": {
+        "duration": 6,
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.success"
+        ]
+       },
+       "cached": {
+        "to": "players",
+        "playList.0": "players",
+        "header": "accidentHeader"
+       },
+       "computed": {
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtAccidentText"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listToString",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getPlayerNamesByIds",
+               "params": [
+                {
+                 "name": "ids",
+                 "type": "cached",
+                 "value": "accidentals"
+                }
+               ]
+              }
+             },
+             {
+              "name": "readable",
+              "type": "preset",
+              "value": true
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       }
+      }
+     },
+     {
+      "key": "createGenericCardWidget",
+      "payload": {
+       "preset": {
+        "ratio": "1.6",
+        "textColor": "black",
+        "backgroundImage": "https://res.cloudinary.com/liars-club/image/upload/e_colorize:90,co_rgb:E6F2EC/images/zee_games/definitely/board.jpg"
+       },
+       "cached": {
+        "decks": "slotDecks"
+       },
+       "computed": {
+        "dimensions": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "widgetDims"
+          },
+          {
+           "name": "field",
+           "type": "cached",
+           "value": "slotCount"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "setDeckLabels",
+      "payload": {
+       "cached": {
+        "decks": "slotDecks"
+       },
+       "computed": {
+        "labels": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotLabels"
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "slotCount"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Populate board",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "slotCount"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "slotAuthor",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotAuthors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "slotText",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "answers"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "slotAuthor"
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "blankText"
+          }
+         ]
+        }
+       },
+       {
+        "name": "slot",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotDecks"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.place"
+        ]
+       },
+       "cached": {
+        "playList.0": "players"
+       }
+      }
+     },
+     {
+      "key": "createCard",
+      "payload": {
+       "preset": {
+        "fontHeightPercentage": 8,
+        "ratio": 1.6,
+        "background": "#FFF7E3",
+        "textColor": "#1E2A28",
+        "enlargeOnHover": true
+       },
+       "cached": {
+        "deck": "slot",
+        "cardText": "slotText"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "delay": 1
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Vote",
+    "skipCondition": [
+     {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "noVoters"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "selectCentralWidgetDeck",
+      "payload": {
+       "preset": {
+        "terminationCondition": "get_needed_votes",
+        "duration": 75,
+        "privatePrompt": true,
+        "pulse": true,
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.reminder"
+        ]
+       },
+       "cached": {
+        "decks": "slotDecks",
+        "actors": "voters",
+        "neededVotes": "numVoters",
+        "playList.1": "voters",
+        "question": "voteQuestion"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "votes",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "No voters",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "noVoters"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 5
+       },
+       "cached": {
+        "to": "players",
+        "header": "noVotersHeader",
+        "text": "noVotersText"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Tally votes",
+    "skipCondition": [
+     {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "noVoters"
+       }
+      ]
+     }
+    ],
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tPlayer",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "tIsVoter",
+        "value": {
+         "selector": "contains",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "voters"
+          },
+          {
+           "name": "element",
+           "type": "cached",
+           "value": "tPlayer"
+          }
+         ]
+        }
+       },
+       {
+        "name": "tPick",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "votes"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "tPlayer"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": "none"
+          }
+         ]
+        }
+       },
+       {
+        "name": "tAuthor",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "deckToAuthor"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "tPick"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": "none"
+          }
+         ]
+        }
+       },
+       {
+        "name": "tCounts",
+        "value": {
+         "selector": "logicalAND",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "tIsVoter"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "notEqual",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "tAuthor"
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": "none"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg3",
+           "type": "computed",
+           "value": {
+            "selector": "notEqual",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "cached",
+              "value": "tAuthor"
+             },
+             {
+              "name": "arg2",
+              "type": "cached",
+              "value": "tPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": [
+       {
+        "selector": "logicalNOT",
+        "params": [
+         {
+          "name": "arg",
+          "type": "cached",
+          "value": "tCounts"
+         }
+        ]
+       }
+      ],
+      "saveValueInCache": [
+       {
+        "name": "deckVoters",
+        "value": {
+         "selector": "setCachedObjectFieldValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "deckVoters"
+          },
+          {
+           "name": "fieldName",
+           "type": "cached",
+           "value": "tPick"
+          },
+          {
+           "name": "value",
+           "type": "computed",
+           "value": {
+            "selector": "append",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "getCachedObjectValue",
+               "params": [
+                {
+                 "name": "objectName",
+                 "type": "preset",
+                 "value": "deckVoters"
+                },
+                {
+                 "name": "value",
+                 "type": "cached",
+                 "value": "tPick"
+                },
+                {
+                 "name": "defaultValue",
+                 "type": "preset",
+                 "value": []
+                }
+               ]
+              }
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "tPlayer"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reveal music",
+    "actions": [
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "delay": 1.5
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.silly_music"
+        ]
+       },
+       "cached": {
+        "playList.1": "players"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Reveal bluffs",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "slotCount"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "rSlot",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotDecks"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "rAuthor",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotAuthors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "rIsTruth",
+        "value": {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "rAuthor"
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": "__truth__"
+          }
+         ]
+        }
+       },
+       {
+        "name": "rNameId",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "cached",
+           "value": "rIsTruth"
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "players.0"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "rAuthor"
+          }
+         ]
+        }
+       },
+       {
+        "name": "rAuthorName",
+        "value": {
+         "selector": "getPlayerNameById",
+         "params": [
+          {
+           "name": "id",
+           "type": "cached",
+           "value": "rNameId"
+          }
+         ]
+        }
+       },
+       {
+        "name": "rVoters",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "deckVoters"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "rSlot"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": []
+          }
+         ]
+        }
+       },
+       {
+        "name": "rNumVotes",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "rVoters"
+          }
+         ]
+        }
+       },
+       {
+        "name": "revealLabels",
+        "value": {
+         "selector": "append",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "revealLabels"
+          },
+          {
+           "name": "element",
+           "type": "computed",
+           "value": {
+            "selector": "ifElse",
+            "params": [
+             {
+              "name": "condition",
+              "type": "cached",
+              "value": "rIsTruth"
+             },
+             {
+              "name": "thenValue",
+              "type": "cached",
+              "value": "truthLabel"
+             },
+             {
+              "name": "elseValue",
+              "type": "cached",
+              "value": "rAuthorName"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "drawArrows",
+      "skipCondition": {
+       "selector": "logicalOR",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "listLength",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "rVoters"
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 0
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "cached",
+         "value": "rIsTruth"
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "duration": 1
+       },
+       "computed": {
+        "arrows": {
+         "selector": "createDict",
+         "params": [
+          {
+           "name": "keys",
+           "type": "cached",
+           "value": "rVoters"
+          },
+          {
+           "name": "values",
+           "type": "computed",
+           "value": {
+            "selector": "createItemList",
+            "params": [
+             {
+              "name": "length",
+              "type": "cached",
+              "value": "rNumVotes"
+             },
+             {
+              "name": "item",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "rAuthor"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "setDeckLabel",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "cached": {
+        "deck": "rSlot",
+        "label": "rAuthorName"
+       }
+      }
+     },
+     {
+      "key": "highlightDecks",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "color": "#ffcccb"
+       },
+       "computed": {
+        "decks": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "rSlot"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "delay": 1.5
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "computed",
+                 "value": {
+                  "selector": "createList",
+                  "params": [
+                   {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "rAuthor"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "name": "arg2",
+                 "type": "cached",
+                 "value": "rNumVotes"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "delay": 1
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Reveal truth",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "truthFinderIds",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "deckVoters"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "truthSlot"
+          },
+          {
+           "name": "defaultValue",
+           "type": "preset",
+           "value": []
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "changeLayout",
+      "skipCondition": {
+       "selector": "equals",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "truthFinderIds"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      },
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       },
+       "cached": {
+        "top": "truthFinderIds"
+       },
+       "computed": {
+        "bottom": {
+         "selector": "listsSubtract",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "list2",
+           "type": "cached",
+           "value": "truthFinderIds"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "delay": 2
+       }
+      }
+     },
+     {
+      "key": "animateBox",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "preset": {
+        "animation": "winner",
+        "sounds.list": [
+         "soundboard.treasure"
+        ],
+        "sounds.waitForSoundEnd": false
+       },
+       "cached": {
+        "userIds": "truthFinderIds",
+        "playList.1": "players"
+       }
+      }
+     },
+     {
+      "key": "updateScore",
+      "skipCondition": {
+       "selector": "isPrevActionSkipped"
+      },
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "truthFinderIds"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 2
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "highlightDecks",
+      "payload": {
+       "preset": {
+        "color": "#D1FFBD"
+       },
+       "cached": {
+        "decks": "truthSlotList"
+       }
+      }
+     },
+     {
+      "key": "setDeckLabels",
+      "payload": {
+       "cached": {
+        "decks": "slotDecks",
+        "labels": "revealLabels"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Advance",
+    "actions": [
+     {
+      "key": "selectCentralWidgetDeck",
+      "payload": {
+       "preset": {
+        "pulse": true,
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.prompt"
+        ]
+       },
+       "cached": {
+        "decks": "truthSlotList",
+        "actors": "host",
+        "defaultSelect": "truthSlot",
+        "playList.0": "players"
+       },
+       "computed": {
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtReviewBoard"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "answer"
+          },
+          {
+           "name": "arg2",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "host.0"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "duration": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "contains",
+            "params": [
+             {
+              "name": "list",
+              "type": "computed",
+              "value": {
+               "selector": "allConnectedUsers"
+              }
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "host.0"
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "preset",
+           "value": 20
+          },
+          {
+           "name": "elseValue",
+           "type": "preset",
+           "value": 1
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "removeAllHighlightDecks"
+     },
+     {
+      "key": "removeAllHighlights"
+     },
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Cleanup",
+    "actions": [
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "to": "discard"
+       },
+       "cached": {
+        "from": "slotDecks"
+       }
+      }
+     },
+     {
+      "key": "removeWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "currentMinScore",
+        "value": {
+         "selector": "getMinCurrentScore"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "End game?",
+    "skipCondition": [
+     {
+      "selector": "lessThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "roundsSinceVote"
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 3
+       }
+      ]
+     }
+    ],
+    "checkWinCondition": true,
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "duration": 120,
+        "allowRevoting": true
+       },
+       "cached": {
+        "actors": "host",
+        "title": "playAgainTitle",
+        "question": "playAgainQuestion",
+        "targets": "resetScoresKeepScoresTargets",
+        "pollVoteTargetsOptions": "keepScoresResetScoresOptions"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "computed",
+           "value": {
+            "selector": "isTargetGotMajority",
+            "params": [
+             {
+              "name": "voteResult",
+              "type": "cached",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "target",
+              "type": "preset",
+              "value": "I'M SO DONE"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "reset",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "Reset scores"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundsSinceVote",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reset scores",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "reset"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 0
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "reset",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "End clip",
+    "actions": [
+     {
+      "key": "endClip"
+     }
+    ]
+   },
+   {
+    "name": "Change players",
+    "turnPlayersToSpectators": true,
+    "turnSpectatorsToPlayers": true,
+    "actions": []
+   }
+  ],
+  "playersWinCondition": {
+   "gameOverCondition": {
+    "selector": "logicalNOT",
+    "params": [
+     {
+      "name": "arg",
+      "type": "cached",
+      "value": "playAgain"
+     }
+    ]
+   },
+   "winners": {
+    "selector": "getPlayerNamesByIds",
+    "params": [
+     {
+      "name": "ids",
+      "type": "computed",
+      "value": {
+       "selector": "getPlayersWithMaxScore"
+      }
+     }
+    ]
+   }
+  },
+  "winnersInfo": {
+   "userIds": {
+    "selector": "getPlayersWithMaxScore",
+    "params": []
+   }
+  },
+  "postGameActions": [
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "image": "winner",
+      "duration": 10
+     },
+     "cached": {
+      "to": "players"
+     },
+     "computed": {
+      "header": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtWinnerLine"
+        },
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "winner"
+        },
+        {
+         "name": "arg2",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getPlayersWithMaxScore"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "winsWord"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "shareWinWord"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "endClip"
+   }
+  ]
+ },
+ "settings": [],
+ "tags": [
+  "word game",
+  "creativity",
+  "new"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "The prompt",
+     "text": "Every round has a prompt from one of five categories: Words (what does it mean?), People (who were they?), Initials (what do they stand for?), Movies (what is it about?) and Laws (what does this real law forbid?). Every prompt is real."
+    },
+    {
+     "title": "The real answer",
+     "text": "Nobody is told the real answer. The game keeps it and adds it to the board alongside everyone's fakes."
+    },
+    {
+     "title": "Bluffing",
+     "text": "Everyone has 60 seconds to type a fake answer that sounds like the real one. The real answer and all the bluffs appear shuffled on the board as numbered cards. Hover over a card to read it larger."
+    },
+    {
+     "title": "Voting",
+     "text": "Everyone reads the board and clicks the card they believe is the real answer (75 seconds). Votes stay hidden until the reveal. Picking your own bluff earns nothing."
+    },
+    {
+     "title": "Scoring",
+     "text": "2 points for picking the real answer. 1 point for every player fooled by your bluff. If you type the real answer by accident you score 2 points, your card is dropped and you sit out the vote."
+    }
+   ]
+  },
+  {
+   "name": "Mechanics",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "The reveal",
+     "text": "After the vote, arrows fly from each player to the author of the bluff that fooled them and the card is relabelled with its author. Then the real answer lights up green and everyone who found it moves to the top row."
+    },
+    {
+     "title": "Not submitting",
+     "text": "If you do not type a bluff in time, your card is left off the board but you still vote. If you do not click a card in time, you simply score nothing for that vote."
+    },
+    {
+     "title": "Rounds",
+     "text": "Every round has a new prompt. Every 3 rounds the host chooses whether to keep playing, keep or reset the scores, or end the game."
+    }
+   ]
+  },
+  {
+   "name": "Win Conditions",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Winning",
+     "text": "When the host ends the game, the player with the most points wins. Ties share the win."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "2f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "4f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "5f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "6f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "7f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 0,
+   "autoGame": false
+  },
+  "setupSettings": {
+   "roles": [
+    [
+     {
+      "id": "assassin",
+      "name": "Assassin",
+      "description": "assassin",
+      "avatar": "",
+      "team": "evil"
+     },
+     1
+    ],
+    [
+     {
+      "id": "mordred",
+      "name": "Mordred",
+      "description": "mordred",
+      "avatar": "",
+      "team": "evil"
+     },
+     1
+    ],
+    [
+     {
+      "id": "merlin",
+      "name": "Merlin",
+      "description": "merlin",
+      "avatar": "",
+      "team": "good"
+     },
+     1
+    ],
+    [
+     {
+      "id": "morgana",
+      "name": "Morgana",
+      "description": "morgana",
+      "avatar": "",
+      "team": "evil"
+     },
+     1
+    ],
+    [
+     {
+      "id": "percival",
+      "name": "Percival",
+      "description": "percival",
+      "avatar": "",
+      "team": "good"
+     },
+     1
+    ],
+    [
+     {
+      "id": "servant",
+      "name": "Servant of Arthur",
+      "description": "Servant of Arthur",
+      "avatar": "",
+      "team": "good"
+     },
+     2
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

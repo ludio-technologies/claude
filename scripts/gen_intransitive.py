@@ -9,9 +9,11 @@ R takes S, S takes P, P takes R; anything else is simply not a legal square.
 Blue starts at a1 and wins by reaching i9; Red starts at i9 and wins by
 reaching a1.
 
+The host picks the board at the start: 5x5, 7x7 or the real 9x9. Every board's
+tables are baked in, keyed by size, and the chosen one is loaded into cache.
+
   python3 scripts/gen_intransitive.py                  # build + validate
   python3 scripts/gen_intransitive.py --deploy         # ... and PATCH staging
-  python3 scripts/gen_intransitive.py --size 7         # a smaller variant
 
 Writes game_jsons/intransitive.json and game_jsons/intransitive_describe.json.
 Both are GENERATED — edit this script, never the JSON.
@@ -48,6 +50,28 @@ TIME_CONTROLS = [
     ("5 minutes each", 300, "five"),
     ("10 minutes each", 600, "ten"),
 ]
+# Board sizes the host chooses between (Ankit 2026-10-01): label, n, icon. 9x9 is the real game.
+BOARD_SIZES = [
+    ("5 x 5", 5, "five"),
+    ("7 x 7", 7, "seven"),
+    ("9 x 9", 9, "nine"),
+]
+DEFAULT_BOARD = "9 x 9"
+SIZES = [n for _l, n, _i in BOARD_SIZES]
+# The host's single start-of-game pick (Ankit 2026-10-01): every board x clock combination as a
+# card in a 3x3 widget. Rows = board size, 9x9 on top; columns = No clock / 5 min / 10 min.
+VARIANTS = [(n, secs, label, clock_label)
+            for label, n, _i in reversed(BOARD_SIZES)
+            for clock_label, secs, _ci in TIME_CONTROLS]
+DEFAULT_VARIANT = "pick_9_0"
+
+
+def variant_deck(n, secs):
+    return f"pick_{n}_{secs}"
+
+
+def variant_card(n, secs):
+    return f"variant_{n}_{secs}"
 
 
 # ════════════════════════════════════════════════════════════ board geometry
@@ -122,21 +146,22 @@ def blue_setup(n):
         return {"R": ["B4", "C3", "D2"],
                 "P": ["B5", "C4", "D3", "E2"],
                 "S": ["C5", "D4", "E3"]}
-    # Smaller boards: same construction, but the diagonals are shorter so the
-    # 3/4/3 split has to be clipped. Only 9x9 is the real game — the smaller
-    # sizes are for experimenting and their balance is untested.
-    fs = files_for(n)
-    out = {}
-    for code, d, want in (("R", n - 5, 3), ("P", n - 4, 4), ("S", n - 3, 3)):
-        span = [i for i in range(n) if 0 <= d - i < n]
-        if not span:
-            out[code] = []
-            continue
-        lo = max(0, (len(span) - want) // 2)
-        picked = span[lo:lo + want]
-        out[code] = [f"{fs[i]}{d - i + 1}" for i in picked]
-    return out
-
+    if n == 7:
+        # The 9x9 stripes moved one diagonal toward the corner and one piece shorter each:
+        # rocks on file+rank sum 3, paper on 4, scissors on 5 (index terms), trimmed the
+        # same way (1, 1, 2 squares off each end). 2/3/2; one empty diagonal between armies.
+        return {"R": ["B3", "C2"],
+                "P": ["B4", "C3", "D2"],
+                "S": ["C4", "D3"]}
+    if n == 5:
+        # Shifting again would put both armies on the centre diagonal, so a compact
+        # wedge instead: two rocks beside the corner, then paper / scissors / paper.
+        # 2/2/1, symmetric about the long diagonal, and the same three empty diagonals
+        # between the armies as 9x9. A first draft for Ankit to critique.
+        return {"R": ["A2", "B1"],
+                "P": ["A3", "C1"],
+                "S": ["B2"]}
+    raise ValueError(f"no opening for a {n}x{n} board")
 
 def start_pieces(n):
     """-> list of (cell, team, type, card_name) in placement order.
@@ -158,6 +183,25 @@ def start_pieces(n):
 TYPE_NAME = {"R": "Rock", "P": "Paper", "S": "Scissors"}
 
 
+# The board widget is compact (2026-11-12): squares butt together with no gap. Each square image (200 px) draws its
+# own 8 px dark border, so neighbours doubled it into a heavy grid, and a piece (a rounded tile with transparent
+# corners and no border) dropped its square's grid line. So every board image is the square cropped 4 px in from
+# each edge (two neighbours make one 8 px line again), and a piece is drawn centred on that square (Cloudinary
+# overlay, 160 of 192 px) - the Letterbox idea: the empty square and every piece share one frame.
+SQUARES = ("cell", "cell_home_blue", "cell_home_red")
+SQUARE_CROP = "c_crop,x_4,y_4,w_192,h_192"
+PIECE_ON_SQUARE = 160
+
+
+def compact_square(url):
+    return url.replace("/upload/", f"/upload/{SQUARE_CROP}/", 1)
+
+
+def piece_on_square(cell_url, piece_alias):
+    return cell_url.replace("/upload/", f"/upload/{SQUARE_CROP}/l_images:intransitive:{piece_alias},"
+                                        f"w_{PIECE_ON_SQUARE}/fl_layer_apply,g_center/", 1)
+
+
 def build_cards(n, images):
     """The deck the engine imports. The pieces exist before the game starts;
     setup only moves them onto their squares."""
@@ -166,11 +210,17 @@ def build_cards(n, images):
         cards.append({
             "name": card_name,
             "label": f"{team.capitalize()} {TYPE_NAME[code]}",
-            "image": images[f"piece_{team}_{code}"]["url"],
+            "image": piece_on_square(images["cell"]["url"], f"piece_{team}_{code}"),
             "weight": {"R": 1, "P": 2, "S": 3}[code],
         })
         freq[card_name] = 1
-    return {"name": "intransitive_cards", "cards": cards, "sets": {"pieces": freq}}
+    variants = {}
+    for vn, secs, label, clock_label in VARIANTS:
+        name = variant_card(vn, secs)
+        cards.append({"name": name, "label": f"{label}, {clock_label.lower()}",
+                      "image": images[name]["url"], "weight": 0})
+        variants[name] = 1
+    return {"name": "intransitive_cards", "cards": cards, "sets": {"pieces": freq, "variants": variants}}
 
 
 # ═════════════════════════════════════════════════════════ selector plumbing
@@ -273,14 +323,24 @@ def skip_when_over():
 
 def notif(header, text, image=None, duration=7, to="players", bg=PAPER_BG,
           border="#2B2B2B", textcolor="#2B2B2B", images=None):
-    preset = {"header": header, "text": text, "duration": duration,
+    """text is a literal string, or a selector dict for text that depends on the board."""
+    preset = {"header": header, "duration": duration,
               "backgroundColor": bg, "borderColor": border, "textColor": textcolor}
+    payload = {"preset": preset, "cached": {"to": to}}
+    if isinstance(text, dict):
+        payload["computed"] = {"text": text}
+    else:
+        preset["text"] = text
     if image:
         preset["image"] = image
     if images:
         preset["images"] = images
-    return {"key": "createNotification",
-            "payload": {"preset": preset, "cached": {"to": to}}}
+    return {"key": "createNotification", "payload": payload}
+
+
+def fmt_text(fmt, *cached_args):
+    return S("formatString", P("format", "preset", fmt),
+             *[P(f"arg{i + 1}", "cached", a) for i, a in enumerate(cached_args)])
 
 
 # ═════════════════════════════════════════════════════ the legal-move scan
@@ -385,16 +445,55 @@ def bucket_add(bucket_var, cell_var):
 
 
 # ═══════════════════════════════════════════════════════════════ the setup
+def army_counts(n):
+    s = blue_setup(n)
+    return len(s["R"]), len(s["P"]), len(s["S"])
+
+
+def army_text(n):
+    r, p, s = army_counts(n)
+    words = {5: "five", 7: "seven", 10: "ten"}
+    return f"{words[r + p + s]} pieces each: {r} rock, {p} paper, {s} scissors"
+
+
+def board_tables():
+    """Every board's constants, keyed by size ("5", "7", "9"). Ludio has no grid
+    maths, so all three are baked and the host's pick is loaded at the start."""
+    t = {k: {} for k in ("cells", "neighbors", "homeRed", "startCells", "startCards", "normalCells",
+                         "order", "dims", "owner", "ptype", "sets", "army")}
+    for n in SIZES:
+        key = str(n)
+        cells = cells_for(n)
+        home_red = f"{files_for(n)[-1]}{n}"
+        pieces = start_pieces(n)
+        owner0, ptype0 = {}, {}
+        sets0 = {k: [] for k in bucket_keys()}
+        for cell, team, kind, _card in pieces:
+            owner0[cell] = team
+            ptype0[cell] = kind
+            sets0[team + kind].append(cell)
+        t["cells"][key] = cells
+        t["neighbors"][key] = neighbours(n)
+        t["homeRed"][key] = home_red
+        t["startCells"][key] = [p[0] for p in pieces]
+        t["startCards"][key] = [p[3] for p in pieces]
+        t["normalCells"][key] = [c for c in cells if c not in ("A1", home_red)]
+        t["order"][key] = widget_order(n)
+        t["dims"][key] = [n, n]
+        t["owner"][key] = owner0
+        t["ptype"][key] = ptype0
+        t["sets"][key] = sets0
+        t["army"][key] = army_text(n)
+    return t
+
+
 def build(n, images):
-    cells = cells_for(n)
-    order = widget_order(n)
-    nbrs = neighbours(n)
-    pieces = start_pieces(n)
-    home_blue = f"A1"
-    home_red = f"{files_for(n)[-1]}{n}"
-    normal_cells = [c for c in cells if c not in (home_blue, home_red)]
+    """n is the largest board: the deck holds its pieces, and every smaller board uses a subset."""
+    home_blue = "A1"
 
     img = {k: {"url": v["url"]} for k, v in images.items()}
+    for k in SQUARES:
+        img[k] = {"url": compact_square(images[k]["url"])}
 
     init = {
         "useDefaultRoles": True,
@@ -422,13 +521,13 @@ def build(n, images):
                           "team": "all", "prefix": "a "},
              "isDefaultRole": True, "isRequired": False},
             {"roleInfo": {"id": "blue_player", "name": "Blue",
-                          "description": "You are Blue. Your corner is A1; reach "
-                                         f"{home_red} to win.",
+                          "description": "You are Blue. Your corner is the bottom-left (A1); "
+                                         "reach the top-right corner to win.",
                           "avatar": img["piece_blue_R"]["url"], "team": "blue", "prefix": ""},
              "isDefaultRole": False, "isRequired": False},
             {"roleInfo": {"id": "red_player", "name": "Red",
-                          "description": f"You are Red. Your corner is {home_red}; reach "
-                                         "A1 to win.",
+                          "description": "You are Red. Your corner is the top-right; reach "
+                                         "A1, bottom-left, to win.",
                           "avatar": img["piece_red_R"]["url"], "team": "red", "prefix": ""},
              "isDefaultRole": False, "isRequired": False},
         ],
@@ -443,49 +542,44 @@ def build(n, images):
     data = {
         "gameInitOptions": init,
         "visualSettings": {"isCardAnimationsOff": True},
-        "beforeLoopActions": before_loop(n, cells, nbrs, pieces, home_blue, home_red),
-        "gameLoop": game_loop(n, cells, normal_cells, order, home_blue, home_red),
-        # Keys are the TEAM IDS verbatim, matching enigma / spectrum /
-        # cops_and_robbers. Reaching the corner previously threw "Cannot read
-        # properties of undefined (reading 'members')" — a team lookup failing
-        # at the moment of victory — and these were "Blue"/"Red" against teams
-        # keyed "blue"/"red". The winner is still announced with proper casing
-        # by postGameActions, so nothing is lost by matching the ids.
-        "winCondition": {
-            "blue": S("logicalAND",
-                      P("arg1", "cached", "gameOver"),
-                      P("arg2", "computed", eq(P("arg1", "cached", "winner"),
-                                               P("arg2", "preset", "blue")))),
-            "red": S("logicalAND",
-                     P("arg1", "cached", "gameOver"),
-                     P("arg2", "computed", eq(P("arg1", "cached", "winner"),
-                                              P("arg2", "preset", "red")))),
+        "beforeLoopActions": before_loop(home_blue),
+        "gameLoop": game_loop(home_blue),
+        # Round-based (Ankit 2026-10-06): a round is one game on the board; its winner scores a point, the host
+        # chooses Keep scores / Reset scores / I'M SO DONE, and the session ends on I'M SO DONE. Most rounds won
+        # wins (Switcheroo's player win condition - no team lookup at the end any more).
+        "winCondition": {},
+        "playersWinCondition": {
+            "gameOverCondition": S("logicalNOT", P("arg", "cached", "playAgain")),
+            "winners": S("getPlayerNamesByIds", P("ids", "computed", S("getPlayersWithMaxScore"))),
         },
-        # winnersInfo is deliberately absent. It is optional telemetry, no other
-        # game in the repo uses it, and it is the other thing in the win path
-        # that resolves a team — so it stays out until the corner-reach ending
-        # is confirmed working without it.
+        "winnersInfo": {"userIds": S("getPlayersWithMaxScore")},
         "postGameActions": [
             {"key": "removeAllHighlights"},
             {"key": "createNotification",
              "payload": {
-                 "preset": {"duration": 14, "image": "winner",
+                 "preset": {"duration": 10, "image": "winner",
                             "backgroundColor": PAPER_BG, "borderColor": "#2B2B2B",
                             "textColor": "#2B2B2B"},
-                 "cached": {"to": "players", "text": "postgameMessage"},
+                 "cached": {"to": "players"},
                  "computed": {"header": S(
-                     "ifElse",
-                     P("condition", "computed", eq(P("arg1", "cached", "winner"),
-                                                   P("arg2", "preset", "blue"))),
-                     P("thenValue", "preset", "Blue wins!"),
-                     P("elseValue", "preset", "Red wins!"))}}},
+                     "formatString",
+                     P("format", "preset", "($1) ($2)!"),
+                     P("arg1", "cached", "winner"),
+                     P("arg2", "computed", S(
+                         "ifElse",
+                         P("condition", "computed", eq(
+                             P("arg1", "computed", S("listLength", P("list", "computed", S("getPlayersWithMaxScore")))),
+                             P("arg2", "preset", 1))),
+                         P("thenValue", "preset", "wins"),
+                         P("elseValue", "preset", "share the win"))))}}},
         ],
     }
     return data
 
 
 # ══════════════════════════════════════════════════════════ beforeLoopActions
-def before_loop(n, cells, nbrs, pieces, home_blue, home_red):
+def before_loop(home_blue):
+    tb = board_tables()
     tutorial_vote = json.load(open(os.path.join(HERE, "tutorial_vote.json")))
     tutorial_vote = copy.deepcopy(tutorial_vote)
     tutorial_vote["payload"]["preset"]["backgroundColor"] = PAPER_BG
@@ -498,16 +592,11 @@ def before_loop(n, cells, nbrs, pieces, home_blue, home_red):
         {"key": "createDeck",
          "payload": {"preset": {"name": "intransitive_cards", "set": "pieces",
                                 "customName": "piece_pool"}}},
-        # Board tables. These are constants for a given board size, so they are
-        # baked in here rather than derived at runtime — Ludio has no grid maths.
-        empty(save=[
-            {"name": "cells", "value": cells},
-            {"name": "neighbors", "value": nbrs},
+        # Board tables, one per size ("5"/"7"/"9"), baked rather than derived at
+        # runtime — Ludio has no grid maths. The host's board vote loads one set.
+        empty(save=[{"name": f"{k}BySize", "value": v} for k, v in tb.items()] + [
             {"name": "preyOf", "value": prey_table()},
             {"name": "homeBlue", "value": home_blue},
-            {"name": "homeRed", "value": home_red},
-            {"name": "startCells", "value": [p[0] for p in pieces]},
-            {"name": "startCards", "value": [p[3] for p in pieces]},
             {"name": "typeNames", "value": {"R": "Rock", "P": "Paper", "S": "Scissors"}},
             # Display names. The team ids stay lowercase because they key decks,
             # buckets and lookups; anything a player reads uses these.
@@ -550,71 +639,121 @@ def before_loop(n, cells, nbrs, pieces, home_blue, home_red):
                  P("arg1", "computed", S("listToString", P("list", "computed", S(
                      "getPlayerNamesByIds", P("ids", "cached", "host"))))))}}},
         tutorial_vote,
-        # Host picks the time control.
-        {"key": "createVote",
-         "payload": {
-             "preset": {
-                 "title": "Time control",
-                 "type": "target_poll",
-                 "targets": [t[0] for t in TIME_CONTROLS],
-                 "pollVoteTargetsOptions": {
-                     label: {"icon": f"{ICONS}/{icon}.svg",
-                             "backgroundColor": "#D3D3D3",
-                             "boxIconColor": "#D3D3D3",
-                             "textColor": "black",
-                             "widgetIconColor": colour}
-                     for (label, _secs, icon), colour in
-                     zip(TIME_CONTROLS, ("black", BLUE, RED))
-                 },
-                 "terminationCondition": "get_all_votes",
-                 "showResultInRealTime": True,
-                 "showResult": True,
-                 "showResultDuration": 2,
-                 "allowRevoting": False,
-                 "duration": 30,
-                 "backgroundColor": PAPER_BG,
-                 "textColor": "#2B2B2B",
-                 "borderColor": "#2B2B2B",
-             },
-             "cached": {"actors": "host"},
-             "computed": {"question": S(
-                 "formatString",
-                 P("format", "preset",
-                   "($1), how long should each side get on the clock?"),
-                 P("arg1", "computed", S("getPlayerNameById",
-                                         P("id", "cached", "host.0"))))}},
-         "saveValueInCache": [
-             {"name": "modeChoice", "value": S(
-                 "selectElement",
-                 P("list", "computed", S("append",
-                                         P("list", "cached", "lastActionResult.voteResult"),
-                                         P("element", "preset", TIME_CONTROLS[0][0]))),
-                 P("index", "preset", 0))},
-             {"name": "startClock", "value": S(
-                 "getCachedObjectValue",
-                 P("objectName", "preset", "clockTable"),
-                 P("value", "cached", "modeChoice"),
-                 P("defaultValue", "preset", 0))},
-         ]},
     ]
-    # clockTable has to exist before the vote reads it.
+    # The lookup tables the pick reads have to exist before it.
     acts.insert(1, empty(save=[
-        {"name": "clockTable", "value": {label: secs for label, secs, _i in TIME_CONTROLS}},
+        {"name": "variantSize", "value": {variant_deck(n, s): str(n) for n, s, _l, _c in VARIANTS}},
+        {"name": "variantClock", "value": {variant_deck(n, s): s for n, s, _l, _c in VARIANTS}},
+        {"name": "variantBoardLabel", "value": {variant_deck(n, s): l for n, s, l, _c in VARIANTS}},
     ]))
+    # Host picks the game: one untimed click on a 3x3 grid of variant cards (board size by
+    # row, clock by column). The cards are a set of the imported deck, one per deck.
+    picks = [variant_deck(n, s) for n, s, _l, _c in VARIANTS]
+    acts.append({"key": "createDeck",
+                 "payload": {"preset": {"name": "intransitive_cards", "set": "variants",
+                                        "customName": "variant_pool"}}})
+    for n, s, _l, _c in VARIANTS:
+        acts.append({"key": "createCustomDeck",
+                     "payload": {"preset": {"name": variant_deck(n, s), "public": True,
+                                            "counter": False, "facedown": False,
+                                            "enlargeOnHover": True}}})
+        acts.append({"key": "moveCards",
+                     "payload": {"preset": {"type": "deck", "qnt": 1, "from": "variant_pool",
+                                            "to": variant_deck(n, s), "cardNames": [variant_card(n, s)]}}})
+    acts.append({"key": "changeLayout",
+                 "payload": {"preset": {"type": "HIGHLIGHT", "direction": "VERTICAL", "percent": 62}}})
+    acts.append({"key": "createGenericCardWidget",
+                 "payload": {"preset": {"ratio": "1", "backgroundImage": "board_bg",
+                                        "dimensions": [3, 3], "decks": picks}}})
+    acts.append({"key": "selectCentralWidgetDeck",
+                 "payload": {"preset": {"decks": picks},
+                             "cached": {"actors": "host"},
+                             "computed": {"question": S(
+                                 "formatString",
+                                 P("format", "preset",
+                                   "($1), pick the game: board size by row (9 x 9 is the full game), "
+                                   "clock by column."),
+                                 P("arg1", "computed", S("getPlayerNameById",
+                                                         P("id", "cached", "host.0"))))}},
+                 "saveValueInCache": [
+                     {"name": "variantPick", "value": S(
+                         "selectElement",
+                         P("list", "computed", S("append",
+                                                 P("list", "computed", S("getObjectValues",
+                                                                         P("obj", "cached", "lastActionResult"))),
+                                                 P("element", "preset", DEFAULT_VARIANT))),
+                         P("index", "preset", 0))},
+                     {"name": "boardSize", "value": obj_get("variantSize", P("value", "cached", "variantPick"), "9")},
+                     {"name": "startClock", "value": obj_get("variantClock", P("value", "cached", "variantPick"), 0)},
+                     {"name": "boardChoice", "value": obj_get("variantBoardLabel",
+                                                              P("value", "cached", "variantPick"), DEFAULT_BOARD)},
+                 ]})
+    # The board widget replaces this one in the gameLoop.
+    acts.append({"key": "removeWidget", "payload": {"preset": {"id": "GenericCardWidget"}}})
+    # The chosen board's tables, under the names the rest of the game reads.
+    acts.append(empty(save=[
+        {"name": name, "value": obj_get(f"{key}BySize", P("value", "cached", "boardSize"), default)}
+        for name, key, default in (
+            ("cells", "cells", []), ("neighbors", "neighbors", {}), ("homeRed", "homeRed", "I9"),
+            ("startCells", "startCells", []), ("startCards", "startCards", []),
+            ("normalCells", "normalCells", []), ("boardOrder", "order", []), ("boardDims", "dims", [9, 9]),
+            ("armyText", "army", ""))]))
     acts.append(empty(save=[
         {"name": "isTimed", "value": S("greaterThan",
                                        P("arg1", "cached", "startClock"),
                                        P("arg2", "preset", 0))},
         {"name": "clockBlue", "value": cv("startClock")},
         {"name": "clockRed", "value": cv("startClock")},
+        # rounds (Ankit 2026-10-06): same variant every round until the host stops
+        {"name": "needSetup", "value": True},
+        {"name": "roundNumber", "value": 1},
+        {"name": "playAgain", "value": True},
+        {"name": "reset", "value": False},
     ]))
-    # Seat the two players.
+    # Seat the two players: the host picks who moves first (Blue moves first), untimed.
+    # A random player stands in if no pick comes back. Roles are set from the pick before the layout.
     acts += [
         empty(save=[
             {"name": "seating", "value": S("shuffleList", P("list", "cached", "players"))},
-            {"name": "blueId", "value": cv("seating.0")},
-            {"name": "redId", "value": cv("seating.1")},
         ]),
+        {"key": "createVote",
+         "payload": {
+             "preset": {
+                 "title": "Who goes first?",
+                 "type": "target_point",
+                 "terminationCondition": "get_all_votes",
+                 "answersQuantity": 1,
+                 "oneClick": True,
+                 "showResultInRealTime": True,
+                 "showResultDuration": 2,
+                 "showResultDelay": 0,
+                 "allowRevoting": False,
+                 "backgroundColor": PAPER_BG,
+                 "textColor": "#2B2B2B",
+                 "borderColor": "#2B2B2B",
+             },
+             "cached": {"actors": "host", "targets": "players"},
+             "computed": {"question": S(
+                 "formatString",
+                 P("format", "preset",
+                   "($1), who moves first? They play Blue, from the bottom-left corner."),
+                 P("arg1", "computed", S("getPlayerNameById", P("id", "cached", "host.0"))))}},
+         # voteResult.0 comes back list-wrapped, so unwrap via a temp list + selectElement.
+         "saveValueInCache": [
+             {"name": "firstVote", "value": cv("lastActionResult.voteResult")},
+             {"name": "blueId", "value": S(
+                 "selectElement",
+                 P("list", "computed", S("append", P("list", "cached", "firstVote"),
+                                         P("element", "cached", "seating.0"))),
+                 P("index", "preset", 0))},
+             {"name": "redId", "value": S(
+                 "selectElement",
+                 P("list", "computed", S("listsSubtract",
+                                         P("list1", "cached", "players"),
+                                         P("list2", "computed", S("createList",
+                                                                  P("arg1", "cached", "blueId"))))),
+                 P("index", "preset", 0))},
+         ]},
         {"key": "setRole", "payload": {"preset": {"roleId": "blue_player"},
                                        "computed": {"playerId": S(
                                            "createList", P("arg1", "cached", "blueId"))}}},
@@ -630,7 +769,7 @@ def before_loop(n, cells, nbrs, pieces, home_blue, home_red):
                      "computed": {"top": S("createList", P("arg1", "cached", "blueId")),
                                   "bottom": S("createList", P("arg1", "cached", "redId"))}}},
         {"key": "showScore",
-         "payload": {"preset": {"order": "highest", "format": "($1) ♟"},
+         "payload": {"preset": {"order": "highest", "format": "($1) 🏆"},
                      "cached": {"from": "players", "to": "players"}}},
         {"key": "showScore",
          "payload": {"preset": {"secondScore": True, "order": "highest",
@@ -642,15 +781,16 @@ def before_loop(n, cells, nbrs, pieces, home_blue, home_red):
 
 
 # ═══════════════════════════════════════════════════════════════ the gameLoop
-def game_loop(n, cells, normal_cells, order, home_blue, home_red):
+def game_loop(home_blue):
     first = only_first_iteration()
     groups = []
 
     # ── tutorial ──────────────────────────────────────────────────────────
     groups.append(group("Tutorial", [
         notif("Intransitive (1/5)",
-              "Two armies of ten: <b>3 rock, 4 paper, 3 scissors</b>. Blue starts "
-              "in the bottom-left corner, Red in the top-right.",
+              fmt_text("Rock, paper, scissors as a board game. On this board each side has "
+                       "<b>($1)</b>. Blue starts in the bottom-left corner, Red in the top-right.",
+                       "armyText"),
               image="banner", duration=11, to="learners"),
         notif("Moving (2/5)",
               "On your turn you move <b>one piece one square</b> — straight or "
@@ -667,18 +807,15 @@ def game_loop(n, cells, normal_cells, order, home_blue, home_red):
               "pieces genuinely wall each other off.",
               images=["piece_red_P", "piece_blue_R"], duration=12, to="learners"),
         notif("Winning (5/5)",
-              f"Get any one of your pieces into <b>your opponent's corner</b> — "
-              f"Blue is aiming at {home_red}, Red at {home_blue}. First one there "
-              "wins. If you ever have no legal move at all, you lose.",
+              fmt_text("Get any one of your pieces into <b>your opponent's corner</b> — "
+                       "Blue is aiming at ($1), Red at ($2). First one there wins. If you ever "
+                       "have no legal move at all, you lose. In a timed game, running out of "
+                       "time loses too.", "homeRed", "homeBlue"),
               image="winner", duration=12, to="learners"),
         empty(save=[{"name": "tutorial", "value": False}]),
     ], skip=[S("logicalNOT", P("arg", "cached", "tutorial"))]))
 
     # ── board construction (first iteration only) ─────────────────────────
-    groups.append(group("Cell list", [
-        empty(save=[{"name": "normalCells", "value": normal_cells}]),
-    ], skip=first, nonstop=True))
-
     groups.append(group("Create cells", [
         {"key": "createCustomDeck",
          "payload": {"preset": {"public": True, "counter": False, "facedown": False,
@@ -694,8 +831,9 @@ def game_loop(n, cells, normal_cells, order, home_blue, home_red):
          "payload": {"preset": {"name": home_blue, "public": True, "counter": False,
                                 "facedown": False, "emptyImage": "cell_home_blue"}}},
         {"key": "createCustomDeck",
-         "payload": {"preset": {"name": home_red, "public": True, "counter": False,
-                                "facedown": False, "emptyImage": "cell_home_red"}}},
+         "payload": {"preset": {"public": True, "counter": False,
+                                "facedown": False, "emptyImage": "cell_home_red"},
+                     "cached": {"name": "homeRed"}}},
         {"key": "createCustomDeck",
          "payload": {"preset": {"name": "taken_blue", "public": True, "counter": True}}},
         {"key": "createCustomDeck",
@@ -703,42 +841,39 @@ def game_loop(n, cells, normal_cells, order, home_blue, home_red):
     ], skip=first, nonstop=True))
 
     groups.append(group("Mount the board", [
+        # compact (Ankit 2026-11-12): the squares butt together with square corners; labels show on hover
         {"key": "createGenericCardWidget",
-         "payload": {"preset": {"ratio": "1", "backgroundImage": "board_bg",
-                                "dimensions": [n, n], "decks": order}}},
+         "payload": {"preset": {"ratio": "1", "backgroundImage": "board_bg", "compact": "all"},
+                     "cached": {"dimensions": "boardDims", "decks": "boardOrder"}}},
     ], skip=first, nonstop=True))
 
     # ── place the pieces ──────────────────────────────────────────────────
-    # The opening is known at build time, so the whole starting state is baked
-    # rather than assembled by a loop at runtime.
-    owner0, ptype0 = {}, {}
-    sets0 = {k: [] for k in bucket_keys()}
-    for cell, team, kind, _card in start_pieces(n):
-        owner0[cell] = team
-        ptype0[cell] = kind
-        sets0[team + kind].append(cell)
-
+    # The opening is known at build time for every board, so the whole starting
+    # state is baked per size and the chosen one loaded.
     groups.append(group("Init board state", [
         empty(save=[
-            {"name": "owner", "value": owner0},
-            {"name": "ptype", "value": ptype0},
+            {"name": "owner", "value": obj_get("ownerBySize", P("value", "cached", "boardSize"), {})},
+            {"name": "ptype", "value": obj_get("ptypeBySize", P("value", "cached", "boardSize"), {})},
             # sets: one cell list per team-and-type. This is the index the turn
             # loop reads, so a piece's moves cost one set intersection.
-            {"name": "sets", "value": sets0},
+            {"name": "sets", "value": obj_get("setsBySize", P("value", "cached", "boardSize"), {})},
             {"name": "turnTeam", "value": "blue"},
             {"name": "gameOver", "value": False},
-            {"name": "winner", "value": ""},
+            {"name": "roundWinner", "value": ""},
             {"name": "postgameMessage", "value": ""},
             {"name": "moveNumber", "value": 1},
             # The two squares of each side's last move, kept per side so a
             # player's own trail can be cleared without touching the opponent's.
             {"name": "trailBlue", "value": []},
             {"name": "trailRed", "value": []},
+            # fresh clocks every round
+            {"name": "clockBlue", "value": cv("startClock")},
+            {"name": "clockRed", "value": cv("startClock")},
         ] + derived_sets()),
-    ], skip=first))
+    ], skip=[S("logicalNOT", P("arg", "cached", "needSetup"))]))
 
-    # The twenty pieces already exist, dealt into piece_pool from the imported
-    # deck. Setup only walks them to their opening squares.
+    # The pieces already exist, dealt into piece_pool from the imported deck (the
+    # 9x9 army; smaller boards use a subset). Setup only walks them to their squares.
     groups.append(group("Place pieces", [
         empty(save=[
             {"name": "pCell", "value": S("selectElement",
@@ -753,24 +888,130 @@ def game_loop(n, cells, normal_cells, order, home_blue, home_red):
                      "cached": {"to": "pCell"},
                      "computed": {"cardNames": S("createList",
                                                  P("arg1", "cached", "pCard"))}}},
-    ], skip=first,
+    ], skip=[S("logicalNOT", P("arg", "cached", "needSetup"))],
         repeat={"qnt": S("listLength", P("list", "cached", "startCells"))}))
 
     groups.append(group("Opening board readout", [
-        score_update("blueId", "cntBlue"),
-        score_update("redId", "cntRed"),
         clock_score_update(),
-        notif("The board is set",
-              "Blue moves first. Ten pieces each: 3 rock, 4 paper, 3 scissors. "
-              f"Blue is aiming at <b>{home_red}</b>, Red at <b>{home_blue}</b>.",
-              image="banner", duration=8),
-    ], skip=first, nonstop=True))
+        {"key": "createNotification",
+         "payload": {"preset": {"duration": 8, "image": "banner", "backgroundColor": PAPER_BG,
+                                "borderColor": "#2B2B2B", "textColor": "#2B2B2B"},
+                     "cached": {"to": "players"},
+                     "computed": {
+                         "header": S("formatString", P("format", "preset", "Round ($1) - the board is set"),
+                                     P("arg1", "cached", "roundNumber")),
+                         "text": S("formatString",
+                                   P("format", "preset",
+                                     "Blue moves first. ($1), ($2). Blue is aiming at <b>($3)</b>, Red at <b>($4)</b>."),
+                                   P("arg1", "cached", "boardChoice"), P("arg2", "cached", "armyText"),
+                                   P("arg3", "cached", "homeRed"), P("arg4", "cached", "homeBlue"))}}},
+        empty(save=[{"name": "needSetup", "value": False}]),
+    ], skip=[S("logicalNOT", P("arg", "cached", "needSetup"))], nonstop=True))
 
     # ── the turn ──────────────────────────────────────────────────────────
-    groups += turn_groups(n, home_blue, home_red)
+    groups += turn_groups()
 
-    groups.append(group("Check for a winner", [], skip=None, checkwin=True))
+    groups += round_end_groups()
     return groups
+
+
+def round_end_groups():
+    """Round-based (Ankit 2026-10-06): the round's winner scores a point, then the host keeps or resets the scores
+    or stops; playing on clears the board and the same variant is set up again (needSetup)."""
+    not_over = [S("logicalNOT", P("arg", "cached", "gameOver"))]
+    playing_on = not_over + [S("logicalNOT", P("arg", "cached", "playAgain"))]
+    emeralds = json.load(open(os.path.join(REPO, "new_games_2026", "templates", "emeralds.json")))
+
+    def find_vote(gl):
+        for g_ in gl:
+            for x in (g_ if isinstance(g_, list) else [g_]):
+                for a in x["actions"]:
+                    if a.get("key") == "createVote" and "Reset scores" in json.dumps(a):
+                        return copy.deepcopy(a)
+    vote = find_vote(emeralds["gameLoop"])
+    vote["payload"]["cached"] = {"actors": "host"}
+    vote["payload"]["preset"].update({"backgroundColor": PAPER_BG, "borderColor": "#2B2B2B", "textColor": "#2B2B2B"})
+
+    winner_id = S("ifElse",
+                  P("condition", "computed", eq(P("arg1", "cached", "roundWinner"), P("arg2", "preset", "blue"))),
+                  P("thenValue", "cached", "blueId"), P("elseValue", "cached", "redId"))
+    g = []
+    g.append(group("Round over", [
+        {"key": "removeAllHighlights", "payload": {}},
+        empty(save=[
+            {"name": "roundWinnerId", "value": winner_id},
+            {"name": "roundWinnerName", "value": S("getPlayerNameById", P("id", "cached", "roundWinnerId"))},
+        ]),
+        {"key": "updateScore",
+         "payload": {"computed": {"scores": S(
+             "createList", P("arg1", "computed", S(
+                 "createDict", P("keys", "preset", ["list", "delta"]),
+                 P("values", "computed", S("createList",
+                                           P("arg1", "computed", S("createList", P("arg1", "cached", "roundWinnerId"))),
+                                           P("arg2", "preset", 1))))))}}},
+        {"key": "createNotification",
+         "payload": {"preset": {"duration": 7, "image": "winner", "backgroundColor": PAPER_BG,
+                                "borderColor": "#2B2B2B", "textColor": "#2B2B2B"},
+                     "cached": {"to": "players", "text": "postgameMessage"},
+                     "computed": {"header": S("formatString", P("format", "preset", "($1) wins round ($2)!"),
+                                              P("arg1", "cached", "roundWinnerName"),
+                                              P("arg2", "cached", "roundNumber"))}}},
+    ], skip=not_over))
+    g.append(group("Play again vote", [
+        {"key": "emptyAction", "payload": {"preset": {"delay": 3}}},
+        {"key": "removeWidget", "payload": {"preset": {"id": "GenericCardWidget"}}},
+        vote,
+        {"key": "restoreWidget", "payload": {"preset": {"id": "GenericCardWidget"}}},
+    ], skip=not_over))
+    g.append(group("Reset scores", [
+        {"key": "updateScore",
+         "payload": {"computed": {"scores": S(
+             "createList", P("arg1", "computed", S(
+                 "createDict", P("keys", "preset", ["list", "score"]),
+                 P("values", "computed", S("createList", P("arg1", "cached", "players"), P("arg2", "preset", 0))))))}}},
+    ], skip=not_over + [S("logicalNOT", P("arg", "cached", "reset"))]))
+    # playing on: every piece back to the pool (board squares, then the captured piles), trails cleared
+    g.append(group("Clear the trails", [
+        {"key": "removeHighlightDecks", "payload": {"cached": {"decks": "trailBlue"}},
+         "skipCondition": [eq(P("arg1", "computed", S("listLength", P("list", "cached", "trailBlue"))),
+                              P("arg2", "preset", 0))]},
+        {"key": "removeHighlightDecks", "payload": {"cached": {"decks": "trailRed"}},
+         "skipCondition": [eq(P("arg1", "computed", S("listLength", P("list", "cached", "trailRed"))),
+                              P("arg2", "preset", 0))]},
+    ], skip=playing_on))
+    g.append(group("Collect the pieces", [
+        {"key": "moveCards",
+         "payload": {"preset": {"type": "deck", "to": "piece_pool"},
+                     "computed": {"from": S("selectElement", P("list", "cached", "occupied"),
+                                            P("index", "cached", "repeatIndex"))}}},
+    ], skip=playing_on, repeat={"qnt": S("listLength", P("list", "cached", "occupied"))}))
+    g.append(group("Collect the captured pieces", [
+        {"key": "moveCards", "payload": {"preset": {"type": "deck", "from": "taken_blue", "to": "piece_pool"}},
+         "skipCondition": [eq(P("arg1", "computed", S("listLength", P("list", "computed", S(
+             "getDeckCards", P("deck", "preset", "taken_blue"))))), P("arg2", "preset", 0))]},
+        {"key": "moveCards", "payload": {"preset": {"type": "deck", "from": "taken_red", "to": "piece_pool"}},
+         "skipCondition": [eq(P("arg1", "computed", S("listLength", P("list", "computed", S(
+             "getDeckCards", P("deck", "preset", "taken_red"))))), P("arg2", "preset", 0))]},
+        empty(save=[
+            {"name": "needSetup", "value": True},
+            {"name": "roundNumber", "value": S("inc", P("arg", "cached", "roundNumber"))},
+            # swap colours every round (Ankit 2026-10-06): last round's Red is Blue now and moves first
+            {"name": "swapId", "value": cv("blueId")},
+            {"name": "blueId", "value": cv("redId")},
+            {"name": "redId", "value": cv("swapId")},
+        ]),
+        {"key": "setRole", "payload": {"preset": {"roleId": "blue_player"},
+                                       "computed": {"playerId": S("createList", P("arg1", "cached", "blueId"))}}},
+        {"key": "setRole", "payload": {"preset": {"roleId": "red_player"},
+                                       "computed": {"playerId": S("createList", P("arg1", "cached", "redId"))}}},
+        {"key": "showRole", "payload": {"cached": {"from": "players", "to": "players"}}},
+        {"key": "changeLayout",
+         "payload": {"preset": {"type": "HIGHLIGHT", "direction": "VERTICAL", "percent": 62},
+                     "computed": {"top": S("createList", P("arg1", "cached", "blueId")),
+                                  "bottom": S("createList", P("arg1", "cached", "redId"))}}},
+    ], skip=playing_on))
+    g.append(group("End round", [], skip=None, checkwin=True))
+    return g
 
 
 def _score_entry(who_var, value_param, second=False):
@@ -808,7 +1049,7 @@ def clock_score_update():
                                                    second=True)))}}}
 
 
-def turn_groups(n, home_blue, home_red):
+def turn_groups():
     over = skip_when_over()
     g = []
 
@@ -878,7 +1119,7 @@ def turn_groups(n, home_blue, home_red):
     g.append(group("Trapped with no legal move", [
         empty(save=[
             {"name": "gameOver", "value": True},
-            {"name": "winner", "value": cv("otherTeam")},
+            {"name": "roundWinner", "value": cv("otherTeam")},
             {"name": "postgameMessage", "value": S(
                 "formatString",
                 P("format", "preset", "($1) had no legal move left."),
@@ -921,9 +1162,6 @@ def turn_groups(n, home_blue, home_red):
                     P("index", "preset", 0))),
                 P("elseValue", "cached", "pickRaw"))},
         ]),
-        empty(save=[{"name": "myClock", "value": S("getRemainingTimer",
-                                                   P("timerId", "cached", "lastActionId"))}],
-              skip=[S("logicalNOT", P("arg", "cached", "isTimed"))]),
     ], skip=over, nonstop=True))
 
     # A flag that falls mid-selection ends it there.
@@ -963,9 +1201,6 @@ def turn_groups(n, home_blue, home_red):
                     P("index", "preset", 0))),
                 P("elseValue", "cached", "destRaw"))},
         ]),
-        empty(save=[{"name": "myClock", "value": S("getRemainingTimer",
-                                                   P("timerId", "cached", "lastActionId"))}],
-              skip=[S("logicalNOT", P("arg", "cached", "isTimed"))]),
     ], skip=over))
 
     g += flag_fall_groups("choosing a destination")
@@ -1029,8 +1264,6 @@ def turn_groups(n, home_blue, home_red):
                                             P("thenValue", "cached", "clockRed"),
                                             P("elseValue", "cached", "myClock"))},
         ] + derived_sets()),
-        score_update("blueId", "cntBlue"),
-        score_update("redId", "cntRed"),
         clock_score_update(),
         # The move log, in chess notation: the move number leads Blue's half and
         # an ellipsis stands in for it on Red's, so a pair of plies reads
@@ -1076,7 +1309,7 @@ def turn_groups(n, home_blue, home_red):
     g.append(group("Corner reached", [
         empty(save=[
             {"name": "gameOver", "value": True},
-            {"name": "winner", "value": cv("turnTeam")},
+            {"name": "roundWinner", "value": cv("turnTeam")},
             {"name": "postgameMessage", "value": S(
                 "formatString",
                 P("format", "preset", "($1) reached ($2)."),
@@ -1160,7 +1393,15 @@ def pick_action(decks_var, question, timed):
                                                 "createList",
                                                 P("arg1", "cached", "myClock"),
                                                 P("arg2", "preset", 1))))
-    return {"key": "selectCentralWidgetDeck", "payload": payload}
+    action = {"key": "selectCentralWidgetDeck", "payload": payload}
+    if timed:
+        # Read the side's remaining time INSIDE this action's own saveValueInCache: the timer
+        # (id "select_central_widget_deck", not lastActionId) only exists while the action is
+        # live. Reading it from a later step threw "Not found timer with timerId =
+        # select_central_widget_deck" (2026-10-01). Every shipped game reads it here.
+        action["saveValueInCache"] = [{"name": "myClock", "value": S(
+            "getRemainingTimer", P("timerId", "preset", "select_central_widget_deck"))}]
+    return action
 
 
 def flag_fall_groups(when):
@@ -1168,7 +1409,7 @@ def flag_fall_groups(when):
     return [group(f"Flag falls {when}", [
         empty(save=[
             {"name": "gameOver", "value": True},
-            {"name": "winner", "value": cv("otherTeam")},
+            {"name": "roundWinner", "value": cv("otherTeam")},
             {"name": "postgameMessage", "value": S(
                 "formatString",
                 P("format", "preset", "($1) ran out of time."),
@@ -1182,7 +1423,7 @@ def flag_fall_groups(when):
 
 
 # ══════════════════════════════════════════════════════════════ the rulebook
-def build_describe(n, home_blue, home_red, banner_url):
+def build_describe(banner_url):
     return {
         "name": "Intransitive",
         "demo": False,
@@ -1191,24 +1432,29 @@ def build_describe(n, home_blue, home_red, banner_url):
         "banner": banner_url,
         "description": {
             "summary": "Rock, paper, scissors as a two-player board game. Ten pieces "
-                       "each on a 9x9 grid; race your opponent to their home corner.",
+                       "each on a 9x9 grid (or a quicker 7x7 or 5x5); race your opponent to "
+                       "their home corner.",
             "description_title": "Intransitive Overview",
             "# Players": "2",
             "players": "2",
             "Duration": "20 mins",
         },
-        "tags": ["two player", "strategic"],
+        "tags": ["two player", "strategic", "new", "licensed"],   # "new" for the 2026-10-01 launch
         "rules": [
             {"name": "Basic Rules", "content": [
                 {"title": "The board",
-                 "text": f"A {n}x{n} grid. Blue's home corner is {home_blue} (bottom-left), "
-                         f"Red's is {home_red} (top-right). Both corners are marked."},
+                 "text": "A square grid: 9x9 is the full game, and the host can pick a quicker "
+                         "7x7 or 5x5 at the start. Blue's home corner is A1 (bottom-left), "
+                         "Red's is the top-right corner (I9, G7 or E5). Both corners are marked."},
                 {"title": "Your army",
-                 "text": "Ten pieces each: 3 rock, 4 paper and 3 scissors, arranged in "
-                         "three diagonal stripes in front of your corner. Red's setup is "
-                         "Blue's rotated 180 degrees."},
+                 "text": "On 9x9, ten pieces each: 3 rock, 4 paper and 3 scissors, arranged in "
+                         "three diagonal stripes in front of your corner. On 7x7, seven: 2 rock, "
+                         "3 paper, 2 scissors in the same stripes, one diagonal closer. On 5x5, "
+                         "five: 2 rocks beside your corner and a row of paper, scissors, paper "
+                         "in front of them. Red's setup is always Blue's rotated 180 degrees."},
                 {"title": "The move",
-                 "text": "Blue goes first. On your turn you move exactly one piece exactly "
+                 "text": "The host picks who moves first, and that player is Blue. On your "
+                         "turn you move exactly one piece exactly "
                          "one square, straight or diagonally, in any of the eight "
                          "directions. There is no passing."},
                 {"title": "Capturing",
@@ -1221,13 +1467,19 @@ def build_describe(n, home_blue, home_red, banner_url):
             ]},
             {"name": "Win Conditions", "content": [
                 {"title": "Reaching the corner",
-                 "text": f"Get any one of your pieces into your opponent's home corner. "
-                         f"Blue wins by reaching {home_red}; Red wins by reaching "
-                         f"{home_blue}. The first player to do it wins immediately."},
+                 "text": "Get any one of your pieces into your opponent's home corner. "
+                         "Blue wins by reaching the top-right corner; Red wins by reaching "
+                         "A1. The first player to do it wins immediately."},
                 {"title": "No stalemate",
                  "text": "If it is your turn and you have no legal move, you lose."},
                 {"title": "Running out of time",
                  "text": "In a timed game, a player whose clock reaches zero loses."},
+                {"title": "Rounds",
+                 "text": "Each game on the board is a round, and its winner scores a point (the trophy number "
+                         "next to your camera). After every round the host chooses to keep the scores and play "
+                         "again, reset them and play again, or stop. Every round is played on the same board and "
+                         "clock the host picked at the start, and the players swap colors each round, so the "
+                         "other player is Blue and moves first. Most rounds won wins."},
             ]},
             {"name": "Mechanics", "content": [
                 {"title": "Making a move",
@@ -1236,12 +1488,12 @@ def build_describe(n, home_blue, home_red, banner_url):
                          "offered. The squares it can reach then light up; click one to "
                          "move there."},
                 {"title": "Reading the board",
-                 "text": "Each player's remaining rock, paper and scissors counts are "
-                         "shown on their own home corner, and their piece count and "
-                         "remaining time next to their camera."},
-                {"title": "Time control",
-                 "text": "Before the board is built, the host picks one of three settings: "
-                         "no clock, 5 minutes each, or 10 minutes each."},
+                 "text": "The big number next to your camera is rounds won; in a timed game the small "
+                         "number is your remaining time."},
+                {"title": "Time control and board size",
+                 "text": "Before the board is built, the host clicks one of nine cards laid out "
+                         "in a 3x3 grid: one row per board size (9x9, 7x7, 5x5) and one column per "
+                         "clock (no clock, 5 minutes each, 10 minutes each)."},
                 {"title": "How the clock runs",
                  "text": "In a timed game each side has its own bank. Your clock runs while "
                          "you choose a piece and while you choose its destination, and "
@@ -1341,7 +1593,6 @@ def deploy_deck(cards):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--size", type=int, default=9, help="board size (9 is the real game)")
     ap.add_argument("--deploy", action="store_true", help="PATCH the staging setup")
     ap.add_argument("--meta", action="store_true",
                     help="also push name/banner/description/tags/rules, not just raw")
@@ -1352,16 +1603,15 @@ def main():
     ap.add_argument("--setup-name", default="Intransitive")
     args = ap.parse_args()
 
-    n = args.size
+    n = max(SIZES)   # the deck holds the 9x9 army; every board uses a subset of it
     images = json.load(open(IMAGES_JSON))
     data = canonicalize(build(n, images))
 
-    stem = "intransitive" if n == 9 else f"intransitive_{n}x{n}"
+    stem = "intransitive"
     path = os.path.join(REPO, "game_jsons", f"{stem}.json")
     json.dump(data, open(path, "w"), indent=1)
 
-    home_red = f"{files_for(n)[-1]}{n}"
-    desc = build_describe(n, "A1", home_red, images["banner"]["url"])
+    desc = build_describe(images["banner"]["url"])
     dpath = os.path.join(REPO, "game_jsons", f"{stem}_describe.json")
     json.dump(desc, open(dpath, "w"), indent=1)
 

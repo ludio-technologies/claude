@@ -71,6 +71,12 @@
       },
       "player_score": {
         "url": "https://res.cloudinary.com/liars-club/image/upload/player_score_ckyxfc.png"
+      },
+      "banner_hw": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/piranha/hw_banner.jpg"
+      },
+      "wallpaper_hw": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/piranha/hw_wallpaper.jpg"
       }
     },
     "animations": {
@@ -122,7 +128,34 @@
         "str": "($1) ($2)!",
         "rule1Header": "Rule #1",
         "rule2Header": "Rule #2",
-        "rule3Header": "Rule #3"
+        "rule3Header": "Rule #3",
+        "cardSet": "piranha",
+        "cardImageFormat": "https://res.cloudinary.com/liars-club/image/upload/images/piranha/($1).png",
+        "wallpaperImg": "underwater_wallpaper",
+        "bannerImg": "banner"
+      },
+      "Halloween": {
+        "welcomeToPiranha": "Welcome to Piranha!",
+        "inAMomentTell": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play this game!",
+        "tutorialMode": "Tutorial mode",
+        "whoNeedsTheTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+        "toGetRidOf": "To get rid of a card, the card you just played must stay on the board until it’s your turn again.",
+        "biggerCardsEatSmaller": "Bigger cards eat smaller cards.",
+        "cardsOfTheSame": "Cards of the same rank get added together.",
+        "andTheirPreviousCard": "... AND their previous card stayed on the board, so their card gets removed from the board without getting replaced, along with any cards of the same rank.",
+        "itSNowS": "It's now ($1)'s turn again...",
+        "playACard": "($1), play a card!",
+        "thereAreNowMultiple": "There are now multiple copies of this card...",
+        "onTheBoardSo": "... on the board, so they get added together and will immediately eat anything with a lower rank.",
+        "thisCardJustGot": "This card just got played:",
+        "str": "($1) ($2)!",
+        "rule1Header": "Rule #1",
+        "rule2Header": "Rule #2",
+        "rule3Header": "Rule #3",
+        "cardSet": "Halloween",
+        "cardImageFormat": "https://res.cloudinary.com/liars-club/image/upload/images/piranha/hw_($1).png",
+        "wallpaperImg": "wallpaper_hw",
+        "bannerImg": "banner_hw"
       }
     }
   },
@@ -135,8 +168,8 @@
     {
       "key": "changeBackground",
       "payload": {
-        "preset": {
-          "image": "underwater_wallpaper"
+        "cached": {
+          "image": "wallpaperImg"
         }
       }
     },
@@ -384,11 +417,11 @@
       "key": "createNotification",
       "payload": {
         "preset": {
-          "image": "banner",
           "duration": 7
         },
         "cached": {
-          "header": "welcomeToPiranha"
+          "header": "welcomeToPiranha",
+          "image": "bannerImg"
         },
         "computed": {
           "to": {
@@ -632,8 +665,10 @@
       "payload": {
         "preset": {
           "name": "piranha",
-          "set": "piranha",
           "counter": true
+        },
+        "cached": {
+          "set": "cardSet"
         }
       }
     },
@@ -1512,8 +1547,8 @@
                 "params": [
                   {
                     "name": "format",
-                    "type": "preset",
-                    "value": "https://res.cloudinary.com/liars-club/image/upload/images/piranha/($1).png"
+                    "type": "cached",
+                    "value": "cardImageFormat"
                   },
                   {
                     "name": "arg1",
@@ -1758,18 +1793,11 @@
           "key": "animateBox",
           "payload": {
             "preset": {
-              "animation": "happy_fish"
+              "animation": "happy_fish",
+              "delay": 1
             },
             "cached": {
               "userIds": "flushed"
-            }
-          }
-        },
-        {
-          "key": "emptyAction",
-          "payload": {
-            "preset": {
-              "delay": 0.5
             }
           }
         },
@@ -2335,7 +2363,7 @@
           "payload": {
             "preset": {
               "animation": "winning",
-              "delay": 3
+              "delay": 2
             },
             "cached": {
               "userIds": "aboutToWin"
@@ -2561,8 +2589,8 @@
                 "params": [
                   {
                     "name": "format",
-                    "type": "preset",
-                    "value": "https://res.cloudinary.com/liars-club/image/upload/images/piranha/($1).png"
+                    "type": "cached",
+                    "value": "cardImageFormat"
                   },
                   {
                     "name": "arg1",
@@ -2946,8 +2974,8 @@
                 "params": [
                   {
                     "name": "format",
-                    "type": "preset",
-                    "value": "https://res.cloudinary.com/liars-club/image/upload/images/piranha/($1).png"
+                    "type": "cached",
+                    "value": "cardImageFormat"
                   },
                   {
                     "name": "arg1",

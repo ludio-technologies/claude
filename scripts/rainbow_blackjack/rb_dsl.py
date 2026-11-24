@@ -91,18 +91,24 @@ SWAP_PAD_DECKS = ["swap_pad_%d" % i for i in range(len(PICK_CARDS))]
 # Created in one pass, so they travel as one list.
 SWAP_EXTRA_DECKS = PICK_DECKS_B + SWAP_PAD_DECKS
 
-# Swap's widget is always three rows: player A, player B, and an empty one
-# below them. Keyed by the width, which is the larger of the two hands.
-SWAP_ROW_DIMENSIONS = {str(_n): [_n, 3] for _n in range(1, len(PICK_CARDS) + 1)}
+# Widget `dimensions` are [ROWS, COLS]. Tables written before 2026-09-25 had
+# them the other way round and rendered transposed.
+# Swap's widget is two rows: player A on top, player B below. Keyed by the
+# width, which is the larger of the two hands.
+SWAP_ROW_DIMENSIONS = {str(_n): [2, _n] for _n in range(1, len(PICK_CARDS) + 1)}
 
-# dimensions[0] * dimensions[1] must be >= the number of decks shown.
-PICK_DIMENSIONS = {}
-for _n in range(1, len(PICK_CARDS) + 1):
-    for _cols, _rows in ((1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (3, 2), (4, 2),
-                         (5, 2), (4, 3), (5, 3), (4, 4), (5, 4), (5, 5)):
-        if _cols * _rows >= _n:
-            PICK_DIMENSIONS[str(_n)] = [_cols, _rows]
-            break
+
+def grid(n):
+    """At most three rows; one row of up to five, two rows of up to ten."""
+    rows = 1 if n <= 5 else 2 if n <= 10 else 3
+    return [rows, -(-n // rows)]
+
+
+# One exploded pile (Steal, Discard), keyed by how many cards are in it.
+PICK_DIMENSIONS = {str(_n): grid(_n) for _n in range(1, len(PICK_CARDS) + 1)}
+
+# The main board, keyed by player count: one pile each plus the draw pile.
+CENTRAL_DIMENSIONS = {str(_n): grid(_n + 1) for _n in range(1, 13)}
 
 WIDGET_LOOK = {"ratio": "0.77", "backgroundImage": "yellow_background"}
 
@@ -168,9 +174,9 @@ NEW_STRINGS = {
         "it away."),
     "discardCardQuestion": "Pick the card they have to throw away.",
     "swapVictimAQuestion": "($1), pick the FIRST player in the swap!",
-    "swapCardAQuestion": "Pick a card from the TOP row - the first player's hand.",
+    "swapCardAQuestion": "Pick one of ($1)'s cards.",
     "swapVictimBQuestion": "($1), pick the SECOND player in the swap!",
-    "swapCardBQuestion": "Now pick a card from the MIDDLE row - the second player's hand. The two cards trade places.",
+    "swapCardBQuestion": "Now pick one of ($1)'s cards. The two cards trade places.",
 
     "naughtyOverviewText": (
         "Naughty mode is played with a bigger, meaner deck: the numbers run 0-13, "

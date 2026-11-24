@@ -1,0 +1,5212 @@
+{
+  "gameInitOptions": {
+    "roleConfirmation": false,
+    "extraCards": true,
+    "minPlayers": 3,
+    "maxPlayers": 14,
+    "minExtraRoles": 3,
+    "maxExtraRoles": 3,
+    "time": 10,
+    "teams": {
+      "munchkins": {
+        "id": "munchkins",
+        "name": "Munchkins",
+        "description": "The good guys",
+        "color": "#4EC1D0",
+        "roles": [
+          "seer",
+          "robber",
+          "troublemaker",
+          "drunk",
+          "mason",
+          "insomniac",
+          "hunter",
+          "villager"
+        ]
+      },
+      "witches": {
+        "id": "witches",
+        "name": "Witches",
+        "description": "The bad guys",
+        "color": "#D83232",
+        "roles": [
+          "werewolf",
+          "minion"
+        ]
+      },
+      "wizard": {
+        "id": "wizard",
+        "name": "Wizard of Oz",
+        "description": "A third-party team that must die in order to win",
+        "color": "#90EE90",
+        "roles": [
+          "tanner"
+        ]
+      }
+    },
+    "roles": [
+      {
+        "roleInfo": {
+          "id": "villager",
+          "name": "Munchkin",
+          "description": "You don\u2019t have any night abilities. Stay vigilant!",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/munchkin.jpg",
+          "team": "munchkins",
+          "prefix": "a "
+        },
+        "isRequired": false
+      },
+      {
+        "roleInfo": {
+          "id": "hunter",
+          "name": "Tin Man",
+          "description": "If you are executed at the end of the day, the person you voted at also dies!",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/tin_man.jpg",
+          "team": "munchkins",
+          "prefix": "the "
+        },
+        "isRequired": false
+      },
+      {
+        "roleInfo": {
+          "id": "insomniac",
+          "name": "Scarecrow",
+          "description": "You learn whether your role has changed at the end of the night.",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/scarecrow.jpg",
+          "team": "munchkins",
+          "prefix": "the "
+        },
+        "isRequired": false
+      },
+      {
+        "roleInfo": {
+          "id": "mason",
+          "name": "Parent",
+          "description": "You are shown the identity of Dorothy's other parent. If you don't see them, that card is in the center.",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/parent.jpg",
+          "team": "munchkins",
+          "prefix": ""
+        },
+        "isRequired": false
+      },
+      {
+        "roleInfo": {
+          "id": "robber",
+          "name": "Glinda",
+          "description": "Choose another player and switch roles with them. You will be told your new role, but do not get to do this role\u2019s action.",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/glinda.jpg",
+          "team": "munchkins",
+          "prefix": ""
+        },
+        "isRequired": false
+      },
+      {
+        "roleInfo": {
+          "id": "drunk",
+          "name": "Cowardly Lion",
+          "description": "Switch roles with a card from the center. You do not get to see your new role.",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/lion.jpg",
+          "team": "munchkins",
+          "prefix": "the "
+        },
+        "isRequired": false
+      },
+      {
+        "roleInfo": {
+          "id": "werewolf",
+          "name": "Witch",
+          "description": "You are shown the identities of the other Witches. If you are the only Witch, you may look at one card from the center.",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/witch.png",
+          "team": "witches",
+          "prefix": "a "
+        },
+        "isRequired": true
+      },
+      {
+        "roleInfo": {
+          "id": "minion",
+          "name": "Flying Monkey",
+          "description": "You are shown the identities of all the Witches, but they don\u2019t know who you are. If you don\u2019t see any Witches, all the Witch cards are in the center",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/flying_monkey.jpg",
+          "team": "witches",
+          "prefix": "the "
+        },
+        "isRequired": false
+      },
+      {
+        "roleInfo": {
+          "id": "tanner",
+          "name": "Wizard of Oz",
+          "description": "You win if you are executed at the end of the day.",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/wizard_of_oz.jpg",
+          "team": "wizard",
+          "prefix": "the "
+        },
+        "isRequired": false
+      },
+      {
+        "roleInfo": {
+          "id": "seer",
+          "name": "Dorothy",
+          "description": "Check another player to learn their current role, or look at two cards from the center",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/dorothy.jpg",
+          "team": "munchkins",
+          "prefix": ""
+        },
+        "isRequired": false
+      },
+      {
+        "roleInfo": {
+          "id": "troublemaker",
+          "name": "Toto",
+          "description": "Choose 2 other players and switch their roles.",
+          "avatar": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/toto.jpg",
+          "team": "munchkins",
+          "prefix": ""
+        },
+        "isRequired": false
+      }
+    ],
+    "rolesPreset": {
+      "three": {
+        "qnt": 3,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "villager": 1
+          },
+          {
+            "werewolf": 1
+          },
+          {
+            "minion": 1
+          }
+        ]
+      },
+      "four": {
+        "qnt": 4,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "villager": 2
+          },
+          {
+            "werewolf": 2
+          }
+        ]
+      },
+      "five": {
+        "qnt": 5,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "villager": 3
+          },
+          {
+            "werewolf": 2
+          }
+        ]
+      },
+      "six": {
+        "qnt": 6,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "drunk": 1
+          },
+          {
+            "villager": 1
+          },
+          {
+            "werewolf": 2
+          },
+          {
+            "minion": 1
+          },
+          {
+            "tanner": 1
+          }
+        ]
+      },
+      "seven": {
+        "qnt": 7,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "drunk": 1
+          },
+          {
+            "villager": 2
+          },
+          {
+            "werewolf": 2
+          },
+          {
+            "minion": 1
+          },
+          {
+            "tanner": 1
+          }
+        ]
+      },
+      "eight": {
+        "qnt": 8,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "mason": 2
+          },
+          {
+            "villager": 2
+          },
+          {
+            "werewolf": 2
+          },
+          {
+            "minion": 1
+          },
+          {
+            "tanner": 1
+          }
+        ]
+      },
+      "nine": {
+        "qnt": 9,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "drunk": 1
+          },
+          {
+            "insomniac": 1
+          },
+          {
+            "villager": 1
+          },
+          {
+            "tanner": 1
+          },
+          {
+            "mason": 2
+          },
+          {
+            "werewolf": 2
+          },
+          {
+            "minion": 1
+          }
+        ]
+      },
+      "ten": {
+        "qnt": 10,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "drunk": 1
+          },
+          {
+            "villager": 1
+          },
+          {
+            "mason": 2
+          },
+          {
+            "werewolf": 2
+          },
+          {
+            "minion": 1
+          },
+          {
+            "tanner": 1
+          },
+          {
+            "insomniac": 1
+          },
+          {
+            "hunter": 1
+          }
+        ]
+      },
+      "eleven": {
+        "qnt": 11,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "drunk": 1
+          },
+          {
+            "villager": 2
+          },
+          {
+            "mason": 2
+          },
+          {
+            "werewolf": 2
+          },
+          {
+            "minion": 1
+          },
+          {
+            "tanner": 1
+          },
+          {
+            "insomniac": 1
+          },
+          {
+            "hunter": 1
+          }
+        ]
+      },
+      "twelve": {
+        "qnt": 12,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "drunk": 1
+          },
+          {
+            "villager": 2
+          },
+          {
+            "mason": 2
+          },
+          {
+            "werewolf": 3
+          },
+          {
+            "minion": 1
+          },
+          {
+            "tanner": 1
+          },
+          {
+            "insomniac": 1
+          },
+          {
+            "hunter": 1
+          }
+        ]
+      },
+      "thirteen": {
+        "qnt": 13,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "drunk": 1
+          },
+          {
+            "villager": 3
+          },
+          {
+            "mason": 2
+          },
+          {
+            "werewolf": 3
+          },
+          {
+            "minion": 1
+          },
+          {
+            "tanner": 1
+          },
+          {
+            "insomniac": 1
+          },
+          {
+            "hunter": 1
+          }
+        ]
+      },
+      "fourteen": {
+        "qnt": 14,
+        "presets": [
+          {
+            "seer": 1
+          },
+          {
+            "robber": 1
+          },
+          {
+            "troublemaker": 1
+          },
+          {
+            "drunk": 1
+          },
+          {
+            "villager": 3
+          },
+          {
+            "mason": 2
+          },
+          {
+            "werewolf": 3
+          },
+          {
+            "minion": 2
+          },
+          {
+            "tanner": 1
+          },
+          {
+            "insomniac": 1
+          },
+          {
+            "hunter": 1
+          }
+        ]
+      }
+    },
+    "voices": {
+      "default": {
+        "welcome": "https://res.cloudinary.com/liars-club/video/upload/v1660251304/audio/onw/voices/onw_welcome.mp3",
+        "werewolf_reveal": "https://res.cloudinary.com/liars-club/video/upload/v1660251304/audio/onw/voices/werewolf_reveal.mp3",
+        "game_start": "https://res.cloudinary.com/liars-club/video/upload/v1660251304/audio/onw/voices/game_start.mp3",
+        "discuss": "https://res.cloudinary.com/liars-club/video/upload/v1660251304/audio/onw/voices/onw_discuss.mp3",
+        "vote": "https://res.cloudinary.com/liars-club/video/upload/v1660251304/audio/onw/voices/onw_vote.mp3"
+      }
+    },
+    "soundboard": {
+      "default": {
+        "evil_reveal": "https://res.cloudinary.com/liars-club/video/upload/v1660958352/audio/classic_mafia/sounds/evil_reveal.mp3",
+        "nobody_died": "https://res.cloudinary.com/liars-club/video/upload/v1662441607/audio/classic_mafia/sounds/success.mp3",
+        "wake_up": "https://res.cloudinary.com/liars-club/video/upload/v1662441724/audio/classic_mafia/sounds/gong.mp3",
+        "go_to_sleep": "https://res.cloudinary.com/liars-club/video/upload/v1662489313/audio/classic_mafia/sounds/night.mp3",
+        "night_death": "https://res.cloudinary.com/liars-club/video/upload/v1662442240/audio/classic_mafia/sounds/night_death.mp3",
+        "day_death": "https://res.cloudinary.com/liars-club/video/upload/v1662442372/audio/classic_mafia/sounds/day_death.mp4",
+        "execution": "https://res.cloudinary.com/liars-club/video/upload/v1662442501/audio/classic_mafia/sounds/execution.mp3",
+        "mason_reveal": "https://res.cloudinary.com/liars-club/video/upload/v1660842969/audio/avalon/sounds/success.mp3"
+      }
+    },
+    "configVariables": [
+      {
+        "name": "voiceCues",
+        "label": "Enable voice cues?",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "images": {
+      "separator": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/evil_santa/separator.png",
+        "tooltip": "Roles before this line take their night actions IN THAT ORDER. Roles after this line don't have night actions but might be in the game!"
+      },
+      "seer": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/dorothy.jpg",
+        "tooltip": "Dorothy: Look at 2 roles in the center, or the role of another player!"
+      },
+      "Munchkins": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/munchkin.jpg"
+      },
+      "villager": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/munchkin.jpg",
+        "tooltip": "Munchkin: Figure out who might be a Witch!"
+      },
+      "hunter": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/tin_man.jpg",
+        "tooltip": "Tin Man: If you get executed, the person you vote at gets executed too!"
+      },
+      "insomniac": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/scarecrow.jpg",
+        "tooltip": "Scarecrow: Wake up last at night to see if you have the same role you started with!"
+      },
+      "mason": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/parent.jpg",
+        "tooltip": "Parent: Learn the identity of the other Parent!"
+      },
+      "robber": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/glinda.jpg",
+        "tooltip": "Glinda: Switch your role with someone else's! You get to learn your new role."
+      },
+      "troublemaker": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/toto.jpg",
+        "tooltip": "Toto: Switch the roles of two other players!"
+      },
+      "drunk": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/lion.jpg",
+        "tooltip": "Cowardly Lion: Switch your role with a card in the center! You don't get to learn your new role."
+      },
+      "Witches": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/witch.png"
+      },
+      "werewolf": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/witch.png",
+        "tooltip": "Witch: Avoid suspicion so that the Munchkins executes a non-Witch!"
+      },
+      "minion": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/flying_monkey.jpg",
+        "tooltip": "Flying Monkey: Learn the identities of the Witches and deflect suspicion from them!"
+      },
+      "The Wizard of Oz": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/wizard_of_oz.jpg"
+      },
+      "tanner": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/wizard_of_oz.jpg",
+        "tooltip": "Wizard of Oz: Get executed to win!"
+      },
+      "wallpaper": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/oz_wallpaper.jpg"
+      },
+      "Nobody": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/oz_banner.webp"
+      },
+      "banner": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/images/a_night_in_oz/oz_banner.webp"
+      },
+      "night": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/v1632600423/night_gj2zua.jpg"
+      },
+      "celebration": {
+        "url": "https://res.cloudinary.com/liars-club/image/upload/v1641618247/background_end_1_n9n6ma.png"
+      }
+    }
+  },
+  "visualSettings": {
+    "showAdvancedSettings": true
+  },
+  "beforeLoopActions": [
+    {
+      "key": "changeBackground",
+      "payload": {
+        "preset": {
+          "image": "wallpaper"
+        }
+      }
+    },
+    {
+      "key": "emptyAction",
+      "saveValueInCache": [
+        {
+          "name": "actionHistory",
+          "value": {}
+        },
+        {
+          "name": "players",
+          "value": {
+            "selector": "allPlayers"
+          }
+        },
+        {
+          "name": "numPlayers",
+          "value": {
+            "selector": "listLength",
+            "params": [
+              {
+                "name": "list",
+                "type": "cached",
+                "value": "players"
+              }
+            ]
+          }
+        },
+        {
+          "name": "playerRoles",
+          "value": {
+            "selector": "getPlayersRoles",
+            "params": [
+              {
+                "name": "players",
+                "type": "cached",
+                "value": "players"
+              }
+            ]
+          }
+        },
+        {
+          "name": "allRoles",
+          "value": {
+            "selector": "getAllRolesIdsExpandedByFrequency"
+          }
+        },
+        {
+          "name": "roleToName",
+          "value": {
+            "werewolf": "Witch",
+            "seer": "Dorothy",
+            "robber": "Glinda",
+            "troublemaker": "Toto",
+            "drunk": "Cowardly Lion",
+            "mason": "Parent",
+            "insomniac": "Scarecrow",
+            "hunter": "Tin Man",
+            "villager": "Munchkin",
+            "minion": "Flying Monkey",
+            "tanner": "Wizard of Oz"
+          }
+        },
+        {
+          "name": "missingRoles",
+          "value": {
+            "selector": "listsSubtract",
+            "params": [
+              {
+                "name": "list1",
+                "type": "computed",
+                "value": {
+                  "selector": "getObjectKeys",
+                  "params": [
+                    {
+                      "name": "obj",
+                      "type": "cached",
+                      "value": "roleToName"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "list2",
+                "type": "cached",
+                "value": "allRoles"
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "value": 1
+        },
+        {
+          "name": "trueRoles",
+          "value": {}
+        },
+        {
+          "name": "host",
+          "value": {
+            "selector": "ifElse",
+            "params": [
+              {
+                "name": "condition",
+                "type": "computed",
+                "value": {
+                  "selector": "contains",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "allPlayers"
+                      }
+                    },
+                    {
+                      "name": "element",
+                      "type": "computed",
+                      "value": {
+                        "selector": "getHostPlayerId"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "thenValue",
+                "type": "computed",
+                "value": {
+                  "selector": "createList",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "computed",
+                      "value": {
+                        "selector": "getHostPlayerId"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "elseValue",
+                "type": "computed",
+                "value": {
+                  "selector": "createList",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "computed",
+                      "value": {
+                        "selector": "selectElement",
+                        "params": [
+                          {
+                            "name": "list",
+                            "type": "computed",
+                            "value": {
+                              "selector": "allPlayers"
+                            }
+                          },
+                          {
+                            "name": "index",
+                            "type": "preset",
+                            "value": 0
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "createNotification",
+      "payload": {
+        "preset": {
+          "header": "Welcome to A Night in Oz!",
+          "image": "banner",
+          "duration": 8,
+          "backgroundColor": "#FADA5E",
+          "borderColor": "black"
+        },
+        "cached": {
+          "to": "players"
+        },
+        "computed": {
+          "text": {
+            "selector": "formatString",
+            "params": [
+              {
+                "name": "format",
+                "type": "preset",
+                "value": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play this game!"
+              },
+              {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                  "selector": "listToString",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "getPlayerNamesByIds",
+                        "params": [
+                          {
+                            "name": "ids",
+                            "type": "cached",
+                            "value": "host"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "createMixVote",
+      "payload": {
+        "preset": {
+          "title": "Tutorial mode",
+          "terminationCondition": "get_all_votes",
+          "showResultInRealTime": true,
+          "showResultDuration": 2,
+          "showResultDelay": 0,
+          "point.allowFewerAnswers": true,
+          "point.terminationCondition": "get_all_votes",
+          "poll.answersQuantity": 1,
+          "poll.targets": [
+            "Everybody!",
+            "Nobody!"
+          ],
+          "oneClick": true,
+          "allowRevoting": true,
+          "pollVoteTargetsOptions": {
+            "Everybody!": {
+              "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+              "backgroundColor": "#D3D3D3",
+              "boxIconColor": "#D3D3D3",
+              "textColor": "black",
+              "widgetIconColor": "green"
+            },
+            "Nobody!": {
+              "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+              "backgroundColor": "#D3D3D3",
+              "boxIconColor": "#D3D3D3",
+              "textColor": "black",
+              "widgetIconColor": "red"
+            }
+          },
+          "poll.terminationCondition": "get_all_votes",
+          "backgroundColor": "#FADA5E",
+          "borderColor": "black"
+        },
+        "cached": {
+          "actors": "host",
+          "point.targets": "players",
+          "point.answersQuantity": "numPlayers"
+        },
+        "computed": {
+          "question": {
+            "selector": "formatString",
+            "params": [
+              {
+                "name": "format",
+                "type": "preset",
+                "value": "($1), who needs the tutorial? Click on the players or select from the middle."
+              },
+              {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                  "selector": "getPlayerNameById",
+                  "params": [
+                    {
+                      "name": "id",
+                      "type": "cached",
+                      "value": "host.0"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "saveValueInCache": [
+        {
+          "name": "voteResult",
+          "value": {
+            "selector": "getCachedValue",
+            "params": [
+              {
+                "name": "name",
+                "type": "preset",
+                "value": "lastActionResult.voteResult"
+              }
+            ]
+          }
+        },
+        {
+          "name": "learners",
+          "value": {
+            "selector": "ifElse",
+            "params": [
+              {
+                "name": "condition",
+                "type": "computed",
+                "value": {
+                  "selector": "contains",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "players"
+                    },
+                    {
+                      "name": "element",
+                      "type": "cached",
+                      "value": "voteResult.0"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "thenValue",
+                "type": "cached",
+                "value": "voteResult"
+              },
+              {
+                "name": "elseValue",
+                "type": "computed",
+                "value": {
+                  "selector": "ifElse",
+                  "params": [
+                    {
+                      "name": "condition",
+                      "type": "computed",
+                      "value": {
+                        "selector": "contains",
+                        "params": [
+                          {
+                            "name": "list",
+                            "type": "cached",
+                            "value": "voteResult"
+                          },
+                          {
+                            "name": "element",
+                            "type": "preset",
+                            "value": "Everybody!"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "thenValue",
+                      "type": "cached",
+                      "value": "players"
+                    },
+                    {
+                      "name": "elseValue",
+                      "type": "preset",
+                      "value": []
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "tutorial",
+          "value": {
+            "selector": "greaterThan",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                  "selector": "listLength",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "learners"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "arg2",
+                "type": "preset",
+                "value": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "gameLoop": [
+    {
+      "name": "Save roles",
+      "repeat": {
+        "qnt": {
+          "selector": "getCachedValue",
+          "params": [
+            {
+              "name": "name",
+              "type": "preset",
+              "value": "numPlayers"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "thisPlayer",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "players"
+                  },
+                  {
+                    "name": "index",
+                    "type": "cached",
+                    "value": "repeatIndex"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "thisRole",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "playerRoles"
+                  },
+                  {
+                    "name": "index",
+                    "type": "cached",
+                    "value": "repeatIndex"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "thisPlayer"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "createList",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "thisRole"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Leftover roles, images",
+      "actions": [
+        {
+          "key": "roleConfirmation"
+        },
+        {
+          "key": "setImagesRow",
+          "payload": {
+            "preset": {
+              "maxHeight": 125
+            },
+            "computed": {
+              "images": {
+                "selector": "concat",
+                "params": [
+                  {
+                    "name": "list1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listsSubtract",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "preset",
+                          "value": [
+                            "werewolf",
+                            "minion",
+                            "mason",
+                            "seer",
+                            "robber",
+                            "troublemaker",
+                            "drunk",
+                            "insomniac"
+                          ]
+                        },
+                        {
+                          "name": "list2",
+                          "type": "cached",
+                          "value": "missingRoles"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "list2",
+                    "type": "preset",
+                    "value": [
+                      "separator"
+                    ]
+                  },
+                  {
+                    "name": "list3",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listsSubtract",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "preset",
+                          "value": [
+                            "hunter",
+                            "tanner",
+                            "villager"
+                          ]
+                        },
+                        {
+                          "name": "list2",
+                          "type": "cached",
+                          "value": "missingRoles"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "cardNames",
+              "value": [
+                "Card 1",
+                "Card 2",
+                "Card 3"
+              ]
+            },
+            {
+              "name": "leftoverRoles",
+              "value": {
+                "selector": "trueSubtract",
+                "params": [
+                  {
+                    "name": "list1",
+                    "type": "cached",
+                    "value": "allRoles"
+                  },
+                  {
+                    "name": "list2",
+                    "type": "cached",
+                    "value": "playerRoles"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "leftoverCardNames",
+              "value": {
+                "selector": "listByDictionary",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "leftoverRoles"
+                  },
+                  {
+                    "name": "dict",
+                    "type": "cached",
+                    "value": "roleToName"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "cardNames.0"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "createList",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "leftoverRoles.0"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "cardNames.1"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "createList",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "leftoverRoles.1"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "cardNames.2"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "createList",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "leftoverRoles.2"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tutorial",
+      "skipCondition": [
+        {
+          "selector": "logicalNOT",
+          "params": [
+            {
+              "name": "arg",
+              "type": "cached",
+              "value": "tutorial"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Welcome (1/7)",
+              "text": "<b>A Night in Oz</b> is a one-night game of hidden roles. Find the Witches before they curse Munchkin Land! Everyone gets a secret role, three extra role cards sit facedown in the center, and after one night and one day the group executes someone.",
+              "image": "banner",
+              "duration": 14,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Teams (2/7)",
+              "text": "There are three teams: the <b>Munchkins</b>, the <b>Witches</b> with their Flying Monkey, and the lone <b>Wizard of Oz</b>. The row of role cards at the top shows every role in this game, including the three hidden in the center.",
+              "image": "werewolf",
+              "duration": 13,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Night (3/7)",
+              "text": "The game starts at <b>night</b>. Roles with a night action all act at the same time, but they resolve in the order of the role row. Some actions peek at or swap roles, so the role you end the night with may not be the one you started with.",
+              "image": "night",
+              "duration": 14,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Night roles (4/7)",
+              "text": "<b>Dorothy</b> peeks at a player or two center cards. <b>Glinda</b> swaps roles with a player and learns her new role. <b>Toto</b> swaps two other players. The <b>Cowardly Lion</b> swaps with a center card blind. The <b>Scarecrow</b> wakes last to see if their role changed.",
+              "image": "seer",
+              "duration": 15,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Day (5/7)",
+              "text": "When <b>day</b> comes, everyone has 10 minutes to talk it over. Claim your role, bluff, and hunt for lies. Once two-thirds of you press Ready, discussion ends and the execution vote begins.",
+              "image": "villager",
+              "duration": 12,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Execution (6/7)",
+              "text": "Everyone privately votes on who to <b>execute</b>. All players with the most votes die, unless everyone got exactly one vote, in which case nobody dies. If the Tin Man is executed, the player he voted for goes down with him.",
+              "image": "hunter",
+              "duration": 14,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Winning (7/7)",
+              "text": "Wins are judged on your <b>final role</b>. Munchkins win if a Witch is executed, or if nobody dies and no Witch team was in play. Witches win if no Witch dies. The Wizard of Oz wins alone by getting executed, and that beats everyone else.",
+              "image": "tanner",
+              "duration": 15,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black",
+              "textColor": "black"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "tutorial",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Go to night",
+      "actions": [
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Time to go to sleep!",
+              "image": "night",
+              "duration": 7,
+              "text": "All special roles will take their night actions.",
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "to": "players"
+            }
+          }
+        },
+        {
+          "key": "changeBackground",
+          "payload": {
+            "preset": {
+              "image": "night",
+              "sounds.waitForSoundEnd": true,
+              "sounds.list": [
+                "soundboard.go_to_sleep"
+              ]
+            },
+            "cached": {
+              "playList.1": "players"
+            }
+          }
+        },
+        {
+          "key": "createIndividualConversationGroups",
+          "payload": {
+            "preset": {
+              "video": true,
+              "audio": false,
+              "private": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mason Night Action",
+      "parallel": {
+        "type": "independent"
+      },
+      "skipCondition": [
+        {
+          "selector": "isNotRoleInGame",
+          "params": [
+            {
+              "type": "preset",
+              "name": "role",
+              "value": "mason"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "showRole",
+          "title": "Reveal Mason team roles",
+          "payload": {
+            "computed": {
+              "to": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "preset",
+                    "value": "mason"
+                  }
+                ]
+              },
+              "from": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "preset",
+                    "value": "mason"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "title": "Masons Reveal",
+          "payload": {
+            "preset": {
+              "header": "The Parents are...",
+              "image": "mason",
+              "sounds.waitForSoundEnd": true,
+              "sounds.list": [
+                "soundboard.mason_reveal"
+              ],
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "computed": {
+              "playList.1": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "mason"
+                  }
+                ]
+              },
+              "to": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "mason"
+                  }
+                ]
+              },
+              "text": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "($1)"
+                  },
+                  {
+                    "name": "param1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listToString",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getPlayerNamesByIds",
+                            "params": [
+                              {
+                                "name": "ids",
+                                "type": "computed",
+                                "value": {
+                                  "selector": "getPlayersByRole",
+                                  "params": [
+                                    {
+                                      "type": "preset",
+                                      "name": "role",
+                                      "value": "mason"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Werewolf Night Action",
+      "parallel": {
+        "type": "independent"
+      },
+      "actions": [
+        {
+          "key": "showRole",
+          "payload": {
+            "computed": {
+              "to": {
+                "selector": "getPlayersFromTeam",
+                "params": [
+                  {
+                    "name": "teamId",
+                    "type": "preset",
+                    "value": "witches"
+                  }
+                ]
+              },
+              "from": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "werewolf"
+                  }
+                ]
+              }
+            }
+          },
+          "saveValueInCache": [
+            {
+              "name": "witches",
+              "value": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "preset",
+                    "value": "werewolf"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "numWitches",
+              "value": {
+                "selector": "listLength",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "witches"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "numMinions",
+              "value": {
+                "selector": "listLength",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getPlayersByRole",
+                      "params": [
+                        {
+                          "name": "role",
+                          "type": "preset",
+                          "value": "minion"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createNotification",
+          "skipCondition": {
+            "selector": "logicalOR",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                  "selector": "equals",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "cached",
+                      "value": "numMinions"
+                    },
+                    {
+                      "name": "arg2",
+                      "type": "preset",
+                      "value": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                  "selector": "notEqual",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "cached",
+                      "value": "numWitches"
+                    },
+                    {
+                      "name": "arg2",
+                      "type": "preset",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "payload": {
+            "preset": {
+              "header": "The Witches are...",
+              "text": "... not in the game. All the Witch cards are in the center!",
+              "image": "minion",
+              "sounds.waitForSoundEnd": true,
+              "sounds.list": [
+                "soundboard.evil_reveal"
+              ],
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "computed": {
+              "playList.1": {
+                "selector": "getPlayersFromTeam",
+                "params": [
+                  {
+                    "name": "teamId",
+                    "type": "preset",
+                    "value": "witches"
+                  }
+                ]
+              },
+              "to": {
+                "selector": "getPlayersFromTeam",
+                "params": [
+                  {
+                    "name": "teamId",
+                    "type": "preset",
+                    "value": "witches"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "skipCondition": {
+            "selector": "equals",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "numWitches"
+              },
+              {
+                "name": "arg2",
+                "type": "preset",
+                "value": 0
+              }
+            ]
+          },
+          "payload": {
+            "preset": {
+              "header": "The Witches are...",
+              "image": "werewolf",
+              "sounds.waitForSoundEnd": true,
+              "sounds.list": [
+                "soundboard.evil_reveal"
+              ],
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "computed": {
+              "playList.1": {
+                "selector": "getPlayersFromTeam",
+                "params": [
+                  {
+                    "name": "teamId",
+                    "type": "preset",
+                    "value": "witches"
+                  }
+                ]
+              },
+              "to": {
+                "selector": "getPlayersFromTeam",
+                "params": [
+                  {
+                    "name": "teamId",
+                    "type": "preset",
+                    "value": "witches"
+                  }
+                ]
+              },
+              "text": {
+                "selector": "listToString",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getPlayerNamesByIds",
+                      "params": [
+                        {
+                          "name": "ids",
+                          "type": "cached",
+                          "value": "witches"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "key": "createVote",
+          "skipCondition": {
+            "selector": "notEqual",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "numWitches"
+              },
+              {
+                "name": "arg2",
+                "type": "preset",
+                "value": 1
+              }
+            ]
+          },
+          "payload": {
+            "preset": {
+              "title": "Lone Witch looks at center card",
+              "question": "As the only Witch, look at 1 card from the center.",
+              "type": "target_poll",
+              "terminationCondition": "get_all_votes",
+              "showResultInRealTime": true,
+              "showResultDuration": 0,
+              "showResultDelay": 1,
+              "private": true,
+              "duration": 30,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "actors": "witches",
+              "targets": "cardNames"
+            }
+          },
+          "postHandler": "randomSelectForOneAnswerTargetVote",
+          "saveValueInCache": [
+            {
+              "name": "werewolfChoice",
+              "value": {
+                "selector": "getCachedValue",
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "preset",
+                    "value": "lastActionResult"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createNotification",
+          "skipCondition": {
+            "selector": "isPrevActionSkipped"
+          },
+          "payload": {
+            "preset": {
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "to": "witches"
+            },
+            "computed": {
+              "header": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "That card is a ($1)!"
+                  },
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "selectElement",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "leftoverCardNames"
+                        },
+                        {
+                          "name": "index",
+                          "type": "computed",
+                          "value": {
+                            "selector": "indexOf",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "cached",
+                                "value": "cardNames"
+                              },
+                              {
+                                "name": "element",
+                                "type": "cached",
+                                "value": "werewolfChoice.0"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seer Night Action",
+      "parallel": {
+        "type": "independent"
+      },
+      "skipCondition": [
+        {
+          "selector": "isNotRoleInGame",
+          "params": [
+            {
+              "type": "preset",
+              "name": "role",
+              "value": "seer"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "seer",
+              "value": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "seer"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createMixVote",
+          "title": "Seer choose one player or two card reveal",
+          "payload": {
+            "preset": {
+              "title": "Seer choose",
+              "question": "Look at EITHER two cards from the middle OR the card of another player.",
+              "terminationCondition": "get_all_votes",
+              "showResultInRealTime": true,
+              "showResultDuration": 0,
+              "showResultDelay": 1,
+              "private": true,
+              "duration": 30,
+              "allowRevoting": true,
+              "point.answersQuantity": 1,
+              "poll.answersQuantity": 2,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "actors": "seer",
+              "poll.targets": "cardNames"
+            },
+            "computed": {
+              "point.targets": {
+                "selector": "getAllPlayersExcept",
+                "params": [
+                  {
+                    "name": "players",
+                    "type": "cached",
+                    "value": "seer"
+                  }
+                ]
+              }
+            }
+          },
+          "postHandler": "randomSelectMixVoteAnswer",
+          "saveValueInCache": [
+            {
+              "name": "seerChoice",
+              "value": {
+                "selector": "getCachedValue",
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "preset",
+                    "value": "lastActionResult"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "numChoices",
+              "value": {
+                "selector": "listLength",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "seerChoice"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "showRole",
+          "skipCondition": {
+            "selector": "notEqual",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "numChoices"
+              },
+              {
+                "name": "arg2",
+                "type": "preset",
+                "value": 1
+              }
+            ]
+          },
+          "payload": {
+            "cached": {
+              "from": "seerChoice",
+              "to": "seer"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "skipCondition": {
+            "selector": "notEqual",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "numChoices"
+              },
+              {
+                "name": "arg2",
+                "type": "preset",
+                "value": 1
+              }
+            ]
+          },
+          "payload": {
+            "preset": {
+              "header": "Here's what you learned...",
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "to": "seer"
+            },
+            "computed": {
+              "text": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "($1)'s role is <b>($2)</b>!"
+                  },
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getPlayerNameById",
+                      "params": [
+                        {
+                          "name": "id",
+                          "type": "cached",
+                          "value": "seerChoice.0"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getRoleName",
+                      "params": [
+                        {
+                          "name": "roleId",
+                          "type": "computed",
+                          "value": {
+                            "selector": "selectElement",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "computed",
+                                "value": {
+                                  "selector": "getCachedObjectValue",
+                                  "params": [
+                                    {
+                                      "name": "objectName",
+                                      "type": "preset",
+                                      "value": "trueRoles"
+                                    },
+                                    {
+                                      "name": "value",
+                                      "type": "cached",
+                                      "value": "seerChoice.0"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "index",
+                                "type": "computed",
+                                "value": {
+                                  "selector": "dec",
+                                  "params": [
+                                    {
+                                      "name": "arg",
+                                      "type": "computed",
+                                      "value": {
+                                        "selector": "listLength",
+                                        "params": [
+                                          {
+                                            "name": "list",
+                                            "type": "computed",
+                                            "value": {
+                                              "selector": "getCachedObjectValue",
+                                              "params": [
+                                                {
+                                                  "name": "objectName",
+                                                  "type": "preset",
+                                                  "value": "trueRoles"
+                                                },
+                                                {
+                                                  "name": "value",
+                                                  "type": "cached",
+                                                  "value": "seerChoice.0"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "skipCondition": {
+            "selector": "notEqual",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "numChoices"
+              },
+              {
+                "name": "arg2",
+                "type": "preset",
+                "value": 2
+              }
+            ]
+          },
+          "payload": {
+            "preset": {
+              "header": "Here's what you learned...",
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "to": "seer"
+            },
+            "computed": {
+              "text": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "($1) is a <b>($2)</b> card.<br/>($3) is a <b>($4)</b> card."
+                  },
+                  {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "seerChoice.0"
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "computed",
+                    "value": {
+                      "selector": "selectElement",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "leftoverCardNames"
+                        },
+                        {
+                          "name": "index",
+                          "type": "computed",
+                          "value": {
+                            "selector": "indexOf",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "cached",
+                                "value": "cardNames"
+                              },
+                              {
+                                "name": "element",
+                                "type": "cached",
+                                "value": "seerChoice.0"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg3",
+                    "type": "cached",
+                    "value": "seerChoice.1"
+                  },
+                  {
+                    "name": "arg4",
+                    "type": "computed",
+                    "value": {
+                      "selector": "selectElement",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "leftoverCardNames"
+                        },
+                        {
+                          "name": "index",
+                          "type": "computed",
+                          "value": {
+                            "selector": "indexOf",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "cached",
+                                "value": "cardNames"
+                              },
+                              {
+                                "name": "element",
+                                "type": "cached",
+                                "value": "seerChoice.1"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Robber Night Action",
+      "parallel": {
+        "type": "independent"
+      },
+      "skipCondition": [
+        {
+          "selector": "isNotRoleInGame",
+          "params": [
+            {
+              "type": "preset",
+              "name": "role",
+              "value": "robber"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "robber",
+              "value": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "robber"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createVote",
+          "title": "Robber choose a player to switch role",
+          "payload": {
+            "preset": {
+              "title": "Robber choose",
+              "question": "Choose a player and switch roles with them.",
+              "type": "target_point",
+              "terminationCondition": "get_all_votes",
+              "oneClick": true,
+              "showResultInRealTime": true,
+              "showResultDuration": 0,
+              "showResultDelay": 1,
+              "private": true,
+              "duration": 30,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "actors": "robber"
+            },
+            "computed": {
+              "targets": {
+                "selector": "getAllPlayersExcept",
+                "params": [
+                  {
+                    "name": "players",
+                    "type": "cached",
+                    "value": "robber"
+                  }
+                ]
+              }
+            }
+          },
+          "postHandler": "randomSelectForOneAnswerTargetVote",
+          "saveValueInCache": [
+            {
+              "name": "robberChoice",
+              "value": {
+                "selector": "getCachedValue",
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "preset",
+                    "value": "lastActionResult"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "robber"
+                  },
+                  {
+                    "name": "index",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "robberChoice"
+                  },
+                  {
+                    "name": "index",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "lastXRole",
+              "value": {
+                "selector": "sublist",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getCachedObjectValue",
+                      "params": [
+                        {
+                          "name": "objectName",
+                          "type": "preset",
+                          "value": "trueRoles"
+                        },
+                        {
+                          "name": "value",
+                          "type": "cached",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "start",
+                    "type": "preset",
+                    "value": 0
+                  },
+                  {
+                    "name": "end",
+                    "type": "preset",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "lastYRole",
+              "value": {
+                "selector": "sublist",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getCachedObjectValue",
+                      "params": [
+                        {
+                          "name": "objectName",
+                          "type": "preset",
+                          "value": "trueRoles"
+                        },
+                        {
+                          "name": "value",
+                          "type": "cached",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "start",
+                    "type": "preset",
+                    "value": 0
+                  },
+                  {
+                    "name": "end",
+                    "type": "preset",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "x"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "concat",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "cached",
+                          "value": "lastYRole"
+                        },
+                        {
+                          "name": "list2",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getCachedObjectValue",
+                            "params": [
+                              {
+                                "name": "objectName",
+                                "type": "preset",
+                                "value": "trueRoles"
+                              },
+                              {
+                                "name": "value",
+                                "type": "cached",
+                                "value": "x"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "y"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "concat",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "cached",
+                          "value": "lastXRole"
+                        },
+                        {
+                          "name": "list2",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getCachedObjectValue",
+                            "params": [
+                              {
+                                "name": "objectName",
+                                "type": "preset",
+                                "value": "trueRoles"
+                              },
+                              {
+                                "name": "value",
+                                "type": "cached",
+                                "value": "y"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "to": "robber",
+              "image": "lastYRole.0"
+            },
+            "computed": {
+              "header": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "You took ($1)'s role of: ($2)!"
+                  },
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getPlayerNameById",
+                      "params": [
+                        {
+                          "name": "id",
+                          "type": "cached",
+                          "value": "robberChoice.0"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getRoleName",
+                      "params": [
+                        {
+                          "name": "roleId",
+                          "type": "cached",
+                          "value": "lastYRole.0"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "saveValueInCache": [
+            {
+              "name": "actionHistory",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "actionHistory"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "preset",
+                    "value": "robber"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "formatString",
+                      "params": [
+                        {
+                          "name": "format",
+                          "type": "preset",
+                          "value": "<b>($1) (Glinda)</b> switched roles with ($2)!<br/>"
+                        },
+                        {
+                          "name": "arg1",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getPlayerNameById",
+                            "params": [
+                              {
+                                "name": "id",
+                                "type": "cached",
+                                "value": "robber.0"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getPlayerNameById",
+                            "params": [
+                              {
+                                "name": "id",
+                                "type": "cached",
+                                "value": "robberChoice.0"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Troublemaker Night Action",
+      "parallel": {
+        "type": "independent"
+      },
+      "skipCondition": [
+        {
+          "selector": "isNotRoleInGame",
+          "params": [
+            {
+              "type": "preset",
+              "name": "role",
+              "value": "troublemaker"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "troublemaker",
+              "value": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "troublemaker"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createVote",
+          "title": "Troublemaker choose players to switch role",
+          "payload": {
+            "preset": {
+              "title": "Troublemaker choose",
+              "question": "Choose 2 players and switch their roles.",
+              "type": "target_point",
+              "terminationCondition": "get_all_votes",
+              "showResultInRealTime": true,
+              "showResultDuration": 0,
+              "showResultDelay": 1,
+              "private": true,
+              "duration": 30,
+              "answersQuantity": 2,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "actors": "troublemaker"
+            },
+            "computed": {
+              "targets": {
+                "selector": "getAllPlayersExcept",
+                "params": [
+                  {
+                    "name": "players",
+                    "type": "cached",
+                    "value": "troublemaker"
+                  }
+                ]
+              }
+            }
+          },
+          "saveValueInCache": [
+            {
+              "name": "troublemakerChoice",
+              "value": {
+                "selector": "ifElse",
+                "params": [
+                  {
+                    "name": "condition",
+                    "type": "computed",
+                    "value": {
+                      "selector": "equals",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "computed",
+                          "value": {
+                            "selector": "listLength",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "cached",
+                                "value": "lastActionResult.voteResult"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "preset",
+                          "value": 2
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "thenValue",
+                    "type": "cached",
+                    "value": "lastActionResult.voteResult"
+                  },
+                  {
+                    "name": "elseValue",
+                    "type": "computed",
+                    "value": {
+                      "selector": "randomElementsList",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getAllPlayersExcept",
+                            "params": [
+                              {
+                                "name": "players",
+                                "type": "cached",
+                                "value": "troublemaker"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "length",
+                          "type": "preset",
+                          "value": 2
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Drunk Night Action",
+      "parallel": {
+        "type": "independent",
+        "isLast": true
+      },
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "drunk",
+              "value": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "drunk"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createVote",
+          "skipCondition": {
+            "selector": "isNotRoleInGame",
+            "params": [
+              {
+                "type": "preset",
+                "name": "role",
+                "value": "drunk"
+              }
+            ]
+          },
+          "title": "Drunk choose a card to switch role",
+          "payload": {
+            "preset": {
+              "title": "Drunk choose",
+              "question": "Choose 1 card from the center and switch roles with that card.",
+              "type": "target_poll",
+              "terminationCondition": "get_all_votes",
+              "showResultInRealTime": true,
+              "showResultDuration": 0,
+              "showResultDelay": 1,
+              "private": true,
+              "duration": 30,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "actors": "drunk",
+              "targets": "cardNames"
+            }
+          },
+          "postHandler": "randomSelectForOneAnswerTargetVote",
+          "saveValueInCache": [
+            {
+              "name": "drunkChoice",
+              "value": {
+                "selector": "getCachedValue",
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "preset",
+                    "value": "lastActionResult"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Troublemaker processing",
+      "skipCondition": [
+        {
+          "selector": "isNotRoleInGame",
+          "params": [
+            {
+              "type": "preset",
+              "name": "role",
+              "value": "troublemaker"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "x",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "troublemakerChoice"
+                  },
+                  {
+                    "name": "index",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "troublemakerChoice"
+                  },
+                  {
+                    "name": "index",
+                    "type": "preset",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "lastXRole",
+              "value": {
+                "selector": "sublist",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getCachedObjectValue",
+                      "params": [
+                        {
+                          "name": "objectName",
+                          "type": "preset",
+                          "value": "trueRoles"
+                        },
+                        {
+                          "name": "value",
+                          "type": "cached",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "start",
+                    "type": "preset",
+                    "value": 0
+                  },
+                  {
+                    "name": "end",
+                    "type": "preset",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "lastYRole",
+              "value": {
+                "selector": "sublist",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getCachedObjectValue",
+                      "params": [
+                        {
+                          "name": "objectName",
+                          "type": "preset",
+                          "value": "trueRoles"
+                        },
+                        {
+                          "name": "value",
+                          "type": "cached",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "start",
+                    "type": "preset",
+                    "value": 0
+                  },
+                  {
+                    "name": "end",
+                    "type": "preset",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "x"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "concat",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "cached",
+                          "value": "lastYRole"
+                        },
+                        {
+                          "name": "list2",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getCachedObjectValue",
+                            "params": [
+                              {
+                                "name": "objectName",
+                                "type": "preset",
+                                "value": "trueRoles"
+                              },
+                              {
+                                "name": "value",
+                                "type": "cached",
+                                "value": "x"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "y"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "concat",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "cached",
+                          "value": "lastXRole"
+                        },
+                        {
+                          "name": "list2",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getCachedObjectValue",
+                            "params": [
+                              {
+                                "name": "objectName",
+                                "type": "preset",
+                                "value": "trueRoles"
+                              },
+                              {
+                                "name": "value",
+                                "type": "cached",
+                                "value": "y"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "You switched the roles of...",
+              "image": "troublemaker",
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "computed": {
+              "to": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "troublemaker"
+                  }
+                ]
+              },
+              "text": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "($1) and ($2)!"
+                  },
+                  {
+                    "name": "args",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getPlayerNamesByIds",
+                      "params": [
+                        {
+                          "name": "ids",
+                          "type": "cached",
+                          "value": "troublemakerChoice"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "saveValueInCache": [
+            {
+              "name": "actionHistory",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "actionHistory"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "preset",
+                    "value": "troublemaker"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "formatString",
+                      "params": [
+                        {
+                          "name": "format",
+                          "type": "preset",
+                          "value": "<b>($1) (Toto)</b> switched the roles of ($2) and ($3)!<br/>"
+                        },
+                        {
+                          "name": "arg1",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getPlayerNameById",
+                            "params": [
+                              {
+                                "name": "id",
+                                "type": "cached",
+                                "value": "troublemaker.0"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getPlayerNameById",
+                            "params": [
+                              {
+                                "name": "id",
+                                "type": "cached",
+                                "value": "troublemakerChoice.0"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "arg3",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getPlayerNameById",
+                            "params": [
+                              {
+                                "name": "id",
+                                "type": "cached",
+                                "value": "troublemakerChoice.1"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Drunk processing",
+      "skipCondition": [
+        {
+          "selector": "isNotRoleInGame",
+          "params": [
+            {
+              "type": "preset",
+              "name": "role",
+              "value": "drunk"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "x",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "drunk"
+                  },
+                  {
+                    "name": "index",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "drunkChoice"
+                  },
+                  {
+                    "name": "index",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "lastXRole",
+              "value": {
+                "selector": "sublist",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getCachedObjectValue",
+                      "params": [
+                        {
+                          "name": "objectName",
+                          "type": "preset",
+                          "value": "trueRoles"
+                        },
+                        {
+                          "name": "value",
+                          "type": "cached",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "start",
+                    "type": "preset",
+                    "value": 0
+                  },
+                  {
+                    "name": "end",
+                    "type": "preset",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "lastYRole",
+              "value": {
+                "selector": "sublist",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getCachedObjectValue",
+                      "params": [
+                        {
+                          "name": "objectName",
+                          "type": "preset",
+                          "value": "trueRoles"
+                        },
+                        {
+                          "name": "value",
+                          "type": "cached",
+                          "value": "y"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "start",
+                    "type": "preset",
+                    "value": 0
+                  },
+                  {
+                    "name": "end",
+                    "type": "preset",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "x"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "concat",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "cached",
+                          "value": "lastYRole"
+                        },
+                        {
+                          "name": "list2",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getCachedObjectValue",
+                            "params": [
+                              {
+                                "name": "objectName",
+                                "type": "preset",
+                                "value": "trueRoles"
+                              },
+                              {
+                                "name": "value",
+                                "type": "cached",
+                                "value": "x"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoles",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "cached",
+                    "value": "y"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "concat",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "cached",
+                          "value": "lastXRole"
+                        },
+                        {
+                          "name": "list2",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getCachedObjectValue",
+                            "params": [
+                              {
+                                "name": "objectName",
+                                "type": "preset",
+                                "value": "trueRoles"
+                              },
+                              {
+                                "name": "value",
+                                "type": "cached",
+                                "value": "y"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "image": "drunk",
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "computed": {
+              "to": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "drunk"
+                  }
+                ]
+              },
+              "header": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "You switched roles with ($1)."
+                  },
+                  {
+                    "name": "arg1",
+                    "type": "cached",
+                    "value": "drunkChoice.0"
+                  }
+                ]
+              }
+            }
+          },
+          "saveValueInCache": [
+            {
+              "name": "actionHistory",
+              "value": {
+                "selector": "setCachedObjectFieldValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "actionHistory"
+                  },
+                  {
+                    "name": "fieldName",
+                    "type": "preset",
+                    "value": "drunk"
+                  },
+                  {
+                    "name": "value",
+                    "type": "computed",
+                    "value": {
+                      "selector": "formatString",
+                      "params": [
+                        {
+                          "name": "format",
+                          "type": "preset",
+                          "value": "<b>($1) (Cowardly Lion)</b> switched roles with ($2)!<br/>"
+                        },
+                        {
+                          "name": "arg1",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getPlayerNameById",
+                            "params": [
+                              {
+                                "name": "id",
+                                "type": "cached",
+                                "value": "drunk.0"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "cached",
+                          "value": "drunkChoice.0"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Insomniac Night Action",
+      "skipCondition": [
+        {
+          "selector": "isNotRoleInGame",
+          "params": [
+            {
+              "type": "preset",
+              "name": "role",
+              "value": "insomniac"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "insomniac",
+              "value": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "type": "preset",
+                    "name": "role",
+                    "value": "insomniac"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "to": "insomniac"
+            },
+            "computed": {
+              "image": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getCachedObjectValue",
+                      "params": [
+                        {
+                          "name": "objectName",
+                          "type": "preset",
+                          "value": "trueRoles"
+                        },
+                        {
+                          "name": "value",
+                          "type": "cached",
+                          "value": "insomniac.0"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "index",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              },
+              "header": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "Your true role is: ($1)!"
+                  },
+                  {
+                    "name": "args",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getRoleName",
+                      "params": [
+                        {
+                          "name": "roleId",
+                          "type": "computed",
+                          "value": {
+                            "selector": "selectElement",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "computed",
+                                "value": {
+                                  "selector": "getCachedObjectValue",
+                                  "params": [
+                                    {
+                                      "name": "objectName",
+                                      "type": "preset",
+                                      "value": "trueRoles"
+                                    },
+                                    {
+                                      "name": "value",
+                                      "type": "cached",
+                                      "value": "insomniac.0"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "index",
+                                "type": "preset",
+                                "value": 0
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Day actions",
+      "actions": [
+        {
+          "key": "createConfirmation",
+          "payload": {
+            "preset": {
+              "header": "Are you ready to move on?",
+              "text": "Once enough people have clicked Ready, the game will proceed!",
+              "passCriterion": "two-thirds",
+              "timer": 30,
+              "sounds.waitForSoundEnd": true,
+              "sounds.list": [
+                "soundboard.wake_up"
+              ],
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "actors": "players",
+              "playList.1": "players"
+            }
+          }
+        },
+        {
+          "key": "destroyConversationGroups"
+        },
+        {
+          "key": "startClip",
+          "payload": {
+            "preset": {
+              "title": "A Night in Oz"
+            }
+          }
+        },
+        {
+          "key": "changeBackground",
+          "payload": {
+            "preset": {
+              "image": "wallpaper"
+            }
+          }
+        },
+        {
+          "key": "emptyAction",
+          "payload": {
+            "preset": {
+              "delay": 2
+            }
+          }
+        },
+        {
+          "key": "createVote",
+          "payload": {
+            "preset": {
+              "title": "Day confirmation",
+              "question": "You have 10 minutes to discuss with your fellow players. When you\u2019re ready to move on, press Ready!",
+              "type": "target_poll",
+              "terminationCondition": "get_two_thirds",
+              "showResultInRealTime": true,
+              "showResultDuration": 0,
+              "showResultDelay": 0,
+              "allowRevoting": true,
+              "targets": [
+                "READY!"
+              ],
+              "duration": 600,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "actors": "players"
+            }
+          }
+        },
+        {
+          "key": "createVote",
+          "title": "Execution vote",
+          "payload": {
+            "preset": {
+              "title": "Execution vote",
+              "question": "Who do you want to execute?",
+              "type": "target_point",
+              "terminationCondition": "get_all_votes",
+              "showResultInRealTime": false,
+              "showResultDuration": 3,
+              "showResultDelay": 0,
+              "allowRevoting": true,
+              "duration": 30,
+              "oneClick": true,
+              "backgroundColor": "#FADA5E",
+              "borderColor": "black"
+            },
+            "cached": {
+              "actors": "players",
+              "targets": "players"
+            }
+          },
+          "postHandler": "getExecutedPlayers",
+          "saveValueInCache": [
+            {
+              "name": "executionResult",
+              "value": {
+                "selector": "getCachedValue",
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "preset",
+                    "value": "lastActionResult.executedPlayers"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "voices",
+              "value": {
+                "selector": "getCachedValue",
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "preset",
+                    "value": "lastActionResult.voices"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Set true roles",
+      "repeat": {
+        "qnt": {
+          "selector": "getCachedValue",
+          "params": [
+            {
+              "name": "name",
+              "type": "preset",
+              "value": "numPlayers"
+            }
+          ]
+        }
+      },
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "thisPlayer",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "players"
+                  },
+                  {
+                    "name": "index",
+                    "type": "cached",
+                    "value": "repeatIndex"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "startingRole",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "playerRoles"
+                  },
+                  {
+                    "name": "index",
+                    "type": "cached",
+                    "value": "repeatIndex"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "roleSequence",
+              "value": {
+                "selector": "getCachedObjectValue",
+                "params": [
+                  {
+                    "name": "objectName",
+                    "type": "preset",
+                    "value": "trueRoles"
+                  },
+                  {
+                    "name": "value",
+                    "type": "cached",
+                    "value": "thisPlayer"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRole",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "roleSequence"
+                  },
+                  {
+                    "name": "index",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "trueRoleName",
+              "value": {
+                "selector": "getRoleName",
+                "params": [
+                  {
+                    "name": "roleId",
+                    "type": "cached",
+                    "value": "trueRole"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "historyItem",
+              "value": {
+                "selector": "formatString",
+                "params": [
+                  {
+                    "name": "format",
+                    "type": "preset",
+                    "value": "($1) ended as <b>($2)</b>! | ($3)"
+                  },
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "getPlayerNameById",
+                      "params": [
+                        {
+                          "name": "id",
+                          "type": "cached",
+                          "value": "thisPlayer"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "cached",
+                    "value": "trueRoleName"
+                  },
+                  {
+                    "name": "arg3",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listToString",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                            "selector": "listByDictionary",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "cached",
+                                "value": "roleSequence"
+                              },
+                              {
+                                "name": "dict",
+                                "type": "cached",
+                                "value": "roleToName"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "delimiter",
+                          "type": "preset",
+                          "value": " \u2190 "
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "key": "setRole",
+          "payload": {
+            "cached": {
+              "roleId": "trueRole",
+              "playerId": "thisPlayer"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "duration": 1,
+              "isAnnounceOnly": true
+            },
+            "cached": {
+              "to": "players",
+              "header": "historyItem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check win condition",
+      "actions": [
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "trueHunter",
+              "value": {
+                "selector": "selectElement",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "append",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getPlayersByRole",
+                            "params": [
+                              {
+                                "name": "role",
+                                "type": "preset",
+                                "value": "hunter"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "element",
+                          "type": "preset",
+                          "value": "NONE"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "index",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "executionResult",
+              "value": {
+                "selector": "ifElse",
+                "params": [
+                  {
+                    "name": "condition",
+                    "type": "computed",
+                    "value": {
+                      "selector": "contains",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "executionResult"
+                        },
+                        {
+                          "name": "element",
+                          "type": "cached",
+                          "value": "trueHunter"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "thenValue",
+                    "type": "computed",
+                    "value": {
+                      "selector": "concat",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "cached",
+                          "value": "executionResult"
+                        },
+                        {
+                          "name": "list2",
+                          "type": "computed",
+                          "value": {
+                            "selector": "getCachedObjectValue",
+                            "params": [
+                              {
+                                "name": "objectName",
+                                "type": "preset",
+                                "value": "voices"
+                              },
+                              {
+                                "name": "value",
+                                "type": "cached",
+                                "value": "trueHunter"
+                              },
+                              {
+                                "name": "defaultValue",
+                                "type": "preset",
+                                "value": [
+                                  "NONE"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "elseValue",
+                    "type": "cached",
+                    "value": "executionResult"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "executionResult",
+              "value": {
+                "selector": "unique",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listsSubtract",
+                      "params": [
+                        {
+                          "name": "list1",
+                          "type": "cached",
+                          "value": "executionResult"
+                        },
+                        {
+                          "name": "list2",
+                          "type": "preset",
+                          "value": [
+                            "NONE"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "allWerewolves",
+              "value": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "preset",
+                    "value": "werewolf"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "allMinions",
+              "value": {
+                "selector": "getPlayersByRole",
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "preset",
+                    "value": "minion"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "allWitches",
+              "value": {
+                "selector": "concat",
+                "params": [
+                  {
+                    "name": "list1",
+                    "type": "cached",
+                    "value": "allWerewolves"
+                  },
+                  {
+                    "name": "list2",
+                    "type": "cached",
+                    "value": "allMinions"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "minionIsTheOnlyWerewolf",
+              "value": {
+                "selector": "logicalAND",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "equals",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "computed",
+                          "value": {
+                            "selector": "listLength",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "cached",
+                                "value": "allWerewolves"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "preset",
+                          "value": 0
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "computed",
+                    "value": {
+                      "selector": "greaterThan",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "computed",
+                          "value": {
+                            "selector": "listLength",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "cached",
+                                "value": "allMinions"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "preset",
+                          "value": 0
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "atLeastOneWerewolf",
+              "value": {
+                "selector": "greaterThan",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listLength",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "cached",
+                          "value": "allWerewolves"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "atLeastOneWerewolfExecuted",
+              "value": {
+                "selector": "greaterThan",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listLength",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                            "selector": "intersect",
+                            "params": [
+                              {
+                                "name": "list1",
+                                "type": "cached",
+                                "value": "executionResult"
+                              },
+                              {
+                                "name": "list2",
+                                "type": "cached",
+                                "value": "allWerewolves"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "minionExecuted",
+              "value": {
+                "selector": "greaterThan",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "listLength",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                            "selector": "intersect",
+                            "params": [
+                              {
+                                "name": "list1",
+                                "type": "cached",
+                                "value": "executionResult"
+                              },
+                              {
+                                "name": "list2",
+                                "type": "cached",
+                                "value": "allMinions"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "noExecutions",
+              "value": {
+                "selector": "equals",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "remainder",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "computed",
+                          "value": {
+                            "selector": "listLength",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "cached",
+                                "value": "executionResult"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "cached",
+                          "value": "numPlayers"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "preset",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "correctVillageExecution",
+              "value": {
+                "selector": "logicalOR",
+                "params": [
+                  {
+                    "name": "arg1",
+                    "type": "computed",
+                    "value": {
+                      "selector": "logicalAND",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "atLeastOneWerewolf"
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "cached",
+                          "value": "atLeastOneWerewolfExecuted"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "arg2",
+                    "type": "computed",
+                    "value": {
+                      "selector": "logicalAND",
+                      "params": [
+                        {
+                          "name": "arg1",
+                          "type": "cached",
+                          "value": "minionIsTheOnlyWerewolf"
+                        },
+                        {
+                          "name": "arg2",
+                          "type": "cached",
+                          "value": "minionExecuted"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "tannerWins",
+              "value": {
+                "selector": "contains",
+                "params": [
+                  {
+                    "name": "list",
+                    "type": "cached",
+                    "value": "executionResult"
+                  },
+                  {
+                    "name": "element",
+                    "type": "computed",
+                    "value": {
+                      "selector": "selectElement",
+                      "params": [
+                        {
+                          "name": "list",
+                          "type": "computed",
+                          "value": {
+                            "selector": "append",
+                            "params": [
+                              {
+                                "name": "list",
+                                "type": "computed",
+                                "value": {
+                                  "selector": "getPlayersByRole",
+                                  "params": [
+                                    {
+                                      "name": "role",
+                                      "type": "preset",
+                                      "value": "tanner"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "name": "element",
+                                "type": "preset",
+                                "value": "NONE"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "index",
+                          "type": "preset",
+                          "value": 0
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "checkWinCondition": true
+    }
+  ],
+  "winCondition": {
+    "The Wizard of Oz": {
+      "selector": "getCachedValue",
+      "params": [
+        {
+          "name": "name",
+          "type": "preset",
+          "value": "tannerWins"
+        }
+      ]
+    },
+    "Nobody": {
+      "selector": "logicalAND",
+      "params": [
+        {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+            "selector": "logicalNOT",
+            "params": [
+              {
+                "name": "arg",
+                "type": "cached",
+                "value": "noExecutions"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+            "selector": "logicalNOT",
+            "params": [
+              {
+                "name": "arg",
+                "type": "cached",
+                "value": "tannerWins"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arg3",
+          "type": "computed",
+          "value": {
+            "selector": "equals",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                  "selector": "listLength",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "allWitches"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "arg2",
+                "type": "preset",
+                "value": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Munchkins": {
+      "selector": "logicalOR",
+      "params": [
+        {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+            "selector": "logicalAND",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "noExecutions"
+              },
+              {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                  "selector": "equals",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "computed",
+                      "value": {
+                        "selector": "listLength",
+                        "params": [
+                          {
+                            "name": "list",
+                            "type": "cached",
+                            "value": "allWitches"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "arg2",
+                      "type": "preset",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+            "selector": "logicalAND",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "correctVillageExecution"
+              },
+              {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                  "selector": "logicalNOT",
+                  "params": [
+                    {
+                      "name": "arg",
+                      "type": "cached",
+                      "value": "tannerWins"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Witches": {
+      "selector": "logicalAND",
+      "params": [
+        {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+            "selector": "logicalNOT",
+            "params": [
+              {
+                "name": "arg",
+                "type": "cached",
+                "value": "correctVillageExecution"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arg2",
+          "type": "computed",
+          "value": {
+            "selector": "greaterThan",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                  "selector": "listLength",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "getPlayersFromTeam",
+                        "params": [
+                          {
+                            "name": "teamId",
+                            "type": "preset",
+                            "value": "witches"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "arg2",
+                "type": "preset",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "arg3",
+          "type": "computed",
+          "value": {
+            "selector": "logicalNOT",
+            "params": [
+              {
+                "name": "arg",
+                "type": "cached",
+                "value": "tannerWins"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "postGameActions": [
+    {
+      "key": "createNotification",
+      "payload": {
+        "preset": {
+          "duration": 12,
+          "backgroundColor": "#FADA5E",
+          "borderColor": "black"
+        },
+        "cached": {
+          "to": "players",
+          "image": "winner"
+        },
+        "computed": {
+          "text": {
+            "selector": "formatString",
+            "params": [
+              {
+                "name": "format",
+                "type": "preset",
+                "value": "($4)<br/><br/>($1)($2)($3)<br/>See the full sequence of role changes in the history!"
+              },
+              {
+                "name": "arg1",
+                "type": "computed",
+                "value": {
+                  "selector": "getCachedObjectValue",
+                  "params": [
+                    {
+                      "name": "objectName",
+                      "type": "preset",
+                      "value": "actionHistory"
+                    },
+                    {
+                      "name": "value",
+                      "type": "preset",
+                      "value": "robber"
+                    },
+                    {
+                      "name": "defaultValue",
+                      "type": "preset",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                  "selector": "getCachedObjectValue",
+                  "params": [
+                    {
+                      "name": "objectName",
+                      "type": "preset",
+                      "value": "actionHistory"
+                    },
+                    {
+                      "name": "value",
+                      "type": "preset",
+                      "value": "troublemaker"
+                    },
+                    {
+                      "name": "defaultValue",
+                      "type": "preset",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "arg3",
+                "type": "computed",
+                "value": {
+                  "selector": "getCachedObjectValue",
+                  "params": [
+                    {
+                      "name": "objectName",
+                      "type": "preset",
+                      "value": "actionHistory"
+                    },
+                    {
+                      "name": "value",
+                      "type": "preset",
+                      "value": "drunk"
+                    },
+                    {
+                      "name": "defaultValue",
+                      "type": "preset",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "arg4",
+                "type": "computed",
+                "value": {
+                  "selector": "formatString",
+                  "params": [
+                    {
+                      "name": "format",
+                      "type": "preset",
+                      "value": "<b>($1)</b> were executed!"
+                    },
+                    {
+                      "name": "arg1",
+                      "type": "computed",
+                      "value": {
+                        "selector": "ifElse",
+                        "params": [
+                          {
+                            "name": "condition",
+                            "type": "cached",
+                            "value": "noExecutions"
+                          },
+                          {
+                            "name": "thenValue",
+                            "type": "preset",
+                            "value": "Nobody"
+                          },
+                          {
+                            "name": "elseValue",
+                            "type": "computed",
+                            "value": {
+                              "selector": "formatString",
+                              "params": [
+                                {
+                                  "name": "format",
+                                  "type": "preset",
+                                  "value": "($1) (($2))"
+                                },
+                                {
+                                  "name": "arg1",
+                                  "type": "computed",
+                                  "value": {
+                                    "selector": "listToString",
+                                    "params": [
+                                      {
+                                        "name": "list",
+                                        "type": "computed",
+                                        "value": {
+                                          "selector": "getPlayerNamesByIds",
+                                          "params": [
+                                            {
+                                              "name": "ids",
+                                              "type": "cached",
+                                              "value": "executionResult"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "name": "readable",
+                                        "type": "preset",
+                                        "value": true
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "arg2",
+                                  "type": "computed",
+                                  "value": {
+                                    "selector": "listToString",
+                                    "params": [
+                                      {
+                                        "name": "list",
+                                        "type": "computed",
+                                        "value": {
+                                          "selector": "listByDictionary",
+                                          "params": [
+                                            {
+                                              "name": "list",
+                                              "type": "computed",
+                                              "value": {
+                                                "selector": "getPlayersRoles",
+                                                "params": [
+                                                  {
+                                                    "name": "players",
+                                                    "type": "cached",
+                                                    "value": "executionResult"
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "name": "dict",
+                                              "type": "cached",
+                                              "value": "roleToName"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "header": {
+            "selector": "formatString",
+            "params": [
+              {
+                "name": "format",
+                "type": "preset",
+                "value": "($1) win($2)!!"
+              },
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "winner"
+              },
+              {
+                "name": "arg2",
+                "type": "computed",
+                "value": {
+                  "selector": "ifElse",
+                  "params": [
+                    {
+                      "name": "condition",
+                      "type": "computed",
+                      "value": {
+                        "selector": "contains",
+                        "params": [
+                          {
+                            "name": "list",
+                            "type": "preset",
+                            "value": [
+                              "The Wizard of Oz",
+                              "Nobody"
+                            ]
+                          },
+                          {
+                            "name": "element",
+                            "type": "cached",
+                            "value": "winner"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "thenValue",
+                      "type": "preset",
+                      "value": "s"
+                    },
+                    {
+                      "name": "elseValue",
+                      "type": "preset",
+                      "value": ""
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "showRole",
+      "payload": {
+        "cached": {
+          "to": "players",
+          "from": "players"
+        }
+      }
+    },
+    {
+      "key": "endClip"
+    }
+  ]
+}

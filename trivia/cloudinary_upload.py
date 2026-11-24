@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Upload trivia_132 assets to Cloudinary.
+"""Upload trivia_138 assets to Cloudinary.
 
 Images -> images/zee_trivia/trivia_BATCH/<slug>   (resource_type image)
 Audio  -> audio/zee_trivia/trivia_BATCH/<slug>    (resource_type video, as .mp3)
@@ -25,8 +25,8 @@ def _cloudinary_creds():
 
 KEY, SECRET = _cloudinary_creds()
 
-IMG_FOLDER = "images/zee_trivia/trivia_BATCH"
-AUD_FOLDER = "audio/zee_trivia/trivia_BATCH"
+IMG_FOLDER = "images/zee_trivia/trivia_138"
+AUD_FOLDER = "audio/zee_trivia/trivia_138"
 
 
 def sign(params):

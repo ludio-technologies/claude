@@ -249,7 +249,7 @@ gio = {
     ],
     "images": {
         # bespoke doodle art (CC0 sources, processed) uploaded to Cloudinary images/frantic
-        "banner": {"url": "https://res.cloudinary.com/liars-club/image/upload/images/frantic/banner.png"},
+        "banner": {"url": "https://res.cloudinary.com/liars-club/image/upload/images/frantic/banner_16x9.png"},
         "wallpaper": {"url": "https://res.cloudinary.com/liars-club/image/upload/images/frantic/wallpaper.png"},
         "transparent": {"url": "https://res.cloudinary.com/liars-club/image/upload/transparent_sbx4wv.png"},
         "winner": {"url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"},
@@ -441,7 +441,7 @@ loop.append(grp("Pick guesser", actions=[
              "text": S("formatString", pc("format", "drawThis"), pc("arg1", "currentPrompt")),
          }}),
     # spotlight the guesser with a RED border from the very start of the turn (before drawing)
-    act("highlightPlayers", {"preset": {"color": "#D83232"},
+    act("highlightPlayers", {"preset": {"color": "red"},
          "computed": {"listOfPlayers": S("createList", pc("arg1", "currentGuesser"))}}),
 ]))
 

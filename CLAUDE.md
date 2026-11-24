@@ -20,12 +20,38 @@ the setup JSON, validating, and (only when Ankit says so) deploying.
   "image": "alien_7",            // asset name, not a link
   "image_negate": true,          // show it colour-inverted
   "answer_image": "inv_7_pair",  // shown while grading, instead of "image"
-  "audio": "ms_7", "audio_short": "ms_7_5s" }
+  "audio": "ms_7", "audio_short": "ms_7_5s",
+  "options": ["Alien", "Aliens", "Prometheus"] }  // optional: multiple choice
 ```
 
-Rules: 5 rounds, each with exactly 10 questions per night. `n` is the asset
-number — **odd = Friday, even = Saturday**. Assets live in the Cloudinary folders
-named at the top of the file.
+`options` makes a question multiple choice (2–10 unique strings, and `answer`
+must be one of them); without it teams type their answer.
+
+Each entry in `rounds` is a category; any number of questions per night (at
+least 1). `n` is the asset number — **odd = Friday, even = Saturday**. Assets
+live in the Cloudinary folders named at the top of the file.
+
+The game's shape is an optional `format` block (defaults shown; omit it for the
+classic night of 4 categories, 1 veto, 3 rounds played):
+
+```json
+"format": { "vetoes": 1, "timer": 60, "points": 10 }
+```
+
+Rounds played = categories − vetoes (0 vetoes = every category is played), and
+the game ends when the last one is scored: no playoffs, tied teams share the win.
+A category can override the answer time with its own `"timer": 45`; timers belong
+to categories, not round positions, because the veto decides the running order.
+
+An optional `game` block names the game and sets its art (asset names in the
+images folder; any field left out keeps what the setup has):
+
+```json
+"game": { "name": "Office Trivia Night", "banner": "banner_1", "wallpaper": "wall_1" }
+```
+
+With a `name`, a deploy writes that name instead of keeping the target setup's
+own ("Friday Night Trivia" on staging), so leave it out of Ankit's weekly banks.
 
 ## Build and deploy
 
@@ -33,7 +59,15 @@ named at the top of the file.
 python3 trivia/build_trivia.py                       # build + validate only
 python3 trivia/build_trivia.py --deploy both         # -> STAGING (writers: use this)
 python3 trivia/build_trivia.py --deploy both --prod  # -> PRODUCTION (Ankit only)
+python3 trivia/build_trivia.py --bank b.json --assets a.json --out game.json
+                                                     # one game on the template, no deploy
+python3 trivia/test_build_trivia.py                  # must pass after any build change
 ```
+
+The weekly nights build on what is live; `--bank` builds on
+`trivia/template/trivia_base.json`. After a game-logic change reaches production,
+refresh the template with `--save-template` (it strips questions, name, banner
+and password, and refuses to save if any of Ankit's text is left).
 
 **Deploy to staging freely — that is what it is for.** Writers should push to
 staging as often as they like and play the game to check their questions.
@@ -123,7 +157,8 @@ or missing media.
   `--extractor-args youtube:player_client=android` works.
 - **Record the resolved video title before downloading.** A search once returned
   a comedy skit instead of the Jaws theme and nothing caught it.
-- Clip spec: 15s clip + 5s cut, 192 kbps CBR, 44.1 kHz stereo.
+- Clip spec: 10s question clip (since batch 136; was 15s) + optional 5s grading
+  cut, 192 kbps CBR, 44.1 kHz stereo.
 - Pick the start as the **earliest** window at full strength, not the loudest —
   plain argmax lands on the closing climax.
 
@@ -142,6 +177,9 @@ or missing media.
 trivia/questions_<batch>.json   the question bank — the writer's file
 trivia/assets_<batch>.json      uploaded asset dimensions (drives upscaling)
 trivia/build_trivia.py          bank -> game JSON -> validate -> deploy
+trivia/bank.schema.json         the bank's JSON Schema (what Studio produces)
+trivia/template/trivia_base.json  neutral base game for new games (--save-template)
+trivia/test_build_trivia.py     offline format matrix; run after any build change
 trivia/cloudinary_upload.py     signed upload with invalidate=true
 game_jsons/                     GENERATED. do not hand-edit.
 documentation/validate_game_json.py
@@ -154,5 +192,11 @@ Increment `<n>` for each new pair of nights.
 
 Each batch gets a published dashboard artifact — every question with its image
 and audio inline — which is how the writer and Ankit review. Comments can be left
-per question. Rebuild it whenever the bank changes so it never drifts from what
+per question: each card has a Comment button (`trivia/build_dashboard.py`) that opens
+claude.ai's comment composer on that question, so always publish the dashboard with
+`capabilities: {"comments": {"composer_only": true}}`. Who
+may comment is the Share menu's link level (Commenter or above), not the page. The page can only
+open the comment box for members of Ankit's claude.ai organisation; for anyone else (an outside
+writer) the button shows a tip to use claude.ai's own Comment tool instead, so the buttons are
+always visible. Rebuild it whenever the bank changes so it never drifts from what
 is live; diff it against production before publishing.

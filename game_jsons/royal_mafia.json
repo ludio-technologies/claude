@@ -1831,6 +1831,151 @@
   ],
   "gameLoop": [
     {
+      "name": "Tutorial",
+      "skipCondition": [
+        {
+          "selector": "logicalNOT",
+          "params": [
+            {
+              "name": "arg",
+              "type": "cached",
+              "value": "tutorial"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Royal Mafia (1/7)",
+              "text": "Royal Mafia is a game of hidden teams. Each night the <b>Mafia</b> secretly kill someone; each day the <b>Town</b> votes to execute a suspect. Cupid can pair up two Lovers, and the lone Warlock wins by predicting executions. Last team standing wins!",
+              "image": "banner",
+              "duration": 15,
+              "backgroundColor": "#003366",
+              "borderColor": "white",
+              "textColor": "white"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Your role (2/7)",
+              "text": "You get a secret <b>role</b> on one of the teams. Hover over the role icons in the row at the top at any time to read what each one does. The Mafia know each other, except for the Flirt and the Arsonist, who work alone.",
+              "image": "mafia",
+              "duration": 14,
+              "backgroundColor": "#003366",
+              "borderColor": "white",
+              "textColor": "white"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Night (3/7)",
+              "text": "Every round starts at <b>night</b>. Cameras go dark and roles with a night action take it in private: the Mafia pick a victim, the Police Officer checks someone, and so on. Skip your action and it gets randomized. The Mafia cannot kill on Night 0.",
+              "image": "night",
+              "duration": 15,
+              "backgroundColor": "#003366",
+              "borderColor": "white",
+              "textColor": "white"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Money (4/7)",
+              "text": "You start with <b>$30</b>. Each night you secretly bid at least $1; the highest bidder becomes the <b>Dictator</b> for the day and gets an extra half vote. A dead player's cash is split among the survivors (night) or among whoever voted them out (day).",
+              "image": "banner",
+              "duration": 15,
+              "backgroundColor": "#003366",
+              "borderColor": "white",
+              "textColor": "white"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Day (5/7)",
+              "text": "At <b>daybreak</b> the night's deaths are announced, along with whether each victim was Mafia or not. Then discuss your suspicions. The game timer only runs during discussion, and once half the group clicks NOMINATE it's time to name a suspect.",
+              "image": "mob",
+              "duration": 14,
+              "backgroundColor": "#003366",
+              "borderColor": "white",
+              "textColor": "white"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Nominations (6/7)",
+              "text": "Everyone secretly votes for a player to <b>nominate</b>. The top vote-getters go on the stand and give a defense one at a time, poorest first. After your defense your mic is muted so you cannot answer the ones that follow.",
+              "image": "nominations",
+              "duration": 14,
+              "backgroundColor": "#003366",
+              "borderColor": "white",
+              "textColor": "white"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "createNotification",
+          "payload": {
+            "preset": {
+              "header": "Execution (7/7)",
+              "text": "Then everyone secretly votes to <b>execute</b> one nominee. The most-voted player dies and their alignment is revealed. A two-way tie kills both; a three-way tie spares everyone. Night and day repeat until one team is left standing. Good luck!",
+              "image": "voting",
+              "duration": 15,
+              "backgroundColor": "#003366",
+              "borderColor": "white",
+              "textColor": "white"
+            },
+            "cached": {
+              "to": "learners"
+            }
+          }
+        },
+        {
+          "key": "emptyAction",
+          "saveValueInCache": [
+            {
+              "name": "tutorial",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Communicate new roles",
       "skipCondition": [
         {

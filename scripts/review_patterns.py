@@ -406,7 +406,7 @@ def bots_awake(game, report):
 # length before the next sound can fire, unless a player-input action sits in between.
 SOUND_LENGTHS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sound_lengths.json")
 MAX_GAP_SOUND = 10.0      # longer = background music: never wait on it
-BLOCKING = {"createVote", "createInput", "playCards", "selectCentralWidgetDeck", "createCardVote", "createMixVote",
+BLOCKING = {"createVote", "createInput", "createKeyboard", "playCards", "selectCentralWidgetDeck", "createCardVote", "createMixVote",
             "setMasterClue", "teamTurn", "createDrawing", "createConfirmation", "createOneWordClue", "setBet",
             "selectRow"}
 

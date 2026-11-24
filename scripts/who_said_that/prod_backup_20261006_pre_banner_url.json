@@ -1,0 +1,4277 @@
+{
+ "id": "00581e4f-51ef-47be-8b2b-4eb9d8b61d39",
+ "createdAt": "2026-10-01T03:50:30.434Z",
+ "updatedAt": "2026-10-06T01:11:43.285Z",
+ "name": "Who Said What?",
+ "type": "FULL",
+ "banner": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/who_said_that/banner.png",
+ "description": {
+  "summary": "Everyone anonymously answers the same funny prompt. Then take turns guessing who wrote what.",
+  "description_title": "Who Said What? Overview",
+  "# Players": "4-12",
+  "players": "4-12",
+  "Duration": "4 mins/round"
+ },
+ "url": "../setups/ludio-v1-engine-setup/dist_cards/app.output.js",
+ "raw": {
+  "gameInitOptions": {
+   "allowRecorder": true,
+   "allowSpectatorBecomePlayer": true,
+   "allowPlayerBecomeSpectator": true,
+   "useDefaultRoles": true,
+   "roleConfirmation": false,
+   "minPlayers": 4,
+   "maxPlayers": 12,
+   "preferredPlayersQnt": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "timePerRound": 4,
+   "teams": {
+    "all": {
+     "id": "all",
+     "name": "All",
+     "description": "Everyone writes, everyone guesses.",
+     "color": "#4ECDC4",
+     "roles": [
+      "player"
+     ]
+    }
+   },
+   "roles": [
+    {
+     "roleInfo": {
+      "id": "player",
+      "name": "Player",
+      "description": "Write an anonymous answer, then work out who wrote the others.",
+      "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+      "team": "all",
+      "prefix": "a "
+     },
+     "isDefaultRole": true,
+     "isRequired": false
+    }
+   ],
+   "rolesPreset": {},
+   "images": {
+    "banner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/who_said_that/banner.png"
+    },
+    "wallpaper": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/who_said_that/wallpaper.jpg"
+    },
+    "board": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/who_said_that/board.jpg"
+    },
+    "winner": {
+     "url": "https://res.cloudinary.com/liars-club/image/upload/winner_h5eyfr.gif"
+    }
+   },
+   "animations": {
+    "winner": "https://lottie.host/3cba778c-312b-410c-8240-c9fdc0c4f5ef/Iu7CfEX2Va.json",
+    "success": "https://lottie.host/806b6dc1-37a2-40f8-8ad3-7d25a3c42655/9ibvyYpxWu.json",
+    "oops": "https://lottie.host/62442cff-ba11-4756-88fc-75b9417c6386/ZN4gfp5HK5.json"
+   },
+   "soundboard": {
+    "default": {
+     "reminder": "https://res.cloudinary.com/liars-club/video/upload/audio/reminder.mp4",
+     "success": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/success.mp3",
+     "failure": "https://res.cloudinary.com/liars-club/video/upload/audio/avalon/sounds/failure.mp3",
+     "place": "https://res.cloudinary.com/liars-club/video/upload/audio/other/swap.mp3",
+     "clap": "https://res.cloudinary.com/liars-club/video/upload/audio/polite_clap.mp3",
+     "music_1": "https://res.cloudinary.com/liars-club/video/upload/audio/soft_indie.mp3",
+     "music_2": "https://res.cloudinary.com/liars-club/video/upload/audio/music_2.mp3",
+     "music_3": "https://res.cloudinary.com/liars-club/video/upload/audio/music_3.mp3"
+    }
+   },
+   "strings": {
+    "Default": {
+     "welcomeHeader": "Welcome to Who Said What?",
+     "fmtTeachMoment": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play Who Said What?",
+     "tutorialModeTitle": "Tutorial mode",
+     "fmtWhoNeedsTutorial": "($1), who needs the tutorial? Click on the players or select from the middle.",
+     "everybodyNobodyTargets": [
+      "Everybody!",
+      "Nobody!"
+     ],
+     "everybodyNobodyOptions": {
+      "Everybody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Nobody!": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "tut1Header": "Who Said What?",
+     "tut1Text": "Every round starts with a prompt like <b>Things you shouldn't say at a funeral</b>. Everyone secretly types one answer. The answers land on the board shuffled, so nobody knows who wrote what.",
+     "tut2Header": "Read the board",
+     "tut2Text": "Everyone reads the answers on the board - hover over a card to make it bigger. Then the guessing starts, and a different player goes first each round.",
+     "tut3Header": "Guessing",
+     "tut3Text": "On your turn: click an answer, then click the camera of the player you think wrote it.<br/><b>Right:</b> +1 point, and the card turns teal and shows the author's name.<br/><b>Wrong:</b> no points.<br/>Either way, the turn passes to the next player - one guess per turn.",
+     "tut4Header": "Out of the round",
+     "tut4Text": "Once your answer has been matched to you, your camera gets a teal border and you are out of the guessing for the rest of the round. When only one answer is left, its card turns <b>green</b> and its author scores <b>+2</b> for staying hidden.",
+     "tut5Header": "Winning",
+     "tut5Text": "After every round the board stays up so you can see who wrote what - the host moves on when you're ready. Most points wins.<br/><br/>Tip: write something that sounds like somebody else at the table - and nothing that sounds like you.",
+     "fmtRoundHeader": "Round ($1)",
+     "fmtRoundText": "The prompt is: <b>($1)</b><br/><br/>Everyone types one answer. Nobody will know whose is whose - until they guess.",
+     "fmtRoundClip": "Who Said What? - round ($1)",
+     "writeAnswerTitle": "Your answer",
+     "fmtWriteAnswerQuestion": "($1) - type one answer. Keep it short, keep it anonymous.",
+     "noAnswerText": "(left it blank)",
+     "slotLabels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "fmtPickAnswer": "($1), click the answer you want to guess.",
+     "fmtWhoWrote": "($1), who wrote \"($2)\"? Click their camera.",
+     "fmtNextRound": "($1), click the top-left card when everyone has seen who wrote what.",
+     "playAgainTitle": "PLAY AGAIN?",
+     "playAgainQuestion": "Everyone has gone first once - would you like to keep playing?",
+     "resetScoresKeepScoresTargets": [
+      "Reset scores",
+      "Keep scores",
+      "I'M SO DONE"
+     ],
+     "keepScoresResetScoresOptions": {
+      "Keep scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "green"
+      },
+      "Reset scores": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "blue"
+      },
+      "I'M SO DONE": {
+       "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+       "backgroundColor": "#D3D3D3",
+       "boxIconColor": "#D3D3D3",
+       "textColor": "black",
+       "widgetIconColor": "red"
+      }
+     },
+     "fmtWinnerLine": "($1) ($2)!",
+     "winsWord": "wins",
+     "shareWinWord": "share the win",
+     "bannerImg": "banner",
+     "wallpaperImg": "wallpaper",
+     "promptBank": [
+      {
+       "prompt": "Things you shouldn't say at a funeral",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a pilot say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a cat would say if it could talk",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say on a first date",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd find in a wizard's pockets",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you should never say to a barber",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a toddler would put on a job application",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a dentist say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would ruin a wedding speech",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't yell in a library",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a dog thinks about while you're at work",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never see on a restaurant menu",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a robot would say to get out of doing the dishes",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a police officer",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a ghost complains about",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a flight attendant announce",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you should never put in a sandwich",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a superhero does on their day off",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to someone who just got a haircut",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible ice cream flavor",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd hear at the world's worst wedding",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a villain says to their therapist",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to your boss on your first day",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a tour guide say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd find at the bottom of a teenager's bag",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible bedtime story",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a chef about their food",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a pirate would complain about",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a surgeon say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that shouldn't be sold in a vending machine",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a goldfish would say if it had a longer memory",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never read in a fortune cookie",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say at a job interview",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a cowboy would say at a tech startup",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a weather forecaster say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible theme park ride",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear at a yoga class",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a grandparent would say about video games",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a bride on her wedding day",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd find in a dragon's lost-and-found",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to someone holding scissors",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a vampire would complain about at brunch",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a lifeguard shout",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible wedding gift",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd hear if the animals ran the zoo",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say when meeting your partner's parents",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a caveman would say about smartphones",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never read in a travel brochure",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible name for a boat",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd hear at a dinosaur family reunion",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say at a baby shower",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a snowman worries about",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible cereal mascot",
+       "spice": 1
+      },
+      {
+       "prompt": "Things aliens would find weird about Earth",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a personal trainer say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would get you kicked out of a museum",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a houseplant would say if it could",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't shout at a golf tournament",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a bank say in an advert",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you should never text your landlord",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a mermaid would complain about",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible slogan for a hospital",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd hear at a squirrel's job interview",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a magician",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would be a bad name for a perfume",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a wedding DJ say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a bee would say on a Monday morning",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say at a school reunion",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd find in Santa's search history",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a knight would say about modern traffic",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a tattoo artist mid-tattoo",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never see printed on a birthday card",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a penguin would pack for a holiday",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a horrible smell for a candle",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd hear at a monster's dinner party",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a taxi driver",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a genie is tired of hearing",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible reality TV show",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a brand-new parent",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a shark would say at a beach party",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear on a cooking show",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make an awful ringtone",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd find in a witch's shopping basket",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to someone up a ladder",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a sloth would say about deadlines",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear an astronaut say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a bad opening line for a novel",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a referee",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a mummy would complain about after 3,000 years",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear at a spelling bee",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible superpower",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say at a housewarming",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a parrot has learned to say by mistake",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear an estate agent admit",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible flavor of crisps",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd hear at a zombie's parent-teacher evening",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a waiter",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a unicorn would be insecure about",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a driving instructor say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a rubbish holiday destination",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to someone who's lost their keys",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a scarecrow thinks about all day",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible Olympic mascot",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to someone learning to drive",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a Viking would say at an all-you-can-eat buffet",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never read on a cereal box",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a werewolf worries about once a month",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible app",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a spider would say to a fly",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a kindergarten teacher say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would be a bad slogan for an airline",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say when someone shows you their baby photos",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a fairy godmother would put on her invoice",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make terrible bedroom wallpaper",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a hotel receptionist at 3am",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a time traveler would complain about",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a marathon runner say at mile 20",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say at a retirement party",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a giraffe would say about airplane legroom",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible motivational poster",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a vegetarian at a barbecue",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a troll under a bridge would charge extra for",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a horrible surprise inside a pinata",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a mime",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear at a chess tournament",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible theme for a school dance",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to a dog groomer",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear in a nature documentary",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a bear would say when woken up in February",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible name for a rollercoaster",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say at a surprise party before the surprise",
+       "spice": 1
+      },
+      {
+       "prompt": "Things an octopus would say about buying gloves",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say when you've clearly forgotten someone's name",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say when you're caught re-gifting",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to the person cutting in front of you in a queue",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a very old tortoise would say about the news",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a delivery driver say",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say when you've locked yourself out",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible first word for a baby",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say when your friend sings you their new song",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you'd never hear a hamster say about its wheel",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to the person next to you on a 12-hour flight",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a pigeon would say about city life",
+       "spice": 1
+      },
+      {
+       "prompt": "Things that would make a terrible reason to call in sick",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say when someone hands you their newborn",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say when the dentist asks how often you floss",
+       "spice": 1
+      },
+      {
+       "prompt": "Things a garden gnome sees at night",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say to your team after losing the pub quiz",
+       "spice": 1
+      },
+      {
+       "prompt": "Things you shouldn't say in bed",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd never hear your grandparents say",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say to your ex at a party",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when the doctor says 'this might be cold'",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd hear at the worst stag do ever",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say to your partner's attractive friend",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when the police pull you over after a night out",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd never hear a nun say",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when your parents walk in",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd find under a teenager's mattress",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't shout during a massage",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd never hear at a nudist beach",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say to a bouncer",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd say to a one-night stand's cat the next morning",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when you bump into your boss at 2am",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when your dating profile photos are ten years old",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd overhear in a hot tub",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say to your partner mid-argument",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd hear on a very awkward honeymoon",
+       "spice": 2
+      },
+      {
+       "prompt": "Things that would be a terrible tattoo to get on your bum",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say right after a kiss",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd never hear on a romantic getaway",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't text to the wrong person",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd find in a rockstar's hotel room",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when your date orders for you",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd never hear at a bottomless brunch",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when your in-laws stay over",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say in a hostel dorm at midnight",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say at your own divorce party",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say while hungover at your desk",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd never hear in a lingerie shop",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't yell at karaoke after four drinks",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say while skinny-dipping",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd overhear in a nightclub toilet queue",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when your date's mum calls mid-dinner",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd never hear a bartender say at closing time",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when the neighbors can hear through the wall",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when your dating-app match looks nothing like their photos",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd hear at a really bad hen party",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd never hear at couples' therapy",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say in a changing room with thin curtains",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd find in a brutally honest dating profile",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when you wake up somewhere unfamiliar",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd hear at a tequila tasting that went wrong",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when your partner asks 'what are you thinking about?'",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd never hear a life model say",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when a wedding guest catches the bouquet",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when your phone autocorrects in the group chat",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd hear at a speed-dating night for pirates",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't whisper to a stranger in an elevator",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you shouldn't say when your webcam turns on by accident",
+       "spice": 2
+      },
+      {
+       "prompt": "Things you'd hear at a very frank reunion of exes",
+       "spice": 2
+      }
+     ]
+    }
+   },
+   "aiBotModel": "deepseek/deepseek-v4-pro-0813",
+   "aiBotVisionModel": "xiaomi/mimo-v2.6-pro"
+  },
+  "visualSettings": {
+   "backgroundColor": "#2D2A4A",
+   "textColor": "white",
+   "borderColor": "#FFB84D"
+  },
+  "turnPlayerToSpectatorActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "turnSpectatorToPlayerActions": [
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "newPlayer",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "waitingSpectator"
+        }
+       ]
+      }
+     },
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "setRole",
+    "payload": {
+     "preset": {
+      "roleId": "player"
+     },
+     "cached": {
+      "playerId": "newPlayer"
+     }
+    }
+   },
+   {
+    "key": "updateScore",
+    "payload": {
+     "computed": {
+      "scores": {
+       "selector": "createList",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "createDict",
+          "params": [
+           {
+            "name": "keys",
+            "type": "preset",
+            "value": [
+             "list",
+             "score"
+            ]
+           },
+           {
+            "name": "values",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "newPlayer"
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "cached",
+               "value": "currentMinScore"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "changeLayout",
+    "payload": {
+     "preset": {
+      "type": "HIGHLIGHT",
+      "direction": "VERTICAL",
+      "percent": 50
+     }
+    }
+   }
+  ],
+  "beforeLoopActions": [
+   {
+    "key": "changeBackground",
+    "payload": {
+     "cached": {
+      "image": "wallpaperImg"
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "players",
+      "value": {
+       "selector": "allPlayers"
+      }
+     },
+     {
+      "name": "numPlayers",
+      "value": {
+       "selector": "listLength",
+       "params": [
+        {
+         "name": "list",
+         "type": "cached",
+         "value": "players"
+        }
+       ]
+      }
+     },
+     {
+      "name": "currentMinScore",
+      "value": 0
+     },
+     {
+      "name": "playAgain",
+      "value": true
+     },
+     {
+      "name": "reset",
+      "value": false
+     },
+     {
+      "name": "widgetDims",
+      "value": {
+       "1": [
+        1,
+        1
+       ],
+       "2": [
+        1,
+        2
+       ],
+       "3": [
+        1,
+        3
+       ],
+       "4": [
+        2,
+        2
+       ],
+       "5": [
+        2,
+        3
+       ],
+       "6": [
+        2,
+        3
+       ],
+       "7": [
+        3,
+        3
+       ],
+       "8": [
+        3,
+        3
+       ],
+       "9": [
+        3,
+        3
+       ],
+       "10": [
+        4,
+        3
+       ],
+       "11": [
+        4,
+        3
+       ],
+       "12": [
+        3,
+        4
+       ]
+      }
+     },
+     {
+      "name": "allSlotDecks",
+      "value": [
+       "slot_0",
+       "slot_1",
+       "slot_2",
+       "slot_3",
+       "slot_4",
+       "slot_5",
+       "slot_6",
+       "slot_7",
+       "slot_8",
+       "slot_9",
+       "slot_10",
+       "slot_11"
+      ]
+     },
+     {
+      "name": "prompts",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "promptBank"
+        }
+       ]
+      }
+     },
+     {
+      "name": "slotDecks",
+      "value": []
+     },
+     {
+      "name": "remainingSlots",
+      "value": []
+     },
+     {
+      "name": "clickable",
+      "value": []
+     },
+     {
+      "name": "shuffledAuthors",
+      "value": []
+     },
+     {
+      "name": "unmatched",
+      "value": []
+     },
+     {
+      "name": "guessers",
+      "value": []
+     },
+     {
+      "name": "guessTargets",
+      "value": []
+     },
+     {
+      "name": "matched",
+      "value": []
+     },
+     {
+      "name": "voteResult",
+      "value": []
+     }
+    ]
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "host",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "allPlayers"
+            }
+           },
+           {
+            "name": "element",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "getHostPlayerId"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "selectElement",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allPlayers"
+               }
+              },
+              {
+               "name": "index",
+               "type": "preset",
+               "value": 0
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "duration": 8
+     },
+     "cached": {
+      "to": "players",
+      "header": "welcomeHeader",
+      "image": "bannerImg"
+     },
+     "computed": {
+      "text": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtTeachMoment"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listToString",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "getPlayerNamesByIds",
+             "params": [
+              {
+               "name": "ids",
+               "type": "cached",
+               "value": "host"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "createMixVote",
+    "payload": {
+     "preset": {
+      "terminationCondition": "get_all_votes",
+      "showResultInRealTime": true,
+      "showResultDuration": 2,
+      "showResultDelay": 0,
+      "point.allowFewerAnswers": true,
+      "point.terminationCondition": "get_all_votes",
+      "poll.answersQuantity": 1,
+      "oneClick": true,
+      "allowRevoting": true,
+      "poll.terminationCondition": "get_all_votes"
+     },
+     "cached": {
+      "actors": "host",
+      "point.targets": "players",
+      "point.answersQuantity": "numPlayers",
+      "title": "tutorialModeTitle",
+      "poll.targets": "everybodyNobodyTargets",
+      "pollVoteTargetsOptions": "everybodyNobodyOptions"
+     },
+     "computed": {
+      "question": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtWhoNeedsTutorial"
+        },
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "host.0"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "saveValueInCache": [
+     {
+      "name": "voteResult",
+      "value": {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "lastActionResult.voteResult"
+        }
+       ]
+      }
+     },
+     {
+      "name": "learners",
+      "value": {
+       "selector": "ifElse",
+       "params": [
+        {
+         "name": "condition",
+         "type": "computed",
+         "value": {
+          "selector": "contains",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "element",
+            "type": "cached",
+            "value": "voteResult.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "thenValue",
+         "type": "cached",
+         "value": "voteResult"
+        },
+        {
+         "name": "elseValue",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "preset",
+               "value": "Everybody!"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "players"
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": []
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "tutorial",
+      "value": {
+       "selector": "greaterThan",
+       "params": [
+        {
+         "name": "arg1",
+         "type": "computed",
+         "value": {
+          "selector": "listLength",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "learners"
+           }
+          ]
+         }
+        },
+        {
+         "name": "arg2",
+         "type": "preset",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "key": "showScore",
+    "payload": {
+     "preset": {
+      "order": "highest"
+     },
+     "cached": {
+      "from": "players",
+      "to": "players"
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_0",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_1",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_2",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_3",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_4",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_5",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_6",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_7",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_8",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_9",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_10",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "slot_11",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "createCustomDeck",
+    "payload": {
+     "preset": {
+      "name": "discard",
+      "public": true,
+      "counter": false,
+      "enlargeOnHover": true
+     }
+    }
+   },
+   {
+    "key": "emptyAction",
+    "saveValueInCache": [
+     {
+      "name": "roundsSinceVote",
+      "value": 0
+     }
+    ]
+   }
+  ],
+  "gameLoop": [
+   {
+    "name": "Count rounds",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundsSinceVote",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "roundsSinceVote"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Tutorial",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "tutorial"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut1Header",
+        "text": "tut1Text",
+        "image": "bannerImg"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut2Header",
+        "text": "tut2Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 16
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut3Header",
+        "text": "tut3Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut4Header",
+        "text": "tut4Text"
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 14,
+        "image": "winner"
+       },
+       "cached": {
+        "to": "learners",
+        "header": "tut5Header",
+        "text": "tut5Text"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "tutorial",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Round setup",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundNumber",
+        "value": {
+         "selector": "inc",
+         "params": [
+          {
+           "name": "arg",
+           "type": "cached",
+           "value": "gameLoopIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "starterIdx",
+        "value": {
+         "selector": "remainder",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "gameLoopIndex"
+          },
+          {
+           "name": "arg2",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       },
+       {
+        "name": "prompts",
+        "value": {
+         "selector": "ifElse",
+         "params": [
+          {
+           "name": "condition",
+           "type": "computed",
+           "value": {
+            "selector": "equals",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "computed",
+              "value": {
+               "selector": "listLength",
+               "params": [
+                {
+                 "name": "list",
+                 "type": "cached",
+                 "value": "prompts"
+                }
+               ]
+              }
+             },
+             {
+              "name": "arg2",
+              "type": "preset",
+              "value": 0
+             }
+            ]
+           }
+          },
+          {
+           "name": "thenValue",
+           "type": "cached",
+           "value": "promptBank"
+          },
+          {
+           "name": "elseValue",
+           "type": "cached",
+           "value": "prompts"
+          }
+         ]
+        }
+       },
+       {
+        "name": "prompts",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "prompts"
+          }
+         ]
+        }
+       },
+       {
+        "name": "promptCount",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "prompts"
+          }
+         ]
+        }
+       },
+       {
+        "name": "promptItem",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "prompts"
+          },
+          {
+           "name": "index",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "prompts",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "prompts"
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 1
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "promptCount"
+          }
+         ]
+        }
+       },
+       {
+        "name": "prompt",
+        "value": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "promptItem"
+          },
+          {
+           "name": "field",
+           "type": "preset",
+           "value": "prompt"
+          }
+         ]
+        }
+       },
+       {
+        "name": "slotDecks",
+        "value": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "allSlotDecks"
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       },
+       {
+        "name": "remainingSlots",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "slotDecks"
+          }
+         ]
+        }
+       },
+       {
+        "name": "unmatched",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "players"
+          }
+         ]
+        }
+       },
+       {
+        "name": "matched",
+        "value": []
+       },
+       {
+        "name": "guessers",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "players"
+          }
+         ]
+        }
+       },
+       {
+        "name": "active",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "starterIdx"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "startClip",
+      "payload": {
+       "computed": {
+        "title": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundClip"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "createNotification",
+      "payload": {
+       "preset": {
+        "duration": 6
+       },
+       "cached": {
+        "to": "players",
+        "image": "bannerImg"
+       },
+       "computed": {
+        "header": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundHeader"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "roundNumber"
+          }
+         ]
+        },
+        "text": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtRoundText"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "prompt"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Write answers",
+    "actions": [
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       }
+      }
+     },
+     {
+      "key": "createInput",
+      "payload": {
+       "preset": {
+        "type": "text",
+        "terminationCondition": "get_all_values",
+        "scope": "player",
+        "duration": 60,
+        "private": true,
+        "vertical": true,
+        "sounds.waitForSoundEnd": false,
+        "aiBotContext.enabled": true,
+        "aiBotContext.summary": "Who Said What? is like The Game of Things: everyone anonymously answers the same prompt, the answers go on the board, and players take turns guessing who wrote which. Answers that stay untraced do well.",
+        "aiBotContext.goal": "Write one short, funny answer to the prompt (under about 10 words) that any player at the table could plausibly have written, so it is hard to trace back to you. Do not use em-dashes."
+       },
+       "cached": {
+        "actors": "players",
+        "playList.0": "players",
+        "title": "writeAnswerTitle"
+       },
+       "computed": {
+        "sounds.list": {
+         "selector": "concat",
+         "params": [
+          {
+           "name": "list1",
+           "type": "computed",
+           "value": {
+            "selector": "createList",
+            "params": [
+             {
+              "name": "arg1",
+              "type": "preset",
+              "value": "soundboard.reminder"
+             }
+            ]
+           }
+          },
+          {
+           "name": "list2",
+           "type": "computed",
+           "value": {
+            "selector": "randomElementsList",
+            "params": [
+             {
+              "name": "list",
+              "type": "preset",
+              "value": [
+               "soundboard.music_1",
+               "soundboard.music_2",
+               "soundboard.music_3"
+              ]
+             },
+             {
+              "name": "length",
+              "type": "preset",
+              "value": 1
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtWriteAnswerQuestion"
+          },
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "prompt"
+          }
+         ]
+        }
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "answers",
+        "value": {
+         "selector": "getCachedValue",
+         "params": [
+          {
+           "name": "name",
+           "type": "preset",
+           "value": "lastActionResult"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Build board",
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "shuffledAuthors",
+        "value": {
+         "selector": "shuffleList",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "players"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "changeLayout",
+      "payload": {
+       "preset": {
+        "type": "HIGHLIGHT",
+        "direction": "VERTICAL",
+        "percent": 50
+       }
+      }
+     },
+     {
+      "key": "createGenericCardWidget",
+      "payload": {
+       "preset": {
+        "ratio": "1.6",
+        "textColor": "black",
+        "backgroundImage": "https://res.cloudinary.com/liars-club/image/upload/e_colorize:90,co_rgb:EDEBF7/images/zee_games/who_said_that/board.jpg"
+       },
+       "cached": {
+        "decks": "slotDecks"
+       },
+       "computed": {
+        "dimensions": {
+         "selector": "getObjectField",
+         "params": [
+          {
+           "name": "obj",
+           "type": "cached",
+           "value": "widgetDims"
+          },
+          {
+           "name": "field",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "setDeckLabels",
+      "payload": {
+       "cached": {
+        "decks": "slotDecks"
+       },
+       "computed": {
+        "labels": {
+         "selector": "sublist",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotLabels"
+          },
+          {
+           "name": "start",
+           "type": "preset",
+           "value": 0
+          },
+          {
+           "name": "end",
+           "type": "cached",
+           "value": "numPlayers"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Populate board",
+    "repeat": {
+     "qnt": {
+      "selector": "getCachedValue",
+      "params": [
+       {
+        "name": "name",
+        "type": "preset",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    },
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "slotAuthor",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shuffledAuthors"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       },
+       {
+        "name": "slotText",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "answers"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "slotAuthor"
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "noAnswerText"
+          }
+         ]
+        }
+       },
+       {
+        "name": "slot",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "slotDecks"
+          },
+          {
+           "name": "index",
+           "type": "cached",
+           "value": "repeatIndex"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.place"
+        ]
+       },
+       "cached": {
+        "playList.0": "players"
+       }
+      }
+     },
+     {
+      "key": "createCard",
+      "payload": {
+       "preset": {
+        "fontHeightPercentage": 10,
+        "ratio": 1.6,
+        "background": "#FFF8E7",
+        "textColor": "#28243C",
+        "enlargeOnHover": true
+       },
+       "cached": {
+        "deck": "slot",
+        "cardText": "slotText"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "delay": 1
+       }
+      }
+     }
+    ]
+   },
+   [
+    {
+     "name": "Pick an answer",
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "activeName",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "active"
+           }
+          ]
+         }
+        },
+        {
+         "name": "activeList",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "active"
+           }
+          ]
+         }
+        },
+        {
+         "name": "activeSlot",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "slotDecks"
+           },
+           {
+            "name": "index",
+            "type": "computed",
+            "value": {
+             "selector": "indexOf",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "shuffledAuthors"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "active"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "clickable",
+         "value": {
+          "selector": "listsSubtract",
+          "params": [
+           {
+            "name": "list1",
+            "type": "cached",
+            "value": "remainingSlots"
+           },
+           {
+            "name": "list2",
+            "type": "computed",
+            "value": {
+             "selector": "createList",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "cached",
+               "value": "activeSlot"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "guessTargets",
+         "value": {
+          "selector": "listsSubtract",
+          "params": [
+           {
+            "name": "list1",
+            "type": "cached",
+            "value": "unmatched"
+           },
+           {
+            "name": "list2",
+            "type": "cached",
+            "value": "activeList"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "highlightPlayers",
+       "payload": {
+        "preset": {
+         "color": "red"
+        },
+        "cached": {
+         "listOfPlayers": "activeList"
+        }
+       }
+      },
+      {
+       "key": "selectCentralWidgetDeck",
+       "payload": {
+        "preset": {
+         "sounds.waitForSoundEnd": false,
+         "sounds.list": [
+          "soundboard.reminder"
+         ]
+        },
+        "cached": {
+         "decks": "clickable",
+         "actors": "activeList",
+         "playList.1": "activeList",
+         "defaultSelect": "clickable.0"
+        },
+        "computed": {
+         "question": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "fmtPickAnswer"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "activeName"
+           }
+          ]
+         },
+         "duration": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allConnectedUsers"
+               }
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "active"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 45
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        }
+       },
+       "saveValueInCache": [
+        {
+         "name": "pickedSlot",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "lastActionResult"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "active"
+           },
+           {
+            "name": "defaultValue",
+            "type": "cached",
+            "value": "clickable.0"
+           }
+          ]
+         }
+        },
+        {
+         "name": "pickedAuthor",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "cached",
+            "value": "shuffledAuthors"
+           },
+           {
+            "name": "index",
+            "type": "computed",
+            "value": {
+             "selector": "indexOf",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "slotDecks"
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "pickedSlot"
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "name": "pickedAuthorName",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "pickedAuthor"
+           }
+          ]
+         }
+        },
+        {
+         "name": "pickedText",
+         "value": {
+          "selector": "getCachedObjectValue",
+          "params": [
+           {
+            "name": "objectName",
+            "type": "preset",
+            "value": "answers"
+           },
+           {
+            "name": "value",
+            "type": "cached",
+            "value": "pickedAuthor"
+           },
+           {
+            "name": "defaultValue",
+            "type": "cached",
+            "value": "noAnswerText"
+           }
+          ]
+         }
+        },
+        {
+         "name": "pickedSlotList",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "pickedSlot"
+           }
+          ]
+         }
+        },
+        {
+         "name": "pickedAuthorList",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "pickedAuthor"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "highlightDecks",
+       "payload": {
+        "preset": {
+         "color": "red"
+        },
+        "cached": {
+         "decks": "pickedSlotList"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Guess the author",
+     "actions": [
+      {
+       "key": "createCardVote",
+       "payload": {
+        "preset": {
+         "terminationCondition": "get_all_votes",
+         "answersQuantity": 1,
+         "allowFewerAnswers": false,
+         "allowSkipping": false,
+         "allowRevoting": true,
+         "showResultInRealTime": true,
+         "sounds.waitForSoundEnd": false,
+         "sounds.list": [
+          "soundboard.reminder"
+         ]
+        },
+        "cached": {
+         "actors": "activeList",
+         "targets": "guessTargets",
+         "playList.1": "activeList"
+        },
+        "computed": {
+         "question": {
+          "selector": "formatString",
+          "params": [
+           {
+            "name": "format",
+            "type": "cached",
+            "value": "fmtWhoWrote"
+           },
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "activeName"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "pickedText"
+           }
+          ]
+         },
+         "duration": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "contains",
+             "params": [
+              {
+               "name": "list",
+               "type": "computed",
+               "value": {
+                "selector": "allConnectedUsers"
+               }
+              },
+              {
+               "name": "element",
+               "type": "cached",
+               "value": "active"
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "preset",
+            "value": 30
+           },
+           {
+            "name": "elseValue",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        }
+       },
+       "saveValueInCache": [
+        {
+         "name": "voteResult",
+         "value": {
+          "selector": "getCachedValue",
+          "params": [
+           {
+            "name": "name",
+            "type": "preset",
+            "value": "lastActionResult.voteResult"
+           }
+          ]
+         }
+        },
+        {
+         "name": "guess",
+         "value": {
+          "selector": "selectElement",
+          "params": [
+           {
+            "name": "list",
+            "type": "computed",
+            "value": {
+             "selector": "append",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "voteResult"
+              },
+              {
+               "name": "element",
+               "type": "computed",
+               "value": {
+                "selector": "randomElement",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "guessTargets"
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "name": "index",
+            "type": "preset",
+            "value": 0
+           }
+          ]
+         }
+        },
+        {
+         "name": "guessName",
+         "value": {
+          "selector": "getPlayerNameById",
+          "params": [
+           {
+            "name": "id",
+            "type": "cached",
+            "value": "guess"
+           }
+          ]
+         }
+        },
+        {
+         "name": "correct",
+         "value": {
+          "selector": "equals",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "guess"
+           },
+           {
+            "name": "arg2",
+            "type": "cached",
+            "value": "pickedAuthor"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Correct",
+     "skipCondition": [
+      {
+       "selector": "logicalNOT",
+       "params": [
+        {
+         "name": "arg",
+         "type": "cached",
+         "value": "correct"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "unmatched",
+         "value": {
+          "selector": "listsSubtract",
+          "params": [
+           {
+            "name": "list1",
+            "type": "cached",
+            "value": "unmatched"
+           },
+           {
+            "name": "list2",
+            "type": "cached",
+            "value": "pickedAuthorList"
+           }
+          ]
+         }
+        },
+        {
+         "name": "guessers",
+         "value": {
+          "selector": "listsSubtract",
+          "params": [
+           {
+            "name": "list1",
+            "type": "cached",
+            "value": "guessers"
+           },
+           {
+            "name": "list2",
+            "type": "cached",
+            "value": "pickedAuthorList"
+           }
+          ]
+         }
+        },
+        {
+         "name": "matched",
+         "value": {
+          "selector": "concat",
+          "params": [
+           {
+            "name": "list1",
+            "type": "cached",
+            "value": "matched"
+           },
+           {
+            "name": "list2",
+            "type": "cached",
+            "value": "pickedAuthorList"
+           }
+          ]
+         }
+        },
+        {
+         "name": "remainingSlots",
+         "value": {
+          "selector": "listsSubtract",
+          "params": [
+           {
+            "name": "list1",
+            "type": "cached",
+            "value": "remainingSlots"
+           },
+           {
+            "name": "list2",
+            "type": "cached",
+            "value": "pickedSlotList"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "active",
+         "value": {
+          "selector": "nextPlayer",
+          "params": [
+           {
+            "name": "playersList",
+            "type": "cached",
+            "value": "guessers"
+           },
+           {
+            "name": "playerId",
+            "type": "cached",
+            "value": "active"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "updateScore",
+       "payload": {
+        "computed": {
+         "scores": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "createDict",
+             "params": [
+              {
+               "name": "keys",
+               "type": "preset",
+               "value": [
+                "list",
+                "delta"
+               ]
+              },
+              {
+               "name": "values",
+               "type": "computed",
+               "value": {
+                "selector": "createList",
+                "params": [
+                 {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "activeList"
+                 },
+                 {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 1
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "key": "moveCards",
+       "payload": {
+        "preset": {
+         "type": "deck",
+         "to": "discard"
+        },
+        "cached": {
+         "from": "pickedSlot"
+        }
+       }
+      },
+      {
+       "key": "createCard",
+       "payload": {
+        "preset": {
+         "fontHeightPercentage": 10,
+         "ratio": 1.6,
+         "background": "#4ECDC4",
+         "textColor": "#1B1830",
+         "enlargeOnHover": true
+        },
+        "cached": {
+         "deck": "pickedSlot",
+         "cardText": "pickedText"
+        }
+       }
+      },
+      {
+       "key": "setDeckLabel",
+       "payload": {
+        "cached": {
+         "deck": "pickedSlot",
+         "label": "pickedAuthorName"
+        }
+       }
+      },
+      {
+       "key": "removeAllHighlightDecks"
+      },
+      {
+       "key": "emptyAction",
+       "payload": {
+        "preset": {
+         "sounds.waitForSoundEnd": false,
+         "sounds.list": [
+          "soundboard.success"
+         ]
+        },
+        "cached": {
+         "playList.0": "players"
+        }
+       }
+      },
+      {
+       "key": "animateBox",
+       "payload": {
+        "preset": {
+         "animation": "success"
+        },
+        "cached": {
+         "userIds": "activeList"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Wrong",
+     "skipCondition": [
+      {
+       "selector": "getCachedValue",
+       "params": [
+        {
+         "name": "name",
+         "type": "preset",
+         "value": "correct"
+        }
+       ]
+      }
+     ],
+     "actions": [
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "wrongList",
+         "value": {
+          "selector": "createList",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "cached",
+            "value": "active"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "active",
+         "value": {
+          "selector": "nextPlayer",
+          "params": [
+           {
+            "name": "playersList",
+            "type": "cached",
+            "value": "guessers"
+           },
+           {
+            "name": "playerId",
+            "type": "cached",
+            "value": "active"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "key": "removeAllHighlightDecks"
+      },
+      {
+       "key": "emptyAction",
+       "payload": {
+        "preset": {
+         "sounds.waitForSoundEnd": false,
+         "sounds.list": [
+          "soundboard.failure"
+         ]
+        },
+        "cached": {
+         "playList.0": "players"
+        }
+       }
+      },
+      {
+       "key": "animateBox",
+       "payload": {
+        "preset": {
+         "animation": "oops"
+        },
+        "cached": {
+         "userIds": "wrongList"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Next guess",
+     "actions": [
+      {
+       "key": "removeAllHighlights"
+      },
+      {
+       "key": "highlightPlayers",
+       "skipCondition": [
+        {
+         "selector": "equals",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "listLength",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "matched"
+             }
+            ]
+           }
+          },
+          {
+           "name": "arg2",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       ],
+       "payload": {
+        "preset": {
+         "color": "#4ECDC4"
+        },
+        "cached": {
+         "listOfPlayers": "matched"
+        }
+       }
+      },
+      {
+       "key": "emptyAction",
+       "saveValueInCache": [
+        {
+         "name": "isActionLoop",
+         "value": {
+          "selector": "greaterThan",
+          "params": [
+           {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+             "selector": "listLength",
+             "params": [
+              {
+               "name": "list",
+               "type": "cached",
+               "value": "remainingSlots"
+              }
+             ]
+            }
+           },
+           {
+            "name": "arg2",
+            "type": "preset",
+            "value": 1
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   {
+    "name": "Last one standing",
+    "skipCondition": [
+     {
+      "selector": "equals",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "computed",
+        "value": {
+         "selector": "listLength",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "remainingSlots"
+          }
+         ]
+        }
+       },
+       {
+        "name": "arg2",
+        "type": "preset",
+        "value": 0
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "lastSlot",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "remainingSlots"
+          },
+          {
+           "name": "index",
+           "type": "preset",
+           "value": 0
+          }
+         ]
+        }
+       },
+       {
+        "name": "lastAuthor",
+        "value": {
+         "selector": "selectElement",
+         "params": [
+          {
+           "name": "list",
+           "type": "cached",
+           "value": "shuffledAuthors"
+          },
+          {
+           "name": "index",
+           "type": "computed",
+           "value": {
+            "selector": "indexOf",
+            "params": [
+             {
+              "name": "list",
+              "type": "cached",
+              "value": "slotDecks"
+             },
+             {
+              "name": "element",
+              "type": "cached",
+              "value": "lastSlot"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "lastAuthorName",
+        "value": {
+         "selector": "getPlayerNameById",
+         "params": [
+          {
+           "name": "id",
+           "type": "cached",
+           "value": "lastAuthor"
+          }
+         ]
+        }
+       },
+       {
+        "name": "lastAuthorList",
+        "value": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "cached",
+           "value": "lastAuthor"
+          }
+         ]
+        }
+       },
+       {
+        "name": "lastText",
+        "value": {
+         "selector": "getCachedObjectValue",
+         "params": [
+          {
+           "name": "objectName",
+           "type": "preset",
+           "value": "answers"
+          },
+          {
+           "name": "value",
+           "type": "cached",
+           "value": "lastAuthor"
+          },
+          {
+           "name": "defaultValue",
+           "type": "cached",
+           "value": "noAnswerText"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "delta"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "lastAuthorList"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 2
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "to": "discard"
+       },
+       "cached": {
+        "from": "lastSlot"
+       }
+      }
+     },
+     {
+      "key": "createCard",
+      "payload": {
+       "preset": {
+        "fontHeightPercentage": 10,
+        "ratio": 1.6,
+        "background": "#5DBB63",
+        "textColor": "#1B1830",
+        "enlargeOnHover": true
+       },
+       "cached": {
+        "deck": "lastSlot",
+        "cardText": "lastText"
+       }
+      }
+     },
+     {
+      "key": "setDeckLabel",
+      "payload": {
+       "cached": {
+        "deck": "lastSlot",
+        "label": "lastAuthorName"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "matched",
+        "value": {
+         "selector": "concat",
+         "params": [
+          {
+           "name": "list1",
+           "type": "cached",
+           "value": "matched"
+          },
+          {
+           "name": "list2",
+           "type": "cached",
+           "value": "lastAuthorList"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "highlightPlayers",
+      "skipCondition": [
+       {
+        "selector": "equals",
+        "params": [
+         {
+          "name": "arg1",
+          "type": "computed",
+          "value": {
+           "selector": "listLength",
+           "params": [
+            {
+             "name": "list",
+             "type": "cached",
+             "value": "matched"
+            }
+           ]
+          }
+         },
+         {
+          "name": "arg2",
+          "type": "preset",
+          "value": 0
+         }
+        ]
+       }
+      ],
+      "payload": {
+       "preset": {
+        "color": "#4ECDC4"
+       },
+       "cached": {
+        "listOfPlayers": "matched"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "payload": {
+       "preset": {
+        "sounds.waitForSoundEnd": false,
+        "sounds.list": [
+         "soundboard.clap"
+        ]
+       },
+       "cached": {
+        "playList.0": "players"
+       }
+      }
+     },
+     {
+      "key": "animateBox",
+      "payload": {
+       "preset": {
+        "animation": "winner"
+       },
+       "cached": {
+        "userIds": "lastAuthorList"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "reset",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Review the board",
+    "actions": [
+     {
+      "key": "selectCentralWidgetDeck",
+      "payload": {
+       "preset": {
+        "pulse": false
+       },
+       "cached": {
+        "actors": "host",
+        "decks": "slotDecks",
+        "defaultSelect": "slotDecks.0"
+       },
+       "computed": {
+        "question": {
+         "selector": "formatString",
+         "params": [
+          {
+           "name": "format",
+           "type": "cached",
+           "value": "fmtNextRound"
+          },
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "getPlayerNameById",
+            "params": [
+             {
+              "name": "id",
+              "type": "cached",
+              "value": "host.0"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "removeAllHighlights"
+     }
+    ]
+   },
+   {
+    "name": "Cleanup",
+    "actions": [
+     {
+      "key": "moveCards",
+      "payload": {
+       "preset": {
+        "type": "deck",
+        "to": "discard"
+       },
+       "cached": {
+        "from": "slotDecks"
+       }
+      }
+     },
+     {
+      "key": "removeWidget",
+      "payload": {
+       "preset": {
+        "id": "GenericCardWidget"
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "currentMinScore",
+        "value": {
+         "selector": "getMinCurrentScore"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "End game?",
+    "skipCondition": [
+     {
+      "selector": "lessThan",
+      "params": [
+       {
+        "name": "arg1",
+        "type": "cached",
+        "value": "roundsSinceVote"
+       },
+       {
+        "name": "arg2",
+        "type": "cached",
+        "value": "numPlayers"
+       }
+      ]
+     }
+    ],
+    "checkWinCondition": true,
+    "actions": [
+     {
+      "key": "createVote",
+      "payload": {
+       "preset": {
+        "type": "target_poll",
+        "terminationCondition": "get_majority",
+        "showResultInRealTime": true,
+        "showResultDuration": 1,
+        "showResultDelay": 0,
+        "duration": 120,
+        "allowRevoting": true
+       },
+       "cached": {
+        "actors": "host",
+        "title": "playAgainTitle",
+        "question": "playAgainQuestion",
+        "targets": "resetScoresKeepScoresTargets",
+        "pollVoteTargetsOptions": "keepScoresResetScoresOptions"
+       }
+      },
+      "saveValueInCache": [
+       {
+        "name": "playAgain",
+        "value": {
+         "selector": "logicalNOT",
+         "params": [
+          {
+           "name": "arg",
+           "type": "computed",
+           "value": {
+            "selector": "isTargetGotMajority",
+            "params": [
+             {
+              "name": "voteResult",
+              "type": "cached",
+              "value": "lastActionResult"
+             },
+             {
+              "name": "target",
+              "type": "preset",
+              "value": "I'M SO DONE"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "name": "reset",
+        "value": {
+         "selector": "isTargetGotMajority",
+         "params": [
+          {
+           "name": "voteResult",
+           "type": "cached",
+           "value": "lastActionResult"
+          },
+          {
+           "name": "target",
+           "type": "preset",
+           "value": "Reset scores"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "roundsSinceVote",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reset scores",
+    "skipCondition": [
+     {
+      "selector": "logicalNOT",
+      "params": [
+       {
+        "name": "arg",
+        "type": "cached",
+        "value": "reset"
+       }
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "key": "updateScore",
+      "payload": {
+       "computed": {
+        "scores": {
+         "selector": "createList",
+         "params": [
+          {
+           "name": "arg1",
+           "type": "computed",
+           "value": {
+            "selector": "createDict",
+            "params": [
+             {
+              "name": "keys",
+              "type": "preset",
+              "value": [
+               "list",
+               "score"
+              ]
+             },
+             {
+              "name": "values",
+              "type": "computed",
+              "value": {
+               "selector": "createList",
+               "params": [
+                {
+                 "name": "arg1",
+                 "type": "cached",
+                 "value": "players"
+                },
+                {
+                 "name": "arg2",
+                 "type": "preset",
+                 "value": 0
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "key": "emptyAction",
+      "saveValueInCache": [
+       {
+        "name": "reset",
+        "value": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "End clip",
+    "actions": [
+     {
+      "key": "endClip"
+     }
+    ]
+   },
+   {
+    "name": "Change players",
+    "turnPlayersToSpectators": true,
+    "turnSpectatorsToPlayers": true,
+    "actions": []
+   }
+  ],
+  "playersWinCondition": {
+   "gameOverCondition": {
+    "selector": "logicalNOT",
+    "params": [
+     {
+      "name": "arg",
+      "type": "cached",
+      "value": "playAgain"
+     }
+    ]
+   },
+   "winners": {
+    "selector": "getPlayerNamesByIds",
+    "params": [
+     {
+      "name": "ids",
+      "type": "computed",
+      "value": {
+       "selector": "getPlayersWithMaxScore"
+      }
+     }
+    ]
+   }
+  },
+  "winnersInfo": {
+   "userIds": {
+    "selector": "getPlayersWithMaxScore",
+    "params": []
+   }
+  },
+  "postGameActions": [
+   {
+    "key": "createNotification",
+    "payload": {
+     "preset": {
+      "image": "winner",
+      "duration": 10
+     },
+     "cached": {
+      "to": "players"
+     },
+     "computed": {
+      "header": {
+       "selector": "formatString",
+       "params": [
+        {
+         "name": "format",
+         "type": "cached",
+         "value": "fmtWinnerLine"
+        },
+        {
+         "name": "arg1",
+         "type": "cached",
+         "value": "winner"
+        },
+        {
+         "name": "arg2",
+         "type": "computed",
+         "value": {
+          "selector": "ifElse",
+          "params": [
+           {
+            "name": "condition",
+            "type": "computed",
+            "value": {
+             "selector": "equals",
+             "params": [
+              {
+               "name": "arg1",
+               "type": "computed",
+               "value": {
+                "selector": "listLength",
+                "params": [
+                 {
+                  "name": "list",
+                  "type": "computed",
+                  "value": {
+                   "selector": "getPlayersWithMaxScore"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "name": "arg2",
+               "type": "preset",
+               "value": 1
+              }
+             ]
+            }
+           },
+           {
+            "name": "thenValue",
+            "type": "cached",
+            "value": "winsWord"
+           },
+           {
+            "name": "elseValue",
+            "type": "cached",
+            "value": "shareWinWord"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "endClip"
+   }
+  ]
+ },
+ "settings": [],
+ "tags": [
+  "icebreaker",
+  "creativity",
+  "new"
+ ],
+ "rules": [
+  {
+   "name": "Basic Rules",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Overview",
+     "text": "Every round starts with a prompt such as 'Things you shouldn't say at a funeral'. Everyone secretly types one answer (60 seconds). The answers appear shuffled on the board as numbered cards, so nobody knows who wrote which. Hover over a card to make it bigger."
+    },
+    {
+     "title": "Taking turns",
+     "text": "There is no Reader: everyone reads the board and everyone guesses. A different player goes first each round, and the turn passes to the next player after every guess."
+    },
+    {
+     "title": "Guessing",
+     "text": "On your turn, click the answer you want to guess, then click the camera of the player you think wrote it. You cannot pick your own answer or point at yourself, and you can only point at players whose answer is still unmatched. A correct guess scores 1 point: the card turns teal and shows the author's name, and the author's camera gets a teal border. Right or wrong, the turn then passes to the next player - one guess per turn."
+    },
+    {
+     "title": "Scoring",
+     "text": "Correct guess: 1 point. When only one answer is left on the board, its card turns green, its author scores 2 points for staying hidden, and the round ends. Most points wins."
+    }
+   ]
+  },
+  {
+   "name": "Mechanics",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Out of the round",
+     "text": "Once your answer has been matched to you, you are out of the guessing for the rest of that round. You can still be the last one standing if nobody matches you."
+    },
+    {
+     "title": "Not submitting",
+     "text": "If you do not type an answer in time, your card reads '(left it blank)'. If you do not click in time, a random legal answer or player is chosen for you."
+    },
+    {
+     "title": "Rounds",
+     "text": "When a round ends, the whole board stays up with every author's name so you can see who wrote what. The host clicks the top-left card to move on. Once everyone has gone first, the host chooses whether to keep playing, keep or reset the scores, or end the game."
+    }
+   ]
+  },
+  {
+   "name": "Win Conditions",
+   "icon": "icon.png",
+   "content": [
+    {
+     "title": "Winning",
+     "text": "When the host ends the game, the player with the most points wins. Ties share the win."
+    }
+   ]
+  }
+ ],
+ "testData": {
+  "players": [
+   "1f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "2f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "3f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "4f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "5f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "6f915355-31d6-4a46-a3aa-557cb1ca6d2c",
+   "7f915355-31d6-4a46-a3aa-557cb1ca6d2c"
+  ],
+  "gameSettings": {
+   "randomizePlayerPositions": false,
+   "generatePlayersNumbers": false,
+   "nonPlayersIsSpectators": false,
+   "interActionDelay": 0,
+   "autoGame": false
+  },
+  "setupSettings": {
+   "roles": [
+    [
+     {
+      "id": "assassin",
+      "name": "Assassin",
+      "description": "assassin",
+      "avatar": "",
+      "team": "evil"
+     },
+     1
+    ],
+    [
+     {
+      "id": "mordred",
+      "name": "Mordred",
+      "description": "mordred",
+      "avatar": "",
+      "team": "evil"
+     },
+     1
+    ],
+    [
+     {
+      "id": "merlin",
+      "name": "Merlin",
+      "description": "merlin",
+      "avatar": "",
+      "team": "good"
+     },
+     1
+    ],
+    [
+     {
+      "id": "morgana",
+      "name": "Morgana",
+      "description": "morgana",
+      "avatar": "",
+      "team": "evil"
+     },
+     1
+    ],
+    [
+     {
+      "id": "percival",
+      "name": "Percival",
+      "description": "percival",
+      "avatar": "",
+      "team": "good"
+     },
+     1
+    ],
+    [
+     {
+      "id": "servant",
+      "name": "Servant of Arthur",
+      "description": "Servant of Arthur",
+      "avatar": "",
+      "team": "good"
+     },
+     2
+    ]
+   ]
+  }
+ },
+ "googleSheetId": null,
+ "allowParallelGames": false
+}

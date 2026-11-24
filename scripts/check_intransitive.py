@@ -5,7 +5,9 @@ The Ludio validator only checks that the JSON is well-formed. This checks the
 game: it pulls the lookup tables the setup bakes in (neighbours, the beats
 table, the opening position) and plays thousands of random games with them,
 comparing every legal-move set against an independent implementation written
-straight from the published rules.
+straight from the published rules. Every board the host can pick (5x5, 7x7,
+9x9) is checked; only 9x9 has a published opening to compare against, so the
+smaller openings are checked for symmetry and consistency instead.
 
   python3 scripts/check_intransitive.py [--games 400]
 """
@@ -30,10 +32,10 @@ FILES = "abcdefghi"
 
 
 # ───────────────────────────────────────────── independent rules implementation
-def ref_mirror(sq):
+def ref_mirror(sq, n=9):
     b = FILES.index(sq[0])
     u = int(sq[1:]) - 1
-    return f"{FILES[8 - u]}{8 - b + 1}"
+    return f"{FILES[n - 1 - u]}{n - b}"
 
 
 def ref_start():
@@ -45,8 +47,8 @@ def ref_start():
     return board
 
 
-def ref_legal(board, sq):
-    """Straight transcription of the reference implementation's move generator."""
+def ref_legal(board, sq, n=9):
+    """Straight transcription of the reference implementation's move generator (any n x n)."""
     team, kind = board[sq]
     i, j = FILES.index(sq[0]), int(sq[1:]) - 1
     out = []
@@ -55,7 +57,7 @@ def ref_legal(board, sq):
             if di == 0 and dj == 0:
                 continue
             a, b = i + di, j + dj
-            if not (0 <= a < 9 and 0 <= b < 9):
+            if not (0 <= a < n and 0 <= b < n):
                 continue
             t = f"{FILES[a]}{b + 1}"
             occupant = board.get(t)
@@ -115,31 +117,32 @@ def structural(data, fails):
     if widget is None:
         fails.append("no createGenericCardWidget in the gameLoop")
         return
-    decks = widget["decks"]
-    if widget["dimensions"] != [9, 9]:
-        fails.append(f"widget dimensions {widget['dimensions']} != [9, 9]")
-    if len(decks) != 81 or len(set(decks)) != 81:
-        fails.append(f"widget lists {len(decks)} decks ({len(set(decks))} unique), expected 81")
-
-    # Cells created in a repeat come from the normalCells list, not a literal name.
-    normal = None
-    for g in data["gameLoop"]:
-        for a in g.get("actions", []):
-            for e in a.get("saveValueInCache", []) or []:
-                if e.get("name") == "normalCells":
-                    normal = e["value"]
-    if normal is None:
-        fails.append("normalCells list not found")
-    else:
-        made = set(normal) | created
+    # The widget reads the chosen board's grid from cache; check every board's grid.
+    w_cached = (next(a for g in data["gameLoop"] for a in g.get("actions", [])
+                     if a.get("key") == "createGenericCardWidget")["payload"].get("cached") or {})
+    if w_cached.get("decks") != "boardOrder" or w_cached.get("dimensions") != "boardDims":
+        fails.append(f"widget should read cached boardOrder/boardDims, got {w_cached}")
+    b = baked(data)
+    for key in ("orderBySize", "dimsBySize", "normalCellsBySize", "homeRedBySize"):
+        if key not in b:
+            fails.append(f"baked table {key!r} missing")
+            return
+    for key, decks in b["orderBySize"].items():
+        n = int(key)
+        tag = f"[{n}x{n}]"
+        if b["dimsBySize"][key] != [n, n]:
+            fails.append(f"{tag} widget dimensions {b['dimsBySize'][key]} != [{n}, {n}]")
+        if len(decks) != n * n or len(set(decks)) != n * n:
+            fails.append(f"{tag} widget lists {len(decks)} decks ({len(set(decks))} unique), expected {n * n}")
+        # Cells created in a repeat come from normalCells; the two corners are created by name.
+        made = set(b["normalCellsBySize"][key]) | {"A1", b["homeRedBySize"][key]}
         missing = [d for d in decks if d not in made]
         if missing:
-            fails.append(f"widget references {len(missing)} decks that are never created: {missing[:5]}")
-
-    # Top-left of the rendered grid must be A9 and bottom-right I1, so that
-    # Blue's home corner sits bottom-left as it does in the rules video.
-    if decks[0] != "A9" or decks[8] != "I9" or decks[-9] != "A1" or decks[-1] != "I1":
-        fails.append(f"widget order wrong: first row {decks[:9]}, last row {decks[-9:]}")
+            fails.append(f"{tag} widget references {len(missing)} decks that are never created: {missing[:5]}")
+        # Top-left of the rendered grid is the top-left square; Blue's corner A1 sits bottom-left.
+        last = FILES[n - 1].upper()
+        if decks[0] != f"A{n}" or decks[n - 1] != f"{last}{n}" or decks[-n] != "A1" or decks[-1] != f"{last}1":
+            fails.append(f"{tag} widget order wrong: first row {decks[:n]}, last row {decks[-n:]}")
 
     # Every image alias the setup mentions must exist.
     used = set()
@@ -168,48 +171,74 @@ def structural(data, fails):
 
 
 def tables(data, fails):
+    """-> {n: board} where board = that size's baked tables + its opening state."""
     b = baked(data)
-    for key in ("neighbors", "preyOf", "startCells", "startCards",
-                "homeBlue", "homeRed"):
+    for key in ("neighborsBySize", "cellsBySize", "homeRedBySize", "startCellsBySize",
+                "startCardsBySize", "ownerBySize", "ptypeBySize", "setsBySize", "preyOf", "homeBlue"):
         if key not in b:
             fails.append(f"baked table {key!r} missing from beforeLoopActions")
             return None
 
-    nbrs, prey_of = b["neighbors"], b["preyOf"]
-
-    if len(nbrs) != 81:
-        fails.append(f"neighbors has {len(nbrs)} cells, expected 81")
-    for cell, lst in nbrs.items():
-        expect = sorted(denorm(x) for x in ref_legal({norm(cell): ("blue", "R")}, norm(cell)))
-        if sorted(lst) != expect:
-            fails.append(f"neighbors[{cell}] = {sorted(lst)}, expected {expect}")
-            break
-
-    # preyOf must encode exactly the three winning pairings, and always point at
-    # the opposing colour.
     want_prey = {t + k: ("red" if t == "blue" else "blue") + REF_BEATS[k]
                  for t in ("blue", "red") for k in "RPS"}
-    if prey_of != want_prey:
-        fails.append(f"preyOf is {prey_of}, expected {want_prey}")
+    if b["preyOf"] != want_prey:
+        fails.append(f"preyOf is {b['preyOf']}, expected {want_prey}")
+    if b["homeBlue"] != "A1":
+        fails.append(f"homeBlue is {b['homeBlue']}, expected A1")
 
-    # Opening position must match the reference implementation exactly.
-    init = initial_state(data, fails)
-    if len(init) == 3:
-        got = {c: (init["owner"][c], init["ptype"][c]) for c in init["owner"]}
-        want = {denorm(sq): v for sq, v in ref_start().items()}
-        if got != want:
-            only_got = {k: v for k, v in got.items() if want.get(k) != v}
-            only_want = {k: v for k, v in want.items() if got.get(k) != v}
-            fails.append(f"opening position differs. unexpected={only_got} missing={only_want}")
-        # sets must be the same board expressed the other way round.
-        from_sets = {c: (k[:-1], k[-1]) for k, v in init["sets"].items() for c in v}
+    boards = {}
+    for key in sorted(b["neighborsBySize"], key=int):
+        n = int(key)
+        nbrs = b["neighborsBySize"][key]
+        tag = f"[{n}x{n}]"
+        if len(nbrs) != n * n or sorted(b["cellsBySize"][key]) != sorted(nbrs):
+            fails.append(f"{tag} neighbors/cells cover {len(nbrs)} squares, expected {n * n}")
+        for cell, lst in nbrs.items():
+            expect = sorted(denorm(x) for x in ref_legal({norm(cell): ("blue", "R")}, norm(cell), n))
+            if sorted(lst) != expect:
+                fails.append(f"{tag} neighbors[{cell}] = {sorted(lst)}, expected {expect}")
+                break
+        home_red = f"{FILES[n - 1].upper()}{n}"
+        if b["homeRedBySize"][key] != home_red:
+            fails.append(f"{tag} homeRed is {b['homeRedBySize'][key]}, expected {home_red}")
+
+        owner, ptype, sets = b["ownerBySize"][key], b["ptypeBySize"][key], b["setsBySize"][key]
+        got = {c: (owner[c], ptype[c]) for c in owner}
+        if n == 9:
+            want = {denorm(sq): v for sq, v in ref_start().items()}
+            if got != want:
+                fails.append(f"{tag} opening differs from the reference implementation")
+        else:
+            # No published opening: Red must be Blue rotated 180 degrees, the corners
+            # empty, and both armies the same size and mix.
+            for c, (team, kind) in got.items():
+                m = denorm(ref_mirror(norm(c), n))
+                if got.get(m) != ("red" if team == "blue" else "blue", kind):
+                    fails.append(f"{tag} {c} {team} {kind} has no mirrored partner on {m}")
+                    break
+            if "A1" in got or home_red in got:
+                fails.append(f"{tag} a piece starts on a home corner")
+            mix = {t: sorted(k for (tt, k) in got.values() if tt == t) for t in ("blue", "red")}
+            if mix["blue"] != mix["red"] or not set(mix["blue"]) >= {"R", "P", "S"}:
+                fails.append(f"{tag} armies differ or lack a type: {mix}")
+        from_sets = {c: (k[:-1], k[-1]) for k, v in sets.items() for c in v}
         if from_sets != got:
-            fails.append("the six team/type buckets disagree with owner/ptype at setup")
-
-    if b["homeBlue"] != denorm(REF_CORNERS["blue"]) or b["homeRed"] != denorm(REF_CORNERS["red"]):
-        fails.append(f"corners are {b['homeBlue']}/{b['homeRed']}, "
-                     f"expected {denorm(REF_CORNERS['blue'])}/{denorm(REF_CORNERS['red'])}")
-    return b
+            fails.append(f"{tag} the six team/type buckets disagree with owner/ptype at setup")
+        cells0, cards0 = b["startCellsBySize"][key], b["startCardsBySize"][key]
+        if sorted(cells0) != sorted(got) or len(cards0) != len(cells0):
+            fails.append(f"{tag} startCells/startCards do not match the opening")
+        for c, card in zip(cells0, cards0):
+            team, code, _i = card.split("_")
+            if got.get(c) != (team, code):
+                fails.append(f"{tag} card {card} is placed on {c}, which holds {got.get(c)}")
+                break
+        boards[n] = {"neighbors": nbrs, "preyOf": b["preyOf"], "cells": b["cellsBySize"][key],
+                     "homeBlue": "A1", "homeRed": home_red, "startCards": cards0,
+                     "init": {"owner": owner, "ptype": ptype, "sets": sets}}
+        print(f"{tag} opening: " + ", ".join(f"{t} {k} {c}" for c, (t, k) in sorted(got.items()) if t == "blue"))
+    if sorted(boards) != [5, 7, 9]:
+        fails.append(f"boards baked: {sorted(boards)}, expected [5, 7, 9]")
+    return boards
 
 
 def cards_deck(data, b, fails):
@@ -226,7 +255,24 @@ def cards_deck(data, b, fails):
                 fails.append("createCard in the gameLoop: pieces should be moved from "
                              "the imported deck, not created on the fly")
 
-    made = {c["name"] for c in cards["cards"]}
+    pieces = [c for c in cards["cards"] if c["name"].startswith(("blue_", "red_"))]
+    made = {c["name"] for c in pieces}
+    # The deck's other set: the host's nine variant cards (3 boards x 3 clocks).
+    variants = [c for c in cards["cards"] if c["name"].startswith("variant_")]
+    want_v = {f"variant_{n}_{s}" for n in (5, 7, 9) for s in (0, 300, 600)}
+    if {c["name"] for c in variants} != want_v:
+        fails.append(f"variant cards are {sorted(c['name'] for c in variants)}, expected {sorted(want_v)}")
+    if sorted(cards.get("sets", {}).get("variants", {})) != sorted(want_v):
+        fails.append("sets.variants must list the nine variant cards")
+    for c in variants:
+        if f"/{c['name']}." not in c["image"]:
+            fails.append(f"variant card {c['name']} uses the wrong art: {c['image']}")
+    if len(pieces) + len(variants) != len(cards["cards"]):
+        fails.append("the deck holds cards that are neither pieces nor variants")
+    for n, board in b.items():
+        if set(board["startCards"]) - made:
+            fails.append(f"[{n}x{n}] places cards the deck does not define")
+    b = b[9]
     placed = set(b["startCards"])
     if placed - made:
         fails.append(f"placement names cards the deck does not define: "
@@ -243,10 +289,10 @@ def cards_deck(data, b, fails):
     # Each side: 3 rock, 4 paper, 3 scissors, and the right art on each.
     for team in ("blue", "red"):
         for code, want_n in (("R", 3), ("P", 4), ("S", 3)):
-            n = sum(1 for c in cards["cards"] if c["name"].startswith(f"{team}_{code}_"))
+            n = sum(1 for c in pieces if c["name"].startswith(f"{team}_{code}_"))
             if n != want_n:
                 fails.append(f"{team} has {n} {code} cards, expected {want_n}")
-    for c in cards["cards"]:
+    for c in pieces:
         team, code, _i = c["name"].split("_")
         if f"piece_{team}_{code}" not in c["image"]:
             fails.append(f"card {c['name']} uses the wrong art: {c['image']}")
@@ -298,14 +344,23 @@ def presentation(data, fails):
             payload = a.get("payload") or {}
             q = (payload.get("computed") or {}).get("question")
             flat = json.dumps(q)
-            if not q or "moverName" not in flat:
+            # turn prompts name the mover; the start-of-game variant pick names the host
+            if not q or ("moverName" not in flat and "host.0" not in flat):
                 fails.append("a selectCentralWidgetDeck prompt does not name the player")
 
+    # The layout before the variant pick has no seats yet (no top/bottom); any layout that
+    # does place players must put Blue on top, and at least one must.
+    seated = 0
     for a in actions():
         if a.get("key") == "changeLayout":
             comp = (a.get("payload") or {}).get("computed") or {}
+            if "top" not in comp and "bottom" not in comp:
+                continue
+            seated += 1
             if "blueId" not in json.dumps(comp.get("top")):
                 fails.append("changeLayout must put Blue on top (the left-hand side)")
+    if not seated:
+        fails.append("no changeLayout seats the players (Blue on top)")
 
     # The move log: chess notation, entirely in the header, in two variants —
     # a quiet one and a capture one that marks the target square and plays.
@@ -472,7 +527,7 @@ def playouts(b, init, games, fails, seed=7):
             moves = {}
             for c in mine:
                 dests = table_legal(sets, empty_cells, c, team, ptype[c], nbrs, prey_of)
-                ref_dests = sorted(denorm(x) for x in ref_legal(ref, norm(c)))
+                ref_dests = sorted(denorm(x) for x in ref_legal(ref, norm(c), int(len(all_cells) ** 0.5)))
                 if dests != ref_dests:
                     fails.append(f"move mismatch for {team} {ptype[c]} on {c}: "
                                  f"setup says {dests}, rules say {ref_dests}")
@@ -518,16 +573,14 @@ def main():
 
     structural(data, fails)
     presentation(data, fails)
-    b = tables(data, fails)
-    init = initial_state(data, fails)
-    if b is not None:
-        cards_deck(data, b, fails)
-    if b is not None and len(init) == 3:
-        outcomes, plies = playouts(b, init, args.games, fails)
-        print(f"played {args.games} random games, {plies} plies")
-        print(f"  won by reaching a corner : {outcomes['corner']}")
-        print(f"  won by trapping          : {outcomes['trapped']}")
-        print(f"  hit the 400-ply cap      : {outcomes['capped']}")
+    boards = tables(data, fails)
+    if boards:
+        cards_deck(data, boards, fails)
+        for n, board in sorted(boards.items()):
+            outcomes, plies = playouts(board, board["init"], args.games, fails)
+            print(f"[{n}x{n}] played {args.games} random games, {plies} plies: "
+                  f"corner {outcomes['corner']}, trapped {outcomes['trapped']}, "
+                  f"capped {outcomes['capped']}")
 
     if fails:
         print(f"\n✗ {len(fails)} problem(s):", file=sys.stderr)
