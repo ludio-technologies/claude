@@ -1,0 +1,374 @@
+{
+ "roundabout": {
+  "id": "98aad33d-2aa6-4d00-b9b6-42c6049be86f",
+  "name": "Roundabout",
+  "rules": [
+   {
+    "name": "Basic Rules",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Overview",
+      "text": "Each round, everyone gets 9 playing cards and 7 bid cards. Play proceeds over 9 tricks. After all tricks, players score points based on whether they met their bid."
+     },
+     {
+      "title": "Bidding",
+      "text": "On your turn to bid, play one bid card face-up to claim how many tricks you'll win. Bid cards show a number (1, 2, 3, or 4) or a range (1-2, 2-3, 3-4). The numbers come from a shared pool — you can only bid if all the numbers on your card are still available."
+     },
+     {
+      "title": "Playing Tricks",
+      "text": "The leader plays a card and everyone must follow suit if possible. The highest card of the led suit wins — unless a red card (trump) was played, in which case the highest red card wins."
+     },
+     {
+      "title": "The Twist",
+      "text": "After winning a trick, the winner picks ONE card from the other played cards to keep in their hand. Those extra cards score no points but affect your trick count!"
+     },
+     {
+      "title": "Scoring",
+      "text": "After all 9 tricks, you score points equal to the number of tricks you won — but only if your trick count falls within your bid range. Miss your bid and you score 0."
+     }
+    ]
+   },
+   {
+    "name": "Win Conditions",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Most Points Wins",
+      "text": "The game is played over multiple rounds. The player with the most total points at the end wins."
+     }
+    ]
+   }
+  ]
+ },
+ "one_more_step": {
+  "id": "ef718f48-6566-4d0e-8417-2ea439b089e4",
+  "name": "One More Step",
+  "rules": [
+   {
+    "name": "Basic Rules",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Overview",
+      "text": "You are competing to find the most treasure in 4 different caves. But be warned ... each cave has traps that, when activated, might cause the cave to collapse!<br><br>The game is played with a deck of cards representing what is inside the cave."
+     },
+     {
+      "title": "On your turn...",
+      "text": "You will individually decide whether to take one more step into the cave, or to run away."
+     },
+     {
+      "title": "If you take one more step...",
+      "text": "The top card in the deck is flipped. It could either be a treasure, a relic, or a trap!<br><br>The deck contains 15 traps, 15 treasures, and 5 relics."
+     },
+     {
+      "title": "Treasures",
+      "text": "A treasure card is worth a certain number of points. The points get split equally between all the players who are currently still in the cave.<br><br>Any leftover points get added to the unclaimed treasure pile. The number in the red box at the bottom of your screen show many how many points are in the pile!"
+     },
+     {
+      "title": "Relics",
+      "text": "A relic card is worth 5 points. Relics are sacred and you can't take them UNLESS no-one else is around to watch you do it...<br><br>You can take a relic if you run away AND you are the only player who runs away on that turn!"
+     },
+     {
+      "title": "Traps",
+      "text": "A trap card comes in many flavors: bats, snakes, arrows, fire, and a giant rolling ball. There are 3 of each in the deck.<br><br>If you flip over 2 traps of the same kind, the cave collapses! Everyone currently in the cave can't get out and loses all the points they won that round."
+     },
+     {
+      "title": "Running away",
+      "text": "On your turn, instead of taking another step into the cave, you can also choose to run away.<br><br>If you run away, all the points in the unclaimed treasure pile get split equally between the players who are running away. And, you get to keep all the points you won that round!"
+     },
+     {
+      "title": "Ending the round",
+      "text": "Once a cave collapses OR everyone runs away, the round is over. Everyone now gets to explore the next cave."
+     },
+     {
+      "title": "Winning",
+      "text": "Once all 5 caves have been explored, the players with the most points win!"
+     }
+    ]
+   },
+   {
+    "name": "Mechanics",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Treasure distribution",
+      "text": "The values of the Treasure cards scale dynamically with the number of players that are currently in the cave. If you want to math it out, the values fall between between 3 * floor(# players / 8) and 17 * floor(# players / 8) - see the Cheatsheet."
+     },
+     {
+      "title": "Not voting",
+      "text": "If you do not vote to run away or take one more step, you will automatically take one more step, UNLESS you are the only player left in the cave - in which case you will run away."
+     },
+     {
+      "title": "Trap cards in the deck",
+      "text": "Once a cave collapses, the trap card that caused the collapse is removed from the deck, making this trap less likely to be flipped in the future."
+     },
+     {
+      "title": "Redoing a cave",
+      "text": "If the cave collapses within the first three flipped cards and no-one left the cave, the players get to redo the cave."
+     },
+     {
+      "title": "Repeat notifications",
+      "text": "After you have seen a relic or a new kind of trap, you will not keep receiving notifications about what that means. Use the images at the bottom of the screen to track which traps and relics have been flipped!"
+     }
+    ]
+   }
+  ]
+ },
+ "stockings": {
+  "id": "9d0d7102-7fde-44b9-aee0-ea217710df66",
+  "name": "Stockings",
+  "rules": [
+   {
+    "name": "Basic Rules",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Overview",
+      "text": "Each player is dealt 9 cards. One player is randomly chosen to lead the first trick. Each card has a rank (the number) and is worth N points, where N is the number of stockings on the card.<br><br>The first player can play any card X that is not worth 5 points. The second player can play any card.<br><br>If the second player's card is lower than X (\"down\"), every subsequent player must play a card lower than X. Similarly, if the second player's card is higher than X (\"up\"), every subsequent player must play a card higher than X. The winner of the trick is the player who played the highest card in an \"up\" trick or a the lowest card in a \"down\" trick.<br><br>If someone cannot follow the direction of the trick (e.g. you must play a card lower than X but you cannot), the player who cannot follow wins the trick. In the case of multiple players who cannot follow, the player who violates the direction of the trick the most wins the trick (e.g. the player who cannot follow and plays the highest card in a \"down\" trick wins the trick).<br><br>The winner of the trick leads the next trick. The round ends when everyone has played through all their cards."
+     },
+     {
+      "title": "Scoring",
+      "text": "The winner of the trick takes points for all the stockings on all the cards in that trick. The player with the lowest score after 4 rounds wins."
+     }
+    ]
+   },
+   {
+    "name": "Win Conditions",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "The game ends after 3 rounds",
+      "text": "The player with the fewest points wins."
+     }
+    ]
+   },
+   {
+    "name": "Mechanics",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Deck composition",
+      "text": "The deck contains the numbers 1-54.<br><br>For an N-player game, only the cards from 1 to 9*N are used."
+     },
+     {
+      "title": "Santa cards",
+      "text": "Santa cards have no stockings and are worth 0 points."
+     },
+     {
+      "title": "Not playing a card",
+      "text": "On your turn, if you do not play a card in time, a random valid card will be automatically played for you."
+     }
+    ]
+   }
+  ]
+ },
+ "wisecrack": {
+  "id": "d25e0a53-c9ed-440d-a580-9d6058dfa0d8",
+  "name": "Wisecrack",
+  "rules": [
+   {
+    "name": "Basic Rules",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Overview",
+      "text": "Every round, each player must answer 2 prompts. Each prompt is then shown one by one along with 2 anonymous answers. Each player votes on their favorite. The answer(s) that gets the most votes wins, and the player(s) who submitted the winning answer(s) gets points. If your answer is being voted on, you can still vote but your vote does not count."
+     },
+     {
+      "title": "Scoring",
+      "text": "You win 10 points each time someone votes for your answer. You also win a bonus 20 points if all other players prefer your answer to your opponent's."
+     }
+    ]
+   },
+   {
+    "name": "Mechanics",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Not submitting a response",
+      "text": "If you fail to submit an answer as a player, a default answer is submitted for you."
+     },
+     {
+      "title": "Not picking a favorite",
+      "text": "If a player does not pick one of the submissions as their favorite, one of the options will be chosen for them at random."
+     }
+    ]
+   }
+  ]
+ },
+ "bs": {
+  "id": "1efdab37-3840-4153-8d3f-432ad93062b7",
+  "name": "BS",
+  "rules": [
+   {
+    "name": "Basic Rules",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Overview",
+      "text": "The game uses a standard 52 deck of cards. Each player is dealt the same number of cards. The desired rank starts at Ace, then cycles to 2, 3, etc. all the way up to King and then back to Ace. You must play 1 to 4 cards face down, claiming they are of the desired rank. Any other player can call BS by clicking the \"Call BS?\" deck within the 5-second time limit. If nobody calls BS, your facedown cards get added to the communal pile.<br><br>If someone correctly calls BS and all the cards you played did not match the desired, you take back the cards you played as well as the communal pile. If someone incorrectly calls BS, they take all the cards you played as well as the communal pile.<br><br>The first player to run out of cards wins!"
+     }
+    ]
+   },
+   {
+    "name": "Win Conditions",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Declaring the winner",
+      "text": "The game ends when someone runs out of cards and any BS calls have been processed."
+     }
+    ]
+   },
+   {
+    "name": "Mechanics",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Not playing a card",
+      "text": "On your turn, if you do not play a card in time, a random card will be automatically played for you."
+     }
+    ]
+   }
+  ]
+ },
+ "caption_contraption": {
+  "id": "07f75460-352d-4c75-8d1e-0665d4563ff6",
+  "name": "Caption Contraption",
+  "rules": [
+   {
+    "name": "Basic Rules",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Overview",
+      "text": "You will be split into teams - for 10 or fewer players, there is exactly 1 player per team. There are three phases to every round.<br><br>In the first phase, every team is given a silly prompt. They must draw a picture matching the prompt - there is no way to erase!<br><br>In the second phase, each team's drawing is revealed one at a time. Every other team must submit a fake caption describing what the drawing could be.<br><br>In the third phase, all the fake captions are anonymously shown to all players. The real caption for the drawing is also included among the options. Players vote on which caption they think is the real one, and win points if other players guess their submission as the real caption."
+     },
+     {
+      "title": "Individuals vs. teams",
+      "text": "Teams create the drawing and submit the fake captions together. However, points are awarded individually based on the individual voting."
+     },
+     {
+      "title": "Point system",
+      "text": "If you correctly guess the real caption of the drawing, you win 20 points.<br><br>You win 10 points for every player who guesses that your team's submission is the real caption. (This includes the case where your team's drawing is the one being discussed - you win 10 points for every player who identifies the correct caption.)"
+     },
+     {
+      "title": "Constraints",
+      "text": "When your team's drawing is being revealed, you do not submit a fake caption. You only win points when other players guess the correct caption. During the voting phase, you can vote for your favorite incorrect answer - the players on the team that submitted that caption get 1 \"like\" for their submission.<br><br>During the voting phase, you cannot vote for your team's caption."
+     },
+     {
+      "title": "Rounds",
+      "text": "A round ends after every team's drawing has been captioned and voted on (a maximum of 10 drawings). Players can choose to play another round, in which case the teams and team colors are shuffled."
+     }
+    ]
+   },
+   {
+    "name": "Mechanics",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Not submitting a caption",
+      "text": "If your team does not submit a caption, a placeholder caption will be submitted for you."
+     },
+     {
+      "title": "Not voting for a caption",
+      "text": "If you do not vote for a caption, your vote will go towards a random caption."
+     }
+    ]
+   }
+  ]
+ },
+ "contour": {
+  "id": "72853e0a-459e-4e45-9952-b52e56851d75",
+  "name": "Contour",
+  "rules": [
+   {
+    "name": "Basic Rules",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Overview",
+      "text": "The Master, who is known to everyone, chooses 1 of 3 categories. They then type out a secret word related to that category. The secret word is shared with everyone else (the Artists) except the Con Artist, who only knows the category.<br><br>Starting with the Master, everyone takes a turn to draw one continuous stroke on a shared whiteboard. After everyone takes 1 turn, the group votes on who they think the Con Artist is. If the Con Artist is voted out, they still have one last chance to win by correctly guessing the secret word!"
+     },
+     {
+      "title": "Getting the word",
+      "text": "After the Master types their secret word, everyone will get an announcement with the secret word, except the Con Artist (who gets an announcement telling them the category)."
+     },
+     {
+      "title": "Color-coding",
+      "text": "Every player is color-coded with a colored border around their video box, which matches the color of the market they draw with on the whiteboard."
+     },
+     {
+      "title": "Voting for the Con Artist",
+      "text": "After the word is guessed, there is a 3-minute vote to guess the Con Artist. The player who receives the most votes will be guessed. If there is no majority vote, the Con Artist wins, though you might get points as an Artist for correctly voting at the Con Artist (see Scoring). If at any point, a majority of the players vote at someone, that player is immediately guessed."
+     },
+     {
+      "title": "Con Artist guessing the word",
+      "text": "If the Con Artist is voted out, they must attempt to guess the secret word. The Artists will validate whether their guess is correct. If the Con Artist succeeds, they still win."
+     },
+     {
+      "title": "Scoring",
+      "text": "Try playing Contour with our point system! Here's how it works:<br><br>Con Artist (can win a maximum of 4 points per round):<br>+4 points the majority of the Artists DON'T vote at the Con Artist<br>+3 points if the majority of Artists vote at the Con Artist AND the Con Artist guesses the word correctly<br><br>Master/Artists (can win a maximum of 4 points per round):<br>+1 point if you vote at the Con Artist<br>+1 point if the majority votes at the Con Artist<br>+2 points if the majority votes at the Con Artist AND the Con Artist does NOT guess the word correctly<br><br>First to 10 wins!"
+     }
+    ]
+   },
+   {
+    "name": "Win Conditions",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Con Artist",
+      "text": "The Con Artist wins if the group fails to identify the Con Artist in the vote, OR if the Con Artist is identified but correctly guesses the Master's secret word."
+     },
+     {
+      "title": "Master/Artists",
+      "text": "The Master/Artists win if the group identifies the Con Artist in the vote AND the Con Artist fails to correctly guess the Master's secret word."
+     }
+    ]
+   }
+  ]
+ },
+ "extreme_rainbow_blackjack": {
+  "id": "6fcdf494-5956-4b72-a648-aa2c5618859f",
+  "name": "Extreme Rainbow Blackjack",
+  "rules": [
+   {
+    "name": "Basic Rules",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Overview",
+      "text": "The game is played with a custom deck of cards containing the numbers 0-13 and some special cards.<br><br>A round consists of multiple turns. Every turn each player chooses Hit or Stop. Hit and you are dealt another card. The numbers on your cards get added to your total score. Draw a number you already have and you bust, losing your points for that round. The round ends when everyone busts or stops, and the next round starts.<br><br>If you are dealt 7 unique number cards, you have made a Rainbow draw. That ends the round immediately and you get 25 bonus points.<br><br>The first player to reach 150 points wins!"
+     },
+     {
+      "title": "Special Cards: Modifiers",
+      "text": "Every modifier hurts. The deck contains -2, -4, -6, -8, -10 and ÷2. They do exactly what they say and do not count towards your unique number cards. The ÷2 is applied first (rounding down), then the minuses are subtracted.<br><br>You never keep a penalty you draw. The moment one turns up you pick another player who is still drawing and it goes in front of them instead. Players who have busted or already stopped are safe from it. If there is nobody left who is still drawing, the penalty stays with you."
+     },
+     {
+      "title": "Special Cards: Actions",
+      "text": "There are 5 action cards, and each one is played on another player the moment you draw it.<br><br>One More - the player you pick is dealt one more card and is then forced to stop.<br><br>Hit 4 - the player you pick is dealt 4 more cards immediately.<br><br>Steal - pick a player, then take any one of their number or modifier cards for yourself. Careful: if you steal a number you already have, you bust.<br><br>Swap - pick two players. Both their hands are laid out, one row each, and you pick one card from each row. The two cards trade places. This can bust both of them at once.<br><br>Discard - pick a player, then pick one of their cards to throw away.<br><br>Every one of these cards can only be pointed at a player who is still drawing. Once you have stopped - or busted - nobody can steal from you, swap your cards, make you discard, or hand you a penalty. Stopping keeps you safe.<br><br>If there is nobody left to play them on they simply do nothing: Steal and Discard need one other player still drawing, and Swap needs at least three players still drawing."
+     },
+     {
+      "title": "Special Cards: Special Numbers",
+      "text": "The Zero - your score for the round becomes 0 unless you make a Rainbow draw, and you are forced to keep hitting for the rest of the round.<br><br>Unlucky 7 - there is one of these in the deck. The moment you draw it, every other number and modifier card in front of you is thrown away. All you keep is the 7. The other six 7s are ordinary cards.<br><br>Lucky 13 - there is one of these in the deck, and it is the only 13 that does not clash. You can hold it alongside an ordinary 13 without busting. Two ordinary 13s still bust you."
+     }
+    ]
+   },
+   {
+    "name": "Mechanics",
+    "icon": "icon.png",
+    "content": [
+     {
+      "title": "Not choosing Hit or Stop",
+      "text": "If you fail to take an action, a random action will be chosen for you."
+     },
+     {
+      "title": "Not taking special card actions",
+      "text": "If you do not choose a player for the Stop/Flip action, a random valid player will be chosen for you."
+     }
+    ]
+   }
+  ]
+ }
+}

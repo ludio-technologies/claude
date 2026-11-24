@@ -379,3 +379,4 @@ The validators (`validate_game_json.py` on the game, cards and describe JSONs) c
 - **Trick-taking:** two-score model, trick sounds to all, play again every round (§7).
 - **Mafia variant:** money / flags / buyout conventions (§5).
 - **Parallel blocks:** per-action skips, precomputed dicts, no shared scratch (§4).
+- **Quick Rules carousel:** if you changed a live game's rules, logic, decks, card art, banner or wallpaper, run `/usr/bin/python3 scripts/quick_rules/qr_drift.py check <slug>` and update its Quick Rules GIFs (how: `scripts/quick_rules/MAINTAINING.md`). New prod games get a carousel too (`scripts/quick_rules/GUIDE.md`).

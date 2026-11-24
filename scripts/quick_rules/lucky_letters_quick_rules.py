@@ -378,7 +378,7 @@ def slide1(t):
     team_bar(fr, [0, 0, 0], [0.0, 0.0, 0.0])
     board(fr, t, pop=0.1)
     # point out the category and the hidden phrase once the clickers are picked
-    banner_at(fr, "Category", WHITE, ease((t - 3.5) / 0.3), BCX, PANEL[1] + 1, size=14)
+    banner_at(fr, "Category", WHITE, ease((t - 3.5) / 0.3), PANEL[0] + 39, 90, size=9)
     banner_at(fr, "Hidden phrase", WHITE, ease((t - 3.9) / 0.3), BCX, PANEL[1] + PANEL[3] - 12, size=14)
     keyboard(fr, t)
     for i, (name, col, players, who, ct) in enumerate(TEAM_CARDS):
@@ -397,7 +397,10 @@ def slide1(t):
             fr.rrect(bx + bw / 2 - ww / 2, by, ww, bh, 16, who[1], outline=WHITE, width=2)
             if k > 0.5:
                 fr.text(bx + bw / 2, by + bh / 2, who[0], font("Black", 17), WHITE)
-        Glide(who, (-140, y + 40), [(ct, (bx + 62, by + 22))],
+    # cursors last, so a panel never hides a name tag
+    for i, (name, col, players, who, ct) in enumerate(TEAM_CARDS):
+        y = 66 + i * 64
+        Glide(who, (-140, y + 40), [(ct, (264, y + 34))],
               exit_to=(-150, y + 70), exit_at=ct + 1.6).draw(fr, t)
     fr.caption("Teams race to solve a hidden phrase",
                "Each team's first player to press ME! becomes its clicker.")
