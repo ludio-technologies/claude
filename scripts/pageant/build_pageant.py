@@ -689,6 +689,11 @@ raw = {
     },
     "postGameActions": postgame,
 }
+# No in-game tutorials since 2026-11-26 (Quick Rules replace them): strip the one this builder makes.
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../remove_tutorials'))
+from remove_tutorials import strip_tutorial
+raw = strip_tutorial(raw)
 out = os.path.join(REPO, "game_jsons", "pageant.json")
 json.dump(raw, open(out, "w"), indent=1)
 print("wrote", out, "| beforeLoopActions:", len(before), "| gameLoop steps:", len(gl))

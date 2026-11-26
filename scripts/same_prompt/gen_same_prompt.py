@@ -727,6 +727,11 @@ def main():
     bank = load_bank(CONTENT)
     print("bank: %d prompts" % len(bank))
     game = build_game(bank, assets, load_kit())
+    # No in-game tutorials since 2026-11-26 (Quick Rules replace them): strip the one this builder makes.
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../remove_tutorials'))
+    from remove_tutorials import strip_tutorial
+    game = strip_tutorial(game)
     json.dump(game, open(OUT, "w"), indent=1, ensure_ascii=False)
     open(OUT, "a").write("\n")
     print("wrote", os.path.relpath(OUT, ROOT), "(%d bytes)" % os.path.getsize(OUT))

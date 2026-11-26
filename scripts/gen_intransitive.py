@@ -1607,6 +1607,11 @@ def main():
     images = json.load(open(IMAGES_JSON))
     data = canonicalize(build(n, images))
 
+    # No in-game tutorials since 2026-11-26 (Quick Rules replace them): strip the one this builder makes.
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'remove_tutorials'))
+    from remove_tutorials import strip_tutorial
+    data = strip_tutorial(data)
     stem = "intransitive"
     path = os.path.join(REPO, "game_jsons", f"{stem}.json")
     json.dump(data, open(path, "w"), indent=1)

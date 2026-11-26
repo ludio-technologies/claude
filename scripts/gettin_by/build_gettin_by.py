@@ -1020,6 +1020,11 @@ def build_describe():
 
 def main():
     game = build_game()
+    # No in-game tutorials since 2026-11-26 (Quick Rules replace them): strip the one this builder makes.
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../remove_tutorials'))
+    from remove_tutorials import strip_tutorial
+    game = strip_tutorial(game)
     describe = build_describe()
     for fname, obj in (("gettin_by.json", game), ("gettin_by_describe.json", describe)):
         path = os.path.join(GJ, fname)

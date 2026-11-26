@@ -859,6 +859,11 @@ def main():
     patch_hit_or_stay(g)
     patch_odds(g)
 
+    # No in-game tutorials since 2026-11-26 (Quick Rules replace them): strip the one this builder makes.
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../remove_tutorials'))
+    from remove_tutorials import strip_tutorial
+    g = strip_tutorial(g)
     with open(GAME, "w") as f:
         json.dump(g, f, indent=2)
         f.write("\n")

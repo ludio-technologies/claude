@@ -650,6 +650,14 @@ def apply(game, opts):
     """opts: {"cadence": 3 | "players", "sound_first": True, "hover": True, "vertical": True}
     American spelling is applied to every game, whatever the opts."""
     report = []
+    # No in-game tutorials since 2026-11-26 (Quick Rules replace them). Generators still build
+    # the old tutorial vote/groups; strip them here so a rebuild never puts them back on prod.
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "remove_tutorials"))
+    import remove_tutorials as _rt
+    game, _tut = _rt.transform(game)
+    if _tut["removed"]:
+        report.append("tutorial removed: %d item(s)" % len(_tut["removed"]))
     n = [0]
     game = americanize(game, n)
     safe_sounds(game, report)

@@ -2911,93 +2911,36 @@ class Validator:
                      f"Multiple timing fields found {found} — must have exactly one of: "
                      "time, timePerPlayer, timePerRound")
 
+    # Policy since 2026-11-26 (Ankit): games have NO in-game tutorial. The rules live in the
+    # Quick Rules carousel (setup.quickRules), which anyone can open during the call. These two
+    # checks now flag tutorial machinery instead of requiring it;
+    # scripts/remove_tutorials/remove_tutorials.py strips it.
     def _check_tutorial_pattern(self):
-        """Check the beforeLoopActions tutorial createMixVote (and setImagesRow placement)."""
+        """Error if beforeLoopActions still asks who needs the tutorial."""
         bla = self.data.get("beforeLoopActions", [])
         if not isinstance(bla, list):
             return
-
-        tutorial_idx = None
-        tutorial_vote = None
         for i, action in enumerate(bla):
-            if not isinstance(action, dict) or action.get("key") != "createMixVote":
+            if not isinstance(action, dict):
                 continue
             svc_names = {e.get("name") for e in action.get("saveValueInCache", []) if isinstance(e, dict)}
-            if "learners" in svc_names and "tutorial" in svc_names:
-                tutorial_idx, tutorial_vote = i, action
-                break
-
-        if tutorial_vote is None:
-            self.err("beforeLoopActions",
-                     "No tutorial createMixVote found — every game must include a tutorial vote "
-                     "that saves 'learners' and 'tutorial' to cache. Copy it verbatim from emeralds.json.")
-            return
-
-        # Check 1: matches emeralds reference (excluding cosmetic colors).
-        # Only compares payload (must match exactly) and the first N saveValueInCache entries
-        # (must match the emeralds base entries in order; extra game-specific entries are allowed).
-        ref_data = self._get_emeralds()
-        if ref_data:
-            ref = self._find_tutorial_vote_in(ref_data)
-            if ref is not None:
-                payload_ok = (self._strip_tutorial_hoistable(tutorial_vote.get("payload")) ==
-                              self._strip_tutorial_hoistable(ref.get("payload")))
-                ref_svc = ref.get("saveValueInCache", [])
-                actual_svc = tutorial_vote.get("saveValueInCache", [])
-                norm = self._strip_tutorial_svc_hoistable
-                svc_ok = ([norm(e) for e in actual_svc[:len(ref_svc)]] ==
-                          [norm(e) for e in ref_svc])
-                if not payload_ok or not svc_ok:
-                    self.err(f"beforeLoopActions[{tutorial_idx}]",
-                             "Tutorial createMixVote does not match the emeralds.json reference "
-                             "(excluding backgroundColor, borderColor, textColor). "
-                             "Copy it verbatim from emeralds.json and only change cosmetic colors.")
-
-        # Check 2: any setImagesRow in beforeLoopActions must appear AFTER the tutorial vote
-        for j, action in enumerate(bla):
-            if isinstance(action, dict) and action.get("key") == "setImagesRow" and j < tutorial_idx:
-                self.err(f"beforeLoopActions[{j}]",
-                         f"setImagesRow at index {j} appears before the tutorial createMixVote "
-                         f"(index {tutorial_idx}). Move setImagesRow to after the tutorial vote "
-                         "so the card-hand area is only visible once actual gameplay begins.")
+            if {"learners", "tutorial"} & svc_names and action.get("key") in ("createMixVote", "createVote"):
+                self.err(f"beforeLoopActions[{i}]",
+                         "Tutorial vote found. Games no longer have in-game tutorials (Quick Rules "
+                         "replace them, 2026-11-26): remove it with scripts/remove_tutorials/remove_tutorials.py.")
+                return
 
     def _check_tutorial_group(self):
-        """At least one tutorial gameLoop group must set tutorial: false somewhere in its actions."""
+        """Error if a gameLoop group is gated on the 'tutorial' flag."""
         game_loop = self.data.get("gameLoop", [])
         if not isinstance(game_loop, list):
             return
-
-        tutorial_groups = [g for g in game_loop
-                           if isinstance(g, dict) and self._skip_refs_tutorial(g.get("skipCondition"))]
-        if not tutorial_groups:
-            return  # No tutorial groups found; _check_tutorial_pattern already warned
-
-        def sets_tutorial_false(action):
-            svc = action.get("saveValueInCache", []) if isinstance(action, dict) else []
-            return any(isinstance(e, dict) and e.get("name") == "tutorial" and e.get("value") is False
-                       for e in svc)
-
-        # Only enforce the tutorial: false reset for notification-based tutorials.
-        # Games that use createConversationGroup for tutorial narration have a different
-        # lifecycle (conversation groups run per-round intentionally).
-        uses_notifications = any(
-            isinstance(a, dict) and a.get("key") == "createNotification"
-            for g in tutorial_groups for a in g.get("actions", [])
-        )
-        if not uses_notifications:
-            return  # Conversation-group or other tutorial mechanism; skip
-
-        any_resets = any(
-            any(sets_tutorial_false(a) for a in g.get("actions", []))
-            for g in tutorial_groups
-        )
-        if not any_resets:
-            i = game_loop.index(tutorial_groups[-1])
-            self.err(f"gameLoop[{i}]",
-                     "No action in any tutorial group sets tutorial: false in saveValueInCache. "
-                     "The last tutorial group must include an emptyAction with "
-                     "{\"name\": \"tutorial\", \"value\": false} to prevent the tutorial "
-                     "from replaying every round.")
+        for i, g in enumerate(game_loop):
+            if isinstance(g, dict) and self._skip_refs_tutorial(g.get("skipCondition")):
+                self.err(f"gameLoop[{i}]",
+                         "Tutorial group found (skipCondition reads 'tutorial'). Games no longer have "
+                         "in-game tutorials; Quick Rules replace them. Remove it.")
+                return
 
     def _check_end_of_round_vote(self):
         """End-of-round play-again vote must use the standard emeralds targets and saveValueInCache.

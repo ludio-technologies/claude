@@ -4,7 +4,7 @@
 
 - **Architecture:** A game JSON has distinct sections: `gameInitOptions`, `visualSettings`, `beforeLoopActions`, `gameLoop`, `winCondition` (or `playersWinCondition`), and `postGameActions`. If players can become spectators (i.e. leave mid-game) or spectators can become players (i.e. join mid-game), there are also sections for `turnPlayerToSpectatorActions` and `turnSpectatorToPlayerActions`.
 - **beforeLoopActions Limitations:** This is a simple list of actions, NOT action groups. You CANNOT use `repeat` or `parallel` modifiers here. Do all deck creations (`createCustomDeck`, `createDeck`) and array initializations here so they execute only once. The only exception is when setup requires `repeat`/`parallel` — in that case, put it in the first `gameLoop` group with `skipCondition: gameLoopIndex > 0`.
-- **`createGenericCardWidget` Placement:** Never call `createGenericCardWidget` before the tutorial group, and never before all decks referenced in its `"decks"` field have been created. Since position decks (created with `repeat`) must live in the first `gameLoop` group, `createGenericCardWidget` must also be in the `gameLoop` (with `skipCondition: gameLoopIndex > 0`), placed after all deck-creation groups.
+- **`createGenericCardWidget` Placement:** Never call `createGenericCardWidget` before all decks referenced in its `"decks"` field have been created. Since position decks (created with `repeat`) must live in the first `gameLoop` group, `createGenericCardWidget` must also be in the `gameLoop` (with `skipCondition: gameLoopIndex > 0`), placed after all deck-creation groups.
 - **`repeat`/`parallel` Must Be Top-Level on Action Groups:** A `repeat` or `parallel` block modifies an action group — it is a top-level key alongside `"name"`, `"actions"`, and `"skipCondition"`. It CANNOT appear nested inside an `actions` array. If you find yourself placing `{"repeat": {...}, "actions": [...]}` inside a list of actions, extract it into its own top-level action group.
 - **Variables vs Parameters — Critical Distinction:** Ludio has two distinct concepts that must never be confused:
   - **Parameters** are inputs to selector functions. They always have three fields: `"name"`, `"type"`, and `"value"`. The `"type"` can be `"preset"`, `"cached"`, or `"computed"`, and this is the ONLY place where `{"type": "cached", "value": "varName"}` is valid syntax.
@@ -108,7 +108,7 @@
 - **`createVote` + Central Widget UI Conflict:** Running `createVote` while the central widget is displayed squishes the UI. The `removeWidget`/`restoreWidget` workaround hides the cards during voting — prefer `selectCentralWidgetDeck` for player-targeting votes that happen while the widget is visible. Expected to be resolved in Ludio soon.
 - **Input Parallelism:** `createInput` is natively parallel — `actors: "players"` gives everyone their own input box simultaneously. Do not wrap in a parallel action group.
 - **`createInput` `scope` and `private`:** `scope` is `"player"` or `"team"`. Always set `"private": true` to hide from non-actors. `title` must be a preset string — never a computed `formatString`.
-- **Avoid Redundant Pre-Round Notifications:** Don't add a `createNotification` before each `selectCentralWidgetDeck` after the tutorial. Players know the flow — repeated pop-ups are noise.
+- **Avoid Redundant Pre-Round Notifications:** Don't add a `createNotification` before each `selectCentralWidgetDeck`. Players know the flow — repeated pop-ups are noise.
 - **PostHandlers:** Use `postHandlers` (`randomSelectForOneAnswerTargetVote`, `playOneRandomCard`) strictly on timed actions to prevent AFK stalling. Never on untimed actions.
 - **Conditional Duration for Disconnected Players:** Any timed action with exactly one actor should compute `duration` as `ifElse(contains(allConnectedUsers, <actor>), <normal_secs>, 1)`. Move `duration` from `preset` to `computed`. Copy the pattern from Emeralds.
   - Include bots: test against `allConnectedUsers ∪ allRobotPlayers`, or bots get the 1 s "disconnected" timer. (`review_patterns.bots_awake` rewrites this automatically in generated games.)
@@ -139,10 +139,8 @@
 
 ## 5. Standard Game Patterns
 
-- **The Tutorial Sequence (required for every game):** Every game must include a tutorial:
-  1. **`beforeLoopActions`:** Show a welcome `createNotification` (see pattern below), find the host, then trigger a `createMixVote` asking which players want the tutorial. **Always copy the `createMixVote` verbatim from `enigma.json`** — only change `backgroundColor`, `textColor`, and `borderColor`. The `saveValueInCache` populates `learners` and `tutorial` (boolean). *(validator checks the createMixVote structure)*
-  2. **First `gameLoop` group ("Tutorial"):** `skipCondition: [logicalNOT(tutorial)]`. A few `createNotification` actions sent to `cached.to: "learners"`. **The last action must be an `emptyAction` with `saveValueInCache: [{name: "tutorial", value: false}]`** so the tutorial only plays once.
-- **Welcome Notification Pattern:** The `createNotification` immediately before the tutorial `createMixVote` must use `computed.text` with `formatString` referencing the host name — never hardcode `"text"`. Duration is always 8. Template:
+- **No in-game tutorial (Ankit, 2026-11-26).** Games do NOT ask who needs the tutorial and have no tutorial groups. The rules live in the game's **Quick Rules** carousel (`setup.quickRules`), which anyone can open during the call, so every new game ships a Quick Rules carousel instead (`scripts/quick_rules/GUIDE.md`). All prod games were stripped on 2026-11-26 with `scripts/remove_tutorials/remove_tutorials.py` (it removes the vote, every tutorial-only group/action, and folds `tutorial`/`learners` reads to false/[]). The validator now errors on a tutorial vote or a tutorial-gated group.
+- **Welcome Notification Pattern:** The first `createNotification` in `beforeLoopActions` (after the host is found) must use `computed.text` with `formatString` referencing the host name — never hardcode `"text"`. Duration is always 8. Template:
   ```json
   {
     "key": "createNotification",
@@ -160,7 +158,7 @@
         "text": {
           "selector": "formatString",
           "params": [
-            {"name": "format", "type": "preset", "value": "<b>($1)</b> - in a moment, tell me whether you want Ludio to teach your group how to play [Game Name]!"},
+            {"name": "format", "type": "preset", "value": "<b>($1)</b> is hosting. New to this game? Open <b>Quick Rules</b> any time to see how to play."},
             {"name": "arg1", "type": "computed", "value": {
               "selector": "listToString",
               "params": [{"name": "list", "type": "computed", "value": {
@@ -276,7 +274,7 @@
 These come from Ankit's play-test reviews of the 2026 batch. The game logic was rarely the problem; the feel was. Apply them before a game reaches play-testing. Most are automated in `scripts/review_patterns.py` — reuse it in new generators rather than hand-applying them.
 
 **Every new game ships with**
-- The standard tutorial (`recipes/tutorial-redo.md`).
+- A Quick Rules carousel (no in-game tutorial since 2026-11-26; `scripts/quick_rules/GUIDE.md`).
 - Spectator ↔ player transitions wherever the roster can change (§5).
 - Copy hoisted into `gameInitOptions.strings` and the modal palette in `visualSettings` from day one (`recipes/variant-refactor.md`).
 - A Describe JSON with 2–4 tags taken only from tags already on production (see `Workflow.md`), and its own banner.
@@ -286,7 +284,7 @@ These come from Ankit's play-test reviews of the 2026 batch. The game logic was 
 **Feedback is sound + animation, not notifications**
 - Every meaningful event (a card played, an auction won, an attack, a bank, someone out) gets its own sound AND a Lottie on that player's camera (§6 for the timing).
 - Notifications only for: the one critical event of the game, private information (a Peek), and start/end. A notification about a card shows that card's image. Never repeat what is already on screen (a score, the card just drawn, "X passed", "a miss!", "X takes a turn", "teams are set").
-- Secret-info notifications need ~15 s; tutorials 25–32 s per notification, with worked examples (shown as card images via `preset.images`) for anything non-obvious, including a scoring example.
+- Secret-info notifications need ~15 s.
 
 **Pace**
 - Snappy by default: arrows 1 s, per-step highlights 0.5 s; extra hold only on the critical moment.
@@ -356,7 +354,7 @@ These come from Ankit's play-test reviews of the 2026 batch. The game logic was 
 - Rulebook summary: 1–2 sentences, about 130 characters at most.
 - The rulebook states end conditions exactly ("the pile is empty AND a hand is empty") and what each odd card is for.
 - Tags only from production, plus "new" at launch; never "filler".
-- A rename touches the name, welcome, tutorial, clip titles, rulebook title AND the banner art.
+- A rename touches the name, welcome, clip titles, rulebook title, Quick Rules slides AND the banner art.
 
 ## 10. Before Calling a Game Done
 

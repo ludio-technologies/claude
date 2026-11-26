@@ -3385,6 +3385,11 @@ def main():
         "postGameActions": build_post_game_actions(),
     }
     game = reorder_skip_conditions(game)
+    # No in-game tutorials since 2026-11-26 (Quick Rules replace them): strip the one this builder makes.
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'remove_tutorials'))
+    from remove_tutorials import strip_tutorial
+    game = strip_tutorial(game)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(game, indent=4) + "\n")
     size = OUTPUT.stat().st_size
