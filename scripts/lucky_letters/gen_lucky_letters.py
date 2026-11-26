@@ -568,10 +568,14 @@ def build_strings(bank, own_base, letterbox_base):
         # images
         "bannerImg": "banner",
         "wallpaperImg": "wallpaper",
-        "fmtLetterTileUrl": letterbox_base + "/g_($1).png",
+        # Board tiles are OPAQUE "ringed" tiles (2026-11-26, player feedback): the board createCards carry
+        # background #14213D, which showed through the transparent edges of Letterbox's g_<x> and our ct_<x> as
+        # navy blocks. rg_<x> = Letterbox's green on the blue hidden tile, rc_<x> = gold on the gray empty slot,
+        # both on the cell's white (gen_lucky_letters_assets.py ringed()).
+        "fmtLetterTileUrl": own_base + "/rg_($1).png",
         "fmtOwnTileUrl": own_base + "/($1).png",
-        # the category row: gold ct_<x> tiles (gen_lucky_letters_assets.py), one tile suffix per column
-        "fmtCatTileUrl": own_base + "/ct_($1).png",
+        # the category row: one tile suffix per column
+        "fmtCatTileUrl": own_base + "/rc_($1).png",
         "catRows": {key: category_row(label) for label, key in CATEGORY_KEYS.items()},
         # content
         "puzzleBank": bank,

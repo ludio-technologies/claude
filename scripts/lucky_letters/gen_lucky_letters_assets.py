@@ -331,6 +331,38 @@ def category_letter_tile(ch, size=400):
     return im
 
 
+# ---- ringed board tiles (2026-11-26, player feedback "looks janky"): every board createCard has
+# background #14213D, and a face-up card fills its WHOLE cell, so the transparent margins of ct_<x> and
+# Letterbox's g_<x> showed as a navy block behind the category row and behind revealed letters. Empty cells
+# (space.png) and hidden letters (back.png) don't get that fill: the engine paints the cell WHITE under them
+# (space.png over white = rgb(181,185,196), the gray measured in the screenshot).
+# So these tiles are fully OPAQUE and redraw what that cell looked like before - white, then the gray slot
+# (category) or the blue hidden tile (revealed letter) - with the letter tile inset on top, leaving a thin
+# ring of the slot showing (Ankit approved the mockup).
+CELL_WHITE = (255, 255, 255)
+RING_LETTER_FRAC = 0.82   # letter tile image size / cell; from the approved mockup (68.5 px in an 83.5 px cell)
+
+
+def ringed(slot, letter, size=400):
+    im = Image.new("RGBA", (size, size), CELL_WHITE + (255,))
+    im.alpha_composite(slot.resize((size, size), Image.LANCZOS))
+    s = int(round(size * RING_LETTER_FRAC))
+    o = (size - s) // 2
+    im.alpha_composite(letter.convert("RGBA").resize((s, s), Image.LANCZOS), (o, o))
+    return im.convert("RGB")   # opaque by construction: nothing left for the navy card background to show
+
+
+def ringed_category_tile(ch):
+    """rc_<x>: gold category letter on the gray empty-cell slot."""
+    return ringed(space_tile(1200), category_letter_tile(ch, 1200))
+
+
+def ringed_green_tile(letter):
+    """rg_<x>: Letterbox's green g_<x> (fetched, not redrawn) on the blue hidden-letter tile."""
+    g = Image.open(io.BytesIO(fetch("%s/g_%s.png" % (LETTERBOX_TILES, letter)))).convert("RGBA")
+    return ringed(back_tile(1200), g)
+
+
 def avatar():
     W = H = 400
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -491,7 +523,8 @@ def jpg_bytes(im):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--local", action="store_true")
-    ap.add_argument("--only", nargs="*", help="aliases to (re)generate and upload; default all")
+    ap.add_argument("--only", nargs="*", help="aliases to (re)generate and upload; default all. "
+                                              "A trailing * matches a prefix, e.g. --only 'rc_*' 'rg_*'")
     args = ap.parse_args()
     os.makedirs(ART, exist_ok=True)
 
@@ -503,6 +536,10 @@ def main():
     # category row of ct_<x> tiles - the old images stay on Cloudinary, unused)
     for suffix, ch in CAT_CHARS.items():
         files["ct_" + suffix] = ("ct_%s.png" % suffix, png_bytes(category_letter_tile(ch)), "image/png")
+    for suffix, ch in CAT_CHARS.items():
+        files["rc_" + suffix] = ("rc_%s.png" % suffix, png_bytes(ringed_category_tile(ch)), "image/png")
+    for c in "abcdefghijklmnopqrstuvwxyz":
+        files["rg_" + c] = ("rg_%s.png" % c, png_bytes(ringed_green_tile(c)), "image/png")
     files["back"] = ("back.png", png_bytes(back_tile()), "image/png")
     files["space"] = ("space.png", png_bytes(space_tile()), "image/png")
     files["clear"] = ("clear.png", png_bytes(clear_tile()), "image/png")
@@ -517,7 +554,8 @@ def main():
     for alias, spec in ACTION_CARDS.items():
         files[alias] = (alias + ".png", png_bytes(action_card(*spec[2])), "image/png")
     if args.only:
-        files = {k: v for k, v in files.items() if k in args.only}
+        want = lambda k: any(k == p or (p.endswith("*") and k.startswith(p[:-1])) for p in args.only)
+        files = {k: v for k, v in files.items() if want(k)}
 
     # contact sheet for a human eyeball
     tiles = [k for k in files if k not in ("banner", "wallpaper", "board") and not k.startswith("board_")]
