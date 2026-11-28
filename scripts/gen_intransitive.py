@@ -1438,6 +1438,7 @@ def build_describe(banner_url):
             "# Players": "2",
             "players": "2",
             "Duration": "20 mins",
+            "Designers": "webgoatguy",
         },
         "tags": ["two player", "strategic", "new", "licensed"],   # "new" for the 2026-10-01 launch
         "rules": [
