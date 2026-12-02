@@ -374,7 +374,16 @@ ACTIONS: Dict[str, dict] = {
     # "Unknown action key". (Confirmed against prod Pitfall/Speedfall.)
     "createCodenames": {"required": ["words"]},   # words = the word-grid source
     "setMasterClue":   {"required": ["team"]},    # which team's spymaster clues; result: MASTER_CLUE_RESULT_FIELDS
-    "teamTurn":        {"required": ["team"]},    # whose team's turn it is; optional showCursors/cursorActors
+    "teamTurn":        {"required": ["team"]},    # whose team's turn it is; optional showCursors/cursorActors/cursorColor
+
+    # ── Quests / levels (devs, 2026-12-02) ────────────────────────────────────
+    # createEvent records one row per real player (bots and DEMO setups skipped):
+    # `name` is the exact text shown in quest/level requirements (match the admin
+    # Quest/Level spelling, case-insensitive), `players` a player ID or list. It
+    # only counts if the game finishes normally. Empty name / no real players =
+    # silent no-op. Pitfall: "Be a Guide in Pitfall" x2 (red_/blue_codemaster via
+    # getPlayersByRole) right after the guides' showRole. See _check_create_event.
+    "createEvent":     {"required": ["name", "players"]},
 }
 
 VALID_PARAM_TYPES = {"preset", "cached", "computed"}
@@ -569,8 +578,13 @@ _HEX_COLOR_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[
 # 'cursorActors' is a list of player IDs; omitted, it is probably every player
 # (unconfirmed). Only these actions support them: Pitfall's teamTurn (cursorActors =
 # the guessing team, getPlayersByRole) and Nexus's createPuzzgrid (showCursors only).
+# 'cursorColor' (devs, 2026-12-02) sits next to showCursors in the same payload and
+# tints the cursors: a hex code, #RGB or #RRGGBB only (no colour names). On a teamTurn
+# it should be that team's own colour (gameInitOptions.teams[].color), e.g. Pitfall
+# red #D83232 / blue #4EC1D0. Live on Pitfall, Pitfall League, Speedfall + Pitfall DEMO.
 CURSOR_ACTIONS = {"teamTurn", "createPuzzgrid"}
-CURSOR_FIELDS = ("showCursors", "cursorActors")
+CURSOR_FIELDS = ("showCursors", "cursorActors", "cursorColor")
+_CURSOR_COLOR_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 
 # AI bots with reasoning models (2026-11-04). gameInitOptions.aiBotReasoning turns on
 # a reasoning model's thinking at this effort; the staging "Pitfall · AI reasoning
@@ -3584,6 +3598,41 @@ class Validator:
             if "cursorActors" in cursor_fields and (not show_set or show is False):
                 self.warn(path, f"'{key}' sets 'cursorActors' but not 'showCursors: true', so no "
                                 "cursors are shown and cursorActors does nothing.")
+            # cursorColor: hex only; pointless without showCursors; on a teamTurn it
+            # should be set, and should match the team's own colour.
+            color = (preset_s or {}).get("cursorColor")
+            if "cursorColor" in (preset_s or {}) and not (
+                    isinstance(color, str) and _CURSOR_COLOR_RE.match(color)):
+                self.err(path, f"'{key}' 'cursorColor' must be a hex code, #RGB or #RRGGBB "
+                               f"(got {color!r}); colour names are not supported.")
+            if "cursorColor" in cursor_fields and (not show_set or show is False):
+                self.warn(path, f"'{key}' sets 'cursorColor' but not 'showCursors: true', so no "
+                                "cursors are shown and cursorColor does nothing.")
+            if key == "teamTurn" and show is True:
+                team = (preset_s or {}).get("team")
+                teams = ((self.data or {}).get("gameInitOptions") or {}).get("teams") or {}
+                teams = list(teams.values()) if isinstance(teams, dict) else teams
+                team_color = next((t.get("color") for t in teams if isinstance(t, dict)
+                                   and t.get("id") == team), None)
+                if "cursorColor" not in cursor_fields:
+                    self.warn(path, f"teamTurn '{team}' shows cursors with no 'cursorColor'; add "
+                                    f"\"cursorColor\": \"{team_color or '#RRGGBB'}\" to its preset so the "
+                                    "clickers' cursors match their team colour.")
+                elif (isinstance(color, str) and _CURSOR_COLOR_RE.match(color)
+                      and isinstance(team_color, str) and color.lower() != team_color.lower()):
+                    self.warn(path, f"teamTurn '{team}' cursorColor {color} differs from the team's "
+                                    f"own colour {team_color}.")
+
+        # createEvent: an empty name is a silent no-op in the engine, and the name is
+        # player-facing quest text, so it must be a real, readable string.
+        if key == "createEvent" and "name" in (preset_s or {}):
+            ev_name = preset_s["name"]
+            if not isinstance(ev_name, str) or not ev_name.strip():
+                self.err(path, f"createEvent 'name' is {ev_name!r}; it must be non-empty text (it is the "
+                               "quest/level requirement players see). An empty name records nothing.")
+            elif ev_name != ev_name.strip():
+                self.warn(path, f"createEvent 'name' {ev_name!r} has leading/trailing spaces; quest "
+                                "requirements match the name exactly (case-insensitive), so trim it.")
 
         # selectCentralWidgetDeck: 'deckBorderColor' must be a colour name or hex code
         if key == "selectCentralWidgetDeck" and "deckBorderColor" in (preset_s or {}):
