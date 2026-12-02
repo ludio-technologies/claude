@@ -290,12 +290,16 @@ ACTIONS: Dict[str, dict] = {
     # image lands in `lastActionResult.cloudinaryUrl` — feed that straight into the
     # next action (see createMoment.mediaUrl).
     "takeWidgetScreenshot":     {"required": ["title"]},
-    # Records a "moment" between players, for the cross-game moments feed. It writes
-    # one row for every pair in list1 × list2, so both must be LISTS of player IDs
-    # (|list1| × |list2| rows total). `mediaUrl` is optional and is normally the
-    # screenshot from an immediately-preceding takeWidgetScreenshot.
-    "createMoment":             {"required": ["description", "list1", "list2"],
-                                 "optional": ["mediaUrl"]},
+    # Saves a moment of the current game to the Moments feed (devs, 2026-12-02;
+    # shown only after the game ends). `description` = the moment's text.
+    # `withScreenshot: true` = a screenshot of the game screen with every face
+    # hidden (moment not saved if the screenshot fails). `mediaUrl` = an image the
+    # game already has (drawing, album); ignored when withScreenshot is true.
+    # `visibility` = "public" | "players_only" (default: public for public-lobby
+    # calls, else players_only). list1/list2 are NO LONGER USED. Never pass a
+    # takeWidgetScreenshot result as mediaUrl: it shows players' faces.
+    "createMoment":             {"required": ["description"],
+                                 "optional": ["withScreenshot", "mediaUrl", "visibility"]},
     "createOneWordClue":        {"required": ["actor", "duration", "restrictedWords"]},
 
     # ── Votes module ──────────────────────────────────────────────────────────
@@ -1752,19 +1756,38 @@ class Validator:
                              f"maxValue / minValue (or getCachedValue on a score variable).")
 
     def _check_create_moment(self):
-        """`createMoment` records a moment between players for the moments feed.
+        """`createMoment` saves a moment of the game to the Moments feed (devs, 2026-12-02).
 
-        Two things go wrong with it:
+        Fields: `description` (required text), `withScreenshot` (bool: a screenshot
+        of the game screen with every face hidden), `mediaUrl` (an image the game
+        already has, e.g. a drawing or album; ignored when withScreenshot is true),
+        `visibility` ("public" | "players_only"; omitted = public for public-lobby
+        calls, else players_only). Checks:
 
-        1. `list1` / `list2` must each be a LIST of player IDs. The action writes one
-           row per pair, so a scalar silently collapses the cross product, and player
-           NAMES (getPlayerNamesByIds) write display strings where the feed expects
-           stable IDs — the same trap as winnersInfo.userIds.
-        2. `mediaUrl` is normally `lastActionResult.cloudinaryUrl`, which only holds
-           the screenshot while takeWidgetScreenshot is the IMMEDIATELY preceding
-           action. Any action in between — even an emptyAction delay — overwrites
-           lastActionResult, and the moment is filed with the wrong image or none.
+        1. `list1` / `list2` are no longer used: warn so they get removed.
+        2. `withScreenshot` must be a boolean; `visibility` one of the two values.
+        3. A `takeWidgetScreenshot` result (lastActionResult.cloudinaryUrl, or a
+           cache var holding one) as mediaUrl is an ERROR: that screenshot shows
+           players' faces. Use `withScreenshot: true` instead.
+        4. `mediaUrl` alongside `withScreenshot: true` is ignored: warn.
+        5. A `description` preset must be non-empty text.
         """
+        # Cache vars that hold a takeWidgetScreenshot result.
+        shot_vars = set()
+
+        def collect(node):
+            if isinstance(node, dict):
+                for e in node.get("saveValueInCache") or []:
+                    if isinstance(e, dict) and "cloudinaryUrl" in json.dumps(e.get("value")):
+                        shot_vars.add(e.get("name") or e.get("key"))
+                for v in node.values():
+                    collect(v)
+            elif isinstance(node, list):
+                for v in node:
+                    collect(v)
+        collect(self.data)
+        shot_vars.discard(None)
+
         def scan(actions, path):
             for i, a in enumerate(actions):
                 if not isinstance(a, dict) or a.get("key") != "createMoment":
@@ -1774,53 +1797,48 @@ class Validator:
                 preset   = pay.get("preset")   if isinstance(pay.get("preset"), dict) else {}
                 cached   = pay.get("cached")   if isinstance(pay.get("cached"), dict) else {}
                 computed = pay.get("computed") if isinstance(pay.get("computed"), dict) else {}
+                fields = set(preset) | set(cached) | set(computed)
 
-                for f in ("list1", "list2"):
-                    cv = computed.get(f)
-                    if isinstance(cv, dict) and "selector" in cv:
-                        s = cv["selector"]
-                        if s == "getPlayerNamesByIds":
-                            self.err(f"{apath}.payload.computed.{f}",
-                                     f"createMoment '{f}' uses 'getPlayerNamesByIds', which "
-                                     "returns display NAMES. Moments are keyed by player ID — "
-                                     "names change when a player renames themselves and can't "
-                                     "be joined back to a player. Use the ID-returning selector "
-                                     "directly (e.g. allPlayers).")
-                        elif s in _SCALAR_RETURNING_SELECTORS:
-                            self.err(f"{apath}.payload.computed.{f}",
-                                     f"createMoment '{f}' uses '{s}', which returns a single "
-                                     "scalar. It must be a LIST of player IDs — createMoment "
-                                     "writes one row per list1 x list2 pair. Wrap it with "
-                                     "createList for a single player.")
-                    sv = cached.get(f)
-                    if isinstance(sv, str) and self.cache_types.get(sv.split(".")[0]) == "scalar":
-                        self.err(f"{apath}.payload.cached.{f}",
-                                 f"createMoment '{f}' = '{sv}' points to a SCALAR cache value, "
-                                 "but it must be a LIST of player IDs. Wrap with createList in "
-                                 "'computed', or use a plural cache variable.")
-                    if f in preset and not isinstance(preset[f], list):
-                        self.err(f"{apath}.payload.preset.{f}",
-                                 f"createMoment '{f}' must be a list of player IDs, got "
-                                 f"{type(preset[f]).__name__}.")
+                dead = sorted(f for f in ("list1", "list2") if f in fields)
+                if dead:
+                    self.warn(apath, f"createMoment {dead} are no longer used (Moments are per game, "
+                                     "not per player pair); remove them.")
+
+                ws = preset.get("withScreenshot")
+                if "withScreenshot" in preset and not isinstance(ws, bool):
+                    self.err(f"{apath}.payload.preset.withScreenshot",
+                             f"createMoment 'withScreenshot' must be true or false (got {ws!r}).")
+                vis = preset.get("visibility")
+                if "visibility" in preset and vis not in ("public", "players_only"):
+                    self.err(f"{apath}.payload.preset.visibility",
+                             f"createMoment 'visibility' must be \"public\" or \"players_only\" "
+                             f"(got {vis!r}). Omit it for the default (public in public-lobby "
+                             "calls, otherwise players_only).")
+                desc = preset.get("description")
+                if "description" in preset and (not isinstance(desc, str) or not desc.strip()):
+                    self.err(f"{apath}.payload.preset.description",
+                             f"createMoment 'description' is {desc!r}; it must be non-empty text.")
+
+                if "mediaUrl" in fields and ws is True:
+                    self.warn(apath, "createMoment has 'withScreenshot: true' AND 'mediaUrl'; the "
+                                     "engine ignores mediaUrl when withScreenshot is on. Keep one.")
 
                 media = cached.get("mediaUrl")
-                if isinstance(media, str) and media.split(".")[0] == "lastActionResult":
-                    if media != "lastActionResult.cloudinaryUrl":
-                        self.warn(f"{apath}.payload.cached.mediaUrl",
-                                  f"createMoment mediaUrl reads '{media}'. takeWidgetScreenshot "
-                                  "publishes its image as 'lastActionResult.cloudinaryUrl' — "
-                                  "any other field is likely to be empty.")
-                    prev = actions[i - 1] if i > 0 else None
-                    prev_key = prev.get("key") if isinstance(prev, dict) else None
-                    if prev_key != "takeWidgetScreenshot":
-                        self.err(f"{apath}.payload.cached.mediaUrl",
-                                 f"createMoment reads '{media}' but the preceding action is "
-                                 f"{prev_key!r}, not 'takeWidgetScreenshot'. lastActionResult "
-                                 "only holds the screenshot for the action immediately after the "
-                                 "capture — anything in between (even an emptyAction delay) "
-                                 "overwrites it, and the moment is filed with the wrong image. "
-                                 "Move takeWidgetScreenshot directly before this action, or save "
-                                 "its URL to a named cache var and reference that instead.")
+                media_src = json.dumps(computed.get("mediaUrl")) if "mediaUrl" in computed else ""
+                from_shot = (
+                    (isinstance(media, str) and (media.split(".")[0] == "lastActionResult"
+                                                 or media.split(".")[0] in shot_vars))
+                    or "cloudinaryUrl" in media_src
+                    or (i > 0 and isinstance(actions[i - 1], dict)
+                        and actions[i - 1].get("key") == "takeWidgetScreenshot"
+                        and "mediaUrl" in fields)
+                )
+                if from_shot:
+                    self.err(f"{apath}.payload",
+                             "createMoment mediaUrl comes from a takeWidgetScreenshot result, which "
+                             "shows players' faces. For a screenshot of the call use "
+                             "'withScreenshot: true' (faces hidden) and drop mediaUrl; keep mediaUrl "
+                             "only for an image the game already has (a drawing, an album).")
 
         def walk(node, path):
             if isinstance(node, dict):
