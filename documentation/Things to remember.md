@@ -274,6 +274,23 @@
   - **`list1` / `list2` are no longer used.** Moments are per game now, not per player pair. Remove them when you next touch a game; the validator warns while they remain. As of 2026-12-02 the 9 prod games with a moment (Caption Contraption, Photocopy, Who Drew That?, Sketch Off, Main Event, Frantic, Contour, Sketchophone, Sound Act Draw!) still carry them, harmlessly. All nine use `description` + their own drawing as `mediaUrl`, which is still correct.
   - Example: `{"key": "createMoment", "payload": {"preset": {"description": "The final showdown!", "withScreenshot": true}}}`
 - **MonsDRAWcity is implementable** using `createDrawing` for the drawing phase and Cloudinary for prompt images. The main challenge is uploading the prompt images to Cloudinary.
+- **Guess chat: skribbl-style draw-and-guess** (2026-12-02). The blueprint is the dev setup **"Drawing chat"** (`dev.ludio.gg`, `ecfa904d-2c02-45a4-9702-69fbd89dd232`; open GET). Copy its wiring rather than inventing it. *(validator registers all four pieces and checks the wiring)*
+  - **`openGuessChat`** `{chatId}` opens the chat. Call it once in `beforeLoopActions` with `keyboard` (a language code, `"en"`, from a strings variant), then at the start of each turn with `nextDrawer` = that turn's drawer.
+  - **`createGuessChat`** runs ONE guesser's chat for the turn. Required: `chatId` (same as opened), `actor`, `answer` (the secret word), `drawer`. Optional: `question`, `duration`, `resultDuration`, and tuning dicts built with `createDict` in `beforeLoopActions`:
+    - `hint {every, max, keepHidden}`: reveal a letter every N s.
+    - `scoring {guesser {max, timeDecay, fullPointsFor, min, placeBonus, attemptPenalty, freeAttempts, minPoints}, drawer {share, perGuess}, roundTo}`.
+    - `closeGuess {minLength, maxDistance}`: "close!" feedback.
+    - `bots {guessChance, intervalSec: [min,max], startDelaySec}` and `botWords` (decoy guesses).
+    - `drawerLeftTimeout`.
+  - **Shape of a turn:**
+    1. A "Pick word" group: `openGuessChat` with `nextDrawer`, then a private `createVote` (`suppressHistory`, `revealResults: false`) of 3 words for the drawer.
+    2. A "Draw" group with `parallel: {"type": "independent", "isLast": false}` holding `createDrawing` (`terminationCondition: "time"`, `duration: 0`, `vertical`, **`advanced: true`**; `advanced` is new, exact meaning unconfirmed). Being independent, the drawing stays live while the next group runs.
+    3. A "Guess" group with `parallel: {"type": "smart", "qnt": numGuessers}` and `createGuessChat` `actor = selectElement(guessers, spaIndex)`, then `updateScore` from **`lastActionResult.actor` / `.points` / `.drawerPoints`**.
+    - Scoring happens inside the chat; the game just applies the result.
+  - **`getWordList({name})`** returns a server-side word list by name: `guess-chat-en`, `-movies`, `-actors`, `-tv-shows`, `-music`, `-disney`, `-harry-potter`, `-halloween`, `-sports`, `-animals`, `-food`, `-places`, and `guess-chat-doodles` (words a bot drawer can draw). The name comes from the strings variant (`wordList`).
+  - **`getScoreTable()`** (no params) returns the score table as text; the blueprint uses it as the final results notification's `text`.
+  - `changeLayout` also takes **`maxPercent`** (blueprint: `HIGHLIGHT`, `VERTICAL`, `maxPercent: 60`), presumably the share of the screen given to the highlight area.
+  - The blueprint still has a voice tutorial; drop it (no in-game tutorials since 2026-11-26).
 
 ## 9. Design Conventions (Ankit's play-test standards)
 

@@ -185,6 +185,12 @@ SELECTORS: Dict[str, dict] = {
     "incObjectFieldValue":          {"params": ["objectName", "ids"]},
     "decObjectFieldValue":          {"params": ["objectName", "ids"]},
     "getHostPlayerId":              {"zero": True},
+    # Guess chat (dev "Drawing chat" ecfa904d, 2026-12-02). getWordList(name) returns a
+    # server-side word list by name ("guess-chat-en", "guess-chat-movies", ...); the list
+    # name usually comes from a strings variant. getScoreTable() returns the score
+    # table as notification text (the postGame results card).
+    "getWordList":                  {"params": ["name"]},
+    "getScoreTable":                {"zero": True},
     "allHumanPlayers":              {"zero": True},
     "allUsers":                     {"zero": True},
     "getObjectKeysWithPositiveValue": {"params": ["data"]},
@@ -282,8 +288,24 @@ ACTIONS: Dict[str, dict] = {
     # Optional; omit it to leave the whiteboard's default toolset alone.
     "createDrawing":            {"required": ["actors", "question", "terminationCondition"],
                                  "optional": ["duration", "capture", "private", "vertical",
-                                              "colors", "defaultImage", "tools",
+                                              "colors", "defaultImage", "tools", "advanced",
                                               "sounds.waitForSoundEnd", "sounds.list", "playList.1"]},
+    # ── Guess chat: skribbl-style draw-and-guess (dev "Drawing chat" ecfa904d) ──
+    # openGuessChat opens the guess chat `chatId` (blueprint: "round"). Once in
+    # beforeLoopActions with `keyboard` (a language code, "en", from strings), then
+    # at the start of each turn with `nextDrawer` = the drawer.
+    # createGuessChat runs one guesser's chat for the turn: `actor` (one guesser, via
+    # spaIndex in a smart-parallel block, qnt = number of guessers), `answer`
+    # (secret word), `drawer`, `question`, same `chatId`. Tuning dicts (all optional):
+    # duration, resultDuration, hint {every,max,keepHidden}, scoring {guesser{...},
+    # drawer{share,perGuess}, roundTo}, closeGuess {minLength,maxDistance}, bots
+    # {guessChance,intervalSec,startDelaySec}, botWords (decoy guesses),
+    # drawerLeftTimeout. Result: lastActionResult.actor / .points / .drawerPoints.
+    "openGuessChat":            {"required": ["chatId"], "optional": ["keyboard", "nextDrawer"]},
+    "createGuessChat":          {"required": ["chatId", "actor", "answer", "drawer"],
+                                 "optional": ["question", "duration", "resultDuration", "hint",
+                                              "scoring", "closeGuess", "bots", "botWords",
+                                              "drawerLeftTimeout"]},
     "startClip":                {"required": ["title"]},
     "endClip":                  {"required": []},
     # Captures the central widget and files the image under `title`. The uploaded
@@ -406,6 +428,7 @@ _LIST_RETURNING_SELECTORS = {
     "listByDictionary", "createItemList", "unique", "reverseList", "stringToList",
     "getObjectValues", "getObjectKeys", "getObjectFieldList",
     "getObjectKeysWithPositiveValue",
+    "getWordList",         # a named server-side word list (guess chat)
 
     # ── Common state ──────────────────────────────────────────────────────────
     "allPlayers", "allPlayersByOrder", "allConnectedUsers", "allSpectators",
@@ -472,6 +495,7 @@ _SCALAR_RETURNING_SELECTORS = {
     # ── Math ──────────────────────────────────────────────────────────────────
     "abs", "add", "subtract", "multiply", "integerDivide", "divide", "remainder",
     "inc", "dec", "floor", "round", "negate", "polynomial",
+    "getScoreTable",       # the score table as display text
 
     # ── Logical / comparisons ─────────────────────────────────────────────────
     "equals", "notEqual", "lessThan", "lessThanOrEqual", "greaterThan",
@@ -1059,6 +1083,7 @@ class Validator:
         self._check_winners_returns_names()
         self._check_winners_info()
         self._check_create_moment()
+        self._check_guess_chat()
         self._check_save_value_in_cache_shape()
         self._check_strings_not_overwritten()
         self._check_no_nested_groups_in_repeat_parallel()
@@ -1851,6 +1876,63 @@ class Validator:
                     walk(v, f"{path}[{i}]")
 
         walk(self.data, "")
+
+    def _check_guess_chat(self):
+        """Guess chat wiring, per the dev blueprint "Drawing chat" (ecfa904d):
+
+        1. Every createGuessChat `chatId` must be opened by an openGuessChat with
+           the same chatId, or no chat exists for the guesses to land in.
+        2. createGuessChat's `actor` is ONE guesser, so it belongs in a
+           `parallel: {"type": "smart", "qnt": <number of guessers>}` group, with
+           actor = selectElement(guessers, spaIndex). Outside one, only one
+           player can guess.
+        3. A guess chat with no drawing alongside it has nothing to guess at:
+           warn if the game has createGuessChat but no createDrawing.
+        """
+        opened, uses, has_drawing = set(), [], [False]
+
+        def scan_group(group, gpath):
+            par = group.get("parallel") if isinstance(group.get("parallel"), dict) else None
+            for i, a in enumerate(group.get("actions") or []):
+                if not isinstance(a, dict):
+                    continue
+                k, pre = a.get("key"), ((a.get("payload") or {}).get("preset") or {})
+                if k == "createDrawing":
+                    has_drawing[0] = True
+                elif k == "openGuessChat" and isinstance(pre.get("chatId"), str):
+                    opened.add(pre["chatId"])
+                elif k == "createGuessChat":
+                    uses.append((f"{gpath}.actions[{i}]", pre.get("chatId"), par))
+
+        for sec in ("beforeLoopActions", "gameLoop", "postGameActions"):
+            items = self.data.get(sec) if isinstance(self.data, dict) else None
+            if not isinstance(items, list):
+                continue
+            # beforeLoop/postGame are flat action lists; gameLoop is a list of groups.
+            if sec != "gameLoop":
+                scan_group({"actions": items}, sec)
+            else:
+                for gi, g in enumerate(items):
+                    if isinstance(g, dict):
+                        scan_group(g, f"gameLoop[{gi}]")
+
+        for path, chat_id, par in uses:
+            if chat_id is not None and chat_id not in opened:
+                self.err(path, f"createGuessChat uses chatId {chat_id!r}, but no openGuessChat opens "
+                               f"it (opened: {sorted(opened) or 'none'}). Add openGuessChat with "
+                               f"chatId {chat_id!r} (beforeLoopActions, and at each turn's start "
+                               "with nextDrawer).")
+            if not par or par.get("type") != "smart":
+                self.warn(path, "createGuessChat takes ONE guesser as 'actor'; put it in a "
+                                "'parallel': {\"type\": \"smart\", \"qnt\": <number of guessers>} group "
+                                "with actor = selectElement(guessers, spaIndex), or only one player "
+                                "can guess.")
+        if uses and not has_drawing[0]:
+            self.warn(uses[0][0], "createGuessChat with no createDrawing anywhere in the game: "
+                                  "there is nothing to guess at. The blueprint runs createDrawing "
+                                  "(terminationCondition 'time', duration 0, advanced) in an "
+                                  "independent parallel group (isLast false) right before the guess "
+                                  "group, so the drawing stays live while players guess.")
 
     def _check_spectator_transitions(self):
         """If `allowPlayerBecomeSpectator` is enabled, the game must:
