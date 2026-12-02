@@ -1975,9 +1975,19 @@ class Validator:
             ("spectator → player", "allowSpectatorBecomePlayer",
              "turnSpectatorToPlayerActions", "turnSpectatorsToPlayers"),
         ):
-            if init.get(allow_field) is not True:
-                continue
             block = self.data.get(actions_field)
+            if init.get(allow_field) is not True:
+                # The reverse trap (Skedoodle, 2026-12-02): the transition block and the
+                # group flag exist, but the allow flag doesn't, so the engine never
+                # offers the transition and the whole block is dead code.
+                if isinstance(block, list) and block and _has_group_flag(flag_field):
+                    self.warn(f"gameInitOptions.{allow_field}",
+                              f"`{actions_field}` and a `{flag_field}` group are defined, but "
+                              f"`gameInitOptions.{allow_field}` is not true, so the engine never "
+                              f"allows the {direction} transition and that block never runs. Set "
+                              f"`\"{allow_field}\": true`, or delete the block if the game "
+                              f"deliberately has a fixed roster.")
+                continue
             if not isinstance(block, list) or not block:
                 self.err(f"gameInitOptions.{allow_field}",
                          f"`{allow_field}: true` requires a top-level "

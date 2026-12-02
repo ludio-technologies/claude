@@ -1,0 +1,2039 @@
+{
+  "id": "ecfa904d-2c02-45a4-9702-69fbd89dd232",
+  "createdAt": "2026-11-27T07:39:29.591Z",
+  "updatedAt": "2026-11-27T07:39:29.591Z",
+  "name": "Drawing chat",
+  "type": "FULL",
+  "category": "GAME",
+  "banner": "https://res.cloudinary.com/liars-club/image/upload/images/zee_games/guess_chat/banner_v2.jpg",
+  "description": {
+    "summary": "One player draws a secret word while everyone else races to guess it in the chat. The faster you guess, the more you score!",
+    "description_title": "Drawing chat Overview",
+    "# Players": "2-12",
+    "players": "2-12",
+    "Duration": "2 mins/turn"
+  },
+  "url": "../setups/ludio-v1-engine-setup/dist/app.output.js",
+  "raw": {
+    "gameInitOptions": {
+      "useDefaultRoles": true,
+      "roleConfirmation": false,
+      "minPlayers": 2,
+      "maxPlayers": 12,
+      "time": 20,
+      "teams": {
+        "players": {
+          "id": "players",
+          "name": "Players",
+          "description": "Draw and guess.",
+          "color": "#3D6FD9",
+          "roles": [
+            "player"
+          ]
+        }
+      },
+      "roles": [
+        {
+          "roleInfo": {
+            "id": "player",
+            "name": "Player",
+            "description": "Draw your word or guess what the others draw.",
+            "avatar": "https://res.cloudinary.com/liars-club/image/upload/card_player_ed7jck.webp",
+            "team": "players",
+            "prefix": "a "
+          },
+          "isDefaultRole": true,
+          "isRequired": false
+        }
+      ],
+      "rolesPreset": {},
+      "images": {},
+      "strings": {
+        "Default": {
+          "wordList": "guess-chat-en",
+          "keyboard": "en"
+        },
+        "Actors": {
+          "wordList": "guess-chat-actors",
+          "keyboard": "en"
+        },
+        "Movies": {
+          "wordList": "guess-chat-movies",
+          "keyboard": "en"
+        },
+        "TV Shows": {
+          "wordList": "guess-chat-tv-shows",
+          "keyboard": "en"
+        },
+        "Music": {
+          "wordList": "guess-chat-music",
+          "keyboard": "en"
+        },
+        "Disney": {
+          "wordList": "guess-chat-disney",
+          "keyboard": "en"
+        },
+        "Harry Potter": {
+          "wordList": "guess-chat-harry-potter",
+          "keyboard": "en"
+        },
+        "Halloween": {
+          "wordList": "guess-chat-halloween",
+          "keyboard": "en"
+        },
+        "Sports": {
+          "wordList": "guess-chat-sports",
+          "keyboard": "en"
+        },
+        "Animals": {
+          "wordList": "guess-chat-animals",
+          "keyboard": "en"
+        },
+        "Food": {
+          "wordList": "guess-chat-food",
+          "keyboard": "en"
+        },
+        "Places": {
+          "wordList": "guess-chat-places",
+          "keyboard": "en"
+        }
+      },
+      "voices": {
+        "default": {
+          "gc1": "https://res.cloudinary.com/liars-club/video/upload/audio/guess_chat/gc1.mp3",
+          "gc2": "https://res.cloudinary.com/liars-club/video/upload/audio/guess_chat/gc2.mp3",
+          "gc3": "https://res.cloudinary.com/liars-club/video/upload/audio/guess_chat/gc3.mp3",
+          "gc4": "https://res.cloudinary.com/liars-club/video/upload/audio/guess_chat/gc4.mp3",
+          "gc5": "https://res.cloudinary.com/liars-club/video/upload/audio/guess_chat/gc5.mp3",
+          "gc6": "https://res.cloudinary.com/liars-club/video/upload/audio/guess_chat/gc6.mp3"
+        }
+      },
+      "configVariables": [
+        {
+          "name": "rounds",
+          "label": "Rounds",
+          "type": "number",
+          "default": 3,
+          "range_min": 1,
+          "range_max": 10
+        },
+        {
+          "name": "roundTime",
+          "label": "Drawing time, s",
+          "type": "number",
+          "default": 90,
+          "range_min": 15,
+          "range_max": 240
+        },
+        {
+          "name": "wordChoiceTime",
+          "label": "Word choice time, s",
+          "type": "number",
+          "default": 30,
+          "range_min": 5,
+          "range_max": 60
+        },
+        {
+          "name": "hintEvery",
+          "label": "Open a letter every, s",
+          "type": "number",
+          "default": 30,
+          "range_min": 5,
+          "range_max": 120
+        },
+        {
+          "name": "attemptPenalty",
+          "label": "Penalty per wrong guess",
+          "type": "number",
+          "default": 0,
+          "range_min": 0,
+          "range_max": 100
+        },
+        {
+          "name": "resultTime",
+          "label": "Turn results time, s",
+          "type": "number",
+          "default": 6,
+          "range_min": 2,
+          "range_max": 20
+        },
+        {
+          "name": "finalResultsTime",
+          "label": "Final results time, s",
+          "type": "number",
+          "default": 20,
+          "range_min": 5,
+          "range_max": 60
+        },
+        {
+          "name": "botGuessChance",
+          "label": "Bot guess chance per try, %",
+          "type": "number",
+          "default": 10,
+          "range_min": 0,
+          "range_max": 100
+        }
+      ]
+    },
+    "beforeLoopActions": [
+      {
+        "key": "emptyAction",
+        "saveValueInCache": [
+          {
+            "name": "players",
+            "value": {
+              "selector": "allPlayers",
+              "params": []
+            }
+          },
+          {
+            "name": "numPlayers",
+            "value": {
+              "selector": "listLength",
+              "params": [
+                {
+                  "name": "list",
+                  "type": "cached",
+                  "value": "players"
+                }
+              ]
+            }
+          },
+          {
+            "name": "host",
+            "value": {
+              "selector": "ifElse",
+              "params": [
+                {
+                  "name": "condition",
+                  "type": "computed",
+                  "value": {
+                    "selector": "contains",
+                    "params": [
+                      {
+                        "name": "list",
+                        "type": "cached",
+                        "value": "players"
+                      },
+                      {
+                        "name": "element",
+                        "type": "computed",
+                        "value": {
+                          "selector": "getHostPlayerId"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "thenValue",
+                  "type": "computed",
+                  "value": {
+                    "selector": "createList",
+                    "params": [
+                      {
+                        "name": "arg1",
+                        "type": "computed",
+                        "value": {
+                          "selector": "getHostPlayerId"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "elseValue",
+                  "type": "computed",
+                  "value": {
+                    "selector": "createList",
+                    "params": [
+                      {
+                        "name": "arg1",
+                        "type": "cached",
+                        "value": "players.0"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "totalTurns",
+            "value": {
+              "selector": "multiply",
+              "params": [
+                {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "rounds"
+                },
+                {
+                  "name": "arg2",
+                  "type": "cached",
+                  "value": "numPlayers"
+                }
+              ]
+            }
+          },
+          {
+            "name": "wordOptionsCount",
+            "value": 3
+          },
+          {
+            "name": "drawerLeftTimeout",
+            "value": 10
+          },
+          {
+            "name": "hint",
+            "value": {
+              "selector": "createDict",
+              "params": [
+                {
+                  "name": "keys",
+                  "type": "preset",
+                  "value": [
+                    "every",
+                    "max",
+                    "keepHidden"
+                  ]
+                },
+                {
+                  "name": "values",
+                  "type": "computed",
+                  "value": {
+                    "selector": "createList",
+                    "params": [
+                      {
+                        "name": "arg1",
+                        "type": "cached",
+                        "value": "hintEvery"
+                      },
+                      {
+                        "name": "arg2",
+                        "type": "preset",
+                        "value": 2
+                      },
+                      {
+                        "name": "arg3",
+                        "type": "preset",
+                        "value": 2
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "scoring",
+            "value": {
+              "selector": "createDict",
+              "params": [
+                {
+                  "name": "keys",
+                  "type": "preset",
+                  "value": [
+                    "guesser",
+                    "drawer",
+                    "roundTo"
+                  ]
+                },
+                {
+                  "name": "values",
+                  "type": "computed",
+                  "value": {
+                    "selector": "createList",
+                    "params": [
+                      {
+                        "name": "arg1",
+                        "type": "computed",
+                        "value": {
+                          "selector": "createDict",
+                          "params": [
+                            {
+                              "name": "keys",
+                              "type": "preset",
+                              "value": [
+                                "max",
+                                "timeDecay",
+                                "fullPointsFor",
+                                "min",
+                                "placeBonus",
+                                "attemptPenalty",
+                                "freeAttempts",
+                                "minPoints"
+                              ]
+                            },
+                            {
+                              "name": "values",
+                              "type": "computed",
+                              "value": {
+                                "selector": "createList",
+                                "params": [
+                                  {
+                                    "name": "arg1",
+                                    "type": "preset",
+                                    "value": 300
+                                  },
+                                  {
+                                    "name": "arg2",
+                                    "type": "preset",
+                                    "value": true
+                                  },
+                                  {
+                                    "name": "arg3",
+                                    "type": "preset",
+                                    "value": 10
+                                  },
+                                  {
+                                    "name": "arg4",
+                                    "type": "preset",
+                                    "value": 25
+                                  },
+                                  {
+                                    "name": "arg5",
+                                    "type": "preset",
+                                    "value": 25
+                                  },
+                                  {
+                                    "name": "arg6",
+                                    "type": "cached",
+                                    "value": "attemptPenalty"
+                                  },
+                                  {
+                                    "name": "arg7",
+                                    "type": "preset",
+                                    "value": 0
+                                  },
+                                  {
+                                    "name": "arg8",
+                                    "type": "preset",
+                                    "value": 10
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "arg2",
+                        "type": "computed",
+                        "value": {
+                          "selector": "createDict",
+                          "params": [
+                            {
+                              "name": "keys",
+                              "type": "preset",
+                              "value": [
+                                "share",
+                                "perGuess"
+                              ]
+                            },
+                            {
+                              "name": "values",
+                              "type": "computed",
+                              "value": {
+                                "selector": "createList",
+                                "params": [
+                                  {
+                                    "name": "arg1",
+                                    "type": "preset",
+                                    "value": 0.25
+                                  },
+                                  {
+                                    "name": "arg2",
+                                    "type": "preset",
+                                    "value": 0
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "arg3",
+                        "type": "preset",
+                        "value": 5
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "closeGuess",
+            "value": {
+              "minLength": 4,
+              "maxDistance": 1
+            }
+          },
+          {
+            "name": "bots",
+            "value": {
+              "selector": "createDict",
+              "params": [
+                {
+                  "name": "keys",
+                  "type": "preset",
+                  "value": [
+                    "guessChance",
+                    "intervalSec",
+                    "startDelaySec"
+                  ]
+                },
+                {
+                  "name": "values",
+                  "type": "computed",
+                  "value": {
+                    "selector": "createList",
+                    "params": [
+                      {
+                        "name": "arg1",
+                        "type": "computed",
+                        "value": {
+                          "selector": "divide",
+                          "params": [
+                            {
+                              "name": "arg1",
+                              "type": "cached",
+                              "value": "botGuessChance"
+                            },
+                            {
+                              "name": "arg2",
+                              "type": "preset",
+                              "value": 100
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "arg2",
+                        "type": "preset",
+                        "value": [
+                          6,
+                          12
+                        ]
+                      },
+                      {
+                        "name": "arg3",
+                        "type": "preset",
+                        "value": 3
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "wordDeck",
+            "value": {
+              "selector": "getWordList",
+              "params": [
+                {
+                  "name": "name",
+                  "type": "cached",
+                  "value": "wordList"
+                }
+              ]
+            }
+          },
+          {
+            "name": "wordPool",
+            "value": {
+              "selector": "getCachedValue",
+              "params": [
+                {
+                  "name": "name",
+                  "type": "preset",
+                  "value": "wordDeck"
+                }
+              ]
+            }
+          },
+          {
+            "name": "doodleWords",
+            "value": {
+              "selector": "getWordList",
+              "params": [
+                {
+                  "name": "name",
+                  "type": "preset",
+                  "value": "guess-chat-doodles"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "key": "createMixVote",
+        "payload": {
+          "preset": {
+            "title": "Tutorial mode",
+            "terminationCondition": "get_all_votes",
+            "showResultInRealTime": true,
+            "showResultDuration": 2,
+            "showResultDelay": 0,
+            "point.allowFewerAnswers": true,
+            "point.terminationCondition": "get_all_votes",
+            "poll.answersQuantity": 1,
+            "poll.targets": [
+              "Everybody!",
+              "Nobody!"
+            ],
+            "oneClick": true,
+            "allowRevoting": true,
+            "pollVoteTargetsOptions": {
+              "Everybody!": {
+                "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/like.svg",
+                "backgroundColor": "#D3D3D3",
+                "boxIconColor": "#D3D3D3",
+                "textColor": "black",
+                "widgetIconColor": "green"
+              },
+              "Nobody!": {
+                "icon": "https://res.cloudinary.com/liars-club/image/upload/icons/dislike.svg",
+                "backgroundColor": "#D3D3D3",
+                "boxIconColor": "#D3D3D3",
+                "textColor": "black",
+                "widgetIconColor": "red"
+              }
+            },
+            "poll.terminationCondition": "get_all_votes",
+            "backgroundColor": "#e6ffe6",
+            "borderColor": "black"
+          },
+          "cached": {
+            "actors": "host",
+            "point.targets": "players",
+            "point.answersQuantity": "numPlayers"
+          },
+          "computed": {
+            "question": {
+              "selector": "formatString",
+              "params": [
+                {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1), who needs the tutorial? Click on the players or select from the middle."
+                },
+                {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                    "selector": "getPlayerNameById",
+                    "params": [
+                      {
+                        "name": "id",
+                        "type": "cached",
+                        "value": "host.0"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "saveValueInCache": [
+          {
+            "name": "voteResult",
+            "value": {
+              "selector": "getCachedValue",
+              "params": [
+                {
+                  "name": "name",
+                  "type": "preset",
+                  "value": "lastActionResult.voteResult"
+                }
+              ]
+            }
+          },
+          {
+            "name": "learners",
+            "value": {
+              "selector": "ifElse",
+              "params": [
+                {
+                  "name": "condition",
+                  "type": "computed",
+                  "value": {
+                    "selector": "contains",
+                    "params": [
+                      {
+                        "name": "list",
+                        "type": "cached",
+                        "value": "players"
+                      },
+                      {
+                        "name": "element",
+                        "type": "cached",
+                        "value": "voteResult.0"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "thenValue",
+                  "type": "cached",
+                  "value": "voteResult"
+                },
+                {
+                  "name": "elseValue",
+                  "type": "computed",
+                  "value": {
+                    "selector": "ifElse",
+                    "params": [
+                      {
+                        "name": "condition",
+                        "type": "computed",
+                        "value": {
+                          "selector": "contains",
+                          "params": [
+                            {
+                              "name": "list",
+                              "type": "cached",
+                              "value": "voteResult"
+                            },
+                            {
+                              "name": "element",
+                              "type": "preset",
+                              "value": "Everybody!"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "thenValue",
+                        "type": "cached",
+                        "value": "players"
+                      },
+                      {
+                        "name": "elseValue",
+                        "type": "preset",
+                        "value": []
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "tutorial",
+            "value": {
+              "selector": "greaterThan",
+              "params": [
+                {
+                  "name": "arg1",
+                  "type": "computed",
+                  "value": {
+                    "selector": "listLength",
+                    "params": [
+                      {
+                        "name": "list",
+                        "type": "cached",
+                        "value": "learners"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "tutorialDrawers",
+            "value": {
+              "selector": "getCachedValue",
+              "params": [
+                {
+                  "name": "name",
+                  "type": "preset",
+                  "value": "learners"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "key": "changeLayout",
+        "payload": {
+          "preset": {
+            "type": "HIGHLIGHT",
+            "direction": "VERTICAL",
+            "maxPercent": 60
+          }
+        }
+      },
+      {
+        "key": "showScore",
+        "payload": {
+          "preset": {
+            "order": "highest"
+          },
+          "cached": {
+            "from": "players",
+            "to": "players"
+          }
+        }
+      },
+      {
+        "key": "openGuessChat",
+        "payload": {
+          "preset": {
+            "chatId": "round"
+          },
+          "cached": {
+            "keyboard": "keyboard"
+          }
+        }
+      }
+    ],
+    "gameLoop": [
+      {
+        "name": "Tutorial: how to play",
+        "skipCondition": [
+          {
+            "selector": "greaterThan",
+            "params": [
+              {
+                "name": "arg1",
+                "type": "cached",
+                "value": "gameLoopIndex"
+              },
+              {
+                "name": "arg2",
+                "type": "preset",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "selector": "logicalNOT",
+            "params": [
+              {
+                "name": "arg",
+                "type": "cached",
+                "value": "tutorial"
+              }
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "key": "createConversationGroup",
+            "payload": {
+              "preset": {
+                "video": true,
+                "audio": true,
+                "private": false,
+                "indicator": "\ud83d\udca1",
+                "isVideoForAll": false
+              },
+              "cached": {
+                "members": "learners"
+              }
+            }
+          },
+          {
+            "key": "emptyAction",
+            "payload": {
+              "preset": {
+                "sounds.waitForSoundEnd": true,
+                "sounds.list": [
+                  "voices.gc1",
+                  "voices.gc2",
+                  "voices.gc3"
+                ]
+              },
+              "cached": {
+                "playList.0": "learners"
+              }
+            }
+          },
+          {
+            "key": "emptyAction",
+            "skipCondition": {
+              "selector": "lessThanOrEqual",
+              "params": [
+                {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "attemptPenalty"
+                },
+                {
+                  "name": "arg2",
+                  "type": "preset",
+                  "value": 0
+                }
+              ]
+            },
+            "payload": {
+              "preset": {
+                "sounds.waitForSoundEnd": true,
+                "sounds.list": [
+                  "voices.gc4"
+                ]
+              },
+              "cached": {
+                "playList.0": "learners"
+              }
+            }
+          },
+          {
+            "key": "destroyConversationGroups"
+          }
+        ]
+      },
+      {
+        "name": "Turn",
+        "actions": [
+          {
+            "key": "emptyAction",
+            "saveValueInCache": [
+              {
+                "name": "drawer",
+                "value": {
+                  "selector": "selectElement",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "players"
+                    },
+                    {
+                      "name": "index",
+                      "type": "computed",
+                      "value": {
+                        "selector": "remainder",
+                        "params": [
+                          {
+                            "name": "arg1",
+                            "type": "cached",
+                            "value": "gameLoopIndex"
+                          },
+                          {
+                            "name": "arg2",
+                            "type": "cached",
+                            "value": "numPlayers"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "guessers",
+                "value": {
+                  "selector": "listsSubtract",
+                  "params": [
+                    {
+                      "name": "list1",
+                      "type": "cached",
+                      "value": "players"
+                    },
+                    {
+                      "name": "list2",
+                      "type": "computed",
+                      "value": {
+                        "selector": "createList",
+                        "params": [
+                          {
+                            "name": "arg1",
+                            "type": "cached",
+                            "value": "drawer"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "numGuessers",
+                "value": {
+                  "selector": "listLength",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "guessers"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "wordPool",
+                "value": {
+                  "selector": "ifElse",
+                  "params": [
+                    {
+                      "name": "condition",
+                      "type": "computed",
+                      "value": {
+                        "selector": "lessThan",
+                        "params": [
+                          {
+                            "name": "arg1",
+                            "type": "computed",
+                            "value": {
+                              "selector": "listLength",
+                              "params": [
+                                {
+                                  "name": "list",
+                                  "type": "cached",
+                                  "value": "wordPool"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "name": "arg2",
+                            "type": "cached",
+                            "value": "wordOptionsCount"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "thenValue",
+                      "type": "cached",
+                      "value": "wordDeck"
+                    },
+                    {
+                      "name": "elseValue",
+                      "type": "cached",
+                      "value": "wordPool"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "drawerIsBot",
+                "value": {
+                  "selector": "contains",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "allRobotPlayers"
+                      }
+                    },
+                    {
+                      "name": "element",
+                      "type": "cached",
+                      "value": "drawer"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "doodlePool",
+                "value": {
+                  "selector": "intersect",
+                  "params": [
+                    {
+                      "name": "list1",
+                      "type": "cached",
+                      "value": "wordPool"
+                    },
+                    {
+                      "name": "list2",
+                      "type": "cached",
+                      "value": "doodleWords"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "skipTurn",
+                "value": {
+                  "selector": "logicalAND",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "cached",
+                      "value": "drawerIsBot"
+                    },
+                    {
+                      "name": "arg2",
+                      "type": "computed",
+                      "value": {
+                        "selector": "lessThan",
+                        "params": [
+                          {
+                            "name": "arg1",
+                            "type": "computed",
+                            "value": {
+                              "selector": "listLength",
+                              "params": [
+                                {
+                                  "name": "list",
+                                  "type": "cached",
+                                  "value": "doodlePool"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "name": "arg2",
+                            "type": "preset",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "wordOptions",
+                "value": {
+                  "selector": "ifElse",
+                  "params": [
+                    {
+                      "name": "condition",
+                      "type": "cached",
+                      "value": "drawerIsBot"
+                    },
+                    {
+                      "name": "thenValue",
+                      "type": "computed",
+                      "value": {
+                        "selector": "sublist",
+                        "params": [
+                          {
+                            "name": "list",
+                            "type": "computed",
+                            "value": {
+                              "selector": "shuffleList",
+                              "params": [
+                                {
+                                  "name": "list",
+                                  "type": "cached",
+                                  "value": "doodlePool"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "name": "start",
+                            "type": "preset",
+                            "value": 0
+                          },
+                          {
+                            "name": "end",
+                            "type": "cached",
+                            "value": "wordOptionsCount"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "elseValue",
+                      "type": "computed",
+                      "value": {
+                        "selector": "randomElementsList",
+                        "params": [
+                          {
+                            "name": "list",
+                            "type": "cached",
+                            "value": "wordPool"
+                          },
+                          {
+                            "name": "length",
+                            "type": "cached",
+                            "value": "wordOptionsCount"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "wordPool",
+                "value": {
+                  "selector": "listsSubtract",
+                  "params": [
+                    {
+                      "name": "list1",
+                      "type": "cached",
+                      "value": "wordPool"
+                    },
+                    {
+                      "name": "list2",
+                      "type": "cached",
+                      "value": "wordOptions"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "botWords",
+                "value": {
+                  "selector": "sublist",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "shuffleList",
+                        "params": [
+                          {
+                            "name": "list",
+                            "type": "cached",
+                            "value": "wordPool"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "start",
+                      "type": "preset",
+                      "value": 0
+                    },
+                    {
+                      "name": "end",
+                      "type": "preset",
+                      "value": 40
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Tutorial: your turn to draw",
+        "skipCondition": [
+          {
+            "selector": "getCachedValue",
+            "params": [
+              {
+                "name": "name",
+                "type": "preset",
+                "value": "skipTurn"
+              }
+            ]
+          },
+          {
+            "selector": "logicalNOT",
+            "params": [
+              {
+                "name": "arg",
+                "type": "computed",
+                "value": {
+                  "selector": "contains",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "tutorialDrawers"
+                    },
+                    {
+                      "name": "element",
+                      "type": "cached",
+                      "value": "drawer"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "key": "createConversationGroup",
+            "payload": {
+              "preset": {
+                "video": true,
+                "audio": true,
+                "private": false,
+                "indicator": "\ud83d\udca1",
+                "isVideoForAll": false
+              },
+              "computed": {
+                "members": {
+                  "selector": "createList",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "cached",
+                      "value": "drawer"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "emptyAction",
+            "payload": {
+              "preset": {
+                "sounds.waitForSoundEnd": true,
+                "sounds.list": [
+                  "voices.gc5"
+                ]
+              },
+              "computed": {
+                "playList.0": {
+                  "selector": "createList",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "cached",
+                      "value": "drawer"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "destroyConversationGroups"
+          },
+          {
+            "key": "emptyAction",
+            "saveValueInCache": [
+              {
+                "name": "tutorialDrawers",
+                "value": {
+                  "selector": "listsSubtract",
+                  "params": [
+                    {
+                      "name": "list1",
+                      "type": "cached",
+                      "value": "tutorialDrawers"
+                    },
+                    {
+                      "name": "list2",
+                      "type": "computed",
+                      "value": {
+                        "selector": "createList",
+                        "params": [
+                          {
+                            "name": "arg1",
+                            "type": "cached",
+                            "value": "drawer"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pick word",
+        "skipCondition": {
+          "selector": "getCachedValue",
+          "params": [
+            {
+              "name": "name",
+              "type": "preset",
+              "value": "skipTurn"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "key": "createNotification",
+            "payload": {
+              "preset": {
+                "isAnnounceOnly": true
+              },
+              "computed": {
+                "to": {
+                  "selector": "allPlayers"
+                },
+                "text": {
+                  "selector": "formatString",
+                  "params": [
+                    {
+                      "name": "format",
+                      "type": "preset",
+                      "value": "Round ($1) of ($2) \u00b7 ($3) is choosing a word\u2026"
+                    },
+                    {
+                      "name": "arg1",
+                      "type": "computed",
+                      "value": {
+                        "selector": "inc",
+                        "params": [
+                          {
+                            "name": "arg",
+                            "type": "computed",
+                            "value": {
+                              "selector": "integerDivide",
+                              "params": [
+                                {
+                                  "name": "arg1",
+                                  "type": "cached",
+                                  "value": "gameLoopIndex"
+                                },
+                                {
+                                  "name": "arg2",
+                                  "type": "cached",
+                                  "value": "numPlayers"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "arg2",
+                      "type": "cached",
+                      "value": "rounds"
+                    },
+                    {
+                      "name": "arg3",
+                      "type": "computed",
+                      "value": {
+                        "selector": "getPlayerNameById",
+                        "params": [
+                          {
+                            "name": "id",
+                            "type": "cached",
+                            "value": "drawer"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "openGuessChat",
+            "payload": {
+              "preset": {
+                "chatId": "round"
+              },
+              "cached": {
+                "nextDrawer": "drawer"
+              }
+            }
+          },
+          {
+            "key": "createVote",
+            "payload": {
+              "preset": {
+                "type": "target_poll",
+                "title": "Your word",
+                "question": "Choose a word to draw",
+                "private": true,
+                "oneClick": true,
+                "terminationCondition": "get_all_votes",
+                "showResultInRealTime": false,
+                "showResultDuration": 0,
+                "revealResults": false,
+                "suppressHistory": true
+              },
+              "cached": {
+                "targets": "wordOptions",
+                "duration": "wordChoiceTime"
+              },
+              "computed": {
+                "actors": {
+                  "selector": "createList",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "cached",
+                      "value": "drawer"
+                    }
+                  ]
+                }
+              }
+            },
+            "saveValueInCache": [
+              {
+                "name": "secretWord",
+                "value": {
+                  "selector": "selectElement",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "computed",
+                      "value": {
+                        "selector": "concat",
+                        "params": [
+                          {
+                            "name": "chosen",
+                            "type": "cached",
+                            "value": "lastActionResult.voteResult"
+                          },
+                          {
+                            "name": "fallback",
+                            "type": "computed",
+                            "value": {
+                              "selector": "createList",
+                              "params": [
+                                {
+                                  "name": "arg1",
+                                  "type": "computed",
+                                  "value": {
+                                    "selector": "randomElement",
+                                    "params": [
+                                      {
+                                        "name": "list",
+                                        "type": "cached",
+                                        "value": "wordOptions"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "index",
+                      "type": "preset",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "key": "createNotification",
+            "payload": {
+              "preset": {
+                "isAnnounceOnly": true
+              },
+              "computed": {
+                "to": {
+                  "selector": "allPlayers"
+                },
+                "text": {
+                  "selector": "formatString",
+                  "params": [
+                    {
+                      "name": "format",
+                      "type": "preset",
+                      "value": "Round ($1) of ($2) \u00b7 ($3) is drawing!"
+                    },
+                    {
+                      "name": "arg1",
+                      "type": "computed",
+                      "value": {
+                        "selector": "inc",
+                        "params": [
+                          {
+                            "name": "arg",
+                            "type": "computed",
+                            "value": {
+                              "selector": "integerDivide",
+                              "params": [
+                                {
+                                  "name": "arg1",
+                                  "type": "cached",
+                                  "value": "gameLoopIndex"
+                                },
+                                {
+                                  "name": "arg2",
+                                  "type": "cached",
+                                  "value": "numPlayers"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "arg2",
+                      "type": "cached",
+                      "value": "rounds"
+                    },
+                    {
+                      "name": "arg3",
+                      "type": "computed",
+                      "value": {
+                        "selector": "getPlayerNameById",
+                        "params": [
+                          {
+                            "name": "id",
+                            "type": "cached",
+                            "value": "drawer"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Draw",
+        "skipCondition": {
+          "selector": "getCachedValue",
+          "params": [
+            {
+              "name": "name",
+              "type": "preset",
+              "value": "skipTurn"
+            }
+          ]
+        },
+        "parallel": {
+          "type": "independent",
+          "isLast": false
+        },
+        "actions": [
+          {
+            "key": "createDrawing",
+            "payload": {
+              "preset": {
+                "question": "Draw your word!",
+                "terminationCondition": "time",
+                "duration": 0,
+                "vertical": true,
+                "advanced": true
+              },
+              "computed": {
+                "actors": {
+                  "selector": "createList",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "cached",
+                      "value": "drawer"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Guess",
+        "skipCondition": {
+          "selector": "getCachedValue",
+          "params": [
+            {
+              "name": "name",
+              "type": "preset",
+              "value": "skipTurn"
+            }
+          ]
+        },
+        "parallel": {
+          "type": "smart",
+          "qnt": {
+            "selector": "getCachedValue",
+            "params": [
+              {
+                "name": "name",
+                "type": "preset",
+                "value": "numGuessers"
+              }
+            ]
+          }
+        },
+        "actions": [
+          {
+            "key": "createGuessChat",
+            "payload": {
+              "preset": {
+                "question": "Guess this",
+                "chatId": "round"
+              },
+              "cached": {
+                "answer": "secretWord",
+                "drawer": "drawer",
+                "duration": "roundTime",
+                "resultDuration": "resultTime",
+                "hint": "hint",
+                "scoring": "scoring",
+                "closeGuess": "closeGuess",
+                "bots": "bots",
+                "botWords": "botWords",
+                "drawerLeftTimeout": "drawerLeftTimeout"
+              },
+              "computed": {
+                "actor": {
+                  "selector": "selectElement",
+                  "params": [
+                    {
+                      "name": "list",
+                      "type": "cached",
+                      "value": "guessers"
+                    },
+                    {
+                      "name": "index",
+                      "type": "cached",
+                      "value": "spaIndex"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "updateScore",
+            "payload": {
+              "computed": {
+                "scores": {
+                  "selector": "createList",
+                  "params": [
+                    {
+                      "name": "arg1",
+                      "type": "computed",
+                      "value": {
+                        "selector": "createDict",
+                        "params": [
+                          {
+                            "name": "keys",
+                            "type": "preset",
+                            "value": [
+                              "list",
+                              "delta"
+                            ]
+                          },
+                          {
+                            "name": "values",
+                            "type": "computed",
+                            "value": {
+                              "selector": "createList",
+                              "params": [
+                                {
+                                  "name": "arg1",
+                                  "type": "computed",
+                                  "value": {
+                                    "selector": "createList",
+                                    "params": [
+                                      {
+                                        "name": "arg1",
+                                        "type": "cached",
+                                        "value": "lastActionResult.actor"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "arg2",
+                                  "type": "cached",
+                                  "value": "lastActionResult.points"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "arg2",
+                      "type": "computed",
+                      "value": {
+                        "selector": "createDict",
+                        "params": [
+                          {
+                            "name": "keys",
+                            "type": "preset",
+                            "value": [
+                              "list",
+                              "delta"
+                            ]
+                          },
+                          {
+                            "name": "values",
+                            "type": "computed",
+                            "value": {
+                              "selector": "createList",
+                              "params": [
+                                {
+                                  "name": "arg1",
+                                  "type": "computed",
+                                  "value": {
+                                    "selector": "createList",
+                                    "params": [
+                                      {
+                                        "name": "arg1",
+                                        "type": "cached",
+                                        "value": "drawer"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "arg2",
+                                  "type": "cached",
+                                  "value": "lastActionResult.drawerPoints"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Tutorial: points",
+        "skipCondition": [
+          {
+            "selector": "getCachedValue",
+            "params": [
+              {
+                "name": "name",
+                "type": "preset",
+                "value": "skipTurn"
+              }
+            ]
+          },
+          {
+            "selector": "logicalNOT",
+            "params": [
+              {
+                "name": "arg",
+                "type": "cached",
+                "value": "tutorial"
+              }
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "key": "createConversationGroup",
+            "payload": {
+              "preset": {
+                "video": true,
+                "audio": true,
+                "private": false,
+                "indicator": "\ud83d\udca1",
+                "isVideoForAll": false
+              },
+              "cached": {
+                "members": "learners"
+              }
+            }
+          },
+          {
+            "key": "emptyAction",
+            "payload": {
+              "preset": {
+                "sounds.waitForSoundEnd": true,
+                "sounds.list": [
+                  "voices.gc6"
+                ]
+              },
+              "cached": {
+                "playList.0": "learners"
+              }
+            }
+          },
+          {
+            "key": "destroyConversationGroups"
+          },
+          {
+            "key": "emptyAction",
+            "saveValueInCache": [
+              {
+                "name": "tutorial",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Check",
+        "checkWinCondition": true,
+        "actions": [
+          {
+            "key": "emptyAction"
+          }
+        ]
+      }
+    ],
+    "winCondition": {},
+    "postGameActions": [
+      {
+        "key": "orderByScore",
+        "payload": {
+          "preset": {
+            "order": "desc"
+          }
+        }
+      },
+      {
+        "key": "createNotification",
+        "payload": {
+          "preset": {
+            "image": "https://res.cloudinary.com/liars-club/image/upload/GoldMedal_fbnymy.png"
+          },
+          "cached": {
+            "to": "players",
+            "duration": "finalResultsTime"
+          },
+          "computed": {
+            "header": {
+              "selector": "formatString",
+              "params": [
+                {
+                  "name": "format",
+                  "type": "preset",
+                  "value": "($1) won the game!"
+                },
+                {
+                  "name": "arg1",
+                  "type": "cached",
+                  "value": "winner"
+                }
+              ]
+            },
+            "text": {
+              "selector": "getScoreTable"
+            }
+          }
+        }
+      }
+    ],
+    "playersWinCondition": {
+      "gameOverCondition": {
+        "selector": "greaterThanOrEqual",
+        "params": [
+          {
+            "name": "arg1",
+            "type": "computed",
+            "value": {
+              "selector": "inc",
+              "params": [
+                {
+                  "name": "arg",
+                  "type": "cached",
+                  "value": "gameLoopIndex"
+                }
+              ]
+            }
+          },
+          {
+            "name": "arg2",
+            "type": "cached",
+            "value": "totalTurns"
+          }
+        ]
+      },
+      "winners": {
+        "selector": "getPlayerNamesByIds",
+        "params": [
+          {
+            "name": "ids",
+            "type": "computed",
+            "value": {
+              "selector": "getPlayersWithMaxScore",
+              "params": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "settings": [],
+  "tags": [
+    "drawing game",
+    "word game",
+    "icebreaker",
+    "creativity"
+  ],
+  "rules": [
+    {
+      "name": "Basic Rules",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Overview",
+          "text": "Players take turns drawing. On your turn, you secretly pick one of 3 words and draw it on the board while everyone else races to guess it in the chat. Everybody draws once per round, and the game lasts 3 rounds by default."
+        },
+        {
+          "title": "Guessing",
+          "text": "Type your guess in the chat. Everyone sees wrong guesses, but a correct one stays hidden: the others only see that you got it, and you can't type again until the next turn. If your guess is just one letter off, only you will see that you're close."
+        },
+        {
+          "title": "Drawing",
+          "text": "Draw pictures only, no letters or numbers. If you don't pick a word in time, one is picked for you. The turn ends when time runs out (90 seconds by default) or as soon as everyone has guessed."
+        },
+        {
+          "title": "Hints",
+          "text": "Every 30 seconds one more letter of the word is revealed to the guessers, up to 2 letters per word."
+        }
+      ]
+    },
+    {
+      "name": "Win Conditions",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Scoring",
+          "text": "Guess within the first 10 seconds to score 300 points. After that the reward drops steadily to 25 points by the end of the turn. You also get 25 bonus points for every player who guesses after you. The drawer earns a quarter of all the points the guessers score."
+        },
+        {
+          "title": "Winning",
+          "text": "After the last round, the player with the most points wins."
+        }
+      ]
+    },
+    {
+      "name": "Mechanics",
+      "icon": "icon.png",
+      "content": [
+        {
+          "title": "Themes",
+          "text": "Play with the general word list or pick a theme: Actors, Movies, TV Shows, Music, Disney, Harry Potter, Halloween, Sports, Animals, Food or Places."
+        },
+        {
+          "title": "Tutorial",
+          "text": "At the start, the host marks who needs the tutorial, and those players hear a short voiced walkthrough of the rules."
+        },
+        {
+          "title": "Bots",
+          "text": "Bots guess in the chat and draw simple doodles on their turn. In themes with no words a bot can draw, like Actors, bots skip their drawing turn."
+        },
+        {
+          "title": "Settings",
+          "text": "The host can change the number of rounds, the drawing and word choice time, how often letters are revealed, and an optional penalty for wrong guesses."
+        }
+      ]
+    }
+  ],
+  "testData": {},
+  "googleSheetId": null,
+  "allowParallelGames": false,
+  "ownerId": null,
+  "quickRules": []
+}
